@@ -9,3 +9,7 @@ define('APP_DB_NAME', 'chipfoundry');
 
 // Gmail SMTP app password used by donate.php and commercial/business-model-v1/backend/inquiry_lib.php
 define('CFS_SMTP_PASS', 'CHANGE_ME');
+
+// Admin moderation console (/admin/) bcrypt/argon2 password hash.
+// Generate with: php -r "echo password_hash('YOUR_STRONG_PASSWORD', PASSWORD_DEFAULT), PHP_EOL;"
+define('CFS_ADMIN_PASS_HASH', 'CHANGE_ME');
