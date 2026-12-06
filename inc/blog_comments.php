@@ -5,7 +5,7 @@ function cfs_render_blog_comments(string $slug): void {
     try {
         $dsn = sprintf('mysql:host=%s;dbname=%s;charset=utf8mb4', APP_DB_HOST, APP_DB_NAME);
         $pdo = new PDO($dsn, APP_DB_USER, APP_DB_PASS, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-        $stmt = $pdo->prepare('SELECT name, comment, created_at FROM blog_comments WHERE slug = ? AND approved = 1 ORDER BY created_at ASC');
+        $stmt = $pdo->prepare('SELECT name, comment, created_at FROM blog_comments WHERE slug = ? AND approved = 1 ORDER BY created_at DESC, id DESC');
         $stmt->execute([$slug]);
         $comments = $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Throwable $e) {

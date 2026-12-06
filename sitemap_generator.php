@@ -90,7 +90,11 @@ try {
         if (isset($dbSlugs[$slug])) continue; // 301s to /glossary.php?term=$slug
         $emit('/topics/' . $slug, '0.7', 'monthly');
     }
-    $blogSt = $pdo->query('SELECT slug FROM blog_posts WHERE approved = 1 ORDER BY created_at DESC');
+    try {
+        $blogSt = $pdo->query("SELECT slug FROM blog_posts WHERE approved = 1 AND (custom_url IS NULL OR custom_url = '') ORDER BY created_at DESC");
+    } catch (Throwable $inner) {
+        $blogSt = $pdo->query('SELECT slug FROM blog_posts WHERE approved = 1 ORDER BY created_at DESC');
+    }
     if ($blogSt) {
         while ($b = $blogSt->fetch(PDO::FETCH_ASSOC)) {
             if (!empty($b['slug'])) {

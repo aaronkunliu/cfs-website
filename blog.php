@@ -1,13 +1,60 @@
 <?php
 require __DIR__ . '/db_app_config.php';
-$userPosts = [];
+
+// Curated static fallback used only if the database is unreachable.
+$staticFallbackPosts = [
+    [
+        'slug'        => 'what-is-euv-lithography',
+        'title'       => 'What is EUV Lithography? Complete Guide',
+        'category'    => 'Semiconductor',
+        'excerpt'     => 'Learn how Extreme Ultraviolet (EUV) lithography works, why ASML is the only manufacturer, and how it enables 3nm and 2nm chips at TSMC, Intel, and Samsung.',
+        'author_name' => 'Kun Liu',
+        'created_at'  => '2026-12-03 10:00:00',
+        'pinned'      => 0,
+        'pin_order'   => 0,
+        'custom_url'  => '/blog/what-is-euv-lithography.php',
+    ],
+    [
+        'slug'        => 'how-to-train-llm',
+        'title'       => 'How to Train an LLM: Step-by-Step Guide',
+        'category'    => 'Generative AI',
+        'excerpt'     => 'Complete guide to training Large Language Models from scratch. Covers pre-training, fine-tuning, RLHF, data preparation, and infrastructure requirements.',
+        'author_name' => 'Michael Qiao',
+        'created_at'  => '2026-12-03 09:00:00',
+        'pinned'      => 0,
+        'pin_order'   => 0,
+        'custom_url'  => '/blog/how-to-train-llm.php',
+    ],
+    [
+        'slug'        => 'tsmc-vs-intel-vs-samsung',
+        'title'       => 'TSMC vs Intel vs Samsung: Foundry Comparison',
+        'category'    => 'Semiconductor',
+        'excerpt'     => 'Compare the top 3 semiconductor foundries: TSMC, Intel, and Samsung. Process nodes, technology, customers, market share, and the 2nm transition.',
+        'author_name' => 'Kun Liu',
+        'created_at'  => '2026-12-02 10:00:00',
+        'pinned'      => 0,
+        'pin_order'   => 0,
+        'custom_url'  => '/blog/tsmc-vs-intel-vs-samsung.php',
+    ],
+];
+
+$posts = [];
 try {
     $dsn = sprintf('mysql:host=%s;dbname=%s;charset=utf8mb4', APP_DB_HOST, APP_DB_NAME);
     $pdo = new PDO($dsn, APP_DB_USER, APP_DB_PASS, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
-    $stmt = $pdo->query('SELECT slug, title, category, excerpt, author_name, created_at FROM blog_posts WHERE approved = 1 ORDER BY created_at DESC LIMIT 60');
-    $userPosts = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    try {
+        $stmt = $pdo->query('SELECT slug, title, category, excerpt, author_name, created_at, pinned, pin_order, custom_url FROM blog_posts WHERE approved = 1 ORDER BY pinned DESC, pin_order ASC, created_at DESC, id DESC LIMIT 100');
+        $posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Throwable $inner) {
+        // Fallback if pinning columns have not yet been migrated.
+        $stmt = $pdo->query('SELECT slug, title, category, excerpt, author_name, created_at FROM blog_posts WHERE approved = 1 ORDER BY created_at DESC, id DESC LIMIT 100');
+        $posts = array_merge($stmt->fetchAll(PDO::FETCH_ASSOC), $staticFallbackPosts);
+    }
+    if (empty($posts)) {
+        $posts = $staticFallbackPosts;
+    }
 } catch (Throwable $e) {
-    $userPosts = [];
+    $posts = $staticFallbackPosts;
 }
 ?>
 <!DOCTYPE html>
@@ -60,9 +107,12 @@ try {
   <h1>Engineering Blog</h1><p class="sub">In-depth articles on semiconductor manufacturing, chip design, foundries and generative AI.</p>
   <a class="btn btn-g" href="/write-blog.php" style="margin-top:16px;display:inline-flex">Write a Post</a>
 </div></section>
-<main class="wrap doc"><div class="posts"><a class="post" href="/blog/what-is-euv-lithography.php"><div class="post-meta"><span class="cat">Semiconductor</span><span>Updated December 2026</span><span>8 min read</span></div><h2>What is EUV Lithography? Complete Guide</h2><p>Learn how Extreme Ultraviolet (EUV) lithography works, why ASML is the only manufacturer, and how it enables 3nm and 2nm chips at TSMC, Intel, and Samsung.</p><span class="go">Read article <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="post" href="/blog/how-to-train-llm.php"><div class="post-meta"><span class="cat">Generative AI</span><span>Updated December 2026</span><span>12 min read</span></div><h2>How to Train an LLM: Step-by-Step Guide</h2><p>Complete guide to training Large Language Models from scratch. Covers pre-training, fine-tuning, RLHF, data preparation, and infrastructure requirements.</p><span class="go">Read article <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="post" href="/blog/tsmc-vs-intel-vs-samsung.php"><div class="post-meta"><span class="cat">Semiconductor</span><span>Updated December 2026</span><span>10 min read</span></div><h2>TSMC vs Intel vs Samsung: Foundry Comparison</h2><p>Compare the top 3 semiconductor foundries: TSMC, Intel, and Samsung. Process nodes, technology, customers, market share, and the 2nm transition.</p><span class="go">Read article <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a>
-<?php foreach ($userPosts as $p): ?>
-<a class="post" href="/blog-post.php?slug=<?= rawurlencode($p['slug']) ?>"><div class="post-meta"><span class="cat"><?= htmlspecialchars($p['category'], ENT_QUOTES, 'UTF-8') ?></span><span>By <?= htmlspecialchars($p['author_name'], ENT_QUOTES, 'UTF-8') ?></span><span><?= htmlspecialchars(date('M Y', strtotime($p['created_at'])), ENT_QUOTES, 'UTF-8') ?></span></div><h2><?= htmlspecialchars($p['title'], ENT_QUOTES, 'UTF-8') ?></h2><p><?= htmlspecialchars($p['excerpt'], ENT_QUOTES, 'UTF-8') ?></p><span class="go">Read article <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a>
+<main class="wrap doc"><div class="posts">
+<?php foreach ($posts as $p):
+  $href = !empty($p['custom_url']) ? (string)$p['custom_url'] : ('/blog-post.php?slug=' . rawurlencode((string)$p['slug']));
+  $isPinned = !empty($p['pinned']);
+?>
+<a class="post" href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>"><div class="post-meta"><?php if ($isPinned): ?><span class="cat" style="background:rgba(118,185,0,.16);padding:1px 6px;border-radius:3px">Pinned</span><?php endif; ?><span class="cat"><?= htmlspecialchars((string)$p['category'], ENT_QUOTES, 'UTF-8') ?></span><span>By <?= htmlspecialchars((string)$p['author_name'], ENT_QUOTES, 'UTF-8') ?></span><span><?= htmlspecialchars(date('M j, Y', strtotime((string)$p['created_at'])), ENT_QUOTES, 'UTF-8') ?></span></div><h2><?= htmlspecialchars((string)$p['title'], ENT_QUOTES, 'UTF-8') ?></h2><p><?= htmlspecialchars((string)$p['excerpt'], ENT_QUOTES, 'UTF-8') ?></p><span class="go">Read article <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a>
 <?php endforeach; ?>
 </div>
 <div class="ad-wrap"><!-- cfs-home-responsive blog --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div></main>

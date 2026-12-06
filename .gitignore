@@ -17,6 +17,7 @@ _analytics_cfs/
 *.log
 *.sql
 !commercial/business-model-v1/migrations/*.sql
+!migrations/*.sql
 *.sqlite
 *.db
 

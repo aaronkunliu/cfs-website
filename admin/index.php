@@ -12,7 +12,8 @@ $loginError      = '';
 $dbError         = '';
 
 $tab      = in_array($_GET['tab'] ?? 'posts', ['posts', 'comments'], true) ? (string)$_GET['tab'] : 'posts';
-$status   = in_array($_GET['status'] ?? 'pending', ['pending', 'approved', 'all'], true) ? (string)$_GET['status'] : 'pending';
+$allowedStatuses = $tab === 'posts' ? ['pending', 'approved', 'pinned', 'all'] : ['pending', 'approved', 'all'];
+$status   = in_array($_GET['status'] ?? 'pending', $allowedStatuses, true) ? (string)$_GET['status'] : 'pending';
 $category = trim((string)($_GET['category'] ?? ''));
 $query    = trim((string)($_GET['q'] ?? ''));
 $page     = max(1, (int)($_GET['page'] ?? 1));
@@ -65,7 +66,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     } elseif (cfs_admin_is_logged_in()) {
         $retTab    = in_array($_POST['ret_tab'] ?? 'posts', ['posts', 'comments'], true) ? (string)$_POST['ret_tab'] : 'posts';
-        $retStatus = in_array($_POST['ret_status'] ?? 'pending', ['pending', 'approved', 'all'], true) ? (string)$_POST['ret_status'] : 'pending';
+        $retAllowedStatuses = $retTab === 'posts' ? ['pending', 'approved', 'pinned', 'all'] : ['pending', 'approved', 'all'];
+        $retStatus = in_array($_POST['ret_status'] ?? 'pending', $retAllowedStatuses, true) ? (string)$_POST['ret_status'] : 'pending';
         $retCat    = trim((string)($_POST['ret_category'] ?? ''));
         $retQ      = trim((string)($_POST['ret_q'] ?? ''));
         $retPage   = max(1, (int)($_POST['ret_page'] ?? 1));
@@ -103,24 +105,28 @@ $flash      = cfs_admin_pop_flash();
 $counts = [
     'posts_pending'     => 0,
     'posts_approved'    => 0,
+    'posts_pinned'      => 0,
     'comments_pending'  => 0,
     'comments_approved' => 0,
 ];
-$items      = [];
-$totalItems = 0;
-$totalPages = 1;
+$hasPinColumns = false;
+$items         = [];
+$totalItems    = 0;
+$totalPages    = 1;
 
 if ($isLoggedIn) {
     try {
-        $pdo    = cfs_admin_pdo();
-        $counts = cfs_admin_counts($pdo);
+        $pdo           = cfs_admin_pdo();
+        $hasPinColumns = cfs_admin_has_pin_columns($pdo);
+        $counts        = cfs_admin_counts($pdo);
 
         if ($tab === 'posts') {
             $filter = cfs_admin_build_filter(
                 $status,
                 $query,
                 ['title', 'slug', 'author_name', 'excerpt', 'body'],
-                $category
+                $category,
+                $hasPinColumns
             );
             $cntSt = $pdo->prepare("SELECT COUNT(*) FROM blog_posts {$filter['where']}");
             $cntSt->execute($filter['params']);
@@ -129,10 +135,17 @@ if ($isLoggedIn) {
             $page       = min($page, $totalPages);
             $offset     = ($page - 1) * $perPage;
 
-            $sql = "SELECT id, slug, title, category, author_name, excerpt, body, approved, created_at
-                    FROM blog_posts {$filter['where']}
-                    ORDER BY approved ASC, created_at DESC, id DESC
-                    LIMIT {$perPage} OFFSET {$offset}";
+            if ($hasPinColumns) {
+                $sql = "SELECT id, slug, title, category, author_name, excerpt, body, approved, pinned, pin_order, custom_url, created_at
+                        FROM blog_posts {$filter['where']}
+                        ORDER BY approved ASC, pinned DESC, pin_order ASC, created_at DESC, id DESC
+                        LIMIT {$perPage} OFFSET {$offset}";
+            } else {
+                $sql = "SELECT id, slug, title, category, author_name, excerpt, body, approved, 0 AS pinned, 0 AS pin_order, '' AS custom_url, created_at
+                        FROM blog_posts {$filter['where']}
+                        ORDER BY approved ASC, created_at DESC, id DESC
+                        LIMIT {$perPage} OFFSET {$offset}";
+            }
             $st = $pdo->prepare($sql);
             $st->execute($filter['params']);
             $items = $st->fetchAll();
@@ -163,12 +176,12 @@ if ($isLoggedIn) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>CFS 内容审核后台 | Blog &amp; Comments Moderation</title>
+<title>CFS Moderation Console | Blog &amp; Comments</title>
 <link rel="icon" href="/assets/cfs-favicon.svg" type="image/svg+xml">
 <style>
 :root{
@@ -185,7 +198,7 @@ if ($isLoggedIn) {
   --green-bg:rgba(118,185,0,.14);
   --red:#ef4444;
   --red-bg:rgba(239,68,68,.14);
-  --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
@@ -262,7 +275,13 @@ button,input,select,textarea{font-family:inherit}
 .badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;font-size:11.5px;font-weight:700}
 .badge-pending{background:var(--amber-bg);color:#fbbf24;border:1px solid rgba(245,158,11,.35)}
 .badge-approved{background:var(--green-bg);color:var(--g2);border:1px solid rgba(118,185,0,.35)}
+.badge-pin{background:rgba(118,185,0,.22);color:#c7ff6b;border:1px solid rgba(118,185,0,.55)}
+.badge-static{background:rgba(59,130,246,.15);color:#93c5fd;border:1px solid rgba(59,130,246,.4)}
 .badge-cat{background:#1f1f1f;color:#ddd;border:1px solid #333}
+.pin-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;padding:8px 10px;background:#10150c;border:1px solid rgba(118,185,0,.28);border-radius:5px;font-size:12.5px}
+.pin-bar form{display:inline-flex;align-items:center;gap:4px;margin:0}
+.pin-num-input{width:56px;background:#0a0a0a;border:1px solid #333;color:var(--text);border-radius:4px;padding:4px 6px;font-size:12.5px;text-align:center}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
 .excerpt{margin:12px 0;color:#d2d2d2;font-size:14.5px;background:#0e0e0e;border:1px solid #222;border-radius:5px;padding:10px 12px}
 .comment-box{margin:12px 0;color:#e4e4e4;font-size:14.5px;background:#0e0e0e;border:1px solid #222;border-radius:5px;padding:12px 14px;line-height:1.65;word-break:break-word}
 .card-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -302,12 +321,12 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
       <span class="tag">MODERATION</span>
     </div>
     <div class="top-actions">
-      <a class="btn btn-sm" href="/blog.php" target="_blank" rel="noopener">查看线上 Blog ↗</a>
+      <a class="btn btn-sm" href="/blog.php" target="_blank" rel="noopener">View Live Blog &#8599;</a>
       <?php if ($isLoggedIn): ?>
         <form method="post" action="/admin/" style="margin:0">
           <input type="hidden" name="csrf_token" value="<?= cfs_h($csrfToken) ?>">
           <input type="hidden" name="action" value="logout">
-          <button type="submit" class="btn btn-sm">退出登录</button>
+          <button type="submit" class="btn btn-sm">Sign Out</button>
         </form>
       <?php endif; ?>
     </div>
@@ -324,20 +343,20 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 
   <?php if (!$configLoaded): ?>
     <div class="auth-box">
-      <h1>缺少配置文件</h1>
-      <p>服务器或本地目录中未找到 <code>db_app_config.php</code>。请先复制 <code>db_app_config.php.example</code> 为 <code>db_app_config.php</code> 并填写数据库与后台密码哈希。</p>
+      <h1>Missing Configuration</h1>
+      <p><code>db_app_config.php</code> was not found. Copy <code>db_app_config.php.example</code> to <code>db_app_config.php</code> and configure database credentials and the admin password hash.</p>
     </div>
   <?php elseif (!$passConfigured): ?>
     <div class="auth-box" style="max-width:640px">
-      <h1>需要设置管理员密码哈希</h1>
-      <p>出于安全考虑，后台默认拒绝登录（fail-closed），未在 <code>db_app_config.php</code> 配置 <code>CFS_ADMIN_PASS_HASH</code> 前无法进入审核页面。</p>
-      <p>请在服务器上运行以下命令生成密码哈希，并将输出的一行写入 <code>/opt/bitnami/nginx/html/db_app_config.php</code>：</p>
-      <div class="code-pre">php -r "echo \"define('CFS_ADMIN_PASS_HASH', '\" . password_hash('你的强密码', PASSWORD_DEFAULT) . \"');\n\";"</div>
+      <h1>Admin Password Hash Required</h1>
+      <p>This console fails closed by default. Configure <code>CFS_ADMIN_PASS_HASH</code> in <code>db_app_config.php</code> before signing in.</p>
+      <p>Run the following command on the server and add the output line to <code>/opt/bitnami/nginx/html/db_app_config.php</code>:</p>
+      <div class="code-pre">php -r "echo \"define('CFS_ADMIN_PASS_HASH', '\" . password_hash('YOUR_STRONG_PASSWORD', PASSWORD_DEFAULT) . \"');\n\";"</div>
     </div>
   <?php elseif (!$isLoggedIn): ?>
     <div class="auth-box">
-      <h1>Blog &amp; Comments 审核登录</h1>
-      <p>请输入管理员密码进入文章与评论可视化审批后台。</p>
+      <h1>Blog &amp; Comments Moderation</h1>
+      <p>Sign in with the administrator password to review posts, comments, and pinned ordering.</p>
       <?php if ($loginError !== ''): ?>
         <div class="flash err"><?= cfs_h($loginError) ?></div>
       <?php endif; ?>
@@ -345,28 +364,28 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
         <input type="hidden" name="csrf_token" value="<?= cfs_h($csrfToken) ?>">
         <input type="hidden" name="action" value="login">
         <div class="field">
-          <label for="admin-pass">管理员密码</label>
+          <label for="admin-pass">Administrator Password</label>
           <input class="input" type="password" id="admin-pass" name="password" required autofocus autocomplete="current-password">
         </div>
-        <button type="submit" class="btn btn-g" style="width:100%">登录审核后台</button>
+        <button type="submit" class="btn btn-g" style="width:100%">Sign In</button>
       </form>
     </div>
   <?php else: ?>
-    <section class="stats" aria-label="审核概览">
+    <section class="stats" aria-label="Moderation Overview">
       <a class="stat <?= $counts['posts_pending'] > 0 ? 'highlight' : '' ?>" href="<?= cfs_h($buildSelfUrl(['tab' => 'posts', 'status' => 'pending', 'page' => '1'])) ?>">
-        <div class="stat-label">待审核文章 (Pending Posts)</div>
+        <div class="stat-label">Pending Posts</div>
         <div class="stat-num amber"><?= $counts['posts_pending'] ?></div>
       </a>
       <a class="stat" href="<?= cfs_h($buildSelfUrl(['tab' => 'posts', 'status' => 'approved', 'page' => '1'])) ?>">
-        <div class="stat-label">已发布文章 (Approved Posts)</div>
+        <div class="stat-label">Published Posts (<?= $counts['posts_pinned'] ?> Pinned)</div>
         <div class="stat-num green"><?= $counts['posts_approved'] ?></div>
       </a>
       <a class="stat <?= $counts['comments_pending'] > 0 ? 'highlight' : '' ?>" href="<?= cfs_h($buildSelfUrl(['tab' => 'comments', 'status' => 'pending', 'category' => '', 'page' => '1'])) ?>">
-        <div class="stat-label">待审核评论 (Pending Comments)</div>
+        <div class="stat-label">Pending Comments</div>
         <div class="stat-num amber"><?= $counts['comments_pending'] ?></div>
       </a>
       <a class="stat" href="<?= cfs_h($buildSelfUrl(['tab' => 'comments', 'status' => 'approved', 'category' => '', 'page' => '1'])) ?>">
-        <div class="stat-label">已通过评论 (Approved Comments)</div>
+        <div class="stat-label">Approved Comments</div>
         <div class="stat-num green"><?= $counts['comments_approved'] ?></div>
       </a>
     </section>
@@ -374,39 +393,48 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
     <div class="tabs">
       <div class="tab-group">
         <a class="tab <?= $tab === 'posts' ? 'active' : '' ?>" href="<?= cfs_h($buildSelfUrl(['tab' => 'posts', 'status' => $status, 'page' => '1'])) ?>">
-          文章审核 Posts
-          <span class="pill-count"><?= $counts['posts_pending'] ?> 待审</span>
+          Blog Posts
+          <span class="pill-count"><?= $counts['posts_pending'] ?> pending</span>
         </a>
-        <a class="tab <?= $tab === 'comments' ? 'active' : '' ?>" href="<?= cfs_h($buildSelfUrl(['tab' => 'comments', 'status' => $status, 'category' => '', 'page' => '1'])) ?>">
-          评论审核 Comments
-          <span class="pill-count"><?= $counts['comments_pending'] ?> 待审</span>
+        <a class="tab <?= $tab === 'comments' ? 'active' : '' ?>" href="<?= cfs_h($buildSelfUrl(['tab' => 'comments', 'status' => $status === 'pinned' ? 'pending' : $status, 'category' => '', 'page' => '1'])) ?>">
+          Comments
+          <span class="pill-count"><?= $counts['comments_pending'] ?> pending</span>
         </a>
       </div>
-      <div style="font-size:13px;color:var(--muted)">共匹配 <strong style="color:var(--text)"><?= $totalItems ?></strong> 条记录</div>
+      <div style="font-size:13px;color:var(--muted)"><strong style="color:var(--text)"><?= $totalItems ?></strong> matching item(s) &middot; Pinned first, newest first</div>
     </div>
+
+    <?php if (!$hasPinColumns): ?>
+      <div class="flash err">Notice: Pinning columns (<code>pinned</code>, <code>pin_order</code>, <code>custom_url</code>) are not yet migrated in <code>blog_posts</code>. Run <code>migrations/001_blog_pinning.sql</code> to enable pinning and ordering.</div>
+    <?php endif; ?>
 
     <div class="toolbar">
       <div class="filters">
-        <?php foreach (['pending' => '待审核', 'approved' => '已发布', 'all' => '全部'] as $stKey => $stLabel): ?>
+        <?php
+          $filterMap = $tab === 'posts'
+              ? ['pending' => 'Pending', 'approved' => 'Published (Live Order)', 'pinned' => 'Pinned (' . $counts['posts_pinned'] . ')', 'all' => 'All']
+              : ['pending' => 'Pending', 'approved' => 'Approved', 'all' => 'All'];
+        ?>
+        <?php foreach ($filterMap as $stKey => $stLabel): ?>
           <a class="filter-pill <?= $status === $stKey ? 'active' : '' ?>"
-             href="<?= cfs_h($buildSelfUrl(['status' => $stKey, 'page' => '1'])) ?>"><?= $stLabel ?></a>
+             href="<?= cfs_h($buildSelfUrl(['status' => $stKey, 'page' => '1'])) ?>"><?= cfs_h($stLabel) ?></a>
         <?php endforeach; ?>
       </div>
       <form class="search-form" method="get" action="/admin/">
         <input type="hidden" name="tab" value="<?= cfs_h($tab) ?>">
         <input type="hidden" name="status" value="<?= cfs_h($status) ?>">
         <?php if ($tab === 'posts'): ?>
-          <select class="select" name="category" aria-label="按分类筛选">
-            <option value="">全部分类</option>
+          <select class="select" name="category" aria-label="Filter by category">
+            <option value="">All Categories</option>
             <?php foreach ($allowedCategories as $cat): ?>
               <option value="<?= cfs_h($cat) ?>" <?= $category === $cat ? 'selected' : '' ?>><?= cfs_h($cat) ?></option>
             <?php endforeach; ?>
           </select>
         <?php endif; ?>
-        <input class="input" type="search" name="q" value="<?= cfs_h($query) ?>" placeholder="搜索标题、作者、slug 或内容...">
-        <button type="submit" class="btn btn-sm">筛选</button>
+        <input class="input" type="search" name="q" value="<?= cfs_h($query) ?>" placeholder="Search title, author, slug, or text...">
+        <button type="submit" class="btn btn-sm">Filter</button>
         <?php if ($query !== '' || $category !== ''): ?>
-          <a class="btn btn-sm" href="<?= cfs_h($buildSelfUrl(['q' => '', 'category' => '', 'page' => '1'])) ?>">重置</a>
+          <a class="btn btn-sm" href="<?= cfs_h($buildSelfUrl(['q' => '', 'category' => '', 'page' => '1'])) ?>">Reset</a>
         <?php endif; ?>
       </form>
     </div>
@@ -423,30 +451,38 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
       <div class="bulk-bar">
         <label class="bulk-left" style="cursor:pointer">
           <input type="checkbox" id="select-all" style="width:16px;height:16px;accent-color:var(--g)">
-          <span>全选本页 (<span id="selected-count">0</span> 已选)</span>
+          <span>Select All (<span id="selected-count">0</span> selected)</span>
         </label>
         <div class="bulk-actions">
           <?php $prefix = $tab === 'posts' ? 'bulk_posts_' : 'bulk_comments_'; ?>
-          <button type="submit" form="bulk-form" name="action" value="<?= $prefix ?>approve" class="btn btn-sm btn-g">批量通过</button>
-          <button type="submit" form="bulk-form" name="action" value="<?= $prefix ?>unapprove" class="btn btn-sm btn-warn">批量撤回待审</button>
-          <button type="submit" form="bulk-form" name="action" value="<?= $prefix ?>delete" class="btn btn-sm btn-danger" onclick="return confirmBulkDelete()">批量删除</button>
+          <button type="submit" form="bulk-form" name="action" value="<?= $prefix ?>approve" class="btn btn-sm btn-g">Approve Selected</button>
+          <button type="submit" form="bulk-form" name="action" value="<?= $prefix ?>unapprove" class="btn btn-sm btn-warn">Move to Pending</button>
+          <?php if ($tab === 'posts' && $hasPinColumns): ?>
+            <button type="submit" form="bulk-form" name="action" value="bulk_posts_pin" class="btn btn-sm">Pin Selected</button>
+            <button type="submit" form="bulk-form" name="action" value="bulk_posts_unpin" class="btn btn-sm">Unpin Selected</button>
+          <?php endif; ?>
+          <button type="submit" form="bulk-form" name="action" value="<?= $prefix ?>delete" class="btn btn-sm btn-danger" onclick="return confirmBulkDelete()">Delete Selected</button>
         </div>
       </div>
     <?php endif; ?>
 
     <?php if (empty($items)): ?>
       <div class="empty">
-        <p style="font-size:16px;margin:0 0 6px;color:#ddd">当前筛选条件下没有记录</p>
-        <p style="margin:0;font-size:13.5px">你可以切换上方「待审核 / 已发布 / 全部」或清空搜索关键词。</p>
+        <p style="font-size:16px;margin:0 0 6px;color:#ddd">No items match the current filter</p>
+        <p style="margin:0;font-size:13.5px">Switch between Pending / Published / Pinned / All tabs or clear your search query.</p>
       </div>
     <?php elseif ($tab === 'posts'): ?>
       <div class="list">
         <?php foreach ($items as $post):
           $id         = (int)$post['id'];
           $isApproved = (int)$post['approved'] === 1;
+          $isPinned   = !empty($post['pinned']);
+          $pinOrder   = (int)($post['pin_order'] ?? 0);
+          $customUrl  = trim((string)($post['custom_url'] ?? ''));
+          $isStatic   = $customUrl !== '';
           $wordCount  = str_word_count((string)$post['body']);
           $charCount  = mb_strlen((string)$post['body']);
-          $postUrl    = '/blog-post.php?slug=' . rawurlencode((string)$post['slug']);
+          $postUrl    = $isStatic ? $customUrl : ('/blog-post.php?slug=' . rawurlencode((string)$post['slug']));
         ?>
           <article class="card <?= $isApproved ? 'approved' : 'pending' ?>">
             <script type="application/json" id="post-json-<?= $id ?>"><?= json_encode([
@@ -460,17 +496,25 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 
             <div class="card-head">
               <div class="card-title-row">
-                <input type="checkbox" class="row-check" form="bulk-form" name="ids[]" value="<?= $id ?>" aria-label="选择文章 #<?= $id ?>">
+                <input type="checkbox" class="row-check" form="bulk-form" name="ids[]" value="<?= $id ?>" aria-label="Select post #<?= $id ?>">
                 <div>
                   <h3><?= cfs_h((string)$post['title']) ?></h3>
                   <div class="meta">
-                    <span class="badge <?= $isApproved ? 'badge-approved' : 'badge-pending' ?>"><?= $isApproved ? '已发布' : '待审核' ?></span>
+                    <span class="badge <?= $isApproved ? 'badge-approved' : 'badge-pending' ?>"><?= $isApproved ? 'Published' : 'Pending' ?></span>
+                    <?php if ($isPinned): ?>
+                      <span class="badge badge-pin">Pinned #<?= $pinOrder ?></span>
+                    <?php endif; ?>
+                    <?php if ($isStatic): ?>
+                      <span class="badge badge-static">Static Article</span>
+                    <?php endif; ?>
                     <span class="badge badge-cat"><?= cfs_h((string)$post['category']) ?></span>
                     <span>ID #<?= $id ?></span>
-                    <span>作者：<?= cfs_h((string)$post['author_name']) ?></span>
-                    <span>Slug：<code><?= cfs_h((string)$post['slug']) ?></code></span>
+                    <span>Author: <?= cfs_h((string)$post['author_name']) ?></span>
+                    <span>Slug: <code><?= cfs_h((string)$post['slug']) ?></code></span>
                     <span><?= cfs_h((string)$post['created_at']) ?></span>
-                    <span><?= $charCount ?> 字符 / ~<?= $wordCount ?> 词</span>
+                    <?php if (!$isStatic): ?>
+                      <span><?= $charCount ?> chars / ~<?= $wordCount ?> words</span>
+                    <?php endif; ?>
                   </div>
                 </div>
               </div>
@@ -486,10 +530,23 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
                     <input type="hidden" name="ret_category" value="<?= cfs_h($category) ?>">
                     <input type="hidden" name="ret_q" value="<?= cfs_h($query) ?>">
                     <input type="hidden" name="ret_page" value="<?= (string)$page ?>">
-                    <button type="submit" class="btn btn-sm btn-g">通过并发布</button>
+                    <button type="submit" class="btn btn-sm btn-g">Approve &amp; Publish</button>
                   </form>
                 <?php else: ?>
-                  <a class="btn btn-sm" href="<?= cfs_h($postUrl) ?>" target="_blank" rel="noopener">查看线上 ↗</a>
+                  <a class="btn btn-sm" href="<?= cfs_h($postUrl) ?>" target="_blank" rel="noopener">View Live &#8599;</a>
+                  <?php if ($hasPinColumns && !$isPinned): ?>
+                    <form method="post" action="/admin/">
+                      <input type="hidden" name="csrf_token" value="<?= cfs_h($csrfToken) ?>">
+                      <input type="hidden" name="action" value="post_pin">
+                      <input type="hidden" name="id" value="<?= $id ?>">
+                      <input type="hidden" name="ret_tab" value="posts">
+                      <input type="hidden" name="ret_status" value="<?= cfs_h($status) ?>">
+                      <input type="hidden" name="ret_category" value="<?= cfs_h($category) ?>">
+                      <input type="hidden" name="ret_q" value="<?= cfs_h($query) ?>">
+                      <input type="hidden" name="ret_page" value="<?= (string)$page ?>">
+                      <button type="submit" class="btn btn-sm btn-g">Pin</button>
+                    </form>
+                  <?php endif; ?>
                   <form method="post" action="/admin/">
                     <input type="hidden" name="csrf_token" value="<?= cfs_h($csrfToken) ?>">
                     <input type="hidden" name="action" value="post_unapprove">
@@ -499,36 +556,94 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
                     <input type="hidden" name="ret_category" value="<?= cfs_h($category) ?>">
                     <input type="hidden" name="ret_q" value="<?= cfs_h($query) ?>">
                     <input type="hidden" name="ret_page" value="<?= (string)$page ?>">
-                    <button type="submit" class="btn btn-sm btn-warn">撤回待审</button>
+                    <button type="submit" class="btn btn-sm btn-warn">Unpublish</button>
                   </form>
                 <?php endif; ?>
 
-                <button type="button" class="btn btn-sm" onclick="openEditModal(<?= $id ?>)">编辑内容</button>
+                <button type="button" class="btn btn-sm" onclick="openEditModal(<?= $id ?>)">Edit <?= $isStatic ? 'Card' : 'Post' ?></button>
 
-                <form method="post" action="/admin/" onsubmit="return confirm('确认永久删除文章 #<?= $id ?>？此操作不可恢复。')">
+                <?php if (!$isStatic): ?>
+                  <form method="post" action="/admin/" onsubmit="return confirm('Permanently delete post #<?= $id ?>? This cannot be undone.')">
+                    <input type="hidden" name="csrf_token" value="<?= cfs_h($csrfToken) ?>">
+                    <input type="hidden" name="action" value="post_delete">
+                    <input type="hidden" name="id" value="<?= $id ?>">
+                    <input type="hidden" name="ret_tab" value="posts">
+                    <input type="hidden" name="ret_status" value="<?= cfs_h($status) ?>">
+                    <input type="hidden" name="ret_category" value="<?= cfs_h($category) ?>">
+                    <input type="hidden" name="ret_q" value="<?= cfs_h($query) ?>">
+                    <input type="hidden" name="ret_page" value="<?= (string)$page ?>">
+                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                  </form>
+                <?php endif; ?>
+              </div>
+            </div>
+
+            <?php if ($isApproved && $isPinned && $hasPinColumns): ?>
+              <div class="pin-bar">
+                <span style="color:#c7ff6b;font-weight:700">Pinned Order (Rank <?= $pinOrder ?> of <?= $counts['posts_pinned'] ?>):</span>
+                <form method="post" action="/admin/">
                   <input type="hidden" name="csrf_token" value="<?= cfs_h($csrfToken) ?>">
-                  <input type="hidden" name="action" value="post_delete">
+                  <input type="hidden" name="action" value="post_pin_up">
                   <input type="hidden" name="id" value="<?= $id ?>">
                   <input type="hidden" name="ret_tab" value="posts">
                   <input type="hidden" name="ret_status" value="<?= cfs_h($status) ?>">
                   <input type="hidden" name="ret_category" value="<?= cfs_h($category) ?>">
                   <input type="hidden" name="ret_q" value="<?= cfs_h($query) ?>">
                   <input type="hidden" name="ret_page" value="<?= (string)$page ?>">
-                  <button type="submit" class="btn btn-sm btn-danger">删除</button>
+                  <button type="submit" class="btn btn-sm" <?= $pinOrder <= 1 ? 'disabled' : '' ?>>&uarr; Move Up</button>
+                </form>
+                <form method="post" action="/admin/">
+                  <input type="hidden" name="csrf_token" value="<?= cfs_h($csrfToken) ?>">
+                  <input type="hidden" name="action" value="post_pin_down">
+                  <input type="hidden" name="id" value="<?= $id ?>">
+                  <input type="hidden" name="ret_tab" value="posts">
+                  <input type="hidden" name="ret_status" value="<?= cfs_h($status) ?>">
+                  <input type="hidden" name="ret_category" value="<?= cfs_h($category) ?>">
+                  <input type="hidden" name="ret_q" value="<?= cfs_h($query) ?>">
+                  <input type="hidden" name="ret_page" value="<?= (string)$page ?>">
+                  <button type="submit" class="btn btn-sm" <?= $pinOrder >= $counts['posts_pinned'] ? 'disabled' : '' ?>>&darr; Move Down</button>
+                </form>
+                <form method="post" action="/admin/">
+                  <input type="hidden" name="csrf_token" value="<?= cfs_h($csrfToken) ?>">
+                  <input type="hidden" name="action" value="post_pin_order">
+                  <input type="hidden" name="id" value="<?= $id ?>">
+                  <input type="hidden" name="ret_tab" value="posts">
+                  <input type="hidden" name="ret_status" value="<?= cfs_h($status) ?>">
+                  <input type="hidden" name="ret_category" value="<?= cfs_h($category) ?>">
+                  <input type="hidden" name="ret_q" value="<?= cfs_h($query) ?>">
+                  <input type="hidden" name="ret_page" value="<?= (string)$page ?>">
+                  <label style="color:var(--muted)" for="pin-pos-<?= $id ?>">Set rank</label>
+                  <input class="pin-num-input" id="pin-pos-<?= $id ?>" type="number" name="pin_order" min="1" max="<?= max(1, $counts['posts_pinned']) ?>" value="<?= $pinOrder ?>" aria-label="Pinned rank">
+                  <button type="submit" class="btn btn-sm">Apply</button>
+                </form>
+                <form method="post" action="/admin/">
+                  <input type="hidden" name="csrf_token" value="<?= cfs_h($csrfToken) ?>">
+                  <input type="hidden" name="action" value="post_unpin">
+                  <input type="hidden" name="id" value="<?= $id ?>">
+                  <input type="hidden" name="ret_tab" value="posts">
+                  <input type="hidden" name="ret_status" value="<?= cfs_h($status) ?>">
+                  <input type="hidden" name="ret_category" value="<?= cfs_h($category) ?>">
+                  <input type="hidden" name="ret_q" value="<?= cfs_h($query) ?>">
+                  <input type="hidden" name="ret_page" value="<?= (string)$page ?>">
+                  <button type="submit" class="btn btn-sm btn-warn">Unpin</button>
                 </form>
               </div>
-            </div>
+            <?php endif; ?>
 
-            <div class="excerpt"><strong>摘要：</strong><?= cfs_h((string)$post['excerpt']) ?></div>
+            <div class="excerpt"><strong>Excerpt:</strong> <?= cfs_h((string)$post['excerpt']) ?></div>
 
-            <details class="body-details">
-              <summary>展开正文全文预览</summary>
-              <div class="body-preview">
-                <?php foreach (preg_split('/\n\s*\n/', trim((string)$post['body'])) ?: [] as $para): ?>
-                  <p><?= nl2br(cfs_h(trim($para))) ?></p>
-                <?php endforeach; ?>
-              </div>
-            </details>
+            <?php if (!$isStatic): ?>
+              <details class="body-details">
+                <summary>Preview Full Article Body</summary>
+                <div class="body-preview">
+                  <?php foreach (preg_split('/\n\s*\n/', trim((string)$post['body'])) ?: [] as $para): ?>
+                    <p><?= nl2br(cfs_h(trim($para))) ?></p>
+                  <?php endforeach; ?>
+                </div>
+              </details>
+            <?php else: ?>
+              <div style="font-size:12.5px;color:var(--muted)">Static file path: <code><?= cfs_h($customUrl) ?></code> (listing order and pinning are managed here).</div>
+            <?php endif; ?>
           </article>
         <?php endforeach; ?>
       </div>
@@ -542,13 +657,13 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
           <article class="card <?= $isApproved ? 'approved' : 'pending' ?>">
             <div class="card-head">
               <div class="card-title-row">
-                <input type="checkbox" class="row-check" form="bulk-form" name="ids[]" value="<?= $id ?>" aria-label="选择评论 #<?= $id ?>">
+                <input type="checkbox" class="row-check" form="bulk-form" name="ids[]" value="<?= $id ?>" aria-label="Select comment #<?= $id ?>">
                 <div>
                   <div class="meta">
-                    <span class="badge <?= $isApproved ? 'badge-approved' : 'badge-pending' ?>"><?= $isApproved ? '已通过' : '待审核' ?></span>
+                    <span class="badge <?= $isApproved ? 'badge-approved' : 'badge-pending' ?>"><?= $isApproved ? 'Approved' : 'Pending' ?></span>
                     <span>ID #<?= $id ?></span>
-                    <span>评论人：<strong style="color:var(--text)"><?= cfs_h((string)$c['name']) ?></strong></span>
-                    <span>所属文章：<a href="<?= cfs_h($targetUrl) ?>" target="_blank" rel="noopener" style="color:var(--g2);text-decoration:underline"><code><?= cfs_h((string)$c['slug']) ?></code> ↗</a></span>
+                    <span>Author: <strong style="color:var(--text)"><?= cfs_h((string)$c['name']) ?></strong></span>
+                    <span>Article: <a href="<?= cfs_h($targetUrl) ?>" target="_blank" rel="noopener" style="color:var(--g2);text-decoration:underline"><code><?= cfs_h((string)$c['slug']) ?></code> &#8599;</a></span>
                     <span><?= cfs_h((string)$c['created_at']) ?></span>
                   </div>
                 </div>
@@ -564,7 +679,7 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
                     <input type="hidden" name="ret_status" value="<?= cfs_h($status) ?>">
                     <input type="hidden" name="ret_q" value="<?= cfs_h($query) ?>">
                     <input type="hidden" name="ret_page" value="<?= (string)$page ?>">
-                    <button type="submit" class="btn btn-sm btn-g">通过显示</button>
+                    <button type="submit" class="btn btn-sm btn-g">Approve</button>
                   </form>
                 <?php else: ?>
                   <form method="post" action="/admin/">
@@ -575,11 +690,11 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
                     <input type="hidden" name="ret_status" value="<?= cfs_h($status) ?>">
                     <input type="hidden" name="ret_q" value="<?= cfs_h($query) ?>">
                     <input type="hidden" name="ret_page" value="<?= (string)$page ?>">
-                    <button type="submit" class="btn btn-sm btn-warn">隐藏撤回</button>
+                    <button type="submit" class="btn btn-sm btn-warn">Hide</button>
                   </form>
                 <?php endif; ?>
 
-                <form method="post" action="/admin/" onsubmit="return confirm('确认永久删除评论 #<?= $id ?>？')">
+                <form method="post" action="/admin/" onsubmit="return confirm('Permanently delete comment #<?= $id ?>?')">
                   <input type="hidden" name="csrf_token" value="<?= cfs_h($csrfToken) ?>">
                   <input type="hidden" name="action" value="comment_delete">
                   <input type="hidden" name="id" value="<?= $id ?>">
@@ -587,7 +702,7 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
                   <input type="hidden" name="ret_status" value="<?= cfs_h($status) ?>">
                   <input type="hidden" name="ret_q" value="<?= cfs_h($query) ?>">
                   <input type="hidden" name="ret_page" value="<?= (string)$page ?>">
-                  <button type="submit" class="btn btn-sm btn-danger">删除</button>
+                  <button type="submit" class="btn btn-sm btn-danger">Delete</button>
                 </form>
               </div>
             </div>
@@ -599,13 +714,13 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
     <?php endif; ?>
 
     <?php if ($totalPages > 1): ?>
-      <nav class="pager" aria-label="分页">
+      <nav class="pager" aria-label="Pagination">
         <?php if ($page > 1): ?>
-          <a class="btn btn-sm" href="<?= cfs_h($buildSelfUrl(['page' => (string)($page - 1)])) ?>">← 上一页</a>
+          <a class="btn btn-sm" href="<?= cfs_h($buildSelfUrl(['page' => (string)($page - 1)])) ?>">&larr; Previous</a>
         <?php endif; ?>
-        <span class="btn btn-sm" style="cursor:default">第 <?= $page ?> / <?= $totalPages ?> 页</span>
+        <span class="btn btn-sm" style="cursor:default">Page <?= $page ?> of <?= $totalPages ?></span>
         <?php if ($page < $totalPages): ?>
-          <a class="btn btn-sm" href="<?= cfs_h($buildSelfUrl(['page' => (string)($page + 1)])) ?>">下一页 →</a>
+          <a class="btn btn-sm" href="<?= cfs_h($buildSelfUrl(['page' => (string)($page + 1)])) ?>">Next &rarr;</a>
         <?php endif; ?>
       </nav>
     <?php endif; ?>
@@ -622,17 +737,17 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
         <input type="hidden" name="ret_page" value="<?= (string)$page ?>">
 
         <div class="dlg-head">
-          <h2 id="edit-dialog-title">编辑文章</h2>
-          <button type="button" class="btn btn-sm" onclick="document.getElementById('edit-dialog').close()">关闭</button>
+          <h2 id="edit-dialog-title">Edit Post</h2>
+          <button type="button" class="btn btn-sm" onclick="document.getElementById('edit-dialog').close()">Close</button>
         </div>
         <div class="dlg-body">
           <div class="field">
-            <label for="edit-title">标题</label>
+            <label for="edit-title">Title</label>
             <input class="input" type="text" id="edit-title" name="title" maxlength="200" required>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
             <div class="field">
-              <label for="edit-category">分类</label>
+              <label for="edit-category">Category</label>
               <select class="select" id="edit-category" name="category">
                 <?php foreach ($allowedCategories as $cat): ?>
                   <option value="<?= cfs_h($cat) ?>"><?= cfs_h($cat) ?></option>
@@ -640,22 +755,22 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
               </select>
             </div>
             <div class="field">
-              <label for="edit-author">作者</label>
+              <label for="edit-author">Author</label>
               <input class="input" type="text" id="edit-author" name="author_name" maxlength="100" required>
             </div>
           </div>
           <div class="field">
-            <label for="edit-excerpt">摘要</label>
+            <label for="edit-excerpt">Excerpt</label>
             <input class="input" type="text" id="edit-excerpt" name="excerpt" maxlength="300" required>
           </div>
           <div class="field" style="margin-bottom:0">
-            <label for="edit-body">正文（空行分段，纯文本）</label>
+            <label for="edit-body">Body (plain text, blank line between paragraphs)</label>
             <textarea class="textarea" id="edit-body" name="body" rows="12" maxlength="20000" required></textarea>
           </div>
         </div>
         <div class="dlg-foot">
-          <button type="button" class="btn" onclick="document.getElementById('edit-dialog').close()">取消</button>
-          <button type="submit" class="btn btn-g">保存修改</button>
+          <button type="button" class="btn" onclick="document.getElementById('edit-dialog').close()">Cancel</button>
+          <button type="submit" class="btn btn-g">Save Changes</button>
         </div>
       </form>
     </dialog>
@@ -684,10 +799,10 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
   window.confirmBulkDelete = function () {
     const n = checks.filter((c) => c.checked).length;
     if (n === 0) {
-      alert('请先勾选需要操作的条目。');
+      alert('Please select at least one item first.');
       return false;
     }
-    return confirm('确认永久删除选中的 ' + n + ' 条记录？此操作不可恢复。');
+    return confirm('Permanently delete ' + n + ' selected item(s)? This cannot be undone.');
   };
 
   window.openEditModal = function (id) {
@@ -695,7 +810,7 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
     const dlg = document.getElementById('edit-dialog');
     if (!el || !dlg) return;
     const data = JSON.parse(el.textContent || '{}');
-    document.getElementById('edit-dialog-title').textContent = '编辑文章 #' + data.id;
+    document.getElementById('edit-dialog-title').textContent = 'Edit Post #' + data.id;
     document.getElementById('edit-id').value = String(data.id || '');
     document.getElementById('edit-title').value = data.title || '';
     document.getElementById('edit-category').value = data.category || 'General';

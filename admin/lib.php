@@ -200,14 +200,114 @@ function cfs_admin_pop_flash(): ?array {
 }
 
 /**
+ * Check whether blog_posts already has pinning columns migrated.
+ */
+function cfs_admin_has_pin_columns(PDO $pdo): bool {
+    static $cached = null;
+    if ($cached !== null) {
+        return $cached;
+    }
+    try {
+        $st = $pdo->query("SHOW COLUMNS FROM blog_posts LIKE 'pinned'");
+        $cached = (bool)$st->fetch();
+    } catch (Throwable $e) {
+        $cached = false;
+    }
+    return $cached;
+}
+
+/**
+ * Re-number all pinned posts sequentially (1..N) inside a transaction.
+ */
+function cfs_admin_resequence_pins(PDO $pdo, ?int $insertId = null, ?int $targetPos = null): void {
+    if (!cfs_admin_has_pin_columns($pdo)) {
+        return;
+    }
+    $ownTx = !$pdo->inTransaction();
+    if ($ownTx) {
+        $pdo->beginTransaction();
+    }
+    try {
+        $rows = $pdo->query('SELECT id FROM blog_posts WHERE pinned = 1 AND approved = 1 ORDER BY pin_order ASC, created_at DESC, id DESC')->fetchAll();
+        $ordered = array_map(static fn(array $r): int => (int)$r['id'], $rows);
+
+        if ($insertId !== null) {
+            $ordered = array_values(array_filter($ordered, static fn(int $id): bool => $id !== $insertId));
+            $pos = $targetPos === null ? (count($ordered) + 1) : $targetPos;
+            $idx = max(0, min(count($ordered), $pos - 1));
+            array_splice($ordered, $idx, 0, [$insertId]);
+        }
+
+        $upd = $pdo->prepare('UPDATE blog_posts SET pinned = 1, pin_order = ? WHERE id = ?');
+        foreach ($ordered as $i => $pinId) {
+            $upd->execute([$i + 1, $pinId]);
+        }
+
+        // Keep unpinned or unapproved rows tidy.
+        $pdo->exec('UPDATE blog_posts SET pinned = 0, pin_order = 0 WHERE approved = 0 OR pinned = 0');
+
+        if ($ownTx) {
+            $pdo->commit();
+        }
+    } catch (Throwable $e) {
+        if ($ownTx && $pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        throw $e;
+    }
+}
+
+/**
+ * Move a pinned post up or down by one slot in pin_order.
+ *
+ * @return array{ok:bool, message:string}
+ */
+function cfs_admin_move_pin(PDO $pdo, int $id, string $direction): array {
+    if (!cfs_admin_has_pin_columns($pdo)) {
+        return ['ok' => false, 'message' => 'Database pinning columns are not migrated yet.'];
+    }
+    $pdo->beginTransaction();
+    try {
+        $rows = $pdo->query('SELECT id FROM blog_posts WHERE pinned = 1 AND approved = 1 ORDER BY pin_order ASC, created_at DESC, id DESC')->fetchAll();
+        $ordered = array_map(static fn(array $r): int => (int)$r['id'], $rows);
+        $idx = array_search($id, $ordered, true);
+        if ($idx === false) {
+            $pdo->rollBack();
+            return ['ok' => false, 'message' => "Post #{$id} is not currently pinned."];
+        }
+        $swapIdx = $direction === 'up' ? $idx - 1 : $idx + 1;
+        if ($swapIdx < 0 || $swapIdx >= count($ordered)) {
+            $pdo->rollBack();
+            return ['ok' => true, 'message' => $direction === 'up' ? 'Already at the top.' : 'Already at the bottom.'];
+        }
+        $tmp = $ordered[$swapIdx];
+        $ordered[$swapIdx] = $ordered[$idx];
+        $ordered[$idx] = $tmp;
+
+        $upd = $pdo->prepare('UPDATE blog_posts SET pin_order = ? WHERE id = ?');
+        foreach ($ordered as $i => $pinId) {
+            $upd->execute([$i + 1, $pinId]);
+        }
+        $pdo->commit();
+        return ['ok' => true, 'message' => sprintf('Post #%d moved to pinned position #%d.', $id, $swapIdx + 1)];
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        throw $e;
+    }
+}
+
+/**
  * Return summary counts for posts and comments.
  *
- * @return array{posts_pending:int, posts_approved:int, comments_pending:int, comments_approved:int}
+ * @return array{posts_pending:int, posts_approved:int, posts_pinned:int, comments_pending:int, comments_approved:int}
  */
 function cfs_admin_counts(PDO $pdo): array {
     $counts = [
         'posts_pending'     => 0,
         'posts_approved'    => 0,
+        'posts_pinned'      => 0,
         'comments_pending'  => 0,
         'comments_approved' => 0,
     ];
@@ -217,6 +317,9 @@ function cfs_admin_counts(PDO $pdo): array {
         } else {
             $counts['posts_pending'] += (int)$row['cnt'];
         }
+    }
+    if (cfs_admin_has_pin_columns($pdo)) {
+        $counts['posts_pinned'] = (int)$pdo->query('SELECT COUNT(*) FROM blog_posts WHERE approved = 1 AND pinned = 1')->fetchColumn();
     }
     foreach ($pdo->query('SELECT approved, COUNT(*) AS cnt FROM blog_comments GROUP BY approved') as $row) {
         if ((int)$row['approved'] === 1) {
@@ -234,7 +337,7 @@ function cfs_admin_counts(PDO $pdo): array {
  * @param array<int, string> $searchColumns
  * @return array{where:string, params:array<int, string|int>}
  */
-function cfs_admin_build_filter(string $status, string $query, array $searchColumns, string $category = ''): array {
+function cfs_admin_build_filter(string $status, string $query, array $searchColumns, string $category = '', bool $hasPinColumns = true): array {
     $clauses = [];
     $params  = [];
 
@@ -242,6 +345,8 @@ function cfs_admin_build_filter(string $status, string $query, array $searchColu
         $clauses[] = 'approved = 0';
     } elseif ($status === 'approved') {
         $clauses[] = 'approved = 1';
+    } elseif ($status === 'pinned' && $hasPinColumns) {
+        $clauses[] = 'approved = 1 AND pinned = 1';
     }
 
     if ($category !== '') {
@@ -293,6 +398,7 @@ function cfs_admin_parse_ids(mixed $rawIds): array {
 function cfs_admin_handle_action(PDO $pdo, array $post): array {
     $action = (string)($post['action'] ?? '');
     $allowedCategories = ['Semiconductor', 'Generative AI', 'Chip Design', 'Foundry', 'Careers', 'General'];
+    $hasPins = cfs_admin_has_pin_columns($pdo);
 
     if ($action === 'post_approve' || $action === 'post_unapprove') {
         $id = (int)($post['id'] ?? 0);
@@ -300,9 +406,59 @@ function cfs_admin_handle_action(PDO $pdo, array $post): array {
             return ['ok' => false, 'message' => 'Invalid post ID.'];
         }
         $newVal = $action === 'post_approve' ? 1 : 0;
-        $st = $pdo->prepare('UPDATE blog_posts SET approved = ? WHERE id = ?');
-        $st->execute([$newVal, $id]);
+        if ($newVal === 0 && $hasPins) {
+            $st = $pdo->prepare('UPDATE blog_posts SET approved = 0, pinned = 0, pin_order = 0 WHERE id = ?');
+            $st->execute([$id]);
+            cfs_admin_resequence_pins($pdo);
+        } else {
+            $st = $pdo->prepare('UPDATE blog_posts SET approved = ? WHERE id = ?');
+            $st->execute([$newVal, $id]);
+        }
         return ['ok' => true, 'message' => $newVal === 1 ? "Post #{$id} approved and published." : "Post #{$id} moved back to pending."];
+    }
+
+    if ($action === 'post_pin' || $action === 'post_unpin' || $action === 'post_pin_up' || $action === 'post_pin_down' || $action === 'post_pin_order') {
+        if (!$hasPins) {
+            return ['ok' => false, 'message' => 'Database pinning columns are not migrated yet.'];
+        }
+        $id = (int)($post['id'] ?? 0);
+        if ($id <= 0) {
+            return ['ok' => false, 'message' => 'Invalid post ID.'];
+        }
+        if ($action === 'post_pin') {
+            $chk = $pdo->prepare('SELECT approved FROM blog_posts WHERE id = ?');
+            $chk->execute([$id]);
+            $row = $chk->fetch();
+            if (!$row) {
+                return ['ok' => false, 'message' => "Post #{$id} not found."];
+            }
+            if ((int)$row['approved'] !== 1) {
+                return ['ok' => false, 'message' => 'Please approve & publish the post before pinning it.'];
+            }
+            cfs_admin_resequence_pins($pdo, $id, null);
+            return ['ok' => true, 'message' => "Post #{$id} pinned to top list."];
+        }
+        if ($action === 'post_unpin') {
+            $st = $pdo->prepare('UPDATE blog_posts SET pinned = 0, pin_order = 0 WHERE id = ?');
+            $st->execute([$id]);
+            cfs_admin_resequence_pins($pdo);
+            return ['ok' => true, 'message' => "Post #{$id} unpinned."];
+        }
+        if ($action === 'post_pin_up') {
+            return cfs_admin_move_pin($pdo, $id, 'up');
+        }
+        if ($action === 'post_pin_down') {
+            return cfs_admin_move_pin($pdo, $id, 'down');
+        }
+        $targetPos = max(1, (int)($post['pin_order'] ?? 1));
+        $chk = $pdo->prepare('SELECT approved, pinned FROM blog_posts WHERE id = ?');
+        $chk->execute([$id]);
+        $row = $chk->fetch();
+        if (!$row || (int)$row['approved'] !== 1) {
+            return ['ok' => false, 'message' => 'Only approved posts can be ordered in the pinned list.'];
+        }
+        cfs_admin_resequence_pins($pdo, $id, $targetPos);
+        return ['ok' => true, 'message' => "Post #{$id} moved to pinned position #{$targetPos}."];
     }
 
     if ($action === 'post_delete') {
@@ -310,8 +466,19 @@ function cfs_admin_handle_action(PDO $pdo, array $post): array {
         if ($id <= 0) {
             return ['ok' => false, 'message' => 'Invalid post ID.'];
         }
+        if ($hasPins) {
+            $chk = $pdo->prepare('SELECT custom_url FROM blog_posts WHERE id = ?');
+            $chk->execute([$id]);
+            $row = $chk->fetch();
+            if ($row && !empty($row['custom_url'])) {
+                return ['ok' => false, 'message' => "Post #{$id} is a static article file ({$row['custom_url']}) and cannot be deleted from here."];
+            }
+        }
         $st = $pdo->prepare('DELETE FROM blog_posts WHERE id = ?');
         $st->execute([$id]);
+        if ($hasPins) {
+            cfs_admin_resequence_pins($pdo);
+        }
         return ['ok' => true, 'message' => "Post #{$id} deleted permanently."];
     }
 
@@ -362,21 +529,51 @@ function cfs_admin_handle_action(PDO $pdo, array $post): array {
         return ['ok' => true, 'message' => "Comment #{$id} deleted permanently."];
     }
 
-    if (in_array($action, ['bulk_posts_approve', 'bulk_posts_unapprove', 'bulk_posts_delete', 'bulk_comments_approve', 'bulk_comments_unapprove', 'bulk_comments_delete'], true)) {
+    if (in_array($action, ['bulk_posts_approve', 'bulk_posts_unapprove', 'bulk_posts_delete', 'bulk_posts_pin', 'bulk_posts_unpin', 'bulk_comments_approve', 'bulk_comments_unapprove', 'bulk_comments_delete'], true)) {
         $ids = cfs_admin_parse_ids($post['ids'] ?? []);
         if (empty($ids)) {
             return ['ok' => false, 'message' => 'Please select at least one item first.'];
         }
         $table = str_starts_with($action, 'bulk_posts_') ? 'blog_posts' : 'blog_comments';
         $placeholders = implode(',', array_fill(0, count($ids), '?'));
-        if (str_ends_with($action, '_delete')) {
-            $st = $pdo->prepare("DELETE FROM {$table} WHERE id IN ({$placeholders})");
+        if ($action === 'bulk_posts_pin') {
+            if (!$hasPins) {
+                return ['ok' => false, 'message' => 'Database pinning columns are not migrated yet.'];
+            }
+            $st = $pdo->prepare("UPDATE blog_posts SET pinned = 1 WHERE approved = 1 AND id IN ({$placeholders})");
             $st->execute($ids);
+            cfs_admin_resequence_pins($pdo);
+            return ['ok' => true, 'message' => 'Pinned ' . $st->rowCount() . ' approved post(s).'];
+        }
+        if ($action === 'bulk_posts_unpin') {
+            if (!$hasPins) {
+                return ['ok' => false, 'message' => 'Database pinning columns are not migrated yet.'];
+            }
+            $st = $pdo->prepare("UPDATE blog_posts SET pinned = 0, pin_order = 0 WHERE id IN ({$placeholders})");
+            $st->execute($ids);
+            cfs_admin_resequence_pins($pdo);
+            return ['ok' => true, 'message' => 'Unpinned ' . $st->rowCount() . ' post(s).'];
+        }
+        if (str_ends_with($action, '_delete')) {
+            if ($table === 'blog_posts' && $hasPins) {
+                $st = $pdo->prepare("DELETE FROM blog_posts WHERE (custom_url IS NULL OR custom_url = '') AND id IN ({$placeholders})");
+                $st->execute($ids);
+                cfs_admin_resequence_pins($pdo);
+            } else {
+                $st = $pdo->prepare("DELETE FROM {$table} WHERE id IN ({$placeholders})");
+                $st->execute($ids);
+            }
             return ['ok' => true, 'message' => 'Deleted ' . $st->rowCount() . ' selected item(s).'];
         }
         $newVal = str_ends_with($action, '_approve') ? 1 : 0;
-        $st = $pdo->prepare("UPDATE {$table} SET approved = ? WHERE id IN ({$placeholders})");
-        $st->execute(array_merge([$newVal], $ids));
+        if ($table === 'blog_posts' && $newVal === 0 && $hasPins) {
+            $st = $pdo->prepare("UPDATE blog_posts SET approved = 0, pinned = 0, pin_order = 0 WHERE id IN ({$placeholders})");
+            $st->execute($ids);
+            cfs_admin_resequence_pins($pdo);
+        } else {
+            $st = $pdo->prepare("UPDATE {$table} SET approved = ? WHERE id IN ({$placeholders})");
+            $st->execute(array_merge([$newVal], $ids));
+        }
         $verb = $newVal === 1 ? 'Approved' : 'Moved to pending';
         return ['ok' => true, 'message' => "{$verb} " . $st->rowCount() . ' selected item(s).'];
     }

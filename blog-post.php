@@ -11,6 +11,10 @@ if ($slug !== '') {
         $stmt = $pdo->prepare('SELECT * FROM blog_posts WHERE slug = ? AND approved = 1');
         $stmt->execute([$slug]);
         $post = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($post && !empty($post['custom_url'])) {
+            header('Location: ' . (string)$post['custom_url'], true, 301);
+            exit;
+        }
     } catch (Throwable $e) {
         $post = null;
     }
