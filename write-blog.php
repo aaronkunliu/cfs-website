@@ -28,6 +28,7 @@
 .write-form .char-count{color:#8a8a8a;font-size:13px}
 .flash{padding:14px 18px;border-radius:4px;margin-bottom:24px;font-size:15px}
 .flash.err{background:#2a1414;border:1px solid #5a2424;color:#ff9b9b}
+.flash.ok{background:#122414;border:1px solid #2b5a2f;color:#9ef0a6}
 </style>
 </head>
 <body class="">
@@ -41,10 +42,12 @@
 </header>
 <section class="page-hero"><div class="wrap narrow">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog.php">Blog</a><span aria-hidden="true">/</span><span>Write a Post</span></nav>
-  <h1>Write a Blog Post</h1><p class="sub">Share a semiconductor, chip design, or AI engineering insight with the community. Your post publishes immediately after submission.</p>
+  <h1>Write a Blog Post</h1><p class="sub">Share a semiconductor, chip design, or AI engineering insight with the community. Submissions are reviewed before publishing.</p>
 </div></section>
 <main class="wrap narrow doc">
-<?php if (isset($_GET['err'])): ?>
+<?php if (isset($_GET['submitted']) && $_GET['submitted'] === '1'): ?>
+  <div class="flash ok">Thank you! Your post has been submitted for editorial review and will appear on the blog once approved.</div>
+<?php elseif (isset($_GET['err'])): ?>
   <div class="flash err">
     <?php
       $errs = [

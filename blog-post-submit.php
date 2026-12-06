@@ -67,8 +67,8 @@ while (true) {
     }
 }
 
-$stmt = $pdo->prepare('INSERT INTO blog_posts (slug, title, category, author_name, excerpt, body) VALUES (?, ?, ?, ?, ?, ?)');
+$stmt = $pdo->prepare('INSERT INTO blog_posts (slug, title, category, author_name, excerpt, body, approved) VALUES (?, ?, ?, ?, ?, ?, 0)');
 $stmt->execute([$slug, $title, $category, $author, $excerpt, $body]);
 
-header('Location: /blog-post.php?slug=' . rawurlencode($slug));
+header('Location: /write-blog.php?submitted=1');
 exit;

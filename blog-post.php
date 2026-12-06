@@ -54,6 +54,23 @@ $canonical   = 'https://www.chipfoundryservices.com/blog-post.php?slug=' . rawur
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/cfs-v2.css?v=7">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
+<?php if ($post): ?>
+<script type="application/ld+json"><?= json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'Article',
+    'headline' => (string)$post['title'],
+    'description' => (string)$post['excerpt'],
+    'author' => ['@type' => 'Person', 'name' => (string)$post['author_name']],
+    'publisher' => [
+        '@type' => 'Organization',
+        'name' => 'Chip Foundry Services LLC',
+        'url' => 'https://www.chipfoundryservices.com/',
+        'logo' => ['@type' => 'ImageObject', 'url' => 'https://www.chipfoundryservices.com/static/cfs-logo.png'],
+    ],
+    'datePublished' => date('c', strtotime((string)$post['created_at'])),
+    'mainEntityOfPage' => $canonical,
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+<?php endif; ?>
 </head>
 <body class="">
 <header class="hdr" id="hdr">

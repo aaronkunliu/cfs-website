@@ -26,8 +26,6 @@ $emit = function(string $path, string $priority = '0.7', string $changefreq = 'm
 // 1. Core site pages
 $corePages = [
     ['/', '1.0', 'daily'],
-    ['/chat/', '0.9', 'daily'],
-    ['/app/', '0.8', 'weekly'],
     ['/glossary.php', '0.8', 'weekly'],
     ['/blog.php', '0.8', 'weekly'],
     ['/blog/what-is-euv-lithography.php', '0.8', 'monthly'],
@@ -91,6 +89,14 @@ try {
     foreach ($mdSlugs as $slug) {
         if (isset($dbSlugs[$slug])) continue; // 301s to /glossary.php?term=$slug
         $emit('/topics/' . $slug, '0.7', 'monthly');
+    }
+    $blogSt = $pdo->query('SELECT slug FROM blog_posts WHERE approved = 1 ORDER BY created_at DESC');
+    if ($blogSt) {
+        while ($b = $blogSt->fetch(PDO::FETCH_ASSOC)) {
+            if (!empty($b['slug'])) {
+                $emit('/blog-post.php?slug=' . rawurlencode((string)$b['slug']), '0.7', 'monthly');
+            }
+        }
     }
 } catch (Throwable $e) {
     // Graceful degradation if DB is unreachable

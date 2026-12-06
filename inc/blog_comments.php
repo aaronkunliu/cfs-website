@@ -15,6 +15,9 @@ function cfs_render_blog_comments(string $slug): void {
     ?>
     <section class="comments" id="comments">
         <h3>Comments<?= $count > 0 ? ' (' . $count . ')' : '' ?></h3>
+        <?php if (isset($_GET['comment_submitted']) && $_GET['comment_submitted'] === '1'): ?>
+            <p class="comment-notice" style="padding:10px 14px;border-radius:4px;background:#122414;border:1px solid #2b5a2f;color:#9ef0a6;margin-bottom:14px;">Thank you! Your comment has been submitted and is awaiting moderation.</p>
+        <?php endif; ?>
         <?php if ($count === 0): ?>
             <p class="comments-empty">No comments yet. Be the first to share your thoughts.</p>
         <?php else: ?>
