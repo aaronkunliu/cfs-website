@@ -360,7 +360,7 @@ body{background:#0d0d0d;color:#c9d1d9}
     <article>
         <div class="definition"><?= md_to_html($response) ?></div>
     </article>
-    <?php if (!$isThinRow): ?><?= cfs_ad() ?><?php endif; ?>
+    <?php if (!$isNonIndexable): ?><?= cfs_ad() ?><?php endif; ?>
     <?php $toolCta = get_contextual_tool_cta($slug, $keywords); ?>
     <aside class="tool-cta" aria-label="Interactive semiconductor tool">
         <div class="ic" aria-hidden="true"><?= $toolCta['icon'] ?></div>

@@ -10,7 +10,6 @@ function cfs_robots(string $default = 'index, follow'): string {
 }
 function cfs_head_common(bool $withAds = true): string {
     $base = <<<'CFSHTML'
-<meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/assets/cfs-favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/cfs-icon-32.png" sizes="32x32" type="image/png">
@@ -21,7 +20,8 @@ function cfs_head_common(bool $withAds = true): string {
 <link rel="stylesheet" href="/assets/cfs-v2.css?v=3">
 CFSHTML;
     if ($withAds) {
-        $base .= "\n" . '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>';
+        $base = '<meta name="google-adsense-account" content="ca-pub-9945226907839992">' . "\n" . $base
+            . "\n" . '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>';
     }
     return $base;
 }
