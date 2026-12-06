@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Illustrative Sample Assessment</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+      html {
+        color: #1a1a1a;
+        background-color: #fdfdfd;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 36em;
+        padding-left: 50px;
+        padding-right: 50px;
+        padding-top: 50px;
+        padding-bottom: 50px;
+        hyphens: auto;
+        overflow-wrap: break-word;
+        text-rendering: optimizeLegibility;
+        font-kerning: normal;
+      }
+      @media (max-width: 600px) {
+        body {
+          font-size: 0.9em;
+          padding: 12px;
+        }
+        h1 {
+          font-size: 1.8em;
+        }
+      }
+      @media print {
+        html {
+          background-color: white;
+        }
+        body {
+          background-color: transparent;
+          color: black;
+          font-size: 12pt;
+        }
+        p, h2, h3 {
+          orphans: 3;
+          widows: 3;
+        }
+        h2, h3, h4 {
+          page-break-after: avoid;
+        }
+      }
+      p {
+        margin: 1em 0;
+      }
+      a {
+        color: #1a1a1a;
+      }
+      a:visited {
+        color: #1a1a1a;
+      }
+      img {
+        max-width: 100%;
+      }
+      h1, h2, h3, h4, h5, h6 {
+        margin-top: 1.4em;
+      }
+      h5, h6 {
+        font-size: 1em;
+        font-style: italic;
+      }
+      h6 {
+        font-weight: normal;
+      }
+      ol, ul {
+        padding-left: 1.7em;
+        margin-top: 1em;
+      }
+      li > ol, li > ul {
+        margin-top: 0;
+      }
+      blockquote {
+        margin: 1em 0 1em 1.7em;
+        padding-left: 1em;
+        border-left: 2px solid #e6e6e6;
+        color: #606060;
+      }
+      code {
+        font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+        font-size: 85%;
+        margin: 0;
+        hyphens: manual;
+      }
+      pre {
+        margin: 1em 0;
+        overflow: auto;
+      }
+      pre code {
+        padding: 0;
+        overflow: visible;
+        overflow-wrap: normal;
+      }
+      .sourceCode {
+       background-color: transparent;
+       overflow: visible;
+      }
+      hr {
+        background-color: #1a1a1a;
+        border: none;
+        height: 1px;
+        margin: 1em 0;
+      }
+      table {
+        margin: 1em 0;
+        border-collapse: collapse;
+        width: 100%;
+        overflow-x: auto;
+        display: block;
+        font-variant-numeric: lining-nums tabular-nums;
+      }
+      table caption {
+        margin-bottom: 0.75em;
+      }
+      tbody {
+        margin-top: 0.5em;
+        border-top: 1px solid #1a1a1a;
+        border-bottom: 1px solid #1a1a1a;
+      }
+      th {
+        border-top: 1px solid #1a1a1a;
+        padding: 0.25em 0.5em 0.25em 0.5em;
+      }
+      td {
+        padding: 0.125em 0.5em 0.25em 0.5em;
+      }
+      header {
+        margin-bottom: 4em;
+        text-align: center;
+      }
+      #TOC li {
+        list-style: none;
+      }
+      #TOC ul {
+        padding-left: 1.3em;
+      }
+      #TOC > ul {
+        padding-left: 0;
+      }
+      #TOC a:not(:hover) {
+        text-decoration: none;
+      }
+      code{white-space: pre-wrap;}
+      span.smallcaps{font-variant: small-caps;}
+      div.columns{display: flex; gap: min(4vw, 1.5em);}
+      div.column{flex: auto; overflow-x: auto;}
+      div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+      /* The extra [class] is a hack that increases specificity enough to
+         override a similar rule in reveal.js */
+      ul.task-list[class]{list-style: none;}
+      ul.task-list li input[type="checkbox"] {
+        font-size: inherit;
+        width: 0.8em;
+        margin: 0 0.8em 0.2em -1.6em;
+        vertical-align: middle;
+      }
+      .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    </style>
+</head>
+<body>
+<div class="sample-banner">Illustrative sample — not customer work — fictional company — not to be relied upon</div>
+<header id="title-block-header">
+<h1 class="title">Illustrative Sample Assessment</h1>
+</header>
+<h1 id="illustrative-sample-not-customer-work">ILLUSTRATIVE SAMPLE — NOT
+CUSTOMER WORK</h1>
+<h1
+id="semiconductor-technical-assessment-illustrative-sample">Semiconductor
+Technical Assessment — Illustrative Sample</h1>
+<p><strong>ILLUSTRATIVE SAMPLE — NOT CUSTOMER WORK</strong></p>
+<blockquote>
+<p><strong>What this document is.</strong> A format sample showing how a
+CFS Semiconductor Technical Assessment is structured, how findings are
+labelled and cited, and how uncertainty is recorded.</p>
+<p><strong>What this document is not.</strong> It is
+<strong>not</strong> a record of work performed for any customer.
+<strong>“Northlight Systems, Inc.” and “NL-V1” are fictional names
+created for this sample</strong>, and the company, product, requirements
+and figures are invented for illustration. <strong>Any resemblance to a
+real organisation, product or person is coincidental and
+unintended.</strong> <strong>CFS makes no claim, here or elsewhere, to
+have performed this or any paid customer engagement</strong>, and names
+no real company, product, foundry, process, supplier or person.</p>
+<p><strong>No commitment is given.</strong> This sample provides
+<strong>no tape-out authorisation, no foundry commitment, no capacity or
+pricing commitment, no qualification, and no performance, yield,
+reliability or schedule guarantee.</strong> It is engineering analysis
+for illustration only, not certification, and nothing in it may be
+relied upon.</p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Document</strong></td>
+<td>Illustrative sample assessment</td>
+</tr>
+<tr class="even">
+<td><strong>Prepared for</strong></td>
+<td>Northlight Systems, Inc. — <strong>fictional</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Prepared by</strong></td>
+<td>Chip Foundry Services LLC</td>
+</tr>
+<tr class="even">
+<td><strong>Sample ID</strong></td>
+<td>CFS-SAMPLE-001</td>
+</tr>
+<tr class="odd">
+<td><strong>Tier illustrated</strong></td>
+<td>Standard</td>
+</tr>
+<tr class="even">
+<td><strong>Reviewed by</strong></td>
+<td><em>[Named CFS engineer would appear here on a real
+deliverable]</em></td>
+</tr>
+<tr class="odd">
+<td><strong>Confidentiality</strong></td>
+<td>None — fictional content, published as a sample</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="how-to-read-this-document">HOW TO READ THIS DOCUMENT</h2>
+<p><strong>ILLUSTRATIVE SAMPLE — NOT CUSTOMER WORK</strong></p>
+<p>Every statement in a CFS assessment is one of four kinds, and is
+marked as such. The distinction is the point of the document: it lets a
+reader see exactly how much weight any given sentence carries.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Marker</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>[PUBLIC FACT]</strong></td>
+<td>A general engineering or physical fact, or published information,
+with a source. Not specific to the customer.</td>
+</tr>
+<tr class="even">
+<td><strong>[ASSUMPTION]</strong></td>
+<td>Something CFS had to take as given because it was not supplied or
+not knowable. Every assumption is listed in §5 with the means of closing
+it.</td>
+</tr>
+<tr class="odd">
+<td><strong>[CALCULATION]</strong></td>
+<td>A derived result, with its inputs stated so it can be checked and
+re-run.</td>
+</tr>
+<tr class="even">
+<td><strong>[RECOMMENDATION]</strong></td>
+<td>CFS’s engineering judgement about what to do.</td>
+</tr>
+</tbody>
+</table>
+<p>Each finding also carries a confidence label:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Label</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>[Verified]</strong></td>
+<td>Supported by a cited authoritative source or first-hand CFS
+engineering experience</td>
+</tr>
+<tr class="even">
+<td><strong>[Assessed]</strong></td>
+<td>Reasoned engineering judgement — source-supported, not directly
+evidenced</td>
+</tr>
+<tr class="odd">
+<td><strong>[Unverified]</strong></td>
+<td>A hypothesis. Not to be acted on without the test specified in
+§8</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="problem-definition">1. PROBLEM DEFINITION</h2>
+<p><strong>ILLUSTRATIVE SAMPLE — NOT CUSTOMER WORK</strong></p>
+<p>Northlight Systems (fictional) is developing the NL-V1, an always-on
+edge-AI inference SoC for industrial machine vision. The part is
+intended to run continuously in a sealed enclosure with no forced-air
+cooling.</p>
+<p>The team must decide between two process options, described here
+<strong>generically and without naming any foundry or process node
+owner</strong>:</p>
+<ul>
+<li><strong>Process Option A</strong> — a fully-depleted SOI-class
+process at approximately the 22 nm generation</li>
+<li><strong>Process Option B</strong> — a FinFET-class process at
+approximately the 16 nm generation</li>
+</ul>
+<p>A second question follows: whether a standard laminate package is
+viable, or whether a higher-conductivity package is required.</p>
+<p><strong>The decision this unblocks:</strong> which class of process
+to pursue in supplier discussions, and whether the mechanical enclosure
+design can be frozen.</p>
+<p><strong>Stated constraint:</strong> the fictional team reports an
+eight-week internal milestone requiring a process direction.</p>
+<hr />
+<h2 id="summary-of-findings">2. SUMMARY OF FINDINGS</h2>
+<p><strong>ILLUSTRATIVE SAMPLE — NOT CUSTOMER WORK</strong></p>
+<p><strong>Finding 1 — Process Option A is the better fit for this
+workload. [Assessed]</strong> The governing constraint is sustained
+average power in a passively cooled sealed enclosure, not peak
+throughput. <strong>[ASSUMPTION]</strong> At the stated duty cycle,
+static leakage over a 24-hour average dominates the energy budget, which
+inverts the usual “finer node is better” logic.
+<strong>[Assessed]</strong></p>
+<p><strong>Finding 2 — Body biasing is the decisive technical
+differentiator. [Verified]</strong> <strong>[PUBLIC FACT]</strong>
+Fully-depleted SOI-class processes provide a back-gate terminal allowing
+dynamic threshold-voltage adjustment: forward bias to raise performance
+during inference bursts, reverse bias to suppress leakage while idle.
+FinFET-class bulk processes do not offer an equivalent lever. For a
+low-duty-cycle always-on workload this directly addresses the dominant
+energy term. <strong>[Assessed]</strong></p>
+<p><strong>Finding 3 — The package question cannot be closed on the
+information available. [Unverified]</strong>
+<strong>[ASSUMPTION]</strong> Package selection is governed by total
+thermal resistance from junction to ambient. In a sealed enclosure, the
+enclosure-to-ambient term typically dominates the package’s own
+junction-to-case term. <strong>[PUBLIC FACT]</strong> Because the
+enclosure’s thermal boundary conditions were not supplied, no package
+recommendation can be made. <strong>A standard laminate package may well
+be sufficient — but this is a hypothesis, not a finding.</strong></p>
+<p><strong>Overall recommendation. [RECOMMENDATION]</strong> Proceed
+toward Process Option A and open supplier discussions. <strong>Do not
+freeze the enclosure design</strong> until Experiment E-1 (§8)
+completes. The thermal work, not the process decision, is the schedule
+risk against the stated milestone.</p>
+<hr />
+<h2 id="technical-analysis">3. TECHNICAL ANALYSIS</h2>
+<p><strong>ILLUSTRATIVE SAMPLE — NOT CUSTOMER WORK</strong></p>
+<h3 id="the-workload-sets-the-constraint">3.1 The workload sets the
+constraint</h3>
+<p><strong>[ASSUMPTION A-1]</strong> Sustained package power
+approximately 2 W. <strong>[ASSUMPTION A-2]</strong> Inference duty
+cycle below 15%; idle otherwise.</p>
+<p><strong>[CALCULATION]</strong> With a duty cycle <em>d</em>, average
+energy over a period is approximately <em>d</em> × (dynamic + static) +
+(1 − <em>d</em>) × static. At <em>d</em> = 0.15, roughly 85% of
+wall-clock time contributes static power only. Static leakage therefore
+governs the 24-hour average, and any process advantage in dynamic energy
+is diluted by a factor approaching <em>d</em>.
+<strong>[Assessed]</strong></p>
+<p><strong>This is the hinge of the whole assessment.</strong>
+<strong>[RECOMMENDATION]</strong> If A-2 is materially wrong — if the
+true duty cycle is, say, 50% — the conclusion in §2 must be revisited
+before any supplier commitment. Confirming A-2 costs days and is the
+single highest-value action available.</p>
+<h3 id="why-body-biasing-matters-here">3.2 Why body biasing matters
+here</h3>
+<p><strong>[PUBLIC FACT]</strong> In a fully-depleted SOI-class process,
+a back-gate bias shifts device threshold voltage, trading drive current
+against leakage at run time. <strong>[Assessed]</strong> For a workload
+spending most of its time idle, reverse body bias during idle reduces
+precisely the term §3.1 identifies as dominant, and forward bias during
+bursts recovers performance when it is actually needed.</p>
+<p><strong>[Assessed]</strong> A FinFET-class process at a finer
+generation offers higher transistor density and better dynamic energy
+per operation. Neither is the limiting factor in this design as
+specified — <strong>[ASSUMPTION A-1, A-2]</strong> — and the finer
+process’s higher static leakage is continuously present.</p>
+<h3 id="cost-and-access">3.3 Cost and access</h3>
+<p><strong>[Assessed]</strong> Mask-set and design-enablement costs rise
+substantially with each finer generation, and the difference between a
+~22 nm-generation and a ~16 nm-generation process is material relative
+to a pre-Series-A budget.</p>
+<p><strong>[ASSUMPTION A-3]</strong> <strong>No specific cost figures
+are given in this sample, and none should be inferred.</strong> Actual
+costs vary by supplier, volume, IP content and commercial terms, and CFS
+has not established them here. Publishing a number CFS cannot support
+would be exactly the kind of unsupported claim this document exists to
+avoid. Northlight would obtain figures directly from suppliers under
+NDA.</p>
+<h3 id="thermal">3.4 Thermal</h3>
+<p><strong>[PUBLIC FACT]</strong> Total junction-to-ambient thermal
+resistance is the sum of junction-to-case, case-to-enclosure and
+enclosure-to-ambient terms in series. <strong>[Assessed]</strong> In a
+sealed, passively cooled enclosure, the enclosure-to-ambient term is
+commonly the largest, which means <strong>enclosure design usually
+constrains the outcome more than package selection does.</strong></p>
+<p><strong>[RECOMMENDATION]</strong> This drives sequencing rather than
+a component choice: the thermal simulation must precede the enclosure
+freeze, because if the enclosure cannot dissipate the power, no package
+choice rescues it.</p>
+<hr />
+<h2 id="decision-matrix">4. DECISION MATRIX</h2>
+<p><strong>ILLUSTRATIVE SAMPLE — NOT CUSTOMER WORK</strong></p>
+<p>Weights reflect the fictional customer’s stated priorities.
+<strong>[ASSUMPTION]</strong> Scores are 1–5, higher is better, and are
+<strong>[Assessed]</strong> engineering judgement for illustration
+only.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Criterion</th>
+<th>Weight</th>
+<th>Option A (FD-SOI class, ~22 nm)</th>
+<th>Option B (FinFET class, ~16 nm)</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Average power at stated duty cycle</td>
+<td>30%</td>
+<td>5</td>
+<td>3</td>
+<td>§3.1, §3.2 — depends on A-2</td>
+</tr>
+<tr class="even">
+<td>Peak compute density</td>
+<td>15%</td>
+<td>3</td>
+<td>5</td>
+<td>[PUBLIC FACT] finer generation, higher density</td>
+</tr>
+<tr class="odd">
+<td>Leakage control lever (body bias)</td>
+<td>20%</td>
+<td>5</td>
+<td>2</td>
+<td>§3.2 [Verified]</td>
+</tr>
+<tr class="even">
+<td>Enablement and mask cost</td>
+<td>15%</td>
+<td>4</td>
+<td>2</td>
+<td>§3.3 [Assessed], figures not established</td>
+</tr>
+<tr class="odd">
+<td>Design-team familiarity</td>
+<td>10%</td>
+<td>3</td>
+<td>3</td>
+<td>[ASSUMPTION] not supplied — neutral scored</td>
+</tr>
+<tr class="even">
+<td>Supply and IP availability</td>
+<td>10%</td>
+<td>3</td>
+<td>3</td>
+<td>[ASSUMPTION] not established — neutral scored</td>
+</tr>
+</tbody>
+</table>
+<p><strong>[CALCULATION]</strong> Weighted totals: <strong>Option A =
+4.15</strong>, <strong>Option B = 2.95</strong>.</p>
+<p><em>Option A:</em> (5×0.30) + (3×0.15) + (5×0.20) + (4×0.15) +
+(3×0.10) + (3×0.10) = 1.50 + 0.45 + 1.00 + 0.60 + 0.30 + 0.30 =
+<strong>4.15</strong></p>
+<p><em>Option B:</em> (3×0.30) + (5×0.15) + (2×0.20) + (2×0.15) +
+(3×0.10) + (3×0.10) = 0.90 + 0.75 + 0.40 + 0.30 + 0.30 + 0.30 =
+<strong>2.95</strong></p>
+<p>Weights sum to 1.00. Every term is shown so the result can be re-run
+and checked independently.</p>
+<p><strong>[RECOMMENDATION]</strong> A decision matrix is a way to
+expose reasoning, not a way to decide. Two criteria are scored neutral
+only because information was missing; the outcome rests mainly on the
+first and third rows, both of which depend on <strong>[ASSUMPTION
+A-2]</strong>. <strong>Confirm A-2 before treating this ranking as
+settled.</strong></p>
+<hr />
+<h2 id="assumptions-and-missing-information">5. ASSUMPTIONS AND MISSING
+INFORMATION</h2>
+<p><strong>ILLUSTRATIVE SAMPLE — NOT CUSTOMER WORK</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Assumption</th>
+<th>Why it matters</th>
+<th>How to close it</th>
+<th>If wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A-1</td>
+<td>Sustained package power ≈ 2 W</td>
+<td>Sets both process and thermal envelope</td>
+<td>Post-synthesis power estimate</td>
+<td>Thermal conclusions shift materially</td>
+</tr>
+<tr class="even">
+<td>A-2</td>
+<td>Duty cycle &lt; 15%</td>
+<td><strong>Governs the entire process recommendation</strong></td>
+<td>Confirm from the application profile</td>
+<td>§2 Finding 1 may reverse</td>
+</tr>
+<tr class="odd">
+<td>A-3</td>
+<td>Relative enablement cost by generation</td>
+<td>Affects runway, not feasibility</td>
+<td>Supplier quotations under NDA</td>
+<td>Ranking unlikely to change</td>
+</tr>
+<tr class="even">
+<td>A-4</td>
+<td><strong>Enclosure boundary conditions — NOT SUPPLIED</strong></td>
+<td>Blocks the package decision entirely</td>
+<td>Provide enclosure geometry and ambient spec</td>
+<td>Package remains undecidable</td>
+</tr>
+<tr class="odd">
+<td>A-5</td>
+<td>Design-team process familiarity — not supplied</td>
+<td>Scored neutral in §4</td>
+<td>Ask the team</td>
+<td>Could shift the matrix modestly</td>
+</tr>
+<tr class="even">
+<td>A-6</td>
+<td>IP and supply availability — not established</td>
+<td>Scored neutral in §4</td>
+<td>Supplier discussions</td>
+<td>Could become the deciding factor</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Missing information materially limiting this
+assessment:</strong> enclosure thermal boundary conditions (A-4);
+measured or simulated power profile (A-1, A-2); supplier-specific
+enablement terms (A-3, A-6).</p>
+<p><strong>[RECOMMENDATION]</strong> Nothing in §5 is filled in with a
+plausible-looking value. An undisclosed assumption is how an assessment
+becomes wrong in a way nobody catches, so gaps are shown as gaps.</p>
+<hr />
+<h2 id="risk-register">6. RISK REGISTER</h2>
+<p><strong>ILLUSTRATIVE SAMPLE — NOT CUSTOMER WORK</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Risk</th>
+<th>Domain</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>Mitigation</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R-1</td>
+<td>Duty cycle materially higher than A-2, eroding the Option A
+advantage</td>
+<td>Devices</td>
+<td>Medium</td>
+<td>High</td>
+<td>Confirm A-2 before any supplier commitment</td>
+<td>[Assessed]</td>
+</tr>
+<tr class="even">
+<td>R-2</td>
+<td>Sealed enclosure cannot dissipate the stated power passively</td>
+<td>Packaging / thermal</td>
+<td>Medium</td>
+<td>High</td>
+<td>Run E-1 before enclosure freeze</td>
+<td>[Unverified]</td>
+</tr>
+<tr class="odd">
+<td>R-3</td>
+<td>Required IP unavailable or commercially unattractive at the chosen
+generation</td>
+<td>Manufacturing</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Establish availability during supplier discussions</td>
+<td>[Assessed]</td>
+</tr>
+<tr class="even">
+<td>R-4</td>
+<td>Eight-week milestone drives an enclosure freeze before thermal data
+exists</td>
+<td>Programme</td>
+<td>High</td>
+<td>High</td>
+<td>Sequence E-1 first; it is the schedule driver</td>
+<td>[Assessed]</td>
+</tr>
+<tr class="odd">
+<td>R-5</td>
+<td>Decision matrix over-trusted despite two neutral-scored rows</td>
+<td>Process</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Treat §4 as reasoning shown, not as an answer</td>
+<td>[Assessed]</td>
+</tr>
+</tbody>
+</table>
+<p><strong>[RECOMMENDATION]</strong> R-4 is the risk most likely to
+cause real damage, and it is organisational rather than technical: a
+fixed milestone plus an unresolved thermal question usually resolves in
+favour of the milestone.</p>
+<hr />
+<h2 id="recommended-engineering-actions">7. RECOMMENDED ENGINEERING
+ACTIONS</h2>
+<p><strong>ILLUSTRATIVE SAMPLE — NOT CUSTOMER WORK</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Action</th>
+<th>Owner type</th>
+<th>Effort</th>
+<th>Sequence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Confirm A-2 duty cycle from the application profile</td>
+<td>Systems engineer</td>
+<td>~2 days</td>
+<td><strong>First — can change the recommendation</strong></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Run Experiment E-1 (§8)</td>
+<td>Thermal engineer</td>
+<td>~1 week</td>
+<td>Before enclosure freeze</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Supply and IP availability discussions, both process classes</td>
+<td>Programme lead</td>
+<td>~2 weeks calendar</td>
+<td>Parallel with 1–2</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Obtain comparative quotations to close A-3</td>
+<td>Programme lead</td>
+<td>~2 weeks calendar</td>
+<td>Parallel</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Re-review the process decision once 1 and 2 complete</td>
+<td>Both parties</td>
+<td>~1 day</td>
+<td>Before commitment</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="recommended-next-experiments">8. RECOMMENDED NEXT
+EXPERIMENTS</h2>
+<p><strong>ILLUSTRATIVE SAMPLE — NOT CUSTOMER WORK</strong></p>
+<p><strong>E-1 — Enclosure thermal simulation</strong> -
+<strong>Hypothesis:</strong> the sealed enclosure can dissipate the
+stated sustained power within junction-temperature limits using a
+standard laminate package. <strong>[Unverified]</strong> -
+<strong>Method:</strong> three-corner thermal simulation at stated power
+plus 25% margin, using enclosure geometry and specified worst-case
+ambient. - <strong>Success criterion:</strong> junction temperature
+within specification at the worst-case corner with ≥ 10 °C margin. -
+<strong>Effort:</strong> approximately one week. - <strong>If it
+fails:</strong> enclosure redesign or a higher-conductivity package —
+both far cheaper to discover before the enclosure is frozen than
+after.</p>
+<p><strong>E-2 — Duty-cycle characterisation</strong> -
+<strong>Hypothesis:</strong> the application profile yields a duty cycle
+below 15%. <strong>[Unverified]</strong> - <strong>Method:</strong>
+instrument the reference application over a representative operating
+period. - <strong>Success criterion:</strong> measured duty cycle and
+its variance across operating modes. - <strong>Effort:</strong>
+approximately two days. - <strong>If it fails:</strong> §2 Finding 1 is
+re-opened and the decision matrix re-scored.</p>
+<hr />
+<h2 id="uncertainty-statement">9. UNCERTAINTY STATEMENT</h2>
+<p><strong>ILLUSTRATIVE SAMPLE — NOT CUSTOMER WORK</strong></p>
+<p>What this assessment <strong>does not</strong> establish:</p>
+<ul>
+<li><strong>Whether the enclosure can dissipate the required
+power.</strong> Not determinable without A-4. This is the largest open
+item and it is deliberately left open.</li>
+<li><strong>Actual cost difference between process classes.</strong> Not
+established; no figure is offered.</li>
+<li><strong>IP and supply availability.</strong> Not established.</li>
+<li><strong>Whether the recommendation survives a corrected duty
+cycle.</strong> It may not (R-1).</li>
+<li><strong>Any performance, yield, reliability or schedule
+outcome.</strong> Outside scope entirely.</li>
+</ul>
+<p><strong>On a real engagement, an outcome of “this cannot be
+determined without testing” is a legitimate deliverable</strong>, stated
+plainly with the test that would resolve it, and it is billable.
+Customers are told this before committing, so that the commercial
+arrangement never pressures CFS toward a confident answer it cannot
+support.</p>
+<hr />
+<h2 id="human-review-and-provenance">10. HUMAN REVIEW AND
+PROVENANCE</h2>
+<p><strong>ILLUSTRATIVE SAMPLE — NOT CUSTOMER WORK</strong></p>
+<p><strong>How a real deliverable would be produced.</strong> AI
+assistance is used for retrieval, structuring and drafting. <strong>It
+is never the sole basis for a conclusion that reaches a
+customer.</strong> A named human engineer reviews and signs every
+deliverable before issue, with no low-risk exception.</p>
+<p>Recorded on every real deliverable: source references with access
+dates; model and prompt version; assumptions relied upon; confidence for
+each finding; the named reviewer and review date; the number of
+AI-drafted conclusions changed in review; creation and revision
+timestamps; and the assessment’s limitations.</p>
+<p><strong>For this sample specifically:</strong> no customer engagement
+occurred, no customer material was reviewed, no supplier was contacted,
+and no named reviewer is recorded because there is no real deliverable
+to sign. The reviewer line in the header is a placeholder showing where
+a signature would appear.</p>
+<p><strong>Illustrating what review does.</strong> On a real engagement,
+§2 Finding 3 is exactly the kind of conclusion that changes in human
+review: an initial draft can easily present a package choice as
+resolved, and review is where it is corrected to
+<strong>[Unverified]</strong> pending E-1. CFS records such changes
+internally, because the record of what review caught is the evidence of
+whether the workflow is trustworthy.</p>
+<hr />
+<h2 id="notices">11. NOTICES</h2>
+<p><strong>ILLUSTRATIVE SAMPLE — NOT CUSTOMER WORK</strong></p>
+<ul>
+<li><strong>This is an illustrative sample.</strong> “Northlight
+Systems”, “NL-V1” and all requirements and figures are fictional names
+and values created for this sample. <strong>Any resemblance to a real
+organisation, product or person is coincidental and unintended.</strong>
+<strong>CFS does not claim to have performed this or any paid customer
+engagement.</strong></li>
+<li><strong>No tape-out authorisation is given.</strong> Nothing here
+authorises, approves or supports a tape-out decision.</li>
+<li><strong>No foundry or supplier commitment is given.</strong> No
+capacity, pricing, schedule or availability is committed by CFS or by
+any third party. No foundry, supplier or process owner is named,
+endorsed or represented.</li>
+<li><strong>No performance guarantee is given</strong> — no yield,
+reliability, thermal, timing, power or schedule outcome is
+warranted.</li>
+<li><strong>Analysis, not certification.</strong> CFS provides
+engineering analysis. It does not certify manufacturability,
+reliability, safety or regulatory compliance.</li>
+<li><strong>CFS does not own or operate a wafer fab.</strong>
+Fabrication, packaging and test are performed by qualified
+partners.</li>
+<li><strong>No commercial interest disclosed</strong> because no real
+vendor is named. On a real deliverable, any CFS commercial interest in a
+recommended vendor is disclosed in writing.</li>
+<li><strong>Not legal, patent or investment advice.</strong></li>
+<li><strong>Not to be relied upon.</strong> This document exists to show
+format and reasoning style. No engineering decision should be based on
+it.</li>
+</ul>
+<p><strong>ILLUSTRATIVE SAMPLE — NOT CUSTOMER WORK</strong></p>
+<div class="sample-foot">Illustrative sample — not customer work · No tape-out, foundry commitment or performance guarantee · CFS does not own or operate a wafer fab</div>
+</body>
+</html>

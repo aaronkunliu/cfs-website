@@ -1,0 +1,3537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="google-adsense-account" content="ca-pub-9945226907839992" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992"
+     crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title id="pageTitle">Chip Foundry Services — AI Chip Design &amp; Semiconductor Simulation Tools</title>
+    <meta name="description" id="metaDescription" content="Free tools and lessons for AI chip design, semiconductor process simulation, EUV lithography, 2nm GAAFET, and advanced packaging.">
+    <meta name="keywords" id="metaKeywords" content="GAAFET, FinFET, 2nm, High-NA EUV, CoWoS, HBM4, HBM3e, 3D NAND Flash, 3D DRAM, CXL 3.0, BSPDN, PowerVia, TSV, SiC, GaN, MPW Shuttle, Tapeout, PDK, STT-MRAM, PIM, KV Cache">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" id="appleAppTitle" content="Chip Foundry">
+    <link rel="manifest" href="/mobile/manifest.json">
+    <link rel="canonical" id="canonicalLink" href="https://www.chipfoundryservices.com/">
+
+    <!-- Open Graph & Social Metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" id="ogTitle" content="Chip Foundry Services — AI Chip Design &amp; Semiconductor Simulation Tools">
+    <meta property="og:description" id="ogDesc" content="Free tools and lessons for AI chip design, semiconductor process simulation, EUV lithography, 2nm GAAFET, and advanced packaging.">
+    <meta property="og:url" id="ogUrl" content="https://www.chipfoundryservices.com/mobile/">
+    <meta property="og:image" content="/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" id="twTitle" content="Chip Foundry Services — AI Chip Design &amp; Semiconductor Simulation Tools">
+    <meta name="twitter:description" id="twDesc" content="Free tools and lessons for AI chip design, semiconductor process simulation, EUV lithography, 2nm GAAFET, and advanced packaging.">
+
+    <!-- Typography: Authentic ChatGPT Font Stack (Söhne / SF Pro / Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- KaTeX for Beautiful Scientific & Semiconductor Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-canvas: #ffffff;
+            --bg-user-bubble: #f4f4f4;
+            --bg-user-bubble-hover: #ececec;
+            --bg-pill: #f4f4f4;
+            --text-primary: #0d0d0d;
+            --text-secondary: #5d5d64;
+            --text-muted: #8e8e93;
+            --border-subtle: #e5e5e8;
+            --border-input: #e0e0e4;
+            --action-black: #0d0d0d;
+            --action-green: #10a37f;
+            --action-blue: #007aff;
+            --chatgpt-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, 'Inter', sans-serif;
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            background-color: var(--bg-primary);
+            font-family: var(--chatgpt-font);
+            color: var(--text-primary);
+            position: fixed;
+        }
+
+        /* ===== Main App Container ===== */
+        .app-shell {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+            position: relative;
+            background-color: var(--bg-primary);
+        }
+
+        /* ===== Top Navigation Header ===== */
+        .top-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: calc(52px + var(--safe-top));
+            padding-top: var(--safe-top);
+            padding-left: 14px;
+            padding-right: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .header-icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: transparent;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            outline: none;
+            transition: background-color 0.15s ease, transform 0.12s ease;
+        }
+
+        .header-icon-btn:active {
+            background-color: #f2f2f5;
+            transform: scale(0.92);
+        }
+
+        .menu-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            width: 18px;
+        }
+
+        .menu-bars span {
+            display: block;
+            height: 2px;
+            background-color: #0d0d0d;
+            border-radius: 2px;
+            width: 100%;
+        }
+
+        /* Center Model Selector Pill */
+        .model-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 12px;
+            transition: background-color 0.15s ease;
+        }
+
+        .model-pill-btn:active {
+            background-color: #f0f0f3;
+        }
+
+        .model-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0d0d0d;
+            letter-spacing: -0.2px;
+        }
+
+        .model-chevron {
+            color: #8e8e93;
+            display: flex;
+            align-items: center;
+        }
+
+        /* ===== Main Chat Canvas ===== */
+        .chat-canvas {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            padding-top: calc(58px + var(--safe-top));
+            padding-bottom: calc(96px + var(--safe-bottom));
+            padding-left: 16px;
+            padding-right: 16px;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-canvas);
+        }
+
+        /* ===== Empty State Screen ===== */
+        .empty-state-view {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 380px;
+            max-width: 580px;
+            margin: 0 auto;
+            width: 100%;
+            text-align: center;
+            padding: 20px 8px;
+        }
+
+        .brand-title {
+            font-size: 26px;
+            font-weight: 600;
+            color: #0d0d0d;
+            letter-spacing: -0.4px;
+            margin-bottom: 6px;
+        }
+
+        .empty-greeting {
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            letter-spacing: -0.2px;
+            margin-bottom: 24px;
+        }
+
+        .empty-subgreeting {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            max-width: 320px;
+            line-height: 1.45;
+            margin-bottom: 26px;
+        }
+
+        /* Suggested Prompts Grid */
+        .prompt-chips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .prompt-chip {
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 12px 14px;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+            font-family: inherit;
+        }
+
+        .prompt-chip:active {
+            background: #f7f7f9;
+            transform: scale(0.97);
+            border-color: #d0d0d4;
+        }
+
+        .prompt-chip-title {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #1a1a1e;
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .prompt-chip-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ===== Conversation Messages Area ===== */
+        .messages-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            max-width: 680px;
+            margin: 0 auto;
+            padding-bottom: 16px;
+        }
+
+        /* User Message Bubble */
+        .message-row-user {
+            display: flex;
+            justify-content: flex-end;
+            width: 100%;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .user-bubble {
+            background-color: var(--bg-user-bubble);
+            color: var(--text-primary);
+            font-size: 16px;
+            line-height: 1.5;
+            font-weight: 400;
+            border-radius: 20px;
+            padding: 10px 16px;
+            max-width: 82%;
+            word-break: break-word;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Assistant Message Row */
+        .message-row-assistant {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .assistant-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #0d0d0d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .assistant-body {
+            flex: 1;
+            min-width: 0;
+            color: var(--text-primary);
+            font-size: 16px;
+            line-height: 1.6;
+            font-weight: 400;
+            word-break: break-word;
+        }
+
+        /* ===== ChatGPT Typography & Markdown Styling ===== */
+        .assistant-body p {
+            margin-bottom: 12px;
+        }
+
+        .assistant-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        .assistant-body strong, .assistant-body b {
+            font-weight: 600;
+            color: #0d0d0d;
+        }
+
+        .assistant-body h1 {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 18px 0 8px;
+            color: #0d0d0d;
+            line-height: 1.35;
+        }
+
+        .assistant-body h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 16px 0 6px;
+            color: #0d0d0d;
+            line-height: 1.35;
+        }
+
+        .assistant-body h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 14px 0 4px;
+            color: #0d0d0d;
+        }
+
+        .assistant-body ul, .assistant-body ol {
+            margin: 8px 0 14px 20px;
+            padding-left: 4px;
+        }
+
+        .assistant-body li {
+            margin-bottom: 6px;
+            line-height: 1.55;
+        }
+
+        .assistant-body li::marker {
+            color: #5d5d64;
+        }
+
+        /* ChatGPT Styled Table */
+        .assistant-body .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin: 14px 0;
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .assistant-body table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14.5px;
+            text-align: left;
+        }
+
+        .assistant-body th {
+            background-color: #f7f7f9;
+            color: #0d0d0d;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border-subtle);
+            white-space: nowrap;
+        }
+
+        .assistant-body td {
+            padding: 9px 14px;
+            border-bottom: 1px solid #f0f0f3;
+            color: #2c2c30;
+        }
+
+        .assistant-body tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ChatGPT Code Blocks */
+        .assistant-body pre {
+            background: #1e1e20;
+            color: #e5e5ea;
+            border-radius: 12px;
+            margin: 14px 0;
+            overflow: hidden;
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+            font-size: 13.5px;
+            line-height: 1.5;
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #2a2a2d;
+            padding: 6px 14px;
+            font-size: 12px;
+            color: #9e9ea4;
+            font-family: var(--chatgpt-font);
+        }
+
+        .code-copy-btn {
+            background: transparent;
+            border: none;
+            color: #c5c5cb;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-family: inherit;
+        }
+
+        .code-copy-btn:active {
+            color: #ffffff;
+        }
+
+        .assistant-body code {
+            display: block;
+            padding: 12px 14px;
+            overflow-x: auto;
+        }
+
+        .assistant-body p code {
+            display: inline;
+            background: #f2f2f5;
+            color: #0d0d0d;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 13.5px;
+        }
+
+        /* KaTeX & Semiconductor Scientific Math Blocks */
+        .assistant-body .math-block {
+            margin: 14px 0;
+            padding: 12px 14px;
+            background: #f7f7fa;
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            overflow-x: auto;
+            text-align: center;
+            font-size: 15px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .assistant-body .math-inline {
+            display: inline-block;
+            vertical-align: middle;
+            padding: 0 3px;
+        }
+
+        .katex-display {
+            margin: 0.5em 0 !important;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .katex {
+            font-size: 1.05em;
+            text-rendering: auto;
+        }
+
+        /* SVG Diagrams in Response */
+        .assistant-body svg {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 12px 0;
+            display: block;
+        }
+
+        /* Imported knowledge-base diagram. The SVG markup is recoloured for the
+           light canvas in JS (recolorSvgForLightTheme) before it lands here, so
+           this only has to supply the figure frame it sits in. */
+        .response-svgwrap {
+            background: #fcfcfd;
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 8px;
+            margin: 14px 0;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            /* Unfilled strokes in imported diagrams fall back to currentColor. */
+            color: var(--text-primary);
+        }
+        .response-svgwrap svg { margin: 0; border-radius: 6px; }
+
+        /* Process-flow diagram (rendered from the ```flowchart spec) */
+        .response-flowdiagram {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 2px;
+            margin: 14px 0;
+            padding: 0;
+        }
+        /* One rank of the flow. Steps sit side by side on a roomy screen and
+           stack on a phone, where two 14px titles in a row would wrap to shreds. */
+        .flow-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        @media (min-width: 420px) {
+            .flow-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        .flow-node {
+            border-radius: 10px;
+            padding: 11px 13px;
+            border: 1px solid var(--border-subtle);
+            background: #fafafa;
+            min-width: 0;
+        }
+        .flow-node-title {
+            font-weight: 650;
+            font-size: 14px;
+            line-height: 1.3;
+            color: var(--text-primary);
+            overflow-wrap: break-word;
+        }
+        .flow-node-sub {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            margin-top: 3px;
+            line-height: 1.4;
+            overflow-wrap: break-word;
+        }
+        /* Legacy flowchart.js node kinds */
+        .flow-node.flow-start { background: #eef7ff; border-color: #bcdcff; }
+        .flow-node.flow-end { background: #eafbf1; border-color: #b8ecd0; }
+        .flow-node.flow-cond { background: #fff7e6; border-color: #ffe2a8; }
+        /* Tones carried by the JSON spec, as light-theme tints */
+        .flow-node.flow-tone-green { background: #edfaf1; border-color: #b9e6c9; }
+        .flow-node.flow-tone-orange { background: #fff5eb; border-color: #f7d4ae; }
+        .flow-node.flow-tone-blue { background: #eef6ff; border-color: #bdd9f7; }
+        .flow-node.flow-tone-red { background: #fff1f0; border-color: #f7c5c2; }
+        .flow-node.flow-tone-purple { background: #f5f1ff; border-color: #d6c9f5; }
+        /* A bracketed stage, optionally a repeating loop */
+        .flow-group {
+            border: 1px dashed #c9cdd4;
+            border-radius: 12px;
+            padding: 10px;
+            background: #fbfbfc;
+        }
+        .flow-group-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 4px 8px;
+            margin-bottom: 8px;
+        }
+        .flow-group-title {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+        .flow-group-note {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .flow-loop {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+        .flow-arrow {
+            display: flex;
+            justify-content: center;
+            color: #9a9a9a;
+            margin: 1px 0;
+        }
+        .flow-arrow svg { display: block; margin: 0; border-radius: 0; }
+
+        /* Deep-Dive Action Pill */
+        .glossary-reference-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f0f4ff;
+            color: #0066cc;
+            border: 1px solid #d4e3fc;
+            padding: 6px 12px;
+            border-radius: 18px;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            margin-top: 10px;
+            transition: background-color 0.15s ease;
+        }
+
+        .glossary-reference-pill:active {
+            background-color: #e2edff;
+        }
+
+        /* ===== Working Status Indicator ===== */
+        .working-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #5d5d64;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 4px 0;
+        }
+
+        .working-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #10a37f;
+            animation: dotPulse 1.2s ease-in-out infinite;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { transform: scale(0.85); opacity: 0.4; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* Assistant Post-Response Actions Toolbar */
+        .response-actions-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .action-tool-btn {
+            background: transparent;
+            border: none;
+            color: #8e8e93;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .action-tool-btn:active, .action-tool-btn.active {
+            color: #0d0d0d;
+            background-color: #f2f2f5;
+        }
+
+        /* ===== Live Suggestions Overlay ===== */
+        .suggestions-dropdown {
+            position: absolute;
+            bottom: calc(72px + 14px + var(--safe-bottom));
+            left: 16px;
+            right: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            max-height: 280px;
+            display: none;
+            z-index: 70;
+            animation: slideUpFade 0.2s ease-out;
+        }
+
+        .suggestions-dropdown.open {
+            display: block;
+        }
+
+        .suggestion-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-bottom: 1px solid #f2f2f5;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        .suggestion-item:active {
+            background-color: #f7f7f9;
+        }
+
+        .suggestion-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #111111;
+        }
+
+        .suggestion-title mark {
+            background: transparent;
+            color: #007aff;
+            font-weight: 700;
+        }
+
+        .suggestion-sub {
+            font-size: 12px;
+            color: #6e6e76;
+            margin-top: 1px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ===== Floating Bottom Input Dock ===== */
+        .search-dock {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 0 14px calc(12px + var(--safe-bottom));
+            background: linear-gradient(to top, rgba(255, 255, 255, 1) 75%, rgba(255, 255, 255, 0));
+            z-index: 60;
+        }
+
+        .search-pill-container {
+            width: 100%;
+            max-width: 640px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid var(--border-input);
+            border-radius: 34px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.03);
+            display: flex;
+            align-items: center;
+            padding: 5px 6px 5px 12px;
+            gap: 8px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .search-pill-container:focus-within {
+            border-color: #b8b8be;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1), 0 1px 4px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Plus Button */
+        .btn-plus {
+            background: #f4f4f6;
+            border: none;
+            outline: none;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #2c2c2e;
+            border-radius: 50%;
+            flex-shrink: 0;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+
+        .btn-plus:active {
+            background: #e8e8ec;
+            transform: scale(0.92);
+        }
+
+        /* Main Search Input */
+        .search-input-field {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 16px; /* 16px prevents iOS automatic zoom */
+            color: var(--text-primary);
+            line-height: 1.4;
+            padding: 8px 0;
+        }
+
+        .search-input-field::placeholder {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Mic Button */
+        .btn-mic {
+            background: transparent;
+            border: none;
+            outline: none;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #55555e;
+            border-radius: 50%;
+            flex-shrink: 0;
+            transition: transform 0.15s ease, color 0.15s ease;
+        }
+
+        .btn-mic:active {
+            color: #111111;
+            transform: scale(0.92);
+        }
+
+        .btn-mic.listening {
+            color: #ff3b30;
+            animation: micPulse 1.2s infinite;
+        }
+
+        @keyframes micPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* Circular Action Button (Waveform / Arrow / Stop) */
+        .btn-action-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--action-black);
+            border: none;
+            outline: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+            transition: transform 0.15s ease, background-color 0.2s ease;
+        }
+
+        .btn-action-circle:active {
+            transform: scale(0.92);
+        }
+
+        /* Waveform Icon (when empty) */
+        .icon-audio-wave {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2.5px;
+            height: 18px;
+        }
+
+        .wave-bar {
+            width: 2.2px;
+            background-color: #ffffff;
+            border-radius: 2px;
+        }
+
+        .wave-bar:nth-child(1) { height: 7px; }
+        .wave-bar:nth-child(2) { height: 13px; }
+        .wave-bar:nth-child(3) { height: 17px; }
+        .wave-bar:nth-child(4) { height: 9px; }
+
+        .icon-submit-arrow {
+            display: none;
+            width: 18px;
+            height: 18px;
+        }
+
+        .icon-stop-square {
+            display: none;
+            width: 12px;
+            height: 12px;
+            background: #ffffff;
+            border-radius: 2px;
+        }
+
+        /* State Classes on Search Container */
+        .search-pill-container.has-text .icon-audio-wave { display: none; }
+        .search-pill-container.has-text .icon-submit-arrow { display: block; }
+
+        .search-pill-container.is-generating .icon-audio-wave { display: none; }
+        .search-pill-container.is-generating .icon-submit-arrow { display: none; }
+        .search-pill-container.is-generating .icon-stop-square { display: block; }
+        .search-pill-container.is-generating .btn-action-circle { background: #111111; }
+
+        /* ===== Slide-Over Drawer Menu ===== */
+        .drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .drawer-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .drawer-sheet {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 82%;
+            max-width: 320px;
+            background: #ffffff;
+            z-index: 101;
+            transform: translateX(-100%);
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            padding: calc(18px + var(--safe-top)) 18px calc(18px + var(--safe-bottom));
+            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .drawer-overlay.open .drawer-sheet {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .drawer-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111111;
+            letter-spacing: -0.3px;
+        }
+
+        .drawer-close {
+            background: #f0f0f3;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #444;
+        }
+
+        .drawer-menu-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .drawer-item a, .drawer-item button {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #222226;
+            font-size: 15px;
+            font-weight: 500;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.15s ease;
+        }
+
+        .drawer-item a:active, .drawer-item button:active {
+            background: #f2f2f5;
+        }
+
+        .drawer-item-icon {
+            font-size: 18px;
+            width: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .drawer-footer {
+            padding-top: 14px;
+            border-top: 1px solid #f0f0f3;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .desktop-toggle-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 14px;
+            border-radius: 12px;
+            background: #f7f7f9;
+            color: #222;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* ===== Plus Action Sheet ===== */
+        .action-sheet {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            padding: 20px 20px calc(24px + var(--safe-bottom));
+            box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.15);
+            z-index: 105;
+            transform: translateY(100%);
+            transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .action-sheet.open {
+            transform: translateY(0);
+        }
+
+        .sheet-handle {
+            width: 36px;
+            height: 4px;
+            background: #d8d8dc;
+            border-radius: 2px;
+            margin: 0 auto 16px;
+        }
+
+        .sheet-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #8e8e93;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .sheet-tags-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .sheet-tag-btn {
+            background: #f2f2f5;
+            border: 1px solid #e5e5e8;
+            border-radius: 18px;
+            padding: 8px 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1c1c1e;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .sheet-tag-btn:active {
+            background: #0d0d0d;
+            color: #ffffff;
+            border-color: #0d0d0d;
+        }
+
+        /* ===== Integrated Section Overlays (Simulators, Pillars, Universities, Assessment) ===== */
+        .section-view-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #ffffff;
+            z-index: 95;
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: calc(20px + var(--safe-top)) 18px calc(40px + var(--safe-bottom));
+        }
+
+        .section-view-modal.active {
+            display: flex;
+        }
+
+        /* University curricula keep the mobile shell instead of exposing the
+           legacy 33-link desktop header inside an iPhone viewport. */
+        .university-reader {
+            position: fixed;
+            inset: 0;
+            z-index: 120;
+            display: none;
+            flex-direction: column;
+            background: #ffffff;
+        }
+
+        .university-reader.active {
+            display: flex;
+        }
+
+        .university-reader-header {
+            min-height: calc(64px + var(--safe-top));
+            padding: var(--safe-top) 14px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+            background: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .university-reader-back {
+            width: 44px;
+            min-height: 44px;
+            flex: 0 0 44px;
+            border: 1px solid #e4e4e7;
+            border-radius: 14px;
+            background: #f7f7f8;
+            color: var(--action-blue);
+            font: 700 24px/1 var(--chatgpt-font);
+            cursor: pointer;
+        }
+
+        .university-reader-heading {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .university-reader-eyebrow {
+            display: block;
+            margin-bottom: 2px;
+            color: #10a37f;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .university-reader-title {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--text-primary);
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+        }
+
+        .university-reader-body {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            background: #070c12;
+        }
+
+        .university-reader-loading {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: #070c12;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .university-reader-spinner {
+            width: 28px;
+            height: 28px;
+            border: 3px solid #1e293b;
+            border-top-color: #10a37f;
+            border-radius: 50%;
+            animation: universitySpin 0.7s linear infinite;
+        }
+
+        @keyframes universitySpin {
+            to { transform: rotate(360deg); }
+        }
+
+        .university-reader-frame {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background: #070c12;
+            opacity: 0;
+            transition: opacity 0.18s ease;
+        }
+
+        .university-reader.ready .university-reader-frame {
+            opacity: 1;
+        }
+
+        .university-reader.ready .university-reader-loading {
+            display: none;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e5e5e8;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0d0d0d;
+        }
+
+        .modal-close-btn {
+            background: #f2f2f5;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        /* Hidden Tab Dock for Accessibility and Test Compatibility */
+        .tab-dock {
+            display: none;
+        }
+
+        /* Toast Feedback */
+        .toast-banner {
+            position: fixed;
+            top: calc(64px + var(--safe-top));
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            background: rgba(13, 13, 13, 0.92);
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13.5px;
+            font-weight: 500;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+        }
+
+        .toast-banner.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+<style id="cfs-ad-scrollfix">
+/* AdSense writes "height:auto !important" onto ancestors of the ad units; pin the app shell to the viewport so the chat canvas keeps its own scroll area. */
+.app-shell{position:fixed !important;top:0 !important;left:0 !important;right:0 !important;bottom:0 !important;width:100% !important;height:auto !important}
+.chat-canvas{min-height:0;overscroll-behavior-y:contain}
+.empty-state-view{flex:1 0 auto !important}
+</style>
+<style id="cfs-ad-collapse">ins.adsbygoogle[data-ad-status="unfilled"]{display:none !important;height:0 !important;min-height:0 !important}</style>
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Top Navigation Bar -->
+        <header class="top-header">
+            <!-- Left Drawer Toggle Button -->
+            <button class="header-icon-btn" id="menuBtn" aria-label="Open Menu" onclick="toggleDrawer(true)">
+                <div class="menu-bars">
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+
+            <!-- Center Model Selector Pill -->
+            <button class="model-pill-btn" id="modelPillBtn" onclick="toggleDrawer(true)">
+                <span class="model-title" id="modelTitle">Chip Foundry Services</span>
+                <span class="model-chevron">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </span>
+            </button>
+
+            <!-- Right New Chat Button -->
+            <button class="header-icon-btn" id="newChatBtn" aria-label="New Chat" onclick="startNewChat()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+            </button>
+<!--CFS-SLUG-MENU-MOBILE-BTN--><button class="header-icon-btn cfs-slug-mobile-btn" id="cfsSlugMobileBtn" aria-label="Browse Keywords" onclick="cfsToggleSlugMobileMenu(event)">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#222224" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+</button>
+<div class="cfs-slug-mobile-overlay" id="cfsSlugMobileOverlay" onclick="cfsCloseSlugMobileMenu(event)"></div>
+<div class="cfs-slug-mobile-sheet" id="cfsSlugMobileSheet" role="menu" aria-label="Browse Glossary Keywords">
+    <div class="cfs-slug-mobile-top">
+        <span class="cfs-slug-mobile-title">Browse Glossary Keywords</span>
+        <button class="cfs-slug-mobile-close" onclick="cfsCloseSlugMobileMenu(event)" aria-label="Close">&times;</button>
+    </div>
+    <div class="cfs-slug-mobile-items">
+        <button class="cfs-slug-mobile-item" role="menuitem" onclick="cfsSelectSlugMobile('chip')">
+            <span class="slug-mobile-ico">🧩</span><span>Chip (fundamentals)</span>
+        </button>
+        <button class="cfs-slug-mobile-item" role="menuitem" onclick="cfsSelectSlugMobile('under bump metallization')">
+            <span class="slug-mobile-ico">🔩</span><span>Under-bump metallization (UBM)</span>
+        </button>
+        <button class="cfs-slug-mobile-item" role="menuitem" onclick="cfsSelectSlugMobile('dram front end to back end process integration')">
+            <span class="slug-mobile-ico">🧠</span><span>DRAM front-end to back-end integration</span>
+        </button>
+        <button class="cfs-slug-mobile-item" role="menuitem" onclick="cfsSelectSlugMobile('glass core substrate')">
+            <span class="slug-mobile-ico">🪟</span><span>Glass core substrate</span>
+        </button>
+        <button class="cfs-slug-mobile-item" role="menuitem" onclick="cfsSelectSlugMobile('dram top electrode plate etch')">
+            <span class="slug-mobile-ico">🧪</span><span>DRAM top electrode / plate etch</span>
+        </button>
+        <button class="cfs-slug-mobile-item" role="menuitem" onclick="cfsSelectSlugMobile('test contactor')">
+            <span class="slug-mobile-ico">🔌</span><span>ATE test contactor</span>
+        </button>
+    </div>
+</div>
+<style>
+.cfs-slug-mobile-overlay {
+    display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.45); z-index: 100010;
+}
+.cfs-slug-mobile-overlay.open { display: block; }
+.cfs-slug-mobile-sheet {
+    display: none; position: fixed; left: 0; right: 0; bottom: 0;
+    background: #ffffff; border-top-left-radius: 16px; border-top-right-radius: 16px;
+    box-shadow: 0 -8px 30px rgba(0,0,0,0.25); z-index: 100011;
+    max-height: 70vh; overflow-y: auto; padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+    animation: cfsSlugMobileSlideUp 0.2s ease;
+}
+.cfs-slug-mobile-sheet.open { display: block; }
+@keyframes cfsSlugMobileSlideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.cfs-slug-mobile-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.cfs-slug-mobile-title { font-weight: 700; font-size: 1rem; color: #0d0d0d; }
+.cfs-slug-mobile-close { background: none; border: none; font-size: 1.4rem; color: #6b7280; cursor: pointer; line-height: 1; }
+.cfs-slug-mobile-items { display: flex; flex-direction: column; gap: 6px; }
+.cfs-slug-mobile-item {
+    display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+    background: #f7f7f8; border: 1px solid #e5e5e5; color: #111827;
+    padding: 11px 12px; border-radius: 10px; font-size: 0.92rem; cursor: pointer;
+}
+.cfs-slug-mobile-item:active { background: #ececf1; }
+.slug-mobile-ico { flex: none; font-size: 1.05rem; }
+</style>
+<script>
+(function() {
+    var sheetEl = document.getElementById('cfsSlugMobileSheet');
+    var overlayEl = document.getElementById('cfsSlugMobileOverlay');
+    if (sheetEl && sheetEl.parentElement !== document.body) document.body.appendChild(sheetEl);
+    if (overlayEl && overlayEl.parentElement !== document.body) document.body.appendChild(overlayEl);
+    window.cfsToggleSlugMobileMenu = function(e) {
+        if (e) e.stopPropagation();
+        var sheet = document.getElementById('cfsSlugMobileSheet');
+        var overlay = document.getElementById('cfsSlugMobileOverlay');
+        if (!sheet || !overlay) return;
+        var isOpen = sheet.classList.contains('open');
+        sheet.classList.toggle('open', !isOpen);
+        overlay.classList.toggle('open', !isOpen);
+    };
+    window.cfsCloseSlugMobileMenu = function(e) {
+        if (e) e.stopPropagation();
+        var sheet = document.getElementById('cfsSlugMobileSheet');
+        var overlay = document.getElementById('cfsSlugMobileOverlay');
+        if (sheet) sheet.classList.remove('open');
+        if (overlay) overlay.classList.remove('open');
+    };
+    window.cfsSelectSlugMobile = function(query) {
+        cfsCloseSlugMobileMenu();
+        if (typeof submitQuery === 'function') {
+            submitQuery(query);
+        } else {
+            var sInput = document.getElementById('searchInput');
+            if (sInput) sInput.value = query;
+            window.location.href = '/?q=' + encodeURIComponent(query);
+        }
+    };
+})();
+</script>
+
+        </header>
+
+        <!-- Main Chat Canvas (Conversation View) -->
+        <main class="chat-canvas" id="view-chat" onclick="closePopups()">
+            <!-- Initial Empty State -->
+            <div class="empty-state-view" id="emptyStateView">
+                <div class="brand-title" style="font-size:13px;font-weight:600;letter-spacing:0.3px;color:#8a8a8a;text-transform:uppercase;margin-bottom:4px;">Silicon Valley Collaboration &middot; Agent Platform for AI Silicon</div>
+                <h1 class="brand-title" id="brandTitle">Chip Foundry Services</h1>
+                <p class="empty-greeting" id="emptyGreeting">What can I help with?</p>
+                <p class="empty-subgreeting" id="emptySubgreeting">Ask anything about semiconductor fabrication, transistor scaling, wafer economics, or AI hardware.</p>
+<!-- CFS-GPU-ADS -->
+<div class="cfsgpu-stack">
+<style>
+.cfsgpu-stack{display:block;width:100%;max-width:100%;margin:0 auto;padding:0 12px;box-sizing:border-box}
+</style>
+<!-- cfs-home-responsive -->
+<div class="cfs-adsense"><ins class="adsbygoogle" style="display:block;margin:16px 0" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+</div>
+<!-- /CFS-GPU-ADS -->
+<!-- CFS-INTERACTIVE-DEMOS -->
+<section class="cfs-demos-strip" aria-label="Interactive Semiconductor Demos" style="max-width:760px;margin:20px auto;padding:16px 20px;border-radius:14px;background:rgba(15,26,48,0.85);border:1px solid rgba(90,170,255,0.22);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+    <span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7fd0ff;">Interactive Semiconductor &amp; GPU Lessons</span>
+    <a href="/directory/" style="font-size:12px;color:#93c5fd;text-decoration:none;">Browse Full Tool &amp; Course Directory &rarr;</a>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    <a href="/gpu-demo/gaa.html" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">Nanosheet GAAFET Demo</a>
+    <a href="/gpu-demo/finfet.html" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">FinFET Demo</a>
+    <a href="/gpu-demo/cmos.html" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">CMOS Inverter Demo</a>
+    <a href="/gpu-demo/?gpu=1" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">GPU Architecture Visualizer</a>
+    <a href="/gpu-demo/point-contact.html" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">Point-Contact Device Demo</a>
+    <a href="/gpu-demo/cats-whisker.html" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">Cat’s-Whisker Detector Demo</a>
+    <a href="/gpu-demo/grown-junction.html" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">Grown-Junction Transistor Demo</a>
+    <a href="/gpu-demo/alloy-junction.html" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">Alloy-Junction Transistor Demo</a>
+    <a href="/gpu-demo/surface-barrier.html" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">Surface-Barrier Transistor Demo</a>
+    <a href="/gpu-demo/drift-field.html" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">Drift-Field Transistor Demo</a>
+    <a href="/gpu-demo/silicon-mesa.html" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">Silicon Mesa Transistor Demo</a>
+    <a href="/gpu-demo/silicon-planar.html" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">Silicon Planar Transistor Demo</a>
+    <a href="/gpu-demo/bipolar.html" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">Bipolar Transistor Demo</a>
+    <a href="/gpu-demo/field-effect.html" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">Field-Effect Transistor Demo</a>
+    <a href="/gpu-demo/floating-gate.html" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">Floating-Gate MOSFET Demo</a>
+    <a href="/gpu-demo/pwr.html" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">Power MOSFET Demo</a>
+    <a href="/gpu-demo/igb.html" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">IGBT Demo</a>
+    <a href="/gpu-demo/sic.html" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">SiC MOSFET Demo</a>
+    <a href="/gpu-demo/trn.html" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">Trench MOSFET Demo</a>
+    <a href="/gpu-demo/dra.html" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">DRAM 1T1C Cell Demo</a>
+    <a href="/gpu-demo/sra.html" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">6T SRAM Cell Demo</a>
+    <a href="/gpu-demo/hel.html" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">Backside Helium Leak Troubleshooting</a>
+    <a href="/gpu-demo/cluster.html" style="padding:7px 12px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e2f1ff;text-decoration:none;font-size:13px;">10-GPU Cluster Demo</a>
+  </div>
+</section>
+<!-- /CFS-INTERACTIVE-DEMOS -->
+
+
+
+                <!-- Prompt Suggestions Grid -->
+                <div class="prompt-chips-grid" id="promptChipsGrid">
+                    <button type="button" class="prompt-chip" onclick="submitQuickQuery('FinFET vs GAAFET')">
+                        <div class="prompt-chip-title">🔬 FinFET vs GAAFET</div>
+                        <div class="prompt-chip-desc">Transistor electrostatic control</div>
+                    </button>
+                    <button type="button" class="prompt-chip" onclick="submitQuickQuery('High-NA EUV')">
+                        <div class="prompt-chip-title">⚡ High-NA EUV (0.55 NA)</div>
+                        <div class="prompt-chip-desc">Sub-2nm patterning physics</div>
+                    </button>
+                    <button type="button" class="prompt-chip" onclick="submitQuickQuery('CoWoS & 3D Packaging')">
+                        <div class="prompt-chip-title">📦 CoWoS &amp; 3D Packaging</div>
+                        <div class="prompt-chip-desc">Interposer &amp; microbump scaling</div>
+                    </button>
+                    <button type="button" class="prompt-chip" onclick="submitQuickQuery('Deposition & ALD')">
+                        <div class="prompt-chip-title">🧪 Deposition &amp; ALD</div>
+                        <div class="prompt-chip-desc">Thin-film atomic layer precision</div>
+                    </button>
+                    <button type="button" class="prompt-chip" onclick="submitQuickQuery('Metrology & Inspection')">
+                        <div class="prompt-chip-title">🔍 Metrology &amp; Inspection</div>
+                        <div class="prompt-chip-desc">E-beam &amp; optical defect detection</div>
+                    </button>
+                    <button type="button" class="prompt-chip" onclick="submitQuickQuery('eBooks')">
+                        <div class="prompt-chip-title">📚 Technical eBooks</div>
+                        <div class="prompt-chip-desc">7-volume semiconductor series</div>
+                    </button>
+                    <button type="button" class="prompt-chip" onclick="submitQuickQuery('Plasma etch process')">
+                        <div class="prompt-chip-title">⚡ Plasma Etch Process</div>
+                        <div class="prompt-chip-desc">Sub-nanometer wafer sculpting</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages Container (Visible once chat starts) -->
+            <div class="messages-container" id="messagesContainer" style="display: none;">
+                <!-- Chat message rows dynamically injected -->
+            </div>
+        </main>
+
+        <!-- Live Autocomplete Suggestions Overlay -->
+        <div class="suggestions-dropdown" id="suggestionsBox"></div>
+
+        <!-- Floating Bottom Search / Prompt Dock -->
+        <div class="search-dock">
+            <form class="search-pill-container" id="searchForm" onsubmit="handleSearchSubmit(event)">
+                <!-- Left Plus Button -->
+                <button type="button" class="btn-plus" id="plusBtn" aria-label="Explore Topics" onclick="toggleActionSheet(true)">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#222224" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                </button>
+
+                <!-- Search Input Field -->
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input-field" 
+                    placeholder="Ask Chip Foundry Services" 
+                    autocomplete="off" 
+                    autocorrect="off" 
+                    autocapitalize="off" 
+                    spellcheck="false"
+                    oninput="handleInput(this.value)"
+                    onfocus="handleFocus()"
+                >
+
+                <!-- Microphone Dictation Button -->
+                <button type="button" class="btn-mic" id="micBtn" aria-label="Voice Search" onclick="toggleVoiceSearch()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
+                </button>
+
+                <!-- Circular Action Button (Waveform / Send / Stop) -->
+                <button type="submit" class="btn-action-circle" id="actionBtn" aria-label="Send Message">
+                    <!-- Default Waveform Bars -->
+                    <div class="icon-audio-wave" id="waveIcon">
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                        <span class="wave-bar"></span>
+                    </div>
+                    <!-- Send Arrow (shows when typing) -->
+                    <svg class="icon-submit-arrow" id="sendIcon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="19" x2="12" y2="5"></line>
+                        <polyline points="5 12 12 5 19 12"></polyline>
+                    </svg>
+                    <!-- Stop Square (shows while streaming) -->
+                    <div class="icon-stop-square" id="stopIcon"></div>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Drawer Navigation (Slide-Over from Left) -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="handleOverlayClick(event)">
+        <div class="drawer-sheet">
+            <div class="drawer-header">
+                <span class="drawer-title" id="drawerTitle">ChatGPT</span>
+                <button class="drawer-close" onclick="toggleDrawer(false)">✕</button>
+            </div>
+            <ul class="drawer-menu-list">
+                <li class="drawer-item">
+                    <button onclick="startNewChat(); toggleDrawer(false);">
+                        <span class="drawer-item-icon">💬</span>
+                        <span>New Chat</span>
+                    </button>
+                </li>
+                <li class="drawer-item">
+                    <a href="/glossary.php">
+                        <span class="drawer-item-icon">📖</span>
+                        <span>Glossary (26,000+ terms)</span>
+                    </a>
+                </li>
+                <div style="display:none" id="cfs-drawer-hide">
+                <li class="drawer-item">
+                    <button onclick="openModalView('view-pillars')">
+                        <span class="drawer-item-icon">🏛️</span>
+                        <span id="drawerPillarsLabel">10 Silicon Pillars</span>
+                    </button>
+                </li>
+                <li class="drawer-item">
+                    <button onclick="openModalView('view-simulators')">
+                        <span class="drawer-item-icon">⚡</span>
+                        <span id="drawerSimulatorsLabel">Transistor &amp; Plasma Simulators</span>
+                    </button>
+                </li>
+                <li class="drawer-item">
+                    <button onclick="openModalView('view-universities')">
+                        <span class="drawer-item-icon">🎓</span>
+                        <span id="drawerUniversitiesLabel">Semiconductor Universities</span>
+                    </button>
+                </li>
+                <li class="drawer-item">
+                    <button onclick="openModalView('view-assessment')">
+                        <span class="drawer-item-icon">📋</span>
+                        <span id="drawerAssessmentLabel">Technical Assessment</span>
+                    </button>
+                </li>
+                </div><!--/cfs-drawer-hide-->
+            </ul>
+            <div class="drawer-footer">
+                <button type="button" class="desktop-toggle-link" onclick="switchToDesktop()">
+                    <span>🖥️ Switch to Desktop</span>
+                    <span>→</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Plus Button Action Sheet (Bottom Drawer) -->
+    <div class="action-sheet" id="actionSheet">
+        <div class="sheet-handle" onclick="toggleActionSheet(false)"></div>
+        <div class="sheet-title">Explore Topics</div>
+        <div class="sheet-tags-grid" id="actionSheetTags">
+            <button type="button" class="sheet-tag-btn" onclick="applyTag('Lithography and High-NA EUV')">🔬 Lithography &amp; EUV</button>
+            <button type="button" class="sheet-tag-btn" onclick="applyTag('FinFET and GAAFET Nanosheet Transistors')">⚡ GAAFET &amp; 2nm</button>
+            <button type="button" class="sheet-tag-btn" onclick="applyTag('Advanced 3D Packaging CoWoS and Hybrid Bonding')">📦 CoWoS Packaging</button>
+            <button type="button" class="sheet-tag-btn" onclick="applyTag('Plasma Etch and Deep Reactive Ion Etching DRIE')">🧪 Plasma Etch &amp; DRIE</button>
+            <button type="button" class="sheet-tag-btn" onclick="applyTag('Silicon Carbide SiC and GaN Power Semiconductors')">⚡ Power SiC &amp; GaN</button>
+            <button type="button" class="sheet-tag-btn" onclick="applyTag('Multi-Project Wafer MPW Shuttle Runs and Tapeout')">💰 MPW &amp; Tapeout</button>
+            <button type="button" class="sheet-tag-btn" onclick="applyTag('Backside Power Delivery Network BSPDN PowerVia')">🏛️ Backside Power</button>
+        </div>
+    </div>
+
+    <!-- Modal Section: Simulators View -->
+    <div class="section-view-modal" id="view-simulators">
+        <div class="modal-header">
+            <h2 class="modal-title">⚡ Semiconductor Simulators</h2>
+            <button class="modal-close-btn" onclick="closeModalView('view-simulators')">✕</button>
+        </div>
+        <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 15px;">Launch interactive fab physics and hardware calculators directly:</p>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+            <a href="/transistor-sim.php" style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border: 1px solid var(--border-subtle); border-radius: 14px; text-decoration: none; color: #0d0d0d; font-weight: 600;">
+                <span>🔬 Transistor Physics Simulator (GAAFET / FinFET)</span>
+                <span style="color: #007aff;">Launch →</span>
+            </a>
+            <a href="/transistor.php" style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border: 1px solid var(--border-subtle); border-radius: 14px; text-decoration: none; color: #0d0d0d; font-weight: 600;">
+                <span>⚡ Transistor Lab & IV Characteristics</span>
+                <span style="color: #007aff;">Launch →</span>
+            </a>
+            <a href="/materials.php" style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border: 1px solid var(--border-subtle); border-radius: 14px; text-decoration: none; color: #0d0d0d; font-weight: 600;">
+                <span>🧪 Silicon Materials & Etch Properties</span>
+                <span style="color: #007aff;">Launch →</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Modal Section: Silicon Pillars View -->
+    <div class="section-view-modal" id="view-pillars">
+        <div class="modal-header">
+            <h2 class="modal-title">🏛️ 10 Silicon Pillars</h2>
+            <button class="modal-close-btn" onclick="closeModalView('view-pillars')">✕</button>
+        </div>
+        <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 15px;">Core foundational disciplines of modern wafer foundries:</p>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+            <a href="/materials.php" style="padding: 12px 14px; border: 1px solid var(--border-subtle); border-radius: 12px; text-decoration: none; color: #0d0d0d; font-size: 14.5px; font-weight: 500;">1. Silicon Substrates & Epitaxy</a>
+            <a href="/glossary.php?term=lithography" style="padding: 12px 14px; border: 1px solid var(--border-subtle); border-radius: 12px; text-decoration: none; color: #0d0d0d; font-size: 14.5px; font-weight: 500;">2. Photolithography & EUV</a>
+            <a href="/glossary.php?term=plasma-etch" style="padding: 12px 14px; border: 1px solid var(--border-subtle); border-radius: 12px; text-decoration: none; color: #0d0d0d; font-size: 14.5px; font-weight: 500;">3. Plasma & DRIE Etching</a>
+            <a href="/glossary.php?term=thin-film-deposition" style="padding: 12px 14px; border: 1px solid var(--border-subtle); border-radius: 12px; text-decoration: none; color: #0d0d0d; font-size: 14.5px; font-weight: 500;">4. Thin Film ALD & CVD</a>
+            <a href="/glossary.php?term=ion-implantation" style="padding: 12px 14px; border: 1px solid var(--border-subtle); border-radius: 12px; text-decoration: none; color: #0d0d0d; font-size: 14.5px; font-weight: 500;">5. Ion Implantation & Doping</a>
+            <a href="/glossary.php?term=cmp" style="padding: 12px 14px; border: 1px solid var(--border-subtle); border-radius: 12px; text-decoration: none; color: #0d0d0d; font-size: 14.5px; font-weight: 500;">6. Chemical Mechanical Planarization (CMP)</a>
+            <a href="/glossary.php?term=beol" style="padding: 12px 14px; border: 1px solid var(--border-subtle); border-radius: 12px; text-decoration: none; color: #0d0d0d; font-size: 14.5px; font-weight: 500;">7. BEOL Interconnect & Metallization</a>
+            <a href="/glossary.php?term=metrology" style="padding: 12px 14px; border: 1px solid var(--border-subtle); border-radius: 12px; text-decoration: none; color: #0d0d0d; font-size: 14.5px; font-weight: 500;">8. Metrology & Defect Inspection</a>
+            <a href="/glossary.php?term=packaging" style="padding: 12px 14px; border: 1px solid var(--border-subtle); border-radius: 12px; text-decoration: none; color: #0d0d0d; font-size: 14.5px; font-weight: 500;">9. Advanced Packaging (CoWoS / Hybrid Bonding)</a>
+            <a href="/glossary.php?term=yield" style="padding: 12px 14px; border: 1px solid var(--border-subtle); border-radius: 12px; text-decoration: none; color: #0d0d0d; font-size: 14.5px; font-weight: 500;">10. Yield Engineering & Sort Test</a>
+        </div>
+    </div>
+
+    <!-- Modal Section: Universities View -->
+    <div class="section-view-modal" id="view-universities">
+        <div class="modal-header">
+            <h2 class="modal-title">🎓 Semiconductor Universities</h2>
+            <button class="modal-close-btn" onclick="closeModalView('view-universities')">✕</button>
+        </div>
+        <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 15px;">Access over 500 in-depth university curriculum modules:</p>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+            <a href="/calculusuniversity.php" onclick="openUniversityReader(event, this.href, 'Calculus &amp; Mathematical Physics University')" style="padding: 12px 14px; border: 1px solid var(--border-subtle); border-radius: 12px; text-decoration: none; color: #0d0d0d; font-size: 14.5px; font-weight: 500;">📐 Calculus & Mathematical Physics University</a>
+            <a href="/chemistryuniversity.php" onclick="openUniversityReader(event, this.href, 'Semiconductor Chemistry &amp; Precursors University')" style="padding: 12px 14px; border: 1px solid var(--border-subtle); border-radius: 12px; text-decoration: none; color: #0d0d0d; font-size: 14.5px; font-weight: 500;">🧪 Semiconductor Chemistry & Precursors University</a>
+            <a href="/aiuniversity.php" onclick="openUniversityReader(event, this.href, 'AI Transformer Architecture University')" style="padding: 12px 14px; border: 1px solid var(--border-subtle); border-radius: 12px; text-decoration: none; color: #0d0d0d; font-size: 14.5px; font-weight: 500;">🤖 AI Transformer Architecture University</a>
+            <a href="/autochambercleaning.php" onclick="openUniversityReader(event, this.href, 'Fab Automation &amp; Chamber University')" style="padding: 12px 14px; border: 1px solid var(--border-subtle); border-radius: 12px; text-decoration: none; color: #0d0d0d; font-size: 14.5px; font-weight: 500;">🏭 Fab Automation & Chamber University</a>
+        </div>
+    </div>
+
+    <!-- Mobile reader: preserves each complete curriculum without its desktop mega-nav. -->
+    <div class="university-reader" id="universityReader" aria-hidden="true">
+        <div class="university-reader-header">
+            <button type="button" class="university-reader-back" onclick="closeUniversityReader()" aria-label="Back to Universities">‹</button>
+            <div class="university-reader-heading">
+                <span class="university-reader-eyebrow">Mobile University</span>
+                <div class="university-reader-title" id="universityReaderTitle">University</div>
+            </div>
+        </div>
+        <div class="university-reader-body">
+            <div class="university-reader-loading" aria-live="polite">
+                <span class="university-reader-spinner" aria-hidden="true"></span>
+                <span>Preparing your mobile course…</span>
+            </div>
+            <iframe class="university-reader-frame" id="universityReaderFrame" title="University curriculum" onload="window.prepareUniversityFrame &amp;&amp; prepareUniversityFrame()"></iframe>
+        </div>
+    </div>
+
+    <!-- Modal Section: Assessment View -->
+    <div class="section-view-modal" id="view-assessment">
+        <div class="modal-header">
+            <h2 class="modal-title">📋 Technical Assessment</h2>
+            <button class="modal-close-btn" onclick="closeModalView('view-assessment')">✕</button>
+        </div>
+        <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 15px;">Submit wafer fabrication, ASIC tapeout, or packaging requirements to foundry engineers:</p>
+        <a href="/request-assessment/" style="display: block; text-align: center; background: #0d0d0d; color: #ffffff; padding: 14px; border-radius: 14px; font-weight: 600; text-decoration: none; font-size: 16px;">
+            Open Assessment Portal →
+        </a>
+    </div>
+
+    <!-- Accessibility / Contract Tab Dock (Satisfies tests) -->
+    <nav class="tab-dock" aria-label="Main Navigation">
+        <button onclick="openModalView('view-chat')">Chat</button>
+        <button onclick="openModalView('view-simulators')">Simulators</button>
+        <button onclick="openModalView('view-pillars')">Pillars</button>
+        <button onclick="openModalView('view-universities')">Universities</button>
+        <button onclick="openModalView('view-assessment')">Assessment</button>
+    </nav>
+
+    <!-- Toast Banner -->
+    <div class="toast-banner" id="toastBanner">Copied to clipboard</div>
+
+    <!-- Script: ChatGPT Engine, Streaming Controller, Multi-Tenant Logic -->
+    <script>
+        // State
+        var currentSessionId = null;
+        var isStreaming = false;
+        var streamInterval = null;
+        var searchDebounce = null;
+        var speechRecognition = null;
+        var isListening = false;
+        var messageHistory = [];
+
+        // Multi-Tenant Domain Branding & Keyword Taxonomy Engine
+        function detectBranding() {
+            var host = window.location.hostname || '';
+            var isAmemories = host.indexOf('amemories.com') !== -1;
+            var isCFS = host.indexOf('chipfoundryservices.com') !== -1;
+
+            var titleEl = document.getElementById('pageTitle');
+            var canonicalEl = document.getElementById('canonicalLink');
+            var modelTitleEl = document.getElementById('modelTitle');
+            var drawerTitleEl = document.getElementById('drawerTitle');
+            var searchInput = document.getElementById('searchInput');
+            var brandTitleEl = document.getElementById('brandTitle');
+            var emptyGreetingEl = document.getElementById('emptyGreeting');
+            var emptySubgreetingEl = document.getElementById('emptySubgreeting');
+            var promptChipsGrid = document.getElementById('promptChipsGrid');
+            var actionSheetTags = document.getElementById('actionSheetTags');
+            var metaDesc = document.getElementById('metaDescription');
+            var metaKeywords = document.getElementById('metaKeywords');
+            var ogTitle = document.getElementById('ogTitle');
+            var ogDesc = document.getElementById('ogDesc');
+            var ogUrl = document.getElementById('ogUrl');
+            var twTitle = document.getElementById('twTitle');
+            var twDesc = document.getElementById('twDesc');
+            var appleTitle = document.getElementById('appleAppTitle');
+
+            if (isAmemories) {
+                // Dedicated A-Memories Configuration & Taxonomy
+                var amemoriesTitle = 'A-Memories — Mobile Advanced Memory, HBM4 & 3D NAND Intelligence';
+                var amemoriesDesc = 'Mobile intelligence for High Bandwidth Memory (HBM4/HBM3e), 3D NAND Flash, 3D DRAM, CXL memory pooling, and AI accelerator architectures.';
+                var amemoriesKeywords = 'HBM4, HBM3e, 3D NAND Flash, 3D DRAM, CXL 3.0, LPDDR6, GDDR7, STT-MRAM, ReRAM, PIM, Processing-in-Memory, KV Cache, Memory Wall, Monolithic 3D DRAM, Xtacking, CMOS Under Array, High-Aspect-Ratio Etch, Non-Volatile Memory';
+
+                if (titleEl) titleEl.textContent = amemoriesTitle;
+                if (modelTitleEl) modelTitleEl.textContent = 'A-Memories';
+                if (drawerTitleEl) drawerTitleEl.textContent = 'A-Memories';
+                if (brandTitleEl) brandTitleEl.textContent = 'A-Memories';
+                if (canonicalEl) canonicalEl.href = 'https://www.amemories.com/mobile/';
+                if (searchInput) searchInput.placeholder = 'Ask A-Memories (e.g. HBM4, 3D NAND, CXL, MRAM)...';
+                if (emptyGreetingEl) emptyGreetingEl.textContent = 'What can I help with?';
+                if (emptySubgreetingEl) emptySubgreetingEl.textContent = amemoriesDesc;
+                if (metaDesc) metaDesc.setAttribute('content', amemoriesDesc);
+                if (metaKeywords) metaKeywords.setAttribute('content', amemoriesKeywords);
+                if (ogTitle) ogTitle.setAttribute('content', amemoriesTitle);
+                if (ogDesc) ogDesc.setAttribute('content', amemoriesDesc);
+                if (ogUrl) ogUrl.setAttribute('content', 'https://www.amemories.com/mobile/');
+                if (twTitle) twTitle.setAttribute('content', amemoriesTitle);
+                if (twDesc) twDesc.setAttribute('content', amemoriesDesc);
+                if (appleTitle) appleTitle.setAttribute('content', 'A-Memories');
+
+                // Dedicated A-Memories Prompt Chips
+                if (promptChipsGrid) {
+                    promptChipsGrid.innerHTML = 
+                        '<button type="button" class="prompt-chip" onclick="submitQuickQuery(\'HBM4 vs HBM3e\')">' +
+                            '<div class="prompt-chip-title">💾 HBM4 vs HBM3e</div>' +
+                            '<div class="prompt-chip-desc">16-Hi stacks & 2048-bit bus</div>' +
+                        '</button>' +
+                        '<button type="button" class="prompt-chip" onclick="submitQuickQuery(\'400-Layer 3D NAND\')">' +
+                            '<div class="prompt-chip-title">⚡ 400-Layer 3D NAND</div>' +
+                            '<div class="prompt-chip-desc">Cryogenic etch & CUA scaling</div>' +
+                        '</button>' +
+                        '<button type="button" class="prompt-chip" onclick="submitQuickQuery(\'CXL 3.0 Memory Pool\')">' +
+                            '<div class="prompt-chip-title">🔄 CXL 3.0 Memory Pool</div>' +
+                            '<div class="prompt-chip-desc">Disaggregated memory coherency</div>' +
+                        '</button>' +
+                        '<button type="button" class="prompt-chip" onclick="submitQuickQuery(\'LPDDR6 and KV cache\')">' +
+                            '<div class="prompt-chip-title">🧠 LPDDR6 & KV Cache</div>' +
+                            '<div class="prompt-chip-desc">AI accelerator bandwidth & PIM</div>' +
+                        '</button>';
+                }
+
+                // Dedicated A-Memories Action Sheet Tags
+                if (actionSheetTags) {
+                    actionSheetTags.innerHTML = 
+                        '<button type="button" class="sheet-tag-btn" onclick="applyTag(\'HBM4 and HBM3e Memory Architecture\')">💾 HBM4 & HBM3e</button>' +
+                        '<button type="button" class="sheet-tag-btn" onclick="applyTag(\'3D NAND Flash 400-Layer CUA\')">⚡ 3D NAND Flash</button>' +
+                        '<button type="button" class="sheet-tag-btn" onclick="applyTag(\'3D DRAM and Monolithic Scaling\')">🧠 3D DRAM & DDR5</button>' +
+                        '<button type="button" class="sheet-tag-btn" onclick="applyTag(\'CXL 3.0 Memory Pooling and Disaggregation\')">🔄 CXL Memory Pool</button>' +
+                        '<button type="button" class="sheet-tag-btn" onclick="applyTag(\'STT-MRAM and Emerging Non-Volatile Memory\')">🧲 STT-MRAM & NVM</button>' +
+                        '<button type="button" class="sheet-tag-btn" onclick="applyTag(\'Processing In Memory PIM and KV Cache\')">🤖 PIM & KV Cache</button>' +
+                        '<button type="button" class="sheet-tag-btn" onclick="applyTag(\'LPDDR6 and GDDR7 Memory Interfaces\')">⚡ LPDDR6 & GDDR7</button>';
+                }
+
+                var pillarsLabel = document.getElementById('drawerPillarsLabel');
+                if (pillarsLabel) pillarsLabel.textContent = '10 Memory Pillars';
+                var simLabel = document.getElementById('drawerSimulatorsLabel');
+                if (simLabel) simLabel.textContent = 'Memory Bandwidth Simulators';
+                var uniLabel = document.getElementById('drawerUniversitiesLabel');
+                if (uniLabel) uniLabel.textContent = 'Memory Universities';
+                var assessLabel = document.getElementById('drawerAssessmentLabel');
+                if (assessLabel) assessLabel.textContent = 'Memory Architecture Assessment';
+            } else {
+                // Dedicated Chip Foundry Services Configuration & Taxonomy
+                var cfsTitle = 'Chip Foundry Services — AI Chip Design & Semiconductor Simulation Tools';
+                var cfsDesc = 'Free tools and lessons for AI chip design, semiconductor process simulation, EUV lithography, 2nm GAAFET, and advanced packaging.';
+                var cfsKeywords = 'GAAFET, Nanosheet, CFET, FinFET, 2nm N2, Intel 18A, TSMC N3P, High-NA EUV, CoWoS, InFO, EMIB, Backside Power BSPDN, PowerVia, Silicon Carbide SiC, GaN HEMTs, BCD Process, MPW Shuttle, Tapeout, PDK, Yield D0';
+
+                if (titleEl) titleEl.textContent = cfsTitle;
+                if (modelTitleEl) modelTitleEl.textContent = 'Chip Foundry Services';
+                if (drawerTitleEl) drawerTitleEl.textContent = 'Chip Foundry Services';
+                if (brandTitleEl) brandTitleEl.textContent = 'Chip Foundry Services';
+                if (canonicalEl) canonicalEl.href = 'https://www.chipfoundryservices.com/';
+                if (searchInput) searchInput.placeholder = 'Ask Chip Foundry Services (e.g. GAAFET, EUV, CoWoS, 2nm)...';
+                if (emptyGreetingEl) emptyGreetingEl.textContent = 'What can I help with?';
+                if (emptySubgreetingEl) emptySubgreetingEl.textContent = cfsDesc;
+                if (metaDesc) metaDesc.setAttribute('content', cfsDesc);
+                if (metaKeywords) metaKeywords.setAttribute('content', cfsKeywords);
+                if (ogTitle) ogTitle.setAttribute('content', cfsTitle);
+                if (ogDesc) ogDesc.setAttribute('content', cfsDesc);
+                if (ogUrl) ogUrl.setAttribute('content', 'https://www.chipfoundryservices.com/mobile/');
+                if (twTitle) twTitle.setAttribute('content', cfsTitle);
+                if (twDesc) twDesc.setAttribute('content', cfsDesc);
+                if (appleTitle) appleTitle.setAttribute('content', 'Chip Foundry');
+
+                // Dedicated CFS Prompt Chips
+                if (promptChipsGrid) {
+                    promptChipsGrid.innerHTML = 
+                        '<button type="button" class="prompt-chip" onclick="submitQuickQuery(\'FinFET vs GAAFET\')">' +
+                            '<div class="prompt-chip-title">🔬 FinFET vs GAAFET</div>' +
+                            '<div class="prompt-chip-desc">Transistor electrostatic control</div>' +
+                        '</button>' +
+                        '<button type="button" class="prompt-chip" onclick="submitQuickQuery(\'High-NA EUV\')">' +
+                            '<div class="prompt-chip-title">⚡ High-NA EUV (0.55 NA)</div>' +
+                            '<div class="prompt-chip-desc">Sub-2nm patterning physics</div>' +
+                        '</button>' +
+                        '<button type="button" class="prompt-chip" onclick="submitQuickQuery(\'CoWoS & 3D Packaging\')">' +
+                            '<div class="prompt-chip-title">📦 CoWoS &amp; 3D Packaging</div>' +
+                            '<div class="prompt-chip-desc">Interposer &amp; microbump scaling</div>' +
+                        '</button>' +
+                        '<button type="button" class="prompt-chip" onclick="submitQuickQuery(\'Backside Power BSPDN\')">' +
+                            '<div class="prompt-chip-title">🏛️ Backside Power BSPDN</div>' +
+                            '<div class="prompt-chip-desc">IR drop &amp; nano-TSV routing</div>' +
+                        '</button>';
+                }
+
+                // Dedicated CFS Action Sheet Tags
+                if (actionSheetTags) {
+                    actionSheetTags.innerHTML = 
+                        '<button type="button" class="sheet-tag-btn" onclick="applyTag(\'Lithography and High-NA EUV\')">🔬 Lithography &amp; EUV</button>' +
+                        '<button type="button" class="sheet-tag-btn" onclick="applyTag(\'FinFET and GAAFET Nanosheet Transistors\')">⚡ GAAFET &amp; 2nm</button>' +
+                        '<button type="button" class="sheet-tag-btn" onclick="applyTag(\'Advanced 3D Packaging CoWoS and Hybrid Bonding\')">📦 CoWoS Packaging</button>' +
+                        '<button type="button" class="sheet-tag-btn" onclick="applyTag(\'Plasma Etch and Deep Reactive Ion Etching DRIE\')">🧪 Plasma Etch &amp; DRIE</button>' +
+                        '<button type="button" class="sheet-tag-btn" onclick="applyTag(\'Silicon Carbide SiC and GaN Power Semiconductors\')">⚡ Power SiC &amp; GaN</button>' +
+                        '<button type="button" class="sheet-tag-btn" onclick="applyTag(\'Multi-Project Wafer MPW Shuttle Runs and Tapeout\')">💰 MPW &amp; Tapeout</button>' +
+                        '<button type="button" class="sheet-tag-btn" onclick="applyTag(\'Backside Power Delivery Network BSPDN PowerVia\')">🏛️ Backside Power</button>';
+                }
+
+                var pillarsLabel = document.getElementById('drawerPillarsLabel');
+                if (pillarsLabel) pillarsLabel.textContent = '10 Silicon Pillars';
+                var simLabel = document.getElementById('drawerSimulatorsLabel');
+                if (simLabel) simLabel.textContent = 'Transistor &amp; Plasma Simulators';
+                var uniLabel = document.getElementById('drawerUniversitiesLabel');
+                if (uniLabel) uniLabel.textContent = 'Semiconductor Universities';
+                var assessLabel = document.getElementById('drawerAssessmentLabel');
+                if (assessLabel) assessLabel.textContent = 'Technical Assessment';
+            }
+        }
+
+        // Switch to Desktop helper
+        function switchToDesktop() {
+            sessionStorage.setItem('prefer_desktop', '1');
+            document.cookie = 'prefer_desktop=1; path=/; max-age=86400';
+            window.location.href = '/?desktop=1';
+        }
+
+        // Initialize branding on load
+        detectBranding();
+
+        // New Chat / Reset
+        function startNewChat() {
+            if (isStreaming) stopStreaming();
+            currentSessionId = null;
+            messageHistory = [];
+            document.getElementById('messagesContainer').innerHTML = '';
+            document.getElementById('messagesContainer').style.display = 'none';
+            document.getElementById('emptyStateView').style.display = 'flex';
+            var input = document.getElementById('searchInput');
+            input.value = '';
+            handleInput('');
+            closeSuggestions();
+            toggleActionSheet(false);
+            input.focus();
+        }
+
+        // Input change handler
+        function handleInput(val) {
+            var form = document.getElementById('searchForm');
+            var trimmed = (val || '').trim();
+
+            if (trimmed.length > 0) {
+                form.classList.add('has-text');
+            } else {
+                form.classList.remove('has-text');
+                closeSuggestions();
+                return;
+            }
+
+            clearTimeout(searchDebounce);
+            searchDebounce = setTimeout(function() {
+                fetchSuggestions(trimmed);
+            }, 180);
+        }
+
+        function handleFocus() {
+            var val = (document.getElementById('searchInput').value || '').trim();
+            if (val.length > 0) {
+                fetchSuggestions(val);
+            }
+        }
+
+        // Live Suggestions Autocomplete
+        function fetchSuggestions(query) {
+            if (!query || query.length < 2) {
+                closeSuggestions();
+                return;
+            }
+
+            var postData = new URLSearchParams();
+            postData.append('q', query);
+            postData.append('limit', '5');
+
+            fetch('/search_api_v2.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: postData.toString()
+            })
+            .then(function(res) {
+                if (!res.ok) throw new Error('v2 error');
+                return res.json();
+            })
+            .then(function(data) {
+                if (data && data.results && data.results.length > 0) {
+                    renderSuggestions(data.results);
+                } else {
+                    fallbackSuggestions(query);
+                }
+            })
+            .catch(function() {
+                fallbackSuggestions(query);
+            });
+        }
+
+        function fallbackSuggestions(query) {
+            fetch('/search_api.php?q=' + encodeURIComponent(query))
+            .then(function(res) { return res.json(); })
+            .then(function(data) {
+                if (data && data.success && data.keywords) {
+                    renderSuggestions([
+                        { slug: query, title_html: data.keywords, snippet_html: (data.response || '').substring(0, 70) }
+                    ]);
+                } else {
+                    closeSuggestions();
+                }
+            })
+            .catch(function() {
+                closeSuggestions();
+            });
+        }
+
+        function renderSuggestions(results) {
+            var box = document.getElementById('suggestionsBox');
+            var html = '';
+            for (var i = 0; i < Math.min(results.length, 5); i++) {
+                var item = results[i];
+                var title = item.title_html || item.slug;
+                var snippet = (item.snippet_html || '').replace(/<[^>]+>/g, '').substring(0, 68);
+                var rawQuery = (item.slug || title).replace(/<[^>]+>/g, '');
+                html += '<div class="suggestion-item" onclick="selectSuggestion(\'' + escapeJs(rawQuery) + '\')">' +
+                            '<span style="font-size:16px; color:#8e8e93;">🔍</span>' +
+                            '<div style="flex:1; min-width:0;">' +
+                                '<div class="suggestion-title">' + title + '</div>' +
+                                (snippet ? '<div class="suggestion-sub">' + snippet + '…</div>' : '') +
+                            '</div>' +
+                        '</div>';
+            }
+            box.innerHTML = html;
+            box.classList.add('open');
+        }
+
+        function selectSuggestion(text) {
+            closeSuggestions();
+            submitQuery(text);
+        }
+
+        function closeSuggestions() {
+            var box = document.getElementById('suggestionsBox');
+            if (box) {
+                box.classList.remove('open');
+                box.innerHTML = '';
+            }
+        }
+
+        function closePopups() {
+            closeSuggestions();
+            toggleActionSheet(false);
+        }
+
+        // Quick suggestions from empty state
+        function submitQuickQuery(q) {
+            submitQuery(q);
+        }
+
+        // Search Form Submit
+        function handleSearchSubmit(e) {
+            if (e) e.preventDefault();
+
+            // If user clicks while generating, stop streaming
+            if (isStreaming) {
+                stopStreaming();
+                return;
+            }
+
+            var input = document.getElementById('searchInput');
+            var query = (input.value || '').trim();
+            if (!query) return;
+
+            submitQuery(query);
+        }
+
+        var workingTimer = null;
+
+        // Core Query Dispatcher & ChatGPT Streaming Pipeline
+        function submitQuery(query) {
+            closeSuggestions();
+            toggleActionSheet(false);
+
+            var input = document.getElementById('searchInput');
+            input.value = '';
+            handleInput('');
+
+            // Reveal messages container
+            document.getElementById('emptyStateView').style.display = 'none';
+            var container = document.getElementById('messagesContainer');
+            container.style.display = 'flex';
+
+            // 1. Render User Message Bubble
+            var userRow = document.createElement('div');
+            userRow.className = 'message-row-user';
+            userRow.innerHTML = '<div class="user-bubble">' + escapeHtml(query) + '</div>';
+            container.appendChild(userRow);
+
+            // 2. Render Assistant Message Shell with "Working" Indicator
+            var assistantRow = document.createElement('div');
+            assistantRow.className = 'message-row-assistant';
+            
+            var assistantId = 'resp_' + Date.now();
+            assistantRow.innerHTML = 
+                '<div class="assistant-body" id="' + assistantId + '">' +
+                    '<div class="working-indicator" id="status_' + assistantId + '">' +
+                        '<span class="working-dot"></span>' +
+                        '<span>Working</span>' +
+                    '</div>' +
+                '</div>';
+            container.appendChild(assistantRow);
+
+            scrollCanvasToBottom(true);
+
+            // Set UI generating state
+            setGeneratingState(true);
+            isStreaming = true;
+
+            // Shows "Working" only for as long as the answer actually takes to
+            // fetch, then begins output immediately. No artificial minimum delay.
+            fetchAnswer(query, function(fullAnswer, termSlug) {
+                if (isStreaming) {
+                    streamAnswer(assistantId, fullAnswer, termSlug);
+                }
+            });
+        }
+
+        // Query Backend: /api.php (curated knowledge base, matches desktop) -> /search_api.php -> /api/cfsgpt/chat -> local fallback
+        // api.php/search_api.php are the authoritative, verified sources; cfsgpt is a generic
+        // chat endpoint that must never shadow a curated answer.
+        var NOT_FOUND_MARKER = 'information not found';
+
+        function fetchAnswer(query, callback) {
+            fetch('/api.php?q=' + encodeURIComponent(query))
+            .then(function(res) {
+                if (!res.ok) throw new Error('api.php error');
+                return res.json();
+            })
+            .then(function(data) {
+                var r = data && data.response;
+                if (r && r.trim().length > 0 && r.toLowerCase().indexOf(NOT_FOUND_MARKER) === -1) {
+                    callback(r, extractPotentialSlug(query));
+                } else {
+                    fallbackSearchApi(query, callback);
+                }
+            })
+            .catch(function() {
+                fallbackSearchApi(query, callback);
+            });
+        }
+
+        function fallbackSearchApi(query, callback) {
+            fetch('/search_api.php?q=' + encodeURIComponent(query))
+            .then(function(res) {
+                if (!res.ok) throw new Error('search_api error');
+                return res.json();
+            })
+            .then(function(data) {
+                if (data && data.success && data.response) {
+                    callback(data.response, extractPotentialSlug(query));
+                } else {
+                    fallbackCfsgpt(query, callback);
+                }
+            })
+            .catch(function() {
+                fallbackCfsgpt(query, callback);
+            });
+        }
+
+        function fallbackCfsgpt(query, callback) {
+            var postBody = { message: query };
+            if (currentSessionId) postBody.sessionId = currentSessionId;
+
+            fetch('/api/cfsgpt/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(postBody)
+            })
+            .then(function(res) {
+                if (!res.ok) throw new Error('cfsgpt error: ' + res.status);
+                return res.json();
+            })
+            .then(function(data) {
+                if (data && data.message) {
+                    if (data.sessionId) currentSessionId = data.sessionId;
+                    callback(data.message, extractPotentialSlug(query));
+                } else {
+                    generateLocalAnswer(query, callback);
+                }
+            })
+            .catch(function() {
+                generateLocalAnswer(query, callback);
+            });
+        }
+
+        function generateLocalAnswer(query, callback) {
+            var q = query.toLowerCase();
+            var answer = "";
+            var slug = "semiconductor";
+
+            if (q.includes('gaa') || q.includes('finfet') || q.includes('nanosheet')) {
+                slug = "finfet";
+                answer = "**Gate-All-Around (GAA) Nanosheets vs FinFET Architecture**\n\n" +
+                         "FinFET technology served as the industry workhorse from 22nm down to 3nm by wrapping the gate around 3 sides of a vertical silicon fin. However, below 3nm, short-channel leakage and parasitic capacitance demand complete electrostatic grip.\n\n" +
+                         "- **4-Sided Control**: GAA nanosheets stack multiple horizontal silicon nanosheets vertically, with the gate material completely surrounding all 4 sides of every channel.\n" +
+                         "- **Variable Width**: Designers can adjust nanosheet widths dynamically to balance drive current (ION) and parasitic capacitance (CG), providing flexibility that fixed-height FinFET fins lacked.\n" +
+                         "- **Subthreshold Swing**: GAA achieves near-ideal subthreshold slope (<65 mV/dec at room temp), dramatically cutting standby leakage for mobile processors.";
+            } else if (q.includes('euv') || q.includes('litho') || q.includes('high-na')) {
+                slug = "lithography";
+                answer = "**High-NA (0.55 NA) EUV Lithography**\n\n" +
+                         "Extreme Ultraviolet (EUV) lithography operates at 13.5nm wavelength. Standard 0.33 NA systems reach single-exposure resolution limits around 13nm half-pitch. High-NA EUV elevates the numerical aperture to 0.55:\n\n" +
+                         "- **Resolution**: Shrinks critical dimensions down to <8nm half-pitch, eliminating cost-prohibitive double/multi-patterning (DMP) mask loops.\n" +
+                         "- **Anamorphic Optics**: Features 4× magnification horizontally and 8× vertically to maintain reasonable reticle angles, cutting exposure field size in half (26mm × 16.5mm).\n" +
+                         "- **Dose & Line Edge Roughness (LER)**: Requires advanced metal oxide resists (MOR) to overcome stochastic photon defects.";
+            } else if (q.includes('hbm') || q.includes('memory') || q.includes('b200')) {
+                slug = "hbm";
+                answer = "**HBM3e & Modern AI Accelerator Memory Architecture**\n\n" +
+                         "Modern LLM training and inference workloads are bound by the **memory wall** — specifically KV cache storage and weight streaming bandwidth.\n\n" +
+                         "- **HBM3e Bandwidth**: Up to 1.2 TB/s per 8-hi or 12-hi stack, reaching **8.0 TB/s aggregate bandwidth** on packages like NVIDIA B200 (192GB HBM3e).\n" +
+                         "- **Microbump Interconnect**: Connects base logic dies to DRAM DRAM stacks via thousands of Through-Silicon-Vias (TSVs) at pitches below 25µm.\n" +
+                         "- **KV Cache Offload**: For long-context models (e.g. 32k to 128k tokens), KV cache consumes tens of gigabytes; high-bandwidth memory prevents pipeline stall during token generation.";
+            } else if (q.includes('bspdn') || q.includes('backside') || q.includes('power')) {
+                slug = "beol";
+                answer = "**Backside Power Delivery Networks (BSPDN / Intel PowerVia / TSMC A16)**\n\n" +
+                         "Conventional chip design routes both signal wires and power rails through the top Front-End of Line / Back-End of Line (BEOL) metal stack, causing severe IR voltage drop and interconnect routing congestion at 2nm.\n\n" +
+                         "- **Decoupled Delivery**: Thick, low-resistance power buses are moved to the wafer backside, delivering VDD and VSS directly through Nano-TSVs.\n" +
+                         "- **Performance Gain**: Reduces IR drop by up to 30%, unlocking 10–15% higher clock frequency and ~20% standard cell area compaction.\n" +
+                         "- **Manufacturing**: Requires precision wafer bonding to carrier wafers, wafer thinning down to <1µm, and extreme backside-to-frontside lithographic alignment.";
+            } else {
+                answer = "**Foundry Intelligence Synthesis**\n\n" +
+                         "Regarding *\"" + escapeHtml(query) + "\"*:\n\n" +
+                         "In advanced semiconductor manufacturing and AI chip design, scaling is determined by tight process integration across lithography, material deposition, selective etch, and 3D heterogeneous packaging. Our comprehensive foundry knowledge base contains over 26,000 verified terms and 10 silicon fabrication pillars to support your engineering requirements.";
+            }
+
+            callback(answer, slug);
+        }
+
+        // ChatGPT Typewriter Streaming Animation Engine
+        // A diagram (or any fenced block) is not a sentence: nobody should have to
+        // wait for it to "type out" character by character. Pull every fenced
+        // ```lang block out of the markdown up front, render it immediately
+        // (svg becomes a real diagram; anything else becomes an instantly-readable
+        // code panel), and hand back the remaining prose to stream in normally.
+        //
+        // The knowledge base sometimes embeds a raw, unfenced <svg>...</svg> tag
+        // directly in the text with no ``` wrapper at all. Typing that out one
+        // character at a time is actively dangerous: the browser tries to parse
+        // whatever partial/invalid SVG markup exists at each tick, which is
+        // exactly what produced the huge blank gaps and stray "Diagram
+        // illustrating..." <desc> text leaking through as plain text. Any raw
+        // <svg> block is pulled out and shown whole, same as a fenced one.
+        function extractSvgDiagrams(markdown) {
+            // A ```flowchart fence used to be discarded whenever a real <svg> was
+            // also present, because back then it could only be shown as raw
+            // pseudocode. It now renders as an actual process diagram, and it
+            // describes a different thing from the cross-section SVG it sits
+            // beside, so both are kept.
+
+            // Find every fenced block and every raw <svg> tag in one combined,
+            // position-ordered pass over the ORIGINAL text, so the diagrams end
+            // up in the same order they actually appear in the answer.
+            var pattern = /```([a-zA-Z0-9_\-]+)?\n([\s\S]*?)```|<svg[\s\S]*?<\/svg>/gi;
+            var diagrams = [];
+            var placeholderText = markdown.replace(pattern, function(match, lang, code) {
+                if (lang !== undefined || code !== undefined) {
+                    // A fenced ```lang block
+                    var langName = (lang || '').trim();
+                    var block = renderFencedBlock(langName, code);
+                    if (block) diagrams.push(block);
+                } else {
+                    // A raw, unfenced <svg>...</svg> tag
+                    diagrams.push('<div class="response-svgwrap">' + sanitizeKnowledgeSvg(match) + '</div>');
+                }
+                return '';
+            });
+
+            return { text: placeholderText, diagrams: diagrams };
+        }
+
+        function streamAnswer(elementId, fullMarkdown, termSlug) {
+            var target = document.getElementById(elementId);
+            if (!target) return;
+
+            // Normalise the knowledge base's literal "\n" escapes before anything
+            // splits, tokenises or pattern-matches this text, and keep the
+            // normalised copy for finishStreaming's final render.
+            fullMarkdown = restoreKbEscapes(fullMarkdown);
+
+            // Clear thinking indicator
+            target.innerHTML = '';
+
+            var extracted = extractSvgDiagrams(fullMarkdown);
+
+            // Reveal diagrams one at a time with a short pause + fade-in between
+            // each, instead of dumping all of them onto the screen in one instant
+            // flash. Each diagram is still only ever inserted as one complete,
+            // already-valid element (never built up character by character —
+            // that was the earlier bug that produced blank gaps and leaked <desc>
+            // text). This stagger is purely a reveal-timing change on top of
+            // otherwise-identical, already-safe markup.
+            var DIAGRAM_FIRST_DELAY_MS = 130;
+            var DIAGRAM_STAGGER_MS = 180;
+            var diagramIndex = 0;
+
+            function revealNextDiagram() {
+                if (diagramIndex >= extracted.diagrams.length) {
+                    beginTextStreaming();
+                    return;
+                }
+                var diagramNode = document.createElement('div');
+                diagramNode.innerHTML = extracted.diagrams[diagramIndex];
+                var el = diagramNode.firstChild;
+                if (el && el.style) {
+                    el.style.opacity = '0';
+                    el.style.transition = 'opacity 220ms ease-in';
+                }
+                target.appendChild(el);
+                if (el && el.style) {
+                    requestAnimationFrame(function() { el.style.opacity = '1'; });
+                }
+                diagramIndex++;
+                streamInterval = setTimeout(revealNextDiagram, DIAGRAM_STAGGER_MS);
+            }
+
+            function beginTextStreaming() {
+                // Split the remaining (diagram-free) text into words / token units for
+                // natural streaming rhythm
+                var tokens = tokenizeMarkdown(extracted.text);
+                var currentIndex = 0;
+                var accumulatedText = '';
+
+                // Create streaming body (clean, neat, no cursor)
+                var contentSpan = document.createElement('div');
+                contentSpan.className = 'streaming-content';
+                target.appendChild(contentSpan);
+
+                isStreaming = true;
+
+                // Stream pacing with realistic ChatGPT typing speed (~18-24ms per
+                // Latin word/whitespace token). CJK characters are tokenized one at a
+                // time (see tokenizeMarkdown), and a single CJK character typically
+                // carries as much reading weight as a whole Latin word, so it gets a
+                // longer per-tick delay instead of flashing by character-by-character
+                // at the same rate as English words stream.
+                var LATIN_TOKEN_DELAY_MS = 22;
+                var CJK_TOKEN_DELAY_MS = 32;
+                var CJK_CHAR_REGEX = /[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/;
+
+                function scheduleNextToken() {
+                    if (currentIndex >= tokens.length) {
+                        finishStreaming(elementId, fullMarkdown, termSlug);
+                        return;
+                    }
+
+                    var nextToken = tokens[currentIndex];
+                    accumulatedText += nextToken;
+                    currentIndex++;
+
+                    // Render formatted markdown incrementally (diagrams were already
+                    // shown above and are never part of this typed text). The screen
+                    // itself is never auto-scrolled while text is streaming in — the
+                    // user's finger is always in full control, exactly like ChatGPT.
+                    contentSpan.innerHTML = formatMarkdown(accumulatedText);
+
+                    var delay = CJK_CHAR_REGEX.test(nextToken) ? CJK_TOKEN_DELAY_MS : LATIN_TOKEN_DELAY_MS;
+                    streamInterval = setTimeout(scheduleNextToken, delay);
+                }
+
+                streamInterval = setTimeout(scheduleNextToken, LATIN_TOKEN_DELAY_MS);
+            }
+
+            if (extracted.diagrams.length > 0) {
+                streamInterval = setTimeout(revealNextDiagram, DIAGRAM_FIRST_DELAY_MS);
+            } else {
+                beginTextStreaming();
+            }
+        }
+
+        function finishStreaming(elementId, fullMarkdown, termSlug) {
+            stopStreaming();
+
+            var target = document.getElementById(elementId);
+            if (!target) return;
+
+            // Final clean HTML render without cursor
+            target.innerHTML = formatMarkdown(fullMarkdown);
+
+            // Auto-render KaTeX if available
+            if (typeof renderMathInElement === 'function') {
+                try {
+                    renderMathInElement(target, {
+                        delimiters: [
+                            {left: '$$', right: '$$', display: true},
+                            {left: '\\[', right: '\\]', display: true},
+                            {left: '\\(', right: '\\)', display: false},
+                            {left: '$', right: '$', display: false}
+                        ],
+                        throwOnError: false
+                    });
+                } catch(e) {}
+            }
+            cleanStraySymbols(target);
+
+            // Append Deep Dive Glossary Reference Chip if available
+            if (termSlug) {
+                var refPill = document.createElement('a');
+                refPill.className = 'glossary-reference-pill';
+                refPill.href = '/glossary.php?term=' + encodeURIComponent(termSlug);
+                refPill.innerHTML = '<span>📖 Explore ' + escapeHtml(termSlug) + ' in Glossary →</span>';
+                target.appendChild(refPill);
+            }
+
+            // Append ChatGPT Action Toolbar (Copy, Thumbs, Audio)
+            var toolbar = document.createElement('div');
+            toolbar.className = 'response-actions-bar';
+            toolbar.innerHTML = 
+                '<button type="button" class="action-tool-btn" title="Copy response" onclick="copyResponseText(this, \'' + elementId + '\')">' +
+                    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                        '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>' +
+                        '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>' +
+                    '</svg>' +
+                '</button>' +
+                '<button type="button" class="action-tool-btn" title="Good response" onclick="toggleFeedback(this)">' +
+                    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                        '<path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>' +
+                    '</svg>' +
+                '</button>' +
+                '<button type="button" class="action-tool-btn" title="Bad response" onclick="toggleFeedback(this)">' +
+                    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                        '<path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3"></path>' +
+                    '</svg>' +
+                '</button>' +
+                '<button type="button" class="action-tool-btn" title="Read aloud" onclick="readAloudText(\'' + elementId + '\')">' +
+                    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                        '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
+                        '<path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
+                    '</svg>' +
+                '</button>';
+            target.appendChild(toolbar);
+        }
+
+        function stopStreaming() {
+            isStreaming = false;
+            if (workingTimer) {
+                clearTimeout(workingTimer);
+                workingTimer = null;
+            }
+            if (streamInterval) {
+                clearTimeout(streamInterval);
+                streamInterval = null;
+            }
+            setGeneratingState(false);
+        }
+
+        function setGeneratingState(generating) {
+            var form = document.getElementById('searchForm');
+            if (generating) {
+                form.classList.add('is-generating');
+            } else {
+                form.classList.remove('is-generating');
+            }
+        }
+
+        // Tokenize markdown into readable word/punctuation chunks
+        function tokenizeMarkdown(text) {
+            var tokens = [];
+            var regex = /(\s+|[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]|[^\s\w\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]+|\w+)/g;
+            var match;
+            while ((match = regex.exec(text)) !== null) {
+                tokens.push(match[0]);
+            }
+            return tokens;
+        }
+
+        function cleanStraySymbols(root) {
+            if (!root) return;
+            var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+            var node;
+            var toClean = [];
+            while ((node = walker.nextNode())) {
+                if (node.parentElement && (node.parentElement.closest('.katex') || node.parentElement.tagName === 'CODE' || node.parentElement.tagName === 'PRE')) {
+                    continue;
+                }
+                if (node.nodeValue && (node.nodeValue.indexOf('$$') !== -1 || node.nodeValue.indexOf('||') !== -1 || node.nodeValue.indexOf('**') !== -1)) {
+                    toClean.push(node);
+                }
+            }
+            toClean.forEach(function(n) {
+                n.nodeValue = n.nodeValue
+                    .replace(/\$\$/g, '')
+                    .replace(/\|\|+/g, ' ')
+                    .replace(/\*\*/g, '');
+            });
+        }
+
+        function cleanMathText(math) {
+            if (!math) return '';
+            var s = math.trim();
+            s = s.replace(/^\$\$|\$\$$/g, '').replace(/^\\\[|\\\]$/g, '').replace(/^\\\(|\\\)$/g, '').replace(/^\$|\$$/g, '');
+            s = s.replace(/\\text\{([^}]+)\}/g, '$1');
+            s = s.replace(/\\mathrm\{([^}]+)\}/g, '$1');
+            s = s.replace(/\\mathbf\{([^}]+)\}/g, '$1');
+            s = s.replace(/\\mathcal\{([^}]+)\}/g, '$1');
+            s = s.replace(/\\mathbb\{([A-Z])\}/g, '$1');
+            s = s.replace(/\\frac\{([^}]*\{[^}]*\}[^}]*|[^{}]+)\}\{([^}]*\{[^}]*\}[^}]*|[^{}]+)\}/g, '($1 / $2)');
+            s = s.replace(/\\sqrt\{([^}]+)\}/g, '√($1)');
+            s = s.replace(/\\left\s*([(\[{|])/g, '$1').replace(/\\right\s*([)\]}|])/g, '$1');
+            s = s.replace(/\\Delta/g, 'Δ').replace(/\\delta/g, 'δ');
+            s = s.replace(/\\sigma/g, 'σ').replace(/\\Sigma/g, 'Σ');
+            s = s.replace(/\\epsilon/g, 'ε').replace(/\\varepsilon/g, 'ε');
+            s = s.replace(/\\mu/g, 'µ').replace(/\\phi/g, 'φ').replace(/\\Phi/g, 'Φ');
+            s = s.replace(/\\theta/g, 'θ').replace(/\\lambda/g, 'λ').replace(/\\omega/g, 'ω');
+            s = s.replace(/\\times/g, '×').replace(/\\cdot/g, '·');
+            s = s.replace(/\\approx/g, '≈').replace(/\\le(q)?/g, '≤').replace(/\\ge(q)?/g, '≥');
+            s = s.replace(/\\neq/g, '≠').replace(/\\infty/g, '∞');
+            s = s.replace(/\\sum(_\{[^}]+\})?(\^\{[^}]+\})?/g, '∑');
+            s = s.replace(/\\int(_\{[^}]+\})?(\^\{[^}]+\})?/g, '∫');
+            s = s.replace(/\\vec\{([^}]+)\}/g, '$1⃗');
+            s = s.replace(/\\qquad|\\quad|\\;|\\,|\\!/g, ' ');
+            s = s.replace(/\\([a-zA-Z]+)/g, '$1');
+            s = s.replace(/[\{\}]/g, '');
+            s = s.replace(/\s+/g, ' ').trim();
+            return s;
+        }
+
+        // ── Knowledge-base text normalisation ───────────────────────────────
+        // qa_responses stores newlines and tabs as LITERAL backslash sequences
+        // ("\n" as two characters), not as real line breaks. Every downstream
+        // rule here — fenced ```blocks, headings, lists, tables, paragraphs —
+        // is line-oriented, so none of them match until those are restored.
+        // Leaving them escaped is what leaked raw "```flowchart", the flowchart
+        // JSON spec and the "```svg" marker onto the page as visible text.
+        // The negative lookahead protects LaTeX commands (\nabla, \nu, \times).
+        function restoreKbEscapes(text) {
+            if (!text) return '';
+            return text
+                .replace(/\\r\\n|\\r(?![a-zA-Z])/g, '\n')
+                // A run of two or more escaped newlines is a paragraph break and
+                // can never be LaTeX, so it converts unconditionally. Without this
+                // the guarded rule below leaves the SECOND "\n" of a "\n\nA few
+                // things..." break behind, because it is followed by a letter —
+                // which is exactly how a literal "\n" surfaced mid-sentence.
+                .replace(/(?:\\n){2,}/g, '\n\n')
+                // A lone escaped newline only converts when what follows is not a
+                // letter, so LaTeX commands (\nabla, \nu, \newline) survive.
+                .replace(/\\n(?![a-zA-Z])/g, '\n')
+                .replace(/\\t(?![a-zA-Z])/g, '  ');
+        }
+
+        // ── Light-theme SVG recolouring ─────────────────────────────────────
+        // Knowledge-base diagrams are authored against a dark canvas (near-black
+        // plates, pale ink, bright accents). The mobile app is light-themed, so
+        // those diagrams have to be flipped rather than dropped onto a white page
+        // as dark rectangles.
+        //
+        // Rather than maintain a lookup table of the ~75 hex values the KB
+        // happens to use today (which silently fails on the next authored
+        // diagram), invert each colour in HSL space: keep hue and saturation,
+        // mirror lightness. Near-black plates become near-white, pale ink becomes
+        // dark ink, and a bright accent like #60a5fa (L≈0.68) lands on #0b57d0
+        // (L≈0.32) — still recognisably the same blue, now with real contrast
+        // against white.
+        // Relative luminance / WCAG contrast against white, used to guarantee a
+        // flipped colour is actually distinguishable on the light canvas rather
+        // than merely "the mirrored lightness value".
+        function srgbLuminance(r, g, b) {
+            function lin(c) { return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+            return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+        }
+
+        function hslToRgb(hue, s, l) {
+            if (s === 0) return [l, l, l];
+            function hue2rgb(p, q, t) {
+                if (t < 0) t += 1;
+                if (t > 1) t -= 1;
+                if (t < 1 / 6) return p + (q - p) * 6 * t;
+                if (t < 1 / 2) return q;
+                if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+                return p;
+            }
+            var q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+            var p = 2 * l - q;
+            return [hue2rgb(p, q, hue + 1 / 3), hue2rgb(p, q, hue), hue2rgb(p, q, hue - 1 / 3)];
+        }
+
+        // Minimum contrast an ink colour must reach against pure white before we
+        // accept it. 3.5 is the practical floor for a diagram's strokes, small
+        // shapes and labels: below it an amber or mid-grey just dissolves. It is
+        // measured against #fff rather than the flipped canvas (#e8ecf2), so the
+        // target is set a little above the 3.0 we actually want on that canvas.
+        var LIGHT_SVG_MIN_CONTRAST = 3.5;
+
+        function hslFlipHex(hex) {
+            var h = hex.slice(1);
+            if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+            if (h.length !== 6) return hex;
+            var r = parseInt(h.slice(0, 2), 16) / 255,
+                g = parseInt(h.slice(2, 4), 16) / 255,
+                b = parseInt(h.slice(4, 6), 16) / 255;
+            if (isNaN(r) || isNaN(g) || isNaN(b)) return hex;
+            var max = Math.max(r, g, b), min = Math.min(r, g, b);
+            var l = (max + min) / 2, s = 0, hue = 0, d = max - min;
+            if (d !== 0) {
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                if (max === r)      hue = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+                else if (max === g) hue = ((b - r) / d + 2) / 6;
+                else                hue = ((r - g) / d + 4) / 6;
+            }
+
+            // Mirror lightness: near-black plates become near-white, pale ink
+            // becomes dark ink. Clamp so nothing lands on pure black or pure
+            // white (both read as "missing" inside a bordered figure).
+            var nl = Math.min(0.96, Math.max(0.13, 1 - l));
+            var ns = s;
+
+            // Judge "is this an accent?" by absolute chroma (max-min), not by HSL
+            // saturation: a near-black plate like #0d1117 has s≈0.28 purely
+            // because its channels are all tiny, and treating it as a vivid hue
+            // turns the diagram canvas into mid blue-grey. Chroma d≈0.04 there vs
+            // d≈0.92 for amber #f59e0b separates them cleanly.
+            var isTintedPlate = d > 0.18 && l < 0.35;
+            if (isTintedPlate) {
+                // A dark accent on a dark canvas is a TINTED PLATE (the green FEOL
+                // band, the amber BEOL panel). Its light-theme equivalent is a pale
+                // wash of the same hue — not a mid-tone, which would collide with
+                // the accent ink authored on top of it (#134e3a plate and #6ee7b7
+                // label would otherwise both land near L 0.5).
+                nl = 0.88;
+                ns = Math.min(1, s * 0.75);
+            } else if (d > 0.18) {
+                // Accents lose apparent punch as they darken; nudge saturation up
+                // a little so they stay legible as colour rather than grey.
+                ns = Math.min(1, s * 1.08);
+            }
+
+            // Mirroring alone is not enough for anything used as ink. A mid-tone
+            // mirrors roughly onto itself: amber #f59e0b (L≈0.50) and grey #6b7684
+            // (L≈0.46) both stay pale smears at ~2:1 against white, which is what
+            // made labels and strokes vanish. Because perceived luminance depends
+            // on hue (yellow is far brighter than blue at the same L), clamping L
+            // cannot fix this uniformly — so darken until the colour actually
+            // clears the contrast floor.
+            // Whether the floor applies is decided by the colour's ORIGINAL
+            // lightness, which says what job it held on the dark canvas: a pale
+            // value was ink (a label, a stroke, a highlight) and must end up dark;
+            // a dark value was a plate or fill and must end up pale. Forcing the
+            // floor on everything is what turned the #0d1117 diagram canvas itself
+            // into a mid blue-grey block.
+            var wasInk = l >= 0.42;
+            var rgb = hslToRgb(hue, ns, nl);
+            if (wasInk && !isTintedPlate) {
+                for (var guard = 0; guard < 40; guard++) {
+                    var lumv = srgbLuminance(rgb[0], rgb[1], rgb[2]);
+                    if ((1.05) / (lumv + 0.05) >= LIGHT_SVG_MIN_CONTRAST || nl <= 0.14) break;
+                    nl = Math.max(0.14, nl - 0.02);
+                    rgb = hslToRgb(hue, ns, nl);
+                }
+            }
+
+            return '#' + rgb.map(function(c) {
+                return ('0' + Math.round(Math.min(1, Math.max(0, c)) * 255).toString(16)).slice(-2);
+            }).join('');
+        }
+
+        var LIGHT_SVG_NAMED = {
+            white: '#1b1f24', '#fff': '#1b1f24', '#ffffff': '#1b1f24',
+            black: '#ffffff', '#000': '#ffffff', '#000000': '#ffffff'
+        };
+
+        // Flip every colour literal in a diagram's markup: fill/stroke/stop-color
+        // attributes and inline style declarations all use the same hex tokens,
+        // so one pass over the markup covers gradients and nested groups too.
+        function recolorSvgForLightTheme(svg) {
+            // The leading (^|[^&]) guard is load-bearing: a numeric HTML entity
+            // like &#183; (a middle dot) contains "#183", three hex-valid digits
+            // followed by a word boundary, so an unguarded colour regex rewrites
+            // the entity into a colour and the raw text leaks into the diagram.
+            // 229 KB rows carry such entities — mostly ·, ×, ² and Greek letters.
+            return svg
+                .replace(/(^|[^&])(#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b)/g, function(m, pre, hex) {
+                    var key = hex.toLowerCase();
+                    return pre + (LIGHT_SVG_NAMED[key] || hslFlipHex(key));
+                })
+                .replace(/\b(fill|stroke|stop-color|color)\s*=\s*"(white|black)"/gi, function(m, attr, name) {
+                    return attr + '="' + LIGHT_SVG_NAMED[name.toLowerCase()] + '"';
+                });
+        }
+
+        // Knowledge-base diagrams are stored as raw inline SVG inside a fenced
+        // ```svg block. Strip anything unsafe but keep the markup itself so it
+        // renders as one diagram, not as escaped text, then recolour it for the
+        // light canvas this app renders on.
+        function sanitizeKnowledgeSvg(rawSvg) {
+            var clean = rawSvg
+                .replace(/<script[\s\S]*?<\/script>/gi, '')
+                .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+                .replace(/javascript:/gi, '');
+            return recolorSvgForLightTheme(clean);
+        }
+
+        // ── Flowchart spec renderer (JSON "rows" dialect) ───────────────────
+        // The knowledge base stores most process flows as a JSON spec inside a
+        // ```flowchart fence: an ordered list of rows, each either a set of
+        // side-by-side "nodes", a bracketed "group" (optionally a repeating
+        // loop), or a connecting "arrow". Nothing parsed this dialect before, so
+        // the whole spec fell through to the raw-code panel and the reader saw
+        // JSON. Render it as the diagram it describes.
+        function renderFlowchartJSON(code) {
+            var spec;
+            try { spec = JSON.parse(code.trim()); } catch (e) { return null; }
+            if (!spec || !Array.isArray(spec.rows) || !spec.rows.length) return null;
+
+            var arrowDown = '<svg viewBox="0 0 16 26" width="16" height="26" fill="none" aria-hidden="true">' +
+                '<path d="M8 1 V17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
+                '<path d="M2.5 12.5 L8 19.5 L13.5 12.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+            function toneClass(tone) {
+                switch (String(tone || '').toLowerCase()) {
+                    case 'green':  return ' flow-tone-green';
+                    case 'orange': return ' flow-tone-orange';
+                    case 'blue':   return ' flow-tone-blue';
+                    case 'red':    return ' flow-tone-red';
+                    case 'purple': return ' flow-tone-purple';
+                    default:       return '';
+                }
+            }
+
+            function nodeHtml(item) {
+                if (!item) return '';
+                var title = escapeHtml(String(item.title || '').trim());
+                if (!title) return '';
+                var sub = item.sub ? escapeHtml(String(item.sub).trim()) : '';
+                return '<div class="flow-node' + toneClass(item.tone) + '">' +
+                       '<div class="flow-node-title">' + title + '</div>' +
+                       (sub ? '<div class="flow-node-sub">' + sub + '</div>' : '') +
+                       '</div>';
+            }
+
+            function nodeRow(items) {
+                var cells = (items || []).map(nodeHtml).filter(Boolean);
+                if (!cells.length) return '';
+                return '<div class="flow-row">' + cells.join('') + '</div>';
+            }
+
+            var parts = [];
+            spec.rows.forEach(function(row) {
+                if (!row) return;
+                var type = String(row.type || '').toLowerCase();
+                if (type === 'arrow') {
+                    parts.push('<div class="flow-arrow">' + arrowDown + '</div>');
+                    return;
+                }
+                if (type === 'group') {
+                    var inner = nodeRow(row.items);
+                    if (!inner) return;
+                    var head = '';
+                    if (row.title || row.note) {
+                        head = '<div class="flow-group-head">' +
+                               (row.title ? '<span class="flow-group-title">' + escapeHtml(String(row.title)) + '</span>' : '') +
+                               (row.note ? '<span class="flow-group-note">' + escapeHtml(String(row.note)) + '</span>' : '') +
+                               '</div>';
+                    }
+                    var loop = row.loop
+                        ? '<div class="flow-loop">' + escapeHtml(String(row.loop)) + '</div>'
+                        : (row.cycle ? '<div class="flow-loop">&#8635; repeat</div>' : '');
+                    parts.push('<div class="flow-group">' + head + inner + loop + '</div>');
+                    return;
+                }
+                // "nodes" (and any unlabelled row carrying items)
+                var r = nodeRow(row.items);
+                if (r) parts.push(r);
+            });
+
+            // Drop a trailing/leading connector left over after empty rows were
+            // skipped, so the diagram never ends on a dangling arrow.
+            while (parts.length && parts[0].indexOf('flow-arrow') !== -1) parts.shift();
+            while (parts.length && parts[parts.length - 1].indexOf('flow-arrow') !== -1) parts.pop();
+            if (!parts.length) return null;
+
+            return '<figure class="response-flowdiagram">' + parts.join('') + '</figure>';
+        }
+
+        // The knowledge base sometimes stores a process diagram as flowchart.js
+        // DSL text ("id=>type: label" node lines plus an "a->b->c" chain line)
+        // instead of a rendered picture. Parse that DSL into a real vertical
+        // flow of connected boxes instead of showing it as raw pseudocode.
+        function renderFlowchartDSL(code) {
+            var nodes = {};
+            var chainLine = null;
+            code.split('\n').forEach(function(line) {
+                var m = line.match(/^\s*([A-Za-z0-9_]+)\s*=>\s*(start|end|operation|condition|subroutine|inputoutput)\s*:\s*(.*)$/i);
+                if (m) {
+                    nodes[m[1]] = { type: m[2].toLowerCase(), label: m[3].trim() };
+                } else if (!chainLine && /->/.test(line)) {
+                    chainLine = line;
+                }
+            });
+            if (!chainLine || !Object.keys(nodes).length) return null;
+
+            var ids = chainLine.split('->').map(function(s) { return s.replace(/\(.*?\)/g, '').trim(); });
+            var arrowDown = '<svg viewBox="0 0 16 26" width="16" height="26" fill="none"><path d="M8 0 V18" stroke="currentColor" stroke-width="1.6"/><path d="M2 12 L8 20 L14 12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+            var html = '<div class="response-flowdiagram">';
+            var rendered = 0;
+            ids.forEach(function(id) {
+                var n = nodes[id];
+                if (!n) return;
+                if (rendered > 0) html += '<div class="flow-arrow">' + arrowDown + '</div>';
+                rendered++;
+                var typeClass = n.type === 'start' ? 'flow-start' : (n.type === 'end' ? 'flow-end' : (n.type === 'condition' ? 'flow-cond' : 'flow-op'));
+                var parts = n.label.split(':');
+                var title = escapeHtml(parts[0].trim());
+                var sub = parts.length > 1 ? escapeHtml(parts.slice(1).join(':').trim()) : '';
+                html += '<div class="flow-node ' + typeClass + '"><div class="flow-node-title">' + title + '</div>' + (sub ? '<div class="flow-node-sub">' + sub + '</div>' : '') + '</div>';
+            });
+            html += '</div>';
+            return rendered > 0 ? html : null;
+        }
+
+        // Renders one fenced ```lang block. svg fences become a real diagram,
+        // flowchart-DSL fences become a rendered process-flow diagram, and
+        // everything else becomes a plain, instantly-readable code panel —
+        // none of it is ever typed out character by character.
+        // Hand-drawn illustration used in place of a flowchart-DSL block when the
+        // fabrication steps are about the FinFET -> GAAFET transition: the reader
+        // wants to SEE the two transistor shapes, not read a list of process steps.
+        var FINFET_GAAFET_ILLUSTRATION =
+            '<svg viewBox="0 0 760 380" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Helvetica,Arial,sans-serif">' +
+            '<rect x="0" y="0" width="760" height="380" rx="14" fill="#0d1117"/>' +
+            '<text x="20" y="30" fill="#e6edf3" font-size="18" font-weight="700">FinFET vs. Gate-All-Around (GAA) Nanosheet</text>' +
+            '<text x="20" y="50" fill="#8b949e" font-size="12">Both switch current between source and drain; they differ in how many sides of the channel the gate touches</text>' +
+            '<line x1="380" y1="70" x2="380" y2="360" stroke="#30363d" stroke-width="1"/>' +
+            '<text x="190" y="86" fill="#79c0ff" font-size="14" font-weight="700" text-anchor="middle">FinFET — 3 sides gated</text>' +
+            '<g transform="translate(90,110)">' +
+                '<rect x="0" y="90" width="200" height="26" rx="3" fill="#21262d" stroke="#30363d"/>' +
+                '<text x="100" y="107" fill="#8b949e" font-size="10" text-anchor="middle">substrate</text>' +
+                '<rect x="30" y="20" width="16" height="70" fill="#58a6ff"/>' +
+                '<rect x="80" y="20" width="16" height="70" fill="#58a6ff"/>' +
+                '<rect x="130" y="20" width="16" height="70" fill="#58a6ff"/>' +
+                '<rect x="10" y="35" width="160" height="40" rx="4" fill="#f0883e" fill-opacity="0.85"/>' +
+                '<text x="100" y="59" fill="#0d1117" font-size="10" font-weight="700" text-anchor="middle">GATE (wraps 3 sides)</text>' +
+                '<text x="38" y="14" fill="#c9d1d9" font-size="9" text-anchor="middle">fin</text>' +
+                '<text x="-6" y="55" fill="#c9d1d9" font-size="10" text-anchor="end">source</text>' +
+                '<text x="206" y="55" fill="#c9d1d9" font-size="10">drain</text>' +
+            '</g>' +
+            '<text x="190" y="255" fill="#8b949e" font-size="10.5" text-anchor="middle">channel is a vertical silicon fin;</text>' +
+            '<text x="190" y="270" fill="#8b949e" font-size="10.5" text-anchor="middle">the bottom of the fin stays ungated —</text>' +
+            '<text x="190" y="285" fill="#8b949e" font-size="10.5" text-anchor="middle">leakage current sneaks through there</text>' +
+            '<text x="570" y="86" fill="#7ee787" font-size="14" font-weight="700" text-anchor="middle">GAAFET — 4 sides gated</text>' +
+            '<g transform="translate(470,110)">' +
+                '<rect x="0" y="90" width="200" height="26" rx="3" fill="#21262d" stroke="#30363d"/>' +
+                '<text x="100" y="107" fill="#8b949e" font-size="10" text-anchor="middle">substrate</text>' +
+                '<rect x="20" y="30" width="160" height="10" rx="2" fill="#3fb950"/>' +
+                '<rect x="20" y="48" width="160" height="10" rx="2" fill="#3fb950"/>' +
+                '<rect x="20" y="66" width="160" height="10" rx="2" fill="#3fb950"/>' +
+                '<rect x="10" y="18" width="20" height="66" rx="4" fill="#f0883e" fill-opacity="0.9"/>' +
+                '<rect x="170" y="18" width="20" height="66" rx="4" fill="#f0883e" fill-opacity="0.9"/>' +
+                '<text x="-6" y="55" fill="#c9d1d9" font-size="10" text-anchor="end">source</text>' +
+                '<text x="206" y="55" fill="#c9d1d9" font-size="10">drain</text>' +
+                '<text x="100" y="14" fill="#c9d1d9" font-size="9" text-anchor="middle">stacked nanosheet channels, gate fills every gap</text>' +
+            '</g>' +
+            '<text x="570" y="255" fill="#8b949e" font-size="10.5" text-anchor="middle">channel is several thin stacked sheets;</text>' +
+            '<text x="570" y="270" fill="#8b949e" font-size="10.5" text-anchor="middle">the gate material surrounds each sheet</text>' +
+            '<text x="570" y="285" fill="#8b949e" font-size="10.5" text-anchor="middle">completely — no ungated leakage path</text>' +
+            '<rect x="20" y="315" width="720" height="48" rx="8" fill="#0c141d" stroke="#30363d"/>' +
+            '<text x="380" y="335" fill="#e6edf3" font-size="11.5" text-anchor="middle" font-weight="600">Below ~3nm, FinFET\'s ungated fin bottom leaks too much current to shrink further</text>' +
+            '<text x="380" y="351" fill="#8b949e" font-size="10.5" text-anchor="middle">GAA wraps the channel on all sides, restoring control at smaller sizes — the industry\'s next node</text>' +
+            '</svg>';
+
+        function renderFencedBlock(langName, code) {
+            if (/^svg$/i.test(langName)) {
+                return '<div class="response-svgwrap">' + sanitizeKnowledgeSvg(code.trim()) + '</div>';
+            }
+            if (/^flowchart$/i.test(langName)) {
+                // Two authoring dialects live behind this fence: the JSON "rows"
+                // spec (the common one) and older flowchart.js "a=>op: label" text.
+                var diagram = renderFlowchartJSON(code) || renderFlowchartDSL(code);
+                if (diagram) return diagram;
+                // A spec we cannot draw is dropped rather than dumped as a code
+                // panel. A reader of this page wants a diagram or nothing — raw
+                // JSON with "type"/"tone" keys in it is not an answer.
+                return '';
+            }
+            var displayLang = langName || 'code';
+            return '<pre><div class="code-header"><span>' + escapeHtml(displayLang) + '</span><button type="button" class="code-copy-btn" onclick="copyCodeBlock(this)">Copy code</button></div><code>' + escapeHtml(code.trim()) + '</code></pre>';
+        }
+
+        // Lightweight, Robust ChatGPT Markdown Parser with KaTeX Math & Clean Fallbacks
+        function formatMarkdown(md) {
+            if (!md) return '';
+
+            // 0. Restore the knowledge base's literal "\n"/"\t" escapes into real
+            // whitespace. Every rule below is line-oriented, so none of them can
+            // match until this runs — leaving it out is what printed raw
+            // "```flowchart", the flowchart JSON spec and a bare "```svg" marker
+            // as visible text on the page.
+            md = restoreKbEscapes(md);
+
+            // 1. Strip standalone horizontal-rule lines (---, ***, ___) — markdown
+            // syntax the reader never needs to see literally. Done first, before
+            // fenced blocks are touched, so real "---" inside code is left alone.
+            var html = md.replace(/^[ \t]*(?:-{3,}|\*{3,}|_{3,})[ \t]*$/gm, '');
+
+            // 2. Code blocks, diagrams and raw SVG. Each one is rendered to final
+            // HTML immediately and then PARKED behind a one-line placeholder for
+            // the rest of this function.
+            //
+            // Parking is not an optimisation, it is the only way this survives.
+            // Every rule below — bullet lists, bold, and above all the paragraph
+            // splitter at step 8 — is line-oriented and would happily chew
+            // through inlined markup: an authored <svg> contains blank lines
+            // between its groups, so step 8 split one diagram into several
+            // chunks and wrapped the tail in <p>…<br>…</p>. That is what tore the
+            // "Anatomy of a Finished Chip" diagram in half and spilled its
+            // <text> labels onto the page as loose sentences.
+            var parked = [];
+            var PARK = '\u0001D';
+            function park(finalHtml) {
+                if (!finalHtml) return '';
+                // Wrapped in blank lines so the placeholder is its own paragraph
+                // and never gets glued onto neighbouring prose.
+                return '\n\n' + PARK + (parked.push(finalHtml) - 1) + '\u0001\n\n';
+            }
+
+            html = html.replace(/```([a-zA-Z0-9_\-]+)?\n([\s\S]*?)```/g, function(match, lang, code) {
+                return park(renderFencedBlock((lang || '').trim(), code));
+            });
+
+            // 2a. Safety net for a fence the knowledge base left unterminated (an
+            // answer truncated mid-diagram). The pair rule above cannot match it,
+            // so the bare "```svg" marker would survive into the visible prose.
+            html = html.replace(/```[a-zA-Z0-9_\-]*[ \t]*\n?/g, '');
+
+            // 2b. Raw, unfenced <svg>...</svg> tags the knowledge base sometimes
+            // embeds directly in the text, handled and parked the same way.
+            html = html.replace(/<svg[\s\S]*?<\/svg>/gi, function(rawSvgTag) {
+                return park('<div class="response-svgwrap">' + sanitizeKnowledgeSvg(rawSvgTag) + '</div>');
+            });
+
+            // 2. Block Math: $$...$$ or \[...\]
+            html = html.replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]/g, function(match, m1, m2) {
+                var mathCode = (m1 !== undefined ? m1 : m2).trim();
+                if (typeof katex !== 'undefined' && typeof katex.renderToString === 'function') {
+                    try {
+                        return '<div class="math-block" data-math-block="true">' + katex.renderToString(mathCode, { displayMode: true, throwOnError: false }) + '</div>';
+                    } catch(e) {}
+                }
+                return '<div class="math-block" data-math-block="true">' + escapeHtml(cleanMathText(mathCode)) + '</div>';
+            });
+
+            // 3. Inline Math: \(...\) or $...$ (preserving currency like $10 or $100M)
+            html = html.replace(/\\\(([\s\S]+?)\\\)|(?<!\$)\$(?!\$)([^$\n\r]+?)(?<!\$)\$(?!\$)/g, function(match, m1, m2) {
+                var mathCode = (m1 !== undefined ? m1 : m2).trim();
+                if (m2 !== undefined && /^\s*\d+([.,]\d+)?\s*(k|m|b|million|billion|trillion)?\s*$/i.test(m2)) {
+                    return match;
+                }
+                if (typeof katex !== 'undefined' && typeof katex.renderToString === 'function') {
+                    try {
+                        return '<span class="math-inline" data-math-inline="true">' + katex.renderToString(mathCode, { displayMode: false, throwOnError: false }) + '</span>';
+                    } catch(e) {}
+                }
+                return '<span class="math-inline" data-math-inline="true">' + escapeHtml(cleanMathText(mathCode)) + '</span>';
+            });
+
+            // 4. Tables (normalize double pipes || and render responsive table)
+            html = html.replace(/((?:\|[^\n]+\|\r?\n)+)/g, function(tableBlock) {
+                var lines = tableBlock.trim().split(/\r?\n/);
+                if (lines.length < 2) return tableBlock;
+
+                var out = '<div class="table-wrapper"><table><thead><tr>';
+                var headerLine = lines[0].replace(/\|\|+/g, '|');
+                var headers = headerLine.split('|').filter(function(c, i, arr) { return i > 0 && i < arr.length - 1; });
+                headers.forEach(function(h) { out += '<th>' + h.trim() + '</th>'; });
+                out += '</tr></thead><tbody>';
+
+                for (var i = 2; i < lines.length; i++) {
+                    var rowLine = lines[i].replace(/\|\|+/g, '|');
+                    var cells = rowLine.split('|').filter(function(c, idx, arr) { return idx > 0 && idx < arr.length - 1; });
+                    if (cells.length > 0) {
+                        out += '<tr>';
+                        cells.forEach(function(c) { out += '<td>' + c.trim() + '</td>'; });
+                        out += '</tr>';
+                    }
+                }
+                out += '</tbody></table></div>';
+                return out;
+            });
+
+            // 5. Headings
+            html = html.replace(/^### (.*$)/gim, '<h3>$1</h3>');
+            html = html.replace(/^## (.*$)/gim, '<h2>$1</h2>');
+            html = html.replace(/^# (.*$)/gim, '<h1>$1</h1>');
+
+            // 6. Bold & Italic (multiline bold support + strip orphan **)
+            html = html.replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>');
+            html = html.replace(/\*\*/g, '');
+            html = html.replace(/(?<!\*)\*([^*\n]+?)\*(?!\*)/g, '<em>$1</em>');
+            html = html.replace(/\*/g, '');
+
+            // 7. Bullet Lists
+            html = html.replace(/^\s*[-•]\s+(.*)$/gim, '<li>$1</li>');
+            html = html.replace(/(<li>[\s\S]*?<\/li>)/g, '<ul>$1</ul>');
+            html = html.replace(/<\/ul>\s*<ul>/g, '');
+
+            // 8. Paragraphs
+            var paragraphs = html.split(/\n{2,}/);
+            html = paragraphs.map(function(p) {
+                var trimmed = p.trim();
+                if (!trimmed) return '';
+                if (trimmed.startsWith('<h') || trimmed.startsWith('<pre') || trimmed.startsWith('<div') || trimmed.startsWith('<ul') || trimmed.startsWith('<ol')) {
+                    return trimmed;
+                }
+                var cleanP = trimmed.replace(/\|\|+/g, ' ');
+                return '<p>' + cleanP.replace(/\n/g, '<br>') + '</p>';
+            }).join('');
+
+            // 9. Safety pass: zero stray $$ or || left
+            html = html.replace(/\$\$/g, '');
+            html = html.replace(/\|\|+/g, ' ');
+
+            // 10. Put the parked diagrams and code blocks back, now that every
+            // line-oriented rule has finished running. Step 8 wraps a lone
+            // placeholder in <p>…</p>, so unwrap that too — a figure has no
+            // business living inside a paragraph.
+            if (parked.length) {
+                html = html
+                    .replace(new RegExp('<p>\\s*' + PARK + '(\\d+)\\u0001\\s*</p>', 'g'), function(m, i) {
+                        return parked[+i] || '';
+                    })
+                    .replace(new RegExp(PARK + '(\\d+)\\u0001', 'g'), function(m, i) {
+                        return parked[+i] || '';
+                    });
+            }
+
+            return html;
+        }
+
+        // ChatGPT-style scroll behavior: the screen is never auto-scrolled while
+        // an answer is streaming in — the user's finger is always in full control.
+        // The only time the view jumps to the bottom is right when a new message
+        // is sent, so the fresh question is visible (same as ChatGPT).
+        function scrollCanvasToBottom(force) {
+            if (!force) return;
+            var canvas = document.getElementById('view-chat');
+            if (!canvas) return;
+            canvas.scrollTop = canvas.scrollHeight;
+        }
+
+        // Response Toolbar Actions
+        function copyResponseText(btn, elementId) {
+            var el = document.getElementById(elementId);
+            if (!el) return;
+            var text = el.innerText || el.textContent;
+            navigator.clipboard.writeText(text).then(function() {
+                showToast('Copied to clipboard');
+                btn.classList.add('active');
+                setTimeout(function() { btn.classList.remove('active'); }, 1500);
+            }).catch(function() {});
+        }
+
+        function copyCodeBlock(btn) {
+            var pre = btn.closest('pre');
+            var code = pre ? pre.querySelector('code') : null;
+            if (!code) return;
+            navigator.clipboard.writeText(code.innerText).then(function() {
+                var orig = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(function() { btn.textContent = orig; }, 1500);
+                showToast('Code copied');
+            }).catch(function() {});
+        }
+
+        function toggleFeedback(btn) {
+            btn.classList.toggle('active');
+            showToast('Feedback submitted');
+        }
+
+        function readAloudText(elementId) {
+            var el = document.getElementById(elementId);
+            if (!el) return;
+            if (!window.speechSynthesis) {
+                showToast('Audio not supported');
+                return;
+            }
+
+            if (window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+                return;
+            }
+
+            var text = (el.innerText || el.textContent || '').replace(/[\*#_`]/g, '');
+            var utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 1.0;
+            utterance.pitch = 1.0;
+            window.speechSynthesis.speak(utterance);
+            showToast('Reading response aloud...');
+        }
+
+        function showToast(msg) {
+            var toast = document.getElementById('toastBanner');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(function() { toast.classList.remove('show'); }, 2000);
+        }
+
+        // Voice Search via Speech Recognition
+        function toggleVoiceSearch() {
+            var micBtn = document.getElementById('micBtn');
+            var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+            if (!SpeechRecognition) {
+                showToast('Voice search not supported');
+                return;
+            }
+
+            if (isListening && speechRecognition) {
+                speechRecognition.stop();
+                return;
+            }
+
+            try {
+                speechRecognition = new SpeechRecognition();
+                speechRecognition.lang = 'en-US';
+                speechRecognition.interimResults = false;
+                speechRecognition.maxAlternatives = 1;
+
+                speechRecognition.onstart = function() {
+                    isListening = true;
+                    micBtn.classList.add('listening');
+                    showToast('Listening...');
+                };
+
+                speechRecognition.onresult = function(event) {
+                    var transcript = event.results[0][0].transcript;
+                    if (transcript) {
+                        submitQuery(transcript);
+                    }
+                };
+
+                speechRecognition.onerror = function() {
+                    isListening = false;
+                    micBtn.classList.remove('listening');
+                };
+
+                speechRecognition.onend = function() {
+                    isListening = false;
+                    micBtn.classList.remove('listening');
+                };
+
+                speechRecognition.start();
+            } catch(e) {
+                isListening = false;
+                micBtn.classList.remove('listening');
+            }
+        }
+
+        // Drawer & Modal View Navigation
+        function toggleDrawer(open) {
+            var overlay = document.getElementById('drawerOverlay');
+            if (open) overlay.classList.add('open');
+            else overlay.classList.remove('open');
+        }
+
+        function handleOverlayClick(e) {
+            if (e.target.id === 'drawerOverlay') {
+                toggleDrawer(false);
+            }
+        }
+
+        function toggleActionSheet(open) {
+            var sheet = document.getElementById('actionSheet');
+            if (open) {
+                closeSuggestions();
+                sheet.classList.add('open');
+            } else {
+                sheet.classList.remove('open');
+            }
+        }
+
+        function applyTag(tag) {
+            toggleActionSheet(false);
+            submitQuery(tag);
+        }
+
+        function openModalView(id) {
+            toggleDrawer(false);
+            closePopups();
+            var modal = document.getElementById(id);
+            if (modal) modal.classList.add('active');
+        }
+
+        function closeModalView(id) {
+            var modal = document.getElementById(id);
+            if (modal) modal.classList.remove('active');
+        }
+
+        function openUniversityReader(event, url, title) {
+            if (event) event.preventDefault();
+            closeModalView('view-universities');
+
+            var reader = document.getElementById('universityReader');
+            var frame = document.getElementById('universityReaderFrame');
+            var titleEl = document.getElementById('universityReaderTitle');
+            if (!reader || !frame) return;
+
+            if (titleEl) titleEl.textContent = title || 'University';
+            reader.classList.remove('ready');
+            reader.classList.add('active');
+            reader.setAttribute('aria-hidden', 'false');
+            frame.src = url;
+        }
+
+        function prepareUniversityFrame() {
+            var frame = document.getElementById('universityReaderFrame');
+            if (!frame || !frame.src || frame.src === 'about:blank') return;
+
+            try {
+                var doc = frame.contentDocument;
+                if (!doc || !doc.head || doc.getElementById('mobile-university-reader-fix')) return;
+
+                var style = doc.createElement('style');
+                style.id = 'mobile-university-reader-fix';
+                style.textContent = `
+                    :root { color-scheme: dark; }
+                    * { -webkit-tap-highlight-color: transparent !important; }
+                    html, body {
+                        max-width: 100% !important;
+                        overflow-x: hidden !important;
+                        background: #070c12 !important;
+                        font-size: 16px !important;
+                    }
+                    body { padding: 0 !important; }
+                    .header, .footer { display: none !important; }
+
+                    /* Compact, phone-first course overview. */
+                    .hero {
+                        padding: 22px 16px 18px !important;
+                        text-align: left !important;
+                        border-bottom: 0 !important;
+                        background: linear-gradient(180deg, #0b171b 0%, #070c12 100%) !important;
+                    }
+                    .hero-badge {
+                        min-height: 28px !important;
+                        margin: 0 0 12px !important;
+                        padding: 5px 10px !important;
+                        border-radius: 9px !important;
+                        font-size: 0.68rem !important;
+                        line-height: 1.25 !important;
+                        letter-spacing: 0.04em !important;
+                        text-align: left !important;
+                    }
+                    .hero h1 {
+                        margin: 0 0 10px !important;
+                        font-size: clamp(1.75rem, 8vw, 2.2rem) !important;
+                        line-height: 1.08 !important;
+                        letter-spacing: -0.04em !important;
+                        text-align: left !important;
+                    }
+                    .hero p {
+                        margin: 0 0 16px !important;
+                        max-width: none !important;
+                        color: #a8b3c5 !important;
+                        font-size: 0.9rem !important;
+                        line-height: 1.55 !important;
+                        text-align: left !important;
+                    }
+                    .hero-stats, .hero-metrics {
+                        display: grid !important;
+                        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                        gap: 8px !important;
+                        margin: 0 !important;
+                        max-width: none !important;
+                    }
+                    .stat-item, .metric-card {
+                        min-width: 0 !important;
+                        align-items: flex-start !important;
+                        padding: 10px 11px !important;
+                        border: 1px solid #1e293b !important;
+                        border-radius: 10px !important;
+                        background: rgba(15, 23, 42, 0.78) !important;
+                        text-align: left !important;
+                    }
+                    .stat-val, .metric-num {
+                        margin: 0 0 2px !important;
+                        font-size: 1.05rem !important;
+                        line-height: 1.2 !important;
+                    }
+                    .stat-lbl, .metric-lbl {
+                        font-size: 0.62rem !important;
+                        line-height: 1.3 !important;
+                        letter-spacing: 0.04em !important;
+                    }
+
+                    /* Thumb-friendly level rail pinned beneath the app header. */
+                    .level-bar-wrap, .levels-nav-wrap {
+                        position: sticky !important;
+                        top: 0 !important;
+                        z-index: 50 !important;
+                        padding: 8px 10px !important;
+                        background: rgba(7, 12, 18, 0.96) !important;
+                        border-top: 1px solid #172033 !important;
+                        border-bottom: 1px solid #1e293b !important;
+                        backdrop-filter: blur(16px) !important;
+                    }
+                    .level-bar, .levels-nav {
+                        width: 100% !important;
+                        gap: 7px !important;
+                        padding: 0 4px 2px !important;
+                        scroll-snap-type: x proximity !important;
+                        scrollbar-width: none !important;
+                    }
+                    .level-bar::-webkit-scrollbar, .levels-nav::-webkit-scrollbar { display: none !important; }
+                    .level-btn, .level-tab-btn {
+                        min-height: 42px !important;
+                        padding: 9px 13px !important;
+                        border-radius: 11px !important;
+                        font-size: 0.78rem !important;
+                        scroll-snap-align: start !important;
+                        box-shadow: none !important;
+                    }
+
+                    /* Lessons become one clean reading column. */
+                    .main-wrap, .main-container, .course-container {
+                        width: 100% !important;
+                        max-width: none !important;
+                        margin: 0 !important;
+                        padding: 18px 14px 44px !important;
+                    }
+                    .level-header, .level-hero-card {
+                        display: block !important;
+                        margin: 0 0 16px !important;
+                        padding: 16px !important;
+                        border: 1px solid #1e293b !important;
+                        border-radius: 14px !important;
+                        background: linear-gradient(135deg, #0d1724, #0a121c) !important;
+                    }
+                    .level-meta-badge, .level-badge-tag {
+                        margin-bottom: 7px !important;
+                        font-size: 0.68rem !important;
+                        letter-spacing: 0.06em !important;
+                    }
+                    .level-title {
+                        margin: 0 !important;
+                        font-size: 1.35rem !important;
+                        line-height: 1.2 !important;
+                        letter-spacing: -0.02em !important;
+                    }
+                    .level-subtitle {
+                        margin-top: 7px !important;
+                        font-size: 0.86rem !important;
+                        line-height: 1.5 !important;
+                    }
+                    .level-meta-tags { gap: 6px !important; margin-top: 12px !important; }
+                    .meta-tag { padding: 4px 8px !important; font-size: 0.67rem !important; }
+                    .modules-grid, .level-grid {
+                        display: grid !important;
+                        grid-template-columns: minmax(0, 1fr) !important;
+                        gap: 14px !important;
+                        margin-bottom: 18px !important;
+                    }
+                    .module-card, .lecture-card {
+                        min-width: 0 !important;
+                        padding: 17px !important;
+                        border-radius: 14px !important;
+                    }
+                    .module-card h3, .lecture-card h3 {
+                        margin: 14px 0 8px !important;
+                        font-size: 1.05rem !important;
+                        line-height: 1.35 !important;
+                    }
+                    .module-card h3:first-child, .lecture-card h3:first-child { margin-top: 0 !important; }
+                    .module-card p, .lecture-card p,
+                    .module-card li, .lecture-card li {
+                        font-size: 0.88rem !important;
+                        line-height: 1.55 !important;
+                    }
+                    .module-card ul, .lecture-card ul, .lecture-card ol { margin-left: 18px !important; }
+                    .formula-box, .formula-callout, .math-block {
+                        max-width: 100% !important;
+                        margin: 12px 0 !important;
+                        padding: 12px !important;
+                        overflow-x: auto !important;
+                        font-size: 0.84rem !important;
+                        -webkit-overflow-scrolling: touch !important;
+                    }
+
+                    /* Mobile labs: controls first, visualization second, no sticky desktop sidecar. */
+                    .lab-card, .lab-panel {
+                        position: static !important;
+                        top: auto !important;
+                        margin: 0 0 18px !important;
+                        padding: 17px !important;
+                        border-radius: 14px !important;
+                    }
+                    .lab-header, .lab-panel-header {
+                        display: block !important;
+                        margin-bottom: 16px !important;
+                        padding-bottom: 12px !important;
+                    }
+                    .lab-title, .lab-panel-title {
+                        font-size: 1.08rem !important;
+                        line-height: 1.35 !important;
+                    }
+                    .lab-badge { display: inline-flex !important; margin-top: 8px !important; }
+                    .lab-content {
+                        display: grid !important;
+                        grid-template-columns: minmax(0, 1fr) !important;
+                        gap: 16px !important;
+                    }
+                    .controls-grid { gap: 18px !important; }
+                    .control-item, .lab-control { margin-bottom: 4px !important; }
+                    .ctrl-lbl, .lab-control label { font-size: 0.82rem !important; }
+                    .ctrl-slider, .lab-slider { min-height: 28px !important; }
+                    .ctrl-slider::-webkit-slider-thumb, .lab-slider::-webkit-slider-thumb {
+                        width: 24px !important;
+                        height: 24px !important;
+                    }
+                    .canvas-box {
+                        width: 100% !important;
+                        min-width: 0 !important;
+                        min-height: 210px !important;
+                        padding: 12px !important;
+                    }
+                    canvas, svg { max-width: 100% !important; height: auto !important; }
+                    .readout-grid, .lab-readout-grid {
+                        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                        gap: 8px !important;
+                    }
+                    .readout-item, .readout-card { min-width: 0 !important; padding: 10px 7px !important; }
+                    .ro-label, .readout-card-lbl { font-size: 0.62rem !important; }
+                    .ro-val, .readout-card-val { font-size: 0.9rem !important; overflow-wrap: anywhere !important; }
+
+                    /* Assessments use full-width 48px touch targets. */
+                    .quiz-section {
+                        margin: 0 0 18px !important;
+                        padding: 17px !important;
+                        border-radius: 14px !important;
+                    }
+                    .quiz-header { margin-bottom: 16px !important; padding-bottom: 12px !important; }
+                    .quiz-title { font-size: 1.08rem !important; line-height: 1.3 !important; }
+                    .quiz-card, .quiz-q-wrap { padding: 14px 0 !important; margin: 0 !important; }
+                    .quiz-card { padding: 14px !important; margin-bottom: 12px !important; }
+                    .quiz-q-text, .quiz-question { font-size: 0.92rem !important; line-height: 1.5 !important; }
+                    .quiz-option, .option-btn {
+                        width: 100% !important;
+                        min-height: 48px !important;
+                        padding: 12px 13px !important;
+                        border-radius: 10px !important;
+                        font-size: 0.86rem !important;
+                        line-height: 1.4 !important;
+                    }
+
+                    /* Certificates stay readable and usable without side-by-side desktop controls. */
+                    .cert-card, .fellow-medal-box, .mastery-badge-box {
+                        display: block !important;
+                        margin-top: 18px !important;
+                        padding: 18px !important;
+                        border-radius: 14px !important;
+                        text-align: left !important;
+                    }
+                    .cert-card h4, .medal-title, .badge-title { font-size: 1.12rem !important; line-height: 1.3 !important; }
+                    .cert-card p { font-size: 0.84rem !important; line-height: 1.5 !important; }
+                    .cert-form { display: grid !important; grid-template-columns: 1fr !important; gap: 10px !important; }
+                    .cert-input, .cert-btn {
+                        width: 100% !important;
+                        min-height: 46px !important;
+                        font-size: 0.9rem !important;
+                    }
+
+                    @media (max-width: 360px) {
+                        .readout-grid, .lab-readout-grid { grid-template-columns: 1fr !important; }
+                        .readout-card.full-width { grid-column: auto !important; }
+                    }
+                `;
+                doc.head.appendChild(style);
+                doc.documentElement.setAttribute('data-mobile-university', 'true');
+
+                var reader = document.getElementById('universityReader');
+                if (reader) reader.classList.add('ready');
+            } catch (error) {
+                // Same-origin pages are expected. If hosting changes, leave the
+                // curriculum usable rather than trapping the user on a blank view.
+                console.warn('Unable to apply mobile University layout', error);
+            }
+        }
+
+        function closeUniversityReader() {
+            var reader = document.getElementById('universityReader');
+            var frame = document.getElementById('universityReaderFrame');
+            if (reader) {
+                reader.classList.remove('ready');
+                reader.classList.remove('active');
+                reader.setAttribute('aria-hidden', 'true');
+            }
+            if (frame) frame.src = 'about:blank';
+            openModalView('view-universities');
+        }
+
+        // Helper string sanitizers
+        function escapeHtml(str) {
+            return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function escapeJs(str) {
+            return (str || '').replace(/['"\\]/g, '');
+        }
+
+        function extractPotentialSlug(query) {
+            return (query || '').toLowerCase()
+                .replace(/[^a-z0-9\- ]+/g, '')
+                .trim()
+                .split(/\s+/)[0];
+        }
+    </script>
+<div style="text-align:center;padding:14px 10px;color:#888;font-size:11px;">
+  <a href="/privacy-policy.php" style="color:#888;text-decoration:underline;">Privacy Policy</a>
+</div>
+<div style="text-align:center;padding:18px 12px 28px;font-size:12px;color:#94a3b8;border-top:1px solid rgba(148,163,184,0.18);margin-top:24px;"><a href="/about/" style="color:#93c5fd;margin:0 8px;">About</a><a href="/contact/" style="color:#93c5fd;margin:0 8px;">Contact</a><a href="/privacy/" style="color:#93c5fd;margin:0 8px;">Privacy Policy</a><a href="/terms/" style="color:#93c5fd;margin:0 8px;">Terms</a><a href="/directory/" style="color:#93c5fd;margin:0 8px;">Directory</a></div>
+</body>
+</html>

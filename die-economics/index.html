@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Die Economics · Chip Foundry Services</title>
+<link rel="canonical" href="https://www.chipfoundryservices.com/die-economics/">
+<meta name="description" content="Wafer cost to cost-per-good-die: silicon, probe, package &amp; final test, NRE amortization, and per-wafer profitability.">
+<style>
+  :root{ --bg:#0e0e12; --panel:#16161a; --border:#2a2a32; --text:#e8e8ee; --muted:#9a9aa4; --accent:#ce93d8; --cyan:#4dd0e1; --green:#0F7A4A; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  a{ color:inherit; text-decoration:none; }
+  .topbar{ position:sticky; top:0; z-index:10; display:flex; align-items:center; gap:14px; padding:14px 20px; background:rgba(14,14,18,.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+  .topbar .back{ font-size:14px; color:var(--muted); padding:6px 10px; border-radius:8px; transition:.15s; }
+  .topbar .back:hover{ background:rgba(123,31,162,.18); color:#fff; }
+  .topbar .ttl{ font-size:15px; font-weight:700; }
+  .topbar .web-tag{ font-size:10px; font-weight:700; color:#0e0e12; background:var(--cyan); border-radius:5px; padding:2px 7px; letter-spacing:.03em; }
+  .wrap{ max-width:940px; margin:0 auto; padding:28px 20px 70px; }
+  h1{ font-size:28px; margin:0 0 4px; }
+  .sub{ color:var(--muted); font-size:14px; margin:0 0 24px; }
+  .cols{ display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start; }
+  .sec-t{ font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); margin:0 0 10px; }
+  .panel{ background:var(--panel); border:1px solid var(--border); border-radius:14px; overflow:hidden; margin-bottom:18px; }
+  .seg{ display:flex; gap:6px; padding:14px; }
+  .seg button{ flex:1; background:transparent; border:1px solid var(--border); color:var(--text); font-size:14px; padding:9px 0; border-radius:9px; cursor:pointer; transition:.15s; }
+  .seg button.on{ background:var(--green); border-color:var(--green); color:#fff; font-weight:600; }
+  .field{ display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-top:1px solid var(--border); gap:12px; }
+  .field:first-child{ border-top:none; }
+  .field .lab{ font-size:14px; }
+  .field .hint{ font-size:11px; color:var(--muted); margin-top:2px; }
+  .field .inbox{ display:flex; align-items:center; gap:7px; }
+  .field input{ width:112px; text-align:right; background:#0e0e12; border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:15px; color:var(--text); outline:none; }
+  .field input:focus{ border-color:var(--green); }
+  .field .unit{ font-size:13px; color:var(--muted); min-width:34px; }
+  .hero{ background:linear-gradient(135deg,#0F7A4A,#08512F); border-radius:14px; padding:22px; text-align:center; margin-bottom:18px; }
+  .hero .k{ font-size:12px; opacity:.85; letter-spacing:.4px; }
+  .hero .v{ font-size:44px; font-weight:800; line-height:1.05; margin-top:2px; }
+  .hero .d{ font-size:12px; opacity:.9; margin-top:4px; }
+  .hero .m{ font-size:12px; opacity:.95; margin-top:6px; font-weight:600; }
+  .rows{ background:var(--panel); border:1px solid var(--border); border-radius:14px; overflow:hidden; margin-bottom:18px; }
+  .r{ display:flex; align-items:baseline; justify-content:space-between; padding:12px 16px; border-top:1px solid var(--border); gap:10px; }
+  .r:first-child{ border-top:none; }
+  .r.tot{ background:rgba(255,255,255,.03); }
+  .r .rl{ font-size:14px; color:var(--muted); }
+  .r.tot .rl{ color:var(--text); font-weight:600; }
+  .r .rv{ font-size:16px; font-weight:600; text-align:right; }
+  .r .rs{ font-size:11px; color:var(--muted); margin-top:1px; }
+  .barwrap{ padding:16px; }
+  .bar{ display:flex; height:16px; border-radius:8px; overflow:hidden; background:#0e0e12; margin-bottom:14px; }
+  .leg{ display:flex; align-items:center; justify-content:space-between; padding:7px 0; font-size:13px; }
+  .leg .lft{ display:flex; align-items:center; gap:8px; color:var(--muted); }
+  .dot{ width:11px; height:11px; border-radius:3px; }
+  .note{ font-size:12px; color:var(--muted); line-height:1.55; padding:4px 2px 0; }
+  @media(max-width:720px){ .cols{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="back" href="/">&#8249;&nbsp; Chip Foundry Services</a>
+    <span class="ttl">Die Economics</span>
+    <span class="web-tag">Web</span>
+  </div>
+  <div class="wrap">
+    <h1>Wafer Cost &amp; Die Economics</h1>
+    <p class="sub">From wafer price through probe, package, and NRE amortization to cost per shipped die and per-wafer profit. Live recompute.</p>
+    <div class="cols">
+      <div>
+        <div class="sec-t">Wafer</div>
+        <div class="panel">
+          <div class="seg" id="seg">
+            <button data-w="200">200 mm</button>
+            <button data-w="300" class="on">300 mm</button>
+            <button data-w="450">450 mm</button>
+          </div>
+        </div>
+        <div class="sec-t">Die Geometry</div>
+        <div class="panel" id="formGeo"></div>
+        <div class="sec-t">Cost &amp; Program</div>
+        <div class="panel" id="formCost"></div>
+      </div>
+      <div>
+        <div class="sec-t">Result</div>
+        <div id="out"></div>
+      </div>
+    </div>
+  </div>
+<script>
+  var waferMm=300, inp={};
+  function num(v,def){ var n=parseFloat(v); return isFinite(n)?n:def; }
+  function grp(s){ var p=(""+s).split("."); p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,","); return p.join("."); }
+  function usd(v,dec){ if(!isFinite(v)) return "—"; var d=(dec==null?2:dec); return (v<0?"-$":"$")+grp(Math.abs(v).toFixed(d)); }
+  function intg(v){ return isFinite(v)?grp(String(Math.round(v))):"—"; }
+  function econCompute(o){
+    var d=o.wafer-2*o.edge;
+    var S=(o.w+o.scribe)*(o.h+o.scribe);
+    if(S<=0||d<=0) return null;
+    var gdw=Math.PI*Math.pow(d/2,2)/S - Math.PI*d/Math.sqrt(2*S);
+    gdw=Math.max(0,Math.floor(gdw));
+    var Acm2=S/100;
+    var yP=Math.exp(-Acm2*o.d0);
+    var sortGood=Math.floor(gdw*yP);
+    var shipped=Math.floor(sortGood*o.asmY);
+    var probeTotal=gdw*o.probe;
+    var waferLevel=o.waferPrice+probeTotal;
+    var pkgTotal=sortGood*o.pkg;
+    var mfgTotal=waferLevel+pkgTotal;
+    var sortCost=sortGood>0?waferLevel/sortGood:0;
+    var mfgPerUnit=shipped>0?mfgTotal/shipped:0;
+    var nrePerUnit=o.volume>0?o.nre/o.volume:0;
+    var totalPerUnit=mfgPerUnit+nrePerUnit;
+    var siPerUnit=shipped>0?o.waferPrice/shipped:0;
+    var probePerUnit=shipped>0?probeTotal/shipped:0;
+    var pkgPerUnit=shipped>0?pkgTotal/shipped:0;
+    var revenue=shipped*o.asp;
+    var costWafer=mfgTotal+shipped*nrePerUnit;
+    var profit=revenue-costWafer;
+    var margin=o.asp>0?(o.asp-totalPerUnit)/o.asp:0;
+    return { d:d,S:S,Acm2:Acm2,gdw:gdw,yP:yP,sortGood:sortGood,shipped:shipped,sortCost:sortCost,mfgTotal:mfgTotal,mfgPerUnit:mfgPerUnit,nrePerUnit:nrePerUnit,totalPerUnit:totalPerUnit,siPerUnit:siPerUnit,probePerUnit:probePerUnit,pkgPerUnit:pkgPerUnit,revenue:revenue,costWafer:costWafer,profit:profit,margin:margin };
+  }
+  var GEO=[
+    ["Die width","w",10,"mm",null],
+    ["Die height","h",10,"mm",null],
+    ["Scribe / street","scribe",0.1,"mm","kerf between die"],
+    ["Edge exclusion","edge",3,"mm","unusable rim"],
+    ["Defect density D\u2080","d0",0.1,"/cm\u00B2","killer defects per cm\u00B2"]
+  ];
+  var COST=[
+    ["Wafer price","waferPrice",16000,"$","processed wafer cost"],
+    ["Probe / wafer test","probe",1.2,"$","per gross die"],
+    ["Package & final test","pkg",8,"$","per good die"],
+    ["Assembly + test yield","asmY",97,"%","surviving assembly"],
+    ["NRE (mask + design)","nre",35000000,"$","amortized one-time"],
+    ["Program volume","volume",5000000,"u","lifetime units"],
+    ["ASP (selling price)","asp",120,"$","per shipped die"]
+  ];
+  function build(container, defs){
+    defs.forEach(function(f){
+      var wrap=document.createElement("div"); wrap.className="field";
+      wrap.innerHTML='<div><div class="lab">'+f[0]+'</div>'+(f[4]?'<div class="hint">'+f[4]+'</div>':'')+'</div>';
+      var box=document.createElement("div"); box.className="inbox";
+      var i=document.createElement("input"); i.type="number"; i.step="any"; i.value=f[2]; i.inputMode="decimal";
+      i.addEventListener("input", recompute);
+      inp[f[1]]=i; box.appendChild(i);
+      if(f[3]){ var u=document.createElement("div"); u.className="unit"; u.textContent=f[3]; box.appendChild(u); }
+      wrap.appendChild(box); container.appendChild(wrap);
+    });
+  }
+  build(document.getElementById("formGeo"), GEO);
+  build(document.getElementById("formCost"), COST);
+  var seg=document.getElementById("seg");
+  seg.addEventListener("click", function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    waferMm=parseInt(b.getAttribute("data-w"),10);
+    [].forEach.call(seg.children,function(x){ x.classList.toggle("on", x===b); });
+    recompute();
+  });
+  var out=document.getElementById("out");
+  function row(l,v,s,tot){ return '<div class="r'+(tot?' tot':'')+'"><div class="rl">'+l+'</div><div><div class="rv">'+v+'</div>'+(s?'<div class="rs">'+s+'</div>':'')+'</div></div>'; }
+  function recompute(){
+    var o={ wafer:waferMm, edge:num(inp.edge.value,3), w:num(inp.w.value,10), h:num(inp.h.value,10), scribe:num(inp.scribe.value,0.1), d0:num(inp.d0.value,0.1),
+      waferPrice:num(inp.waferPrice.value,16000), probe:num(inp.probe.value,1.2), pkg:num(inp.pkg.value,8), asmY:num(inp.asmY.value,97)/100,
+      nre:num(inp.nre.value,35000000), volume:num(inp.volume.value,5000000), asp:num(inp.asp.value,120) };
+    var r=econCompute(o);
+    if(!r){ out.innerHTML='<div class="note" style="color:#e57373;">Check inputs — die size and usable wafer must be positive.</div>'; return; }
+    if(r.shipped<=0){ out.innerHTML='<div class="note" style="color:#e57373;">No shippable die at these settings — the die is too large or the defect density too high for this wafer.</div>'; return; }
+    var parts=[["#3a8fd4","Silicon",r.siPerUnit],["#2E9E6B","Probe & test",r.probePerUnit],["#E8A33D","Package",r.pkgPerUnit],["#8E6FD1","NRE",r.nrePerUnit]];
+    var tot=r.totalPerUnit>0?r.totalPerUnit:1;
+    var bar="", leg="";
+    parts.forEach(function(p){ var pct=Math.max(0,p[2]/tot*100); if(pct>0) bar+='<div style="flex:0 0 '+pct.toFixed(3)+'%;background:'+p[0]+';"></div>';
+      leg+='<div class="leg"><div class="lft"><span class="dot" style="background:'+p[0]+';"></span>'+p[1]+'</div><div><b>'+usd(p[2])+'</b> · '+(p[2]/tot*100).toFixed(1)+'%</div></div>'; });
+    var profitColor=r.profit>=0?"#3ddc84":"#e57373";
+    out.innerHTML=
+      '<div class="hero"><div class="k">COST PER SHIPPED DIE</div><div class="v">'+usd(r.totalPerUnit)+'</div>'+
+        '<div class="d">'+usd(r.mfgPerUnit)+' manufacturing + '+usd(r.nrePerUnit)+' NRE</div>'+
+        '<div class="m">'+(r.margin*100).toFixed(1)+'% gross margin at '+usd(o.asp)+' ASP</div></div>'+
+      '<div class="sec-t">Wafer Output</div><div class="rows">'+
+        row("Gross die / wafer", intg(r.gdw), r.Acm2.toFixed(4)+" cm² die · "+r.d.toFixed(0)+" mm usable")+
+        row("Good die at sort", intg(r.sortGood), (r.yP*100).toFixed(1)+"% Poisson yield")+
+        row("Shipped die / wafer", intg(r.shipped), "after "+num(inp.asmY.value,97)+"% assembly & final test")+
+        row("Cost per die at sort", usd(r.sortCost), "silicon + probe, before packaging")+
+      '</div>'+
+      '<div class="sec-t">Cost Stack per Shipped Die</div><div class="rows">'+
+        row("Silicon (wafer)", usd(r.siPerUnit), usd(o.waferPrice,0)+" wafer ÷ "+intg(r.shipped)+" shipped")+
+        row("Probe & wafer test", usd(r.probePerUnit), usd(o.probe)+" × "+intg(r.gdw)+" gross die")+
+        row("Package & final test", usd(r.pkgPerUnit), usd(o.pkg)+" × "+intg(r.sortGood)+" good die")+
+        row("NRE amortization", usd(r.nrePerUnit), usd(o.nre,0)+" ÷ "+intg(o.volume)+" units")+
+        row("Total cost per die", usd(r.totalPerUnit), null, true)+
+      '</div>'+
+      '<div class="sec-t">Cost Breakdown</div><div class="rows"><div class="barwrap"><div class="bar">'+bar+'</div>'+leg+'</div></div>'+
+      '<div class="sec-t">Profitability per Wafer</div><div class="rows">'+
+        row("Revenue", usd(r.revenue,0), intg(r.shipped)+" die × "+usd(o.asp)+" ASP")+
+        row("Fully loaded cost", usd(r.costWafer,0), "manufacturing + amortized NRE")+
+        '<div class="r tot"><div class="rl">Gross profit</div><div><div class="rv" style="color:'+profitColor+';">'+usd(r.profit,0)+'</div><div class="rs">'+(r.margin*100).toFixed(1)+'% margin</div></div></div>'+
+      '</div>'+
+      '<div class="note">Estimates only. Gross die uses the standard wafer-geometry approximation with edge loss; sort yield is the Poisson model at defect density D₀. Probe cost is charged against every gross die, packaging only against sorted good die. Real programs also carry parametric and systematic yield loss, burn-in, binning, inventory and test-escape costs, and wafer pricing varies sharply by node and volume commitment.</div>';
+  }
+  recompute();
+</script>
+</body>
+</html>

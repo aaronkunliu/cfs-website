@@ -1,0 +1,11 @@
+<?php
+// Copy to db_app_config.php on the server (chmod 640, bitnami:daemon).
+// Never commit db_app_config.php to Git.
+
+define('APP_DB_HOST', 'localhost');
+define('APP_DB_USER', 'cfs_app');
+define('APP_DB_PASS', 'CHANGE_ME');
+define('APP_DB_NAME', 'chipfoundry');
+
+// Gmail SMTP app password used by donate.php and commercial/business-model-v1/backend/inquiry_lib.php
+define('CFS_SMTP_PASS', 'CHANGE_ME');

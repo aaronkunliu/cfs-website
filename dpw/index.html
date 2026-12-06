@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Die-Per-Wafer &amp; Yield · Chip Foundry Services</title>
+<link rel="canonical" href="https://www.chipfoundryservices.com/dpw/">
+<meta name="description" content="Gross die per wafer plus Poisson and Murphy yield estimator — wafer geometry, die footprint, scribe, edge exclusion and defect density.">
+<style>
+  :root{ --bg:#0e0e12; --panel:#16161a; --border:#2a2a32; --text:#e8e8ee; --muted:#9a9aa4; --accent:#ce93d8; --cyan:#4dd0e1; --blue:#3a8fd4; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  a{ color:inherit; text-decoration:none; }
+  .topbar{ position:sticky; top:0; z-index:10; display:flex; align-items:center; gap:14px; padding:14px 20px; background:rgba(14,14,18,.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+  .topbar .back{ font-size:14px; color:var(--muted); padding:6px 10px; border-radius:8px; transition:.15s; }
+  .topbar .back:hover{ background:rgba(123,31,162,.18); color:#fff; }
+  .topbar .ttl{ font-size:15px; font-weight:700; }
+  .topbar .web-tag{ font-size:10px; font-weight:700; color:#0e0e12; background:var(--cyan); border-radius:5px; padding:2px 7px; letter-spacing:.03em; }
+  .wrap{ max-width:900px; margin:0 auto; padding:28px 20px 70px; }
+  h1{ font-size:28px; margin:0 0 4px; }
+  .sub{ color:var(--muted); font-size:14px; margin:0 0 24px; }
+  .cols{ display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start; }
+  .sec-t{ font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); margin:0 0 10px; }
+  .panel{ background:var(--panel); border:1px solid var(--border); border-radius:14px; overflow:hidden; margin-bottom:18px; }
+  .seg{ display:flex; gap:6px; padding:14px; }
+  .seg button{ flex:1; background:transparent; border:1px solid var(--border); color:var(--text); font-size:14px; padding:9px 0; border-radius:9px; cursor:pointer; transition:.15s; }
+  .seg button.on{ background:var(--blue); border-color:var(--blue); color:#fff; font-weight:600; }
+  .field{ display:flex; align-items:center; justify-content:space-between; padding:13px 16px; border-top:1px solid var(--border); gap:12px; }
+  .field:first-child{ border-top:none; }
+  .field .lab{ font-size:14px; }
+  .field .hint{ font-size:11px; color:var(--muted); margin-top:2px; }
+  .field .inbox{ display:flex; align-items:center; gap:7px; }
+  .field input{ width:92px; text-align:right; background:#0e0e12; border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:15px; color:var(--text); outline:none; }
+  .field input:focus{ border-color:var(--blue); }
+  .field .unit{ font-size:13px; color:var(--muted); min-width:32px; }
+  .hero{ background:linear-gradient(135deg,#0768B1,#043E6B); border-radius:14px; padding:22px; text-align:center; margin-bottom:18px; }
+  .hero .k{ font-size:12px; opacity:.85; letter-spacing:.4px; }
+  .hero .v{ font-size:44px; font-weight:800; line-height:1.05; margin-top:2px; }
+  .hero .d{ font-size:13px; opacity:.9; margin-top:4px; }
+  .rows{ background:var(--panel); border:1px solid var(--border); border-radius:14px; overflow:hidden; margin-bottom:18px; }
+  .r{ display:flex; align-items:baseline; justify-content:space-between; padding:12px 16px; border-top:1px solid var(--border); gap:10px; }
+  .r:first-child{ border-top:none; }
+  .r .rl{ font-size:14px; color:var(--muted); }
+  .r .rv{ font-size:16px; font-weight:600; text-align:right; }
+  .r .rs{ font-size:11px; color:var(--muted); margin-top:1px; }
+  .note{ font-size:12px; color:var(--muted); line-height:1.55; padding:4px 2px 0; }
+  @media(max-width:720px){ .cols{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="back" href="/">&#8249;&nbsp; Chip Foundry Services</a>
+    <span class="ttl">Die-Per-Wafer</span>
+    <span class="web-tag">Web</span>
+  </div>
+  <div class="wrap">
+    <h1>Die-Per-Wafer &amp; Yield</h1>
+    <p class="sub">Gross die per wafer with Poisson and Murphy yield models. Adjust any input to recompute live.</p>
+    <div class="cols">
+      <div>
+        <div class="sec-t">Wafer</div>
+        <div class="panel">
+          <div class="seg" id="seg">
+            <button data-w="200">200 mm</button>
+            <button data-w="300" class="on">300 mm</button>
+            <button data-w="450">450 mm</button>
+          </div>
+        </div>
+        <div class="sec-t">Die &amp; Defects</div>
+        <div class="panel" id="form"></div>
+      </div>
+      <div>
+        <div class="sec-t">Result</div>
+        <div id="out"></div>
+      </div>
+    </div>
+  </div>
+<script>
+  var waferMm=300, inp={};
+  function num(v,def){ var n=parseFloat(v); return isFinite(n)?n:def; }
+  function dpwCompute(o){
+    var d=o.wafer-2*o.edge;
+    var S=(o.w+o.scribe)*(o.h+o.scribe);
+    if(S<=0||d<=0) return null;
+    var gdw=Math.PI*Math.pow(d/2,2)/S - Math.PI*d/Math.sqrt(2*S);
+    gdw=Math.max(0,Math.floor(gdw));
+    var Acm2=S/100, AD=Acm2*o.d0;
+    var yP=Math.exp(-AD);
+    var yM=AD>0?Math.pow((1-Math.exp(-AD))/AD,2):1;
+    return { d:d,S:S,Acm2:Acm2,gdw:gdw,yP:yP,yM:yM,goodP:Math.floor(gdw*yP),goodM:Math.floor(gdw*yM) };
+  }
+  var FIELDS=[
+    ["Die width","w",10,"mm",null],
+    ["Die height","h",10,"mm",null],
+    ["Scribe / street","scribe",0.1,"mm","kerf between die"],
+    ["Edge exclusion","edge",3,"mm","unusable wafer rim"],
+    ["Defect density D\u2080","d0",0.1,"/cm\u00B2","killer defects per cm\u00B2"]
+  ];
+  var form=document.getElementById("form");
+  FIELDS.forEach(function(f){
+    var wrap=document.createElement("div"); wrap.className="field";
+    wrap.innerHTML='<div><div class="lab">'+f[0]+'</div>'+(f[4]?'<div class="hint">'+f[4]+'</div>':'')+'</div>';
+    var box=document.createElement("div"); box.className="inbox";
+    var i=document.createElement("input"); i.type="number"; i.step="any"; i.value=f[2]; i.inputMode="decimal";
+    i.addEventListener("input", recompute);
+    inp[f[1]]=i; box.appendChild(i);
+    if(f[3]){ var u=document.createElement("div"); u.className="unit"; u.textContent=f[3]; box.appendChild(u); }
+    wrap.appendChild(box); form.appendChild(wrap);
+  });
+  var seg=document.getElementById("seg");
+  seg.addEventListener("click", function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    waferMm=parseInt(b.getAttribute("data-w"),10);
+    [].forEach.call(seg.children,function(x){ x.classList.toggle("on", x===b); });
+    recompute();
+  });
+  var out=document.getElementById("out");
+  function row(l,v,s){ return '<div class="r"><div class="rl">'+l+'</div><div><div class="rv">'+v+'</div>'+(s?'<div class="rs">'+s+'</div>':'')+'</div></div>'; }
+  function recompute(){
+    var o={ wafer:waferMm, edge:num(inp.edge.value,3), w:num(inp.w.value,10), h:num(inp.h.value,10), scribe:num(inp.scribe.value,0.1), d0:num(inp.d0.value,0.1) };
+    var r=dpwCompute(o);
+    if(!r){ out.innerHTML='<div class="note" style="color:#e57373;">Check inputs — die size and usable wafer must be positive.</div>'; return; }
+    out.innerHTML=
+      '<div class="hero"><div class="k">GOOD DIE PER WAFER (Poisson)</div><div class="v">'+r.goodP+'</div><div class="d">'+r.gdw+' gross · '+(r.yP*100).toFixed(1)+'% yield</div></div>'+
+      '<div class="sec-t">Wafer &amp; Die</div><div class="rows">'+
+        row("Usable diameter", r.d.toFixed(1)+" mm", "after "+num(inp.edge.value,3)+" mm edge exclusion")+
+        row("Die footprint", r.S.toFixed(2)+" mm²", num(inp.w.value,10)+"×"+num(inp.h.value,10)+" mm + "+num(inp.scribe.value,0.1)+" mm scribe")+
+        row("Die area", r.Acm2.toFixed(4)+" cm²", null)+
+        row("Gross die / wafer", String(r.gdw), null)+
+      '</div>'+
+      '<div class="sec-t">Yield &amp; Good Die</div><div class="rows">'+
+        row("Poisson yield", (r.yP*100).toFixed(1)+"%", "Y = e^(−A·D₀)")+
+        row("Murphy yield", (r.yM*100).toFixed(1)+"%", "clustered-defect model")+
+        row("Good die (Poisson)", String(r.goodP), null)+
+        row("Good die (Murphy)", String(r.goodM), null)+
+      '</div>'+
+      '<div class="note">Estimates only. Gross die uses the standard wafer-geometry approximation (edge loss included); yield assumes a mean of A·D₀ defects per die at defect density D₀. Real fabs layer in parametric, systematic and edge-die yield.</div>';
+  }
+  recompute();
+</script>
+</body>
+</html>

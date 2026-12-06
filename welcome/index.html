@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start here — Chip Foundry Services</title>
+<meta name="description" content="A working reference and simulation layer for semiconductor and AI-accelerator engineers: 26,144 technical definitions and 28 simulators that run real computation, not lookup tables.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.chipfoundryservices.com/welcome/">
+<meta property="og:title" content="Start here — Chip Foundry Services">
+<meta property="og:description" content="26,144 technical definitions and 28 simulators that run real computation on real hardware.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.chipfoundryservices.com/welcome/">
+<meta property="og:site_name" content="Chip Foundry Services">
+<meta name="twitter:card" content="summary">
+<style>
+:root{
+  --bg:#0a0a0a; --surface:#141414; --surface-2:#1a1a1a; --line:#242424; --line-2:#2f3742;
+  --text:#ececec; --muted:#9ca3af; --dim:#6b7280;
+  --brand:#8fd400; --brand-dim:#76b900; --sky:#38bdf8;
+  --radius:12px; --gut:16px; --maxw:1080px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;
+  line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
+
+/* nav */
+.nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,10,10,.88);backdrop-filter:blur(8px);z-index:20}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:58px}
+.brand{font-weight:700;color:var(--text);font-size:.98rem;letter-spacing:-.01em}
+.brand span{color:var(--brand)}
+.nav-links{display:flex;gap:1.25rem;align-items:center;font-size:.88rem}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--text);text-decoration:none}
+@media(max-width:640px){.nav-links a.hide-sm{display:none}}
+
+/* hero */
+.hero{padding:64px 0 48px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-block;font-size:.74rem;text-transform:uppercase;letter-spacing:.09em;color:var(--brand);
+  background:rgba(143,212,0,.10);border:1px solid rgba(143,212,0,.28);padding:.28rem .68rem;border-radius:999px;font-weight:600;margin-bottom:1.15rem}
+h1{font-size:clamp(1.85rem,5vw,2.9rem);line-height:1.15;letter-spacing:-.025em;font-weight:700;margin-bottom:1rem;max-width:20ch}
+.lede{font-size:clamp(1rem,2.4vw,1.16rem);color:var(--muted);max-width:60ch;margin-bottom:1.9rem}
+.lede strong{color:var(--text);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-block;padding:.72rem 1.3rem;border-radius:9px;font-size:.94rem;font-weight:600;border:1px solid transparent;cursor:pointer;transition:.15s}
+.btn-primary{background:var(--brand);color:#06231a}
+.btn-primary:hover{background:#8fd400;text-decoration:none}
+.btn-outline{background:transparent;color:var(--brand);border-color:rgba(143,212,0,.45)}
+.btn-outline:hover{background:rgba(143,212,0,.10);text-decoration:none}
+.btn-quiet{background:transparent;color:var(--muted);border-color:var(--line-2)}
+.btn-quiet:hover{color:var(--text);border-color:#4b5563;text-decoration:none}
+
+/* stat strip */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:2.4rem}
+.stat{background:var(--surface);padding:1.15rem 1.25rem}
+.stat b{display:block;font-size:1.5rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:.79rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+
+/* sections */
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.3rem,3.2vw,1.72rem);letter-spacing:-.02em;font-weight:700;margin-bottom:.6rem}
+.sub{color:var(--muted);max-width:62ch;margin-bottom:2rem}
+
+/* demo */
+.demo{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--radius);overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid var(--line-2);background:#111}
+.tab{flex:1;padding:.8rem .6rem;background:none;border:none;color:var(--muted);font-size:.88rem;font-weight:600;
+  cursor:pointer;font-family:inherit;border-bottom:2px solid transparent}
+.tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--brand);background:var(--surface)}
+.tab:hover{color:var(--text)}
+.demo-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(max-width:780px){.demo-body{grid-template-columns:1fr}}
+.controls{padding:1.5rem;border-right:1px solid var(--line-2)}
+@media(max-width:780px){.controls{border-right:none;border-bottom:1px solid var(--line-2)}}
+.ctrl{margin-bottom:1.15rem}
+.ctrl label{display:flex;justify-content:space-between;font-size:.83rem;color:var(--muted);margin-bottom:.4rem}
+.ctrl label b{color:var(--text);font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--brand);height:22px;cursor:pointer}
+.out{padding:1.5rem;min-height:320px;display:flex;flex-direction:column}
+.figure{flex:1;display:flex;align-items:center;justify-content:center;min-height:170px}
+.figure svg{max-width:100%;height:auto}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:.9rem;margin-top:1.1rem;
+  padding-top:1.1rem;border-top:1px solid var(--line-2)}
+.kv div b{display:block;font-size:1.06rem;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kv div span{font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
+.prov{margin-top:1rem;font-size:.76rem;color:var(--dim);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.prov b{color:var(--brand);font-weight:600}
+.err{color:#f87171;font-size:.85rem}
+
+/* doors */
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1rem}
+.door{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;
+  display:flex;flex-direction:column;transition:border-color .15s}
+.door:hover{border-color:var(--line-2)}
+.door .ico{font-size:1.5rem;margin-bottom:.7rem}
+.door h3{font-size:1.04rem;margin-bottom:.4rem;font-weight:650}
+.door p{font-size:.88rem;color:var(--muted);flex:1;margin-bottom:1.1rem}
+.door a{font-size:.88rem;font-weight:600}
+
+/* what */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.6rem 2.4rem}
+.grid2 h3{font-size:.96rem;margin-bottom:.35rem;font-weight:650}
+.grid2 p{font-size:.9rem;color:var(--muted)}
+
+/* closing */
+.close{text-align:center;padding:60px 0}
+.close h2{margin-bottom:.7rem}
+.close .sub{margin:0 auto 1.7rem}
+footer{border-top:1px solid var(--line);padding:2rem 0 2.6rem;color:var(--dim);font-size:.84rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:space-between}
+footer a{color:var(--muted)}
+</style>
+<link rel="icon" href="/assets/cfs-favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/cfs-icon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style id="cfs2-chrome">
+.cfs2-hdr,.cfs2-ftr{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+.cfs2-hdr *,.cfs2-ftr *{box-sizing:border-box}
+.cfs2-hdr,.cfs2-ftr,.cfs2-ad{width:100%!important;max-width:none!important;align-self:stretch!important;flex:none!important;margin-left:0!important;margin-right:0!important}
+.cfs2-ad{max-width:1240px!important;margin-left:auto!important;margin-right:auto!important}
+.cfs2-in{max-width:1240px;margin:0 auto;padding:0 24px}
+.cfs2-hdr{position:sticky;top:0;z-index:1000;background:#000;border-bottom:1px solid #222}
+.cfs2-hdr .cfs2-in{display:flex;align-items:center;height:64px;gap:28px}
+.cfs2-brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.cfs2-brand img{width:34px;height:34px;display:block}.cfs2-brand b{color:#76b900}
+.cfs2-nav{display:flex;gap:4px;flex:1}
+.cfs2-nav a{color:#e6e6e6;text-decoration:none;font-size:14.5px;font-weight:500;padding:8px 12px;border-bottom:2px solid transparent}
+.cfs2-nav a:hover{color:#76b900}.cfs2-nav a[aria-current="page"]{color:#fff;border-bottom-color:#76b900}
+.cfs2-cta{display:inline-flex;align-items:center;height:40px;padding:0 16px;background:#76b900;color:#000;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.cfs2-cta:hover{background:#8fd400}
+.cfs2-menu{display:none;margin-left:auto;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
+.cfs2-menu svg{width:26px;height:26px;margin:auto;display:block}
+.cfs2-ftr{background:#1a1a1a;color:#cfcfcf;padding:56px 0 0;font-size:14.5px;margin-top:48px}
+.cfs2-top{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px;padding-bottom:44px}
+.cfs2-ftr h4{color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:4px 0 16px}
+.cfs2-ftr ul{list-style:none;margin:0;padding:0}.cfs2-ftr li{margin:0 0 10px}
+.cfs2-ftr a,.cfs2-ftr button{color:#cfcfcf;text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left}
+.cfs2-ftr a:hover,.cfs2-ftr button:hover{color:#76b900}
+.cfs2-ftr .cfs2-about p{margin:14px 0 0;max-width:340px;color:#9a9a9a}
+.cfs2-bot{border-top:1px solid #333;padding:22px 0 30px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#9a9a9a;font-size:13px}
+.cfs2-bot nav{display:flex;gap:18px;flex-wrap:wrap}.cfs2-bot a,.cfs2-bot button{color:#9a9a9a}
+@media (max-width:1080px){.cfs2-top{grid-template-columns:repeat(2,1fr)}.cfs2-about{grid-column:1/-1}.cfs2-nav a{padding:8px;font-size:14px}}
+@media (max-width:900px){.cfs2-nav,.cfs2-cta{display:none}.cfs2-menu{display:block}
+ .cfs2-hdr.open .cfs2-nav{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:#000;border-bottom:1px solid #222;padding:8px 16px 16px}
+ .cfs2-hdr.open .cfs2-nav a{padding:13px 8px;border-bottom:1px solid #1e1e1e;font-size:16px}}
+.cfs2-ad{max-width:1240px;margin:36px auto 0;padding:0 24px}
+ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
+@media (max-width:600px){.cfs2-ad{padding:0 16px}.cfs2-in{padding:0 16px}.cfs2-brand{font-size:15.5px}.cfs2-brand img{width:30px;height:30px}.cfs2-top{grid-template-columns:1fr 1fr}}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">nav.nav,footer:not(.cfs2-ftr){display:none!important}</style>
+</head>
+<body>
+<header class="cfs2-hdr" id="cfs2Hdr">
+  <div class="cfs2-in">
+    <a class="cfs2-brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>
+    <nav class="cfs2-nav" id="cfs2Nav" aria-label="Primary"><a href="/#simulators" data-nav="simulators">Simulators</a><a href="/#demos" data-nav="demos">Device Demos</a><a href="/glossary.php" data-nav="glossary">Glossary</a><a href="/directory/" data-nav="directory">Masterclass</a><a href="/blog.php" data-nav="blog">Blog</a><a href="/about/" data-nav="about">About</a></nav>
+    <a class="cfs2-cta" href="/request-assessment/">Request Assessment</a>
+    <button class="cfs2-menu" id="cfs2Menu" aria-label="Open menu" aria-expanded="false" aria-controls="cfs2Nav"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="/">Chip<span>Foundry</span>Services</a>
+    <div class="nav-links">
+      <a href="/glossary.php">Glossary</a>
+      <a href="/edge/transistor" class="hide-sm">Simulators</a>
+      <a href="/request-assessment/">Assessments</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Start here</span>
+    <h1>Engineering answers you can check.</h1>
+    <p class="lede">
+      A working reference layer for people who design chips and the systems that run AI on them.
+      <strong>26,144 technical definitions</strong> written at engineering depth, and
+      <strong>28 simulators that actually compute</strong> — not lookup tables, not marketing calculators.
+      Free to use, no account needed to start.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#try">Try a simulation &darr;</a>
+      <a class="btn btn-outline" href="/glossary.php">Search the glossary</a>
+      <a class="btn btn-quiet" href="/request-assessment/?src=welcome">Get a decision reviewed</a>
+    </div>
+
+    <div class="stats" id="stats">
+      <div class="stat"><b>26,144</b><span>Technical terms</span></div>
+      <div class="stat"><b>28</b><span>Live simulators</span></div>
+      <div class="stat"><b id="s-week">&mdash;</b><span>Engineers this week</span></div>
+      <div class="stat"><b id="s-nodes">7</b><span>Compute nodes</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="try">
+  <div class="wrap">
+    <h2>This runs real computation</h2>
+    <p class="sub">
+      Move a slider and the request goes to a physical machine in our compute pool, which integrates the model
+      and returns the result. The node that did the work and the time it took are printed under every result —
+      so you can tell the difference between a simulation and an animation.
+    </p>
+
+    <div class="demo">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tab-etch"  aria-selected="true"  aria-controls="panel">Plasma etch profile</button>
+        <button class="tab" role="tab" id="tab-infer" aria-selected="false" aria-controls="panel">LLM inference roofline</button>
+      </div>
+
+      <div class="demo-body" id="panel" role="tabpanel">
+        <div class="controls" id="controls"></div>
+        <div class="out">
+          <div class="figure" id="figure"><span style="color:var(--dim);font-size:.85rem">Computing&hellip;</span></div>
+          <div class="kv" id="kv"></div>
+          <div class="prov" id="prov"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Three ways in</h2>
+    <p class="sub">Most people arrive from a search result for one term. Here is what else is here.</p>
+    <div class="doors">
+      <div class="door">
+        <div class="ico" aria-hidden="true">&#5f9600;</div>
+        <h3>Look something up</h3>
+        <p>26,144 definitions across lithography, etch, deposition, metrology, packaging, reliability, device physics, training and inference — written for engineers, not for search engines.</p>
+        <a href="/glossary.php">Open the glossary &rarr;</a>
+      </div>
+      <div class="door">
+        <div class="ico" aria-hidden="true">&#128202;</div>
+        <h3>Run a simulation</h3>
+        <p>Trench profiles, step coverage, aerial images, die cost and yield, HBM bandwidth, KV-cache pressure, roofline limits. Change the inputs and watch the physics move.</p>
+        <a href="/edge/transistor">Browse the simulators &rarr;</a>
+      </div>
+      <div class="door">
+        <div class="ico" aria-hidden="true">&#129504;</div>
+        <h3>Get a decision reviewed</h3>
+        <p>When the question is worth more than a definition — a process split, a node choice, a failure you cannot reproduce — our engineers assess it against your constraints.</p>
+        <a href="/request-assessment/?src=welcome">Request an assessment &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Why it reads differently</h2>
+    <div class="grid2">
+      <div>
+        <h3>Depth over word count</h3>
+        <p>The average entry runs past 2,000 words with the governing equations intact. Written to be useful at the bench, not to rank for a phrase.</p>
+      </div>
+      <div>
+        <h3>Models you can falsify</h3>
+        <p>Every simulator states its assumptions and its reduced-order form. They are teaching models, and they say so — you can check them against your own data.</p>
+      </div>
+      <div>
+        <h3>Nothing behind a form</h3>
+        <p>The glossary and the simulators are open. No gate, no trial, no email wall. An account only exists to save your work.</p>
+      </div>
+      <div>
+        <h3>Built by people who ran the process</h3>
+        <p>The content comes from process integration, equipment and design experience — which is why it covers the failure modes that vendor literature leaves out.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <h2>Start anywhere</h2>
+    <p class="sub">Search a term you are working on today, or ask the copilot and let it find the page.</p>
+    <div class="actions" style="justify-content:center">
+      <a class="btn btn-primary" href="/glossary.php">Search 26,144 terms</a>
+      <a class="btn btn-outline" href="/#askForm">Ask a question</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr">2026</span> Chip Foundry Services</span>
+    <span>
+      <a href="/glossary.php">Glossary</a> &middot;
+      <a href="/request-assessment/">Assessments</a> &middot;
+      <a href="/">Home</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var yr=document.getElementById('yr'); if(yr) yr.textContent=new Date().getFullYear();
+
+  /* ---- live stats. If the endpoint is unavailable (it is DB-backed and not
+         present on every host), drop the tile entirely rather than leaving a
+         dead dash in the strip. The other tiles are static and always correct. ---- */
+  function dropWeekTile(){
+    var el=document.getElementById('s-week');
+    if(el&&el.parentNode&&el.parentNode.parentNode){
+      el.parentNode.parentNode.removeChild(el.parentNode);
+    }
+  }
+  fetch('/smart_greeting.php?action=get_stats',{cache:'no-store'})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(d){
+      if(d&&d.success&&typeof d.users_week==='number'&&d.users_week>0){
+        document.getElementById('s-week').textContent=d.users_week;
+      }else{ dropWeekTile(); }
+    })
+    .catch(dropWeekTile);
+
+  /* ---- demo definitions ---- */
+  var DEMOS={
+    etch:{
+      endpoint:'/edge/simulate',
+      controls:[
+        {k:'mask_width_nm', label:'Mask width',    min:40,  max:400, step:10, val:100, unit:' nm'},
+        {k:'etch_time_s',   label:'Etch time',     min:10,  max:180, step:5,  val:60,  unit:' s'},
+        {k:'bias_power_w',  label:'Bias power',    min:20,  max:600, step:20, val:120, unit:' W'},
+        {k:'pressure_mtorr',label:'Pressure',      min:2,   max:100, step:2,  val:20,  unit:' mTorr'}
+      ],
+      render:function(d){
+        var o=d.outputs||{}, p=d.profile||{};
+        var wall=p.right_wall||[], half=p.mask_half_nm||50, depth=p.depth_nm||1;
+        var svg='';
+        if(wall.length>1){
+          var maxX=half; for(var i=0;i<wall.length;i++){ if(wall[i][0]>maxX) maxX=wall[i][0]; }
+          var W=260,H=180,padX=26,padY=14;
+          var sx=(W-2*padX)/(maxX*2.2), sy=(H-2*padY)/depth;
+          var cx=W/2;
+          var right='',left='';
+          for(var j=0;j<wall.length;j++){
+            var X=cx+wall[j][0]*sx, Y=padY+wall[j][1]*sy;
+            right+=(j?' L':'M')+X.toFixed(1)+' '+Y.toFixed(1);
+            }
+          for(var k=wall.length-1;k>=0;k--){
+            var X2=cx-wall[k][0]*sx, Y2=padY+wall[k][1]*sy;
+            left+=' L'+X2.toFixed(1)+' '+Y2.toFixed(1);
+          }
+          var path=right+left+' Z';
+          svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Etched trench cross-section">'+
+              '<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#0f1115"/>'+
+              '<rect x="0" y="'+padY+'" width="'+W+'" height="'+(H-padY)+'" fill="#1b2027"/>'+
+              '<path d="'+path+'" fill="#0a0a0a" stroke="#8fd400" stroke-width="1.6"/>'+
+              '<text x="6" y="10" fill="#6b7280" font-size="8">mask</text>'+
+              '</svg>';
+        }
+        return {svg:svg,kv:[
+          ['Depth', (o.depth_nm||0).toFixed(0)+' nm'],
+          ['Sidewall', (o.sidewall_angle_deg||0).toFixed(1)+'&deg;'],
+          ['Undercut', (o.max_undercut_nm||0).toFixed(1)+' nm'],
+          ['Aspect', (o.aspect_ratio||0).toFixed(2)]
+        ]};
+      }
+    },
+    infer:{
+      endpoint:'/edge/infer',
+      controls:[
+        {k:'params_b', label:'Model size', min:1,   max:405,  step:1,   val:70,   unit:' B params'},
+        {k:'batch',    label:'Batch size', min:1,   max:128,  step:1,   val:8,    unit:''},
+        {k:'seq_len',  label:'Context',    min:512, max:32768,step:512, val:4096, unit:' tok'},
+        {k:'hbm_bw_gbs',label:'HBM bandwidth',min:500,max:8000,step:250,val:3350, unit:' GB/s'}
+      ],
+      render:function(d){
+        var o=d.outputs||{}, p=d.profile||{}, curve=(p.batch_curve||[]);
+        var svg='';
+        if(curve.length>1){
+          var W=260,H=180,padL=30,padB=22,padT=12,padR=8;
+          var maxY=0,maxX=0;
+          for(var i=0;i<curve.length;i++){ if(curve[i][1]>maxY)maxY=curve[i][1]; if(curve[i][0]>maxX)maxX=curve[i][0]; }
+          if(maxY<=0)maxY=1; if(maxX<=0)maxX=1;
+          var sx=(W-padL-padR)/maxX, sy=(H-padT-padB)/maxY;
+          var dpath='',mpath='',cpath='';
+          for(var j=0;j<curve.length;j++){
+            var X=padL+curve[j][0]*sx, Y=H-padB-curve[j][1]*sy;
+            var seg=(j?' L':'M')+X.toFixed(1)+' '+Y.toFixed(1);
+            dpath+=seg;
+            if(curve[j][2]==='memory') mpath+=seg; else cpath+=seg;
+          }
+          var knee=p.knee_batch||0, kneeX=padL+knee*sx;
+          svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Throughput versus batch size">'+
+              '<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#0f1115"/>'+
+              '<line x1="'+padL+'" y1="'+(H-padB)+'" x2="'+(W-padR)+'" y2="'+(H-padB)+'" stroke="#2f3742"/>'+
+              '<line x1="'+padL+'" y1="'+padT+'" x2="'+padL+'" y2="'+(H-padB)+'" stroke="#2f3742"/>'+
+              (knee?'<line x1="'+kneeX.toFixed(1)+'" y1="'+padT+'" x2="'+kneeX.toFixed(1)+'" y2="'+(H-padB)+'" stroke="#38bdf8" stroke-dasharray="3 3" stroke-width="1"/>':'')+
+              '<path d="'+dpath+'" fill="none" stroke="#8fd400" stroke-width="1.8"/>'+
+              '<text x="'+padL+'" y="'+(H-6)+'" fill="#6b7280" font-size="8">batch &rarr;</text>'+
+              '<text x="4" y="'+(padT+8)+'" fill="#6b7280" font-size="8">tok/s</text>'+
+              (knee?'<text x="'+(knee&&kneeX>W*0.62?(kneeX-4):(kneeX+4)).toFixed(1)+'" y="'+(padT+9)+
+                    '" text-anchor="'+(kneeX>W*0.62?'end':'start')+'" fill="#38bdf8" font-size="8">knee B='+knee+'</text>':'')+
+              '</svg>';
+        }
+        return {svg:svg,kv:[
+          ['Throughput',(o.decode_tokens_s||0).toFixed(0)+' tok/s'],
+          ['TTFT',(o.ttft_ms||0).toFixed(0)+' ms'],
+          ['Memory',(o.total_memory_gb||0).toFixed(1)+' GB'],
+          ['Bottleneck',(o.decode_bottleneck||'&mdash;').replace('-bound','')]
+        ]};
+      }
+    }
+  };
+
+  var current='etch', timer=null, seq=0;
+  var elControls=document.getElementById('controls'),
+      elFigure=document.getElementById('figure'),
+      elKv=document.getElementById('kv'),
+      elProv=document.getElementById('prov');
+
+  function buildControls(){
+    var demo=DEMOS[current];
+    elControls.innerHTML='';
+    demo.controls.forEach(function(c){
+      var wrap=document.createElement('div'); wrap.className='ctrl';
+      var lab=document.createElement('label');
+      lab.setAttribute('for','c-'+c.k);
+      lab.innerHTML='<span>'+c.label+'</span><b id="v-'+c.k+'">'+c.val+c.unit+'</b>';
+      var inp=document.createElement('input');
+      inp.type='range'; inp.id='c-'+c.k; inp.min=c.min; inp.max=c.max; inp.step=c.step; inp.value=c.val;
+      inp.addEventListener('input',function(){
+        c.val=+inp.value;
+        document.getElementById('v-'+c.k).textContent=c.val+c.unit;
+        schedule();
+      });
+      wrap.appendChild(lab); wrap.appendChild(inp); elControls.appendChild(wrap);
+    });
+  }
+
+  function schedule(){ clearTimeout(timer); timer=setTimeout(run,220); }
+
+  function run(){
+    var demo=DEMOS[current], my=++seq;
+    var qs=demo.controls.map(function(c){return c.k+'='+encodeURIComponent(c.val);}).join('&');
+    var t0=performance.now();
+    elProv.textContent='computing…';
+    fetch(demo.endpoint+'?'+qs,{cache:'no-store'})
+      .then(function(r){
+        var node=r.headers.get('X-Edge-Node')||'pool';
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        return r.json().then(function(d){return {d:d,node:node};});
+      })
+      .then(function(res){
+        if(my!==seq) return;                       /* a newer request won */
+        var out=demo.render(res.d);
+        elFigure.innerHTML=out.svg||'<span style="color:var(--dim);font-size:.85rem">no figure</span>';
+        elKv.innerHTML=out.kv.map(function(p){
+          return '<div><b>'+p[1]+'</b><span>'+p[0]+'</span></div>';
+        }).join('');
+        var ms=res.d.compute_ms!=null?res.d.compute_ms:Math.round(performance.now()-t0);
+        elProv.innerHTML='computed on node <b>'+String(res.node).replace(/[<>&"]/g,'')+
+                         '</b> in <b>'+ms+' ms</b> · '+String(res.d.steps||0)+' integration steps';
+      })
+      .catch(function(e){
+        if(my!==seq) return;
+        elFigure.innerHTML='<span class="err">Could not reach the compute pool. The simulators are also at '+
+                           '<a href="/edge/transistor">/edge/transistor</a>.</span>';
+        elKv.innerHTML=''; elProv.textContent='';
+      });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(btn){
+    btn.addEventListener('click',function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){b.setAttribute('aria-selected','false');});
+      btn.setAttribute('aria-selected','true');
+      current=btn.id==='tab-infer'?'infer':'etch';
+      buildControls(); run();
+    });
+  });
+
+  buildControls(); run();
+})();
+</script>
+<div class="cfs2-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><footer class="cfs2-ftr">
+  <div class="cfs2-in">
+    <div class="cfs2-top">
+      <div class="cfs2-about"><a class="cfs2-brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>
+        <p>Free simulators, demos and lessons for AI chip design and semiconductor engineering.</p></div>
+      <div><h4>Platform</h4><ul>
+        <li><a href="/#simulators">Live simulators</a></li><li><a href="/#demos">Device demos</a></li>
+        <li><a href="/#stack">AI chip stack</a></li><li><a href="/directory/">Course &amp; tool directory</a></li></ul></div>
+      <div><h4>Learn</h4><ul>
+        <li><a href="/glossary.php">Semiconductor glossary</a></li><li><a href="/blog.php">Engineering blog</a></li>
+        </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li>
+        <li><a href="/request-assessment/">Request an assessment</a></li></ul></div>
+      <div><h4>Privacy &amp; Legal</h4><ul>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><button type="button" class="cfs2-link" data-privacy-settings>Privacy &amp; cookie settings</button></li>
+        <li><a href="/privacy/#cookies">Cookie policy</a></li>
+        <li><a href="/privacy/#us-states">Your privacy choices</a></li>
+        <li><a href="/terms/">Terms of Use</a></li></ul></div>
+    </div>
+    <div class="cfs2-bot">
+      <div>&copy; 2026 Chip Foundry Services LLC. All rights reserved.</div>
+      <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><button type="button" class="cfs2-link" data-privacy-settings>Cookie settings</button><a href="/contact/">Contact</a></nav>
+    </div>
+  </div>
+</footer>
+<script src="/assets/cfs-v2.js?v=3" defer></script><script>(function(){var h=document.getElementById('cfs2Hdr'),b=document.getElementById('cfs2Menu');if(h&&b)b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+document.querySelectorAll('[data-privacy-settings]').forEach(function(x){x.addEventListener('click',function(){window.googlefc=window.googlefc||{};window.googlefc.callbackQueue=window.googlefc.callbackQueue||[];window.googlefc.callbackQueue.push(function(){if(typeof window.googlefc.showRevocationMessage==='function')window.googlefc.showRevocationMessage();});if(!window.googlefc.showRevocationMessage)location.href='/privacy/#consent';});});})();</script>
+</body>
+</html>

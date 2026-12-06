@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build a Point Contact Device From Zero | Chip Foundry Services</title>
+<link rel="canonical" href="https://www.chipfoundryservices.com/gpu-demo/point-contact.html">
+<meta name="description" content="Watch a Point Contact Device get built from an empty canvas: sand, silicon, ingot, wafer, layer by layer, simulated live on 10 real lab computers.">
+<style>
+:root{--bg:#050912;--panel:#0c1322;--panel2:#101a2e;--line:rgba(150,175,225,.16);--tx:#e8eefb;--mu:#8fa3c4;--amber:#ffb340;--amber2:#ffe08a;--cy:#6fe3ff;--ok:#45e08a;--pk:#ff6b8b}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{background:radial-gradient(900px 520px at 82% -6%,rgba(255,179,64,.16),transparent 70%),radial-gradient(700px 420px at -6% 8%,rgba(111,227,255,.10),transparent 70%),var(--bg)}
+a{color:var(--cy);text-decoration:none}.wrap{max-width:1040px;margin:0 auto;padding:0 16px 56px}
+.top{display:flex;align-items:center;gap:12px;padding:16px 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.top b{color:var(--tx)}.top .sp{flex:1}.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);display:inline-block;margin-right:6px;animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.35}}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+h1{margin:6px 0 8px;font-size:38px;line-height:1.08;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,#fff,var(--amber2) 60%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin:0 0 18px;color:#c3d1ea;max-width:760px}
+.stagecard{position:relative;border:1px solid var(--line);border-radius:20px;background:#070c18;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.stage{position:relative;aspect-ratio:16/9;width:100%;transition:opacity .9s ease;background:radial-gradient(120% 120% at 50% 0%,#0d1730,#050912 70%)}
+.stage.out{opacity:0}.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.prog{position:absolute;left:0;right:0;top:0;height:4px;background:rgba(255,255,255,.07);z-index:3}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--amber2))}
+.badge{position:absolute;left:14px;top:14px;z-index:3;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber2);background:rgba(5,9,18,.72);border:1px solid rgba(255,179,64,.4);border-radius:999px;padding:4px 12px;backdrop-filter:blur(4px)}
+.ctl{display:flex;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--line);background:rgba(8,13,24,.9)}
+.ctl button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#111b30;color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.ctl button:hover{border-color:var(--amber)}.ctl button.pp{background:linear-gradient(135deg,var(--amber),#ff8a3d);color:#1c1002;border:0;font-weight:800}
+.dots{flex:1;display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;min-width:0}
+.dots b{width:11px;height:11px;border-radius:50%;background:#1a2640;border:1px solid #2a3a5c;cursor:pointer;display:block}.dots b.on{background:var(--amber);border-color:var(--amber2);box-shadow:0 0 10px var(--amber)}.dots b.past{background:#7a5a22;border-color:#a47b30}
+.cap{margin:22px 0 0;display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+.cap .main{min-height:210px;transition:opacity .6s}.cap .main.out{opacity:0}
+.step{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+h2{margin:0 0 10px;font-size:34px;line-height:1.1;letter-spacing:-.015em}
+.p{margin:0 0 14px;font-size:17px;color:#d3def2}
+.term{border-left:3px solid var(--amber);background:rgba(255,179,64,.07);padding:10px 14px;border-radius:0 12px 12px 0;font-size:14.5px;color:#f1dfba}.term b{color:#fff}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.live{min-height:280px}.live .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:3px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.35);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--ok)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}.pill.wait{color:var(--amber)}.pill.wait i{background:var(--amber);box-shadow:0 0 8px var(--amber);animation:pl .8s infinite}
+.live h3{margin:4px 0 2px;font-size:19px}.live .sub{margin:0 0 6px;color:var(--mu);font-size:13.5px}.live .meta{font-size:12px;color:var(--mu)}
+.live svg{width:100%;height:auto;display:block;margin-top:6px}svg text{font-family:inherit}
+h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);margin:30px 0 10px;font-weight:700}
+.crew{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;position:relative;transition:border-color .4s,box-shadow .4s,transform .4s}
+.chip .v{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}.chip .m{font-size:17px;font-weight:800;margin:1px 0 2px}.chip .i{font-size:11.5px;color:var(--mu)}.chip .j{font-size:12px;color:#c8d6ee;margin-top:5px;min-height:34px}
+.chip .st{position:absolute;right:10px;top:10px;width:9px;height:9px;border-radius:50%;background:#33415f}.chip.done .st{background:var(--ok);box-shadow:0 0 8px var(--ok)}.chip.run .st{background:var(--amber);animation:pl .8s infinite}.chip.bad .st{background:var(--pk)}
+.chip.act{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber),0 0 24px rgba(255,179,64,.3);transform:translateY(-2px)}
+.cta{margin-top:30px;border:1px solid rgba(255,179,64,.35);border-radius:18px;padding:20px 22px;background:linear-gradient(135deg,rgba(255,179,64,.12),rgba(255,179,64,.03));display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.cta div{flex:1;min-width:240px}.cta b{font-size:19px}.cta p{margin:4px 0 0;color:#cdbb97;font-size:14px}
+.cta a.btn{padding:11px 22px;border-radius:999px;background:linear-gradient(90deg,var(--amber2),var(--amber));color:#1c1002;font-weight:800;font-size:14px}
+.again{position:absolute;inset:0;z-index:4;display:none;align-items:center;justify-content:center;background:rgba(3,6,12,.55)}.again.on{display:flex}
+.again button{padding:14px 28px;border-radius:999px;border:0;background:linear-gradient(90deg,var(--amber2),var(--amber));color:#1c1002;font-size:16px;font-weight:800;cursor:pointer}
+.foot{margin-top:26px;text-align:center;font-size:12px;color:var(--mu)}
+@media(max-width:860px){h1{font-size:28px}h2{font-size:26px}.cap{grid-template-columns:1fr}.crew{grid-template-columns:repeat(2,1fr)}.p{font-size:16px}.top{font-size:10px}}
+@media(max-width:480px){.ctl{padding:10px}.dots{gap:4px}.dots b{width:9px;height:9px}}
+</style><link rel="icon" href="/assets/cfs-favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/cfs-icon-180.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style id="cfs2-chrome">
+.cfs2-hdr,.cfs2-ftr{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+.cfs2-hdr *,.cfs2-ftr *{box-sizing:border-box}
+.cfs2-hdr,.cfs2-ftr,.cfs2-ad{width:100%!important;max-width:none!important;align-self:stretch!important;flex:none!important;margin-left:0!important;margin-right:0!important}
+.cfs2-ad{max-width:1240px!important;margin-left:auto!important;margin-right:auto!important}
+.cfs2-in{max-width:1240px;margin:0 auto;padding:0 24px}
+.cfs2-hdr{position:sticky;top:0;z-index:1000;background:#000;border-bottom:1px solid #222}
+.cfs2-hdr .cfs2-in{display:flex;align-items:center;height:64px;gap:28px}
+.cfs2-brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.cfs2-brand img{width:34px;height:34px;display:block}.cfs2-brand b{color:#76b900}
+.cfs2-nav{display:flex;gap:4px;flex:1}
+.cfs2-nav a{color:#e6e6e6;text-decoration:none;font-size:14.5px;font-weight:500;padding:8px 12px;border-bottom:2px solid transparent}
+.cfs2-nav a:hover{color:#76b900}.cfs2-nav a[aria-current="page"]{color:#fff;border-bottom-color:#76b900}
+.cfs2-cta{display:inline-flex;align-items:center;height:40px;padding:0 16px;background:#76b900;color:#000;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.cfs2-cta:hover{background:#8fd400}
+.cfs2-menu{display:none;margin-left:auto;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
+.cfs2-menu svg{width:26px;height:26px;margin:auto;display:block}
+.cfs2-ftr{background:#1a1a1a;color:#cfcfcf;padding:56px 0 0;font-size:14.5px;margin-top:48px}
+.cfs2-top{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px;padding-bottom:44px}
+.cfs2-ftr h4{color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:4px 0 16px}
+.cfs2-ftr ul{list-style:none;margin:0;padding:0}.cfs2-ftr li{margin:0 0 10px}
+.cfs2-ftr a,.cfs2-ftr button{color:#cfcfcf;text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left}
+.cfs2-ftr a:hover,.cfs2-ftr button:hover{color:#76b900}
+.cfs2-ftr .cfs2-about p{margin:14px 0 0;max-width:340px;color:#9a9a9a}
+.cfs2-bot{border-top:1px solid #333;padding:22px 0 30px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#9a9a9a;font-size:13px}
+.cfs2-bot nav{display:flex;gap:18px;flex-wrap:wrap}.cfs2-bot a,.cfs2-bot button{color:#9a9a9a}
+@media (max-width:1080px){.cfs2-top{grid-template-columns:repeat(2,1fr)}.cfs2-about{grid-column:1/-1}.cfs2-nav a{padding:8px;font-size:14px}}
+@media (max-width:900px){.cfs2-nav,.cfs2-cta{display:none}.cfs2-menu{display:block}
+ .cfs2-hdr.open .cfs2-nav{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:#000;border-bottom:1px solid #222;padding:8px 16px 16px}
+ .cfs2-hdr.open .cfs2-nav a{padding:13px 8px;border-bottom:1px solid #1e1e1e;font-size:16px}}
+.cfs2-ad{max-width:1240px;margin:36px auto 0;padding:0 24px}
+ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
+@media (max-width:600px){.cfs2-ad{padding:0 16px}.cfs2-in{padding:0 16px}.cfs2-brand{font-size:15.5px}.cfs2-brand img{width:30px;height:30px}.cfs2-top{grid-template-columns:1fr 1fr}}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-theme">:root{--bg:#000;--panel:#111;--panel2:#171717;--line:rgba(255,255,255,.12);--tx:#f2f2f2;--mu:#a3a3a3;--amber:#76b900;--amber2:#c6ec8a;--c1:#76b900;--c2:#c6ec8a}
+body{background:#000!important}
+.wrap>.top{display:none!important}
+.cfs2-hdr{margin-bottom:28px}
+</style>
+</head><body>
+<header class="cfs2-hdr" id="cfs2Hdr">
+  <div class="cfs2-in">
+    <a class="cfs2-brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>
+    <nav class="cfs2-nav" id="cfs2Nav" aria-label="Primary"><a href="/#simulators" data-nav="simulators">Simulators</a><a href="/#demos" data-nav="demos" aria-current="page">Device Demos</a><a href="/glossary.php" data-nav="glossary">Glossary</a><a href="/directory/" data-nav="directory">Masterclass</a><a href="/blog.php" data-nav="blog">Blog</a><a href="/about/" data-nav="about">About</a></nav>
+    <a class="cfs2-cta" href="/request-assessment/">Request Assessment</a>
+    <button class="cfs2-menu" id="cfs2Menu" aria-label="Open menu" aria-expanded="false" aria-controls="cfs2Nav"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+</header><div class="wrap">
+<div class="top"><span><span class="dot"></span><b>Chip Foundry Services</b> &middot; Live Lab</span><span class="sp"></span><a href="/">&larr; Back to site</a></div>
+<div class="eyebrow">Free lesson &middot; no experience needed</div>
+<h1>Build a <span>Point Contact Device</span><br>from absolutely nothing</h1>
+<p class="lede">No wafer. No metal. Not even sand. Watch one tiny electronic part get built from an empty canvas, layer by layer. Every step is simulated live by real computers in our lab, and you can see which machine did the work.</p>
+
+<div class="stagecard">
+ <div class="prog"><i id="prog"></i></div><div class="badge" id="badge">Step 0 of 18</div>
+ <div class="stage" id="stage"></div>
+ <div class="again" id="again"><button id="replay">&#8635; Watch it again</button></div>
+ <div class="ctl"><button id="prev" aria-label="Previous step">&#9664;</button><button class="pp" id="pp" aria-label="Pause">&#10074;&#10074;</button><button id="next" aria-label="Next step">&#9654;</button><div class="dots" id="dots"></div></div>
+</div>
+
+<div class="cap">
+ <div class="main" id="main"><div class="step" id="cstep"></div><h2 id="chead"></h2><p class="p" id="cp"></p><div class="term" id="cterm"></div></div>
+ <div class="card live" id="live"></div>
+</div>
+
+<h4>The 10-computer build crew</h4>
+<div class="crew" id="crew"></div>
+
+<div class="cta"><div><b>Want to see real chips made?</b><p>Chip Foundry Services helps teams design, make and test real semiconductors &mdash; from the smallest sensor to AI processors.</p></div><a class="btn" href="/request-assessment/">Request a Technical Assessment &rarr;</a></div>
+<div class="foot">Not to scale &middot; simplified for learning &middot; Advertisement lesson from Chip Foundry Services</div>
+</div>
+<script>
+var NODES={1:['NVIDIA','RTX 5060'],2:['NVIDIA','GTX 980'],3:['NVIDIA','GTX 775M'],4:['NVIDIA','GT 755M'],5:['NVIDIA','GT 755M'],6:['NVIDIA','7800 GTX'],7:['AMD','Radeon HD 6530D'],8:['AMD','Radeon R2-R5'],9:['INTEL','UHD Graphics G4'],10:['INTEL','UHD Graphics 600']};
+var JOBTITLE={1:'Smelting sand into silicon',2:'Purifying to nine nines',3:'Pulling the ingot',4:'Slicing wafers',5:'Polishing the surface',6:'Cleaning the wafer',7:'Growing the first layer',8:'Growing the glass layer',9:'Electric field of the needles',10:'Transistor action'};
+function $(i){return document.getElementById(i)}
+var D={},ST={},q=location.hash.slice(1).split('&').reduce(function(a,s){var p=s.split('=');a[p[0]]=p[1];return a},{});
+/* ---------- svg helpers ---------- */
+function F(b,d){return '<animate attributeName="opacity" from="0" to="1" begin="'+b+'s" dur="'+d+'s" fill="freeze"/>'}
+function FO(b,d){return '<animate attributeName="opacity" from="1" to="0" begin="'+b+'s" dur="'+d+'s" fill="freeze"/>'}
+function AN(a,f,t,b,d,rep){return '<animate attributeName="'+a+'" from="'+f+'" to="'+t+'" begin="'+b+'s" dur="'+d+'s" '+(rep?'repeatCount="'+rep+'"':'fill="freeze"')+'/>'}
+function AV(a,v,b,d,rep){return '<animate attributeName="'+a+'" values="'+v+'" begin="'+b+'s" dur="'+d+'s" '+(rep?'repeatCount="'+rep+'"':'fill="freeze"')+'/>'}
+function TR(b,d,fx,fy,tx,ty,rep){return '<animateTransform attributeName="transform" type="translate" from="'+fx+' '+fy+'" to="'+tx+' '+ty+'" begin="'+b+'s" dur="'+d+'s" '+(rep?'repeatCount="'+rep+'"':'fill="freeze"')+'/>'}
+function SCL(b,d,fx,fy,tx,ty){return '<animateTransform attributeName="transform" type="scale" from="'+fx+' '+fy+'" to="'+tx+' '+ty+'" begin="'+b+'s" dur="'+d+'s" fill="freeze"/>'}
+function ROT(b,d,f,t,cx,cy,rep){return '<animateTransform attributeName="transform" type="rotate" from="'+f+' '+cx+' '+cy+'" to="'+t+' '+cx+' '+cy+'" begin="'+b+'s" dur="'+d+'s" '+(rep?'repeatCount="'+rep+'"':'fill="freeze"')+'/>'}
+function fg(b,d,inner,extra){return '<g opacity="0" '+(extra||'')+'>'+inner+F(b,d)+'</g>'}
+function T(x,y,s,txt,fill,o){o=o||{};return '<text x="'+x+'" y="'+y+'" text-anchor="'+(o.a||'middle')+'" font-size="'+s+'" font-weight="'+(o.w||700)+'" fill="'+(fill||'#e8eefb')+'" '+(o.ls?'letter-spacing="'+o.ls+'"':'')+'>'+txt+'</text>'}
+function rnd(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
+var DEFS='<defs>'+
+'<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#6f8fc7" stroke-opacity=".12"/></pattern>'+
+'<linearGradient id="gSi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9bddc"/><stop offset=".5" stop-color="#6b7fa3"/><stop offset="1" stop-color="#37466a"/></linearGradient>'+
+'<linearGradient id="gCyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b3957"/><stop offset=".28" stop-color="#b9cbea"/><stop offset=".5" stop-color="#e5eefc"/><stop offset=".78" stop-color="#7d92b9"/><stop offset="1" stop-color="#25324f"/></linearGradient>'+
+'<linearGradient id="gCylV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3957"/><stop offset=".28" stop-color="#b9cbea"/><stop offset=".5" stop-color="#e5eefc"/><stop offset=".78" stop-color="#7d92b9"/><stop offset="1" stop-color="#25324f"/></linearGradient>'+
+'<radialGradient id="gWafer" cx=".32" cy=".28" r=".95"><stop offset="0" stop-color="#f1f6ff"/><stop offset=".25" stop-color="#a9c0ee"/><stop offset=".5" stop-color="#7b6fd0"/><stop offset=".72" stop-color="#2f8fb8"/><stop offset="1" stop-color="#1a2552"/></radialGradient>'+
+'<linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".5" stop-color="#e8b53f"/><stop offset="1" stop-color="#9a6a14"/></linearGradient>'+
+'<linearGradient id="gGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff6ff" stop-opacity=".85"/><stop offset="1" stop-color="#4fb6d6" stop-opacity=".65"/></linearGradient>'+
+'<linearGradient id="gEpi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb8ff"/><stop offset="1" stop-color="#4a76c9"/></linearGradient>'+
+'<linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a4258"/><stop offset=".35" stop-color="#c9d3e6"/><stop offset=".6" stop-color="#8793ad"/><stop offset="1" stop-color="#303850"/></linearGradient>'+
+'<radialGradient id="gMelt" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#fff6c2"/><stop offset=".35" stop-color="#ffc247"/><stop offset=".7" stop-color="#e2561b"/><stop offset="1" stop-color="#7a1d08"/></radialGradient>'+
+'<linearGradient id="gSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#c98d3a"/></linearGradient>'+
+'<radialGradient id="gSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c0"/><stop offset=".4" stop-color="#ffc766" stop-opacity=".8"/><stop offset="1" stop-color="#ffb340" stop-opacity="0"/></radialGradient>'+
+'<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
+'<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>'+
+'</defs>';
+/* shared cross-section stack: substrate rows y340..440, epi rows 280..320, glass 240..270, gold 450..466 */
+var X0=120,X1=840;
+function lattice(rows,cols,fill,r,seed,o){o=o||{};var rr=rnd(seed),s='';for(var j=0;j<rows.length;j++)for(var i=0;i<cols;i++){var x=132+i*24,y=rows[j],fl=fill;if(o.dope&&rr()<.07)fl='#ffb340';
+ var dl=o.drop?(o.drop+j*(o.step||1.5)+rr()*.9):0;
+ if(o.drop){s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fl+'" opacity="0"><animate attributeName="cy" from="'+(y-170)+'" to="'+y+'" begin="'+dl.toFixed(2)+'s" dur=".9s" fill="freeze"/><animate attributeName="opacity" from="0" to=".95" begin="'+dl.toFixed(2)+'s" dur=".5s" fill="freeze"/></circle>';}
+ else s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fl+'" opacity=".92"/>';}return s}
+var SUBROWS=[340,360,380,400,420,440],EPIROWS=[280,300,320];
+function slab(o){o=o||{};var s='<rect x="'+X0+'" y="330" width="720" height="120" rx="6" fill="url(#gSi)" opacity=".5"/>'+'<rect x="'+X0+'" y="330" width="720" height="120" rx="6" fill="none" stroke="#9db7e6" stroke-opacity=".6"/>'+lattice(SUBROWS,30,'#c9d8f2',5.5,7,{dope:1});return s}
+function epi(o){return '<rect x="'+X0+'" y="270" width="720" height="60" fill="url(#gEpi)" opacity=".35"/>'+lattice(EPIROWS,30,'#8fc2ff',5.5,11,{})}
+function glass(){return '<rect x="'+X0+'" y="240" width="720" height="30" fill="url(#gGlass)"/><path d="M'+X0+' 240H'+X1+'" stroke="#e6fbff" stroke-opacity=".8"/>'}
+function gold(){return '<rect x="'+X0+'" y="450" width="720" height="16" rx="3" fill="url(#gGold)"/>'}
+function brace(x,y1,y2,label,col,side){var d=side==='l'?-1:1,xx=x;return '<path d="M'+xx+' '+y1+'q'+(10*d)+' 0 '+(10*d)+' 10V'+((y1+y2)/2-6)+'q0 6 '+(10*d)+' 6q-'+(10*d)+' 0 -'+(10*d)+' 6V'+(y2-10)+'q0 10 -'+(10*d)+' 10" fill="none" stroke="'+col+'" stroke-width="3" stroke-linecap="round"/>'+T(xx+(side==='l'?-22:22),(y1+y2)/2+9,26,label,col,{a:side==='l'?'end':'start'})}
+function needle(x,y,tilt,len,col){ /* tip at (x,y) */ return '<g transform="translate('+x+' '+y+') rotate('+tilt+')"><path d="M0 0L-5 -30L-3 -'+len+'L3 -'+len+'L5 -30Z" fill="url(#gMetal)" stroke="#e6edf8" stroke-opacity=".5"/><circle cx="0" cy="0" r="3" fill="'+(col||'#ffe08a')+'" filter="url(#glow)"/></g>'}
+/* ---------- scenes ---------- */
+function sc0(){var o='<rect width="960" height="540" fill="url(#grid)" opacity=".55"/>';
+ [[80,60,1,1],[880,60,-1,1],[80,480,1,-1],[880,480,-1,-1]].forEach(function(c,i){o+='<path d="M'+c[0]+' '+(c[1]+c[3]*46)+'V'+c[1]+'H'+(c[0]+c[2]*46)+'" fill="none" stroke="#ffb340" stroke-width="3" stroke-linecap="round" opacity="0">'+F(.3+i*.25,1.2)+'</path>'});
+ o+='<circle cx="480" cy="268" r="6" fill="#ffb340" filter="url(#glow)" opacity="0">'+F(1.5,1)+'</circle>'+
+ '<circle cx="480" cy="268" r="6" fill="none" stroke="#ffb340" stroke-width="2" opacity="0">'+AV('r','6;70','2.4',3,'indefinite')+AV('opacity','.8;0','2.4',3,'indefinite')+'</circle>'+
+ '<circle cx="480" cy="268" r="6" fill="none" stroke="#6fe3ff" stroke-width="1.5" opacity="0">'+AV('r','6;70','3.9',3,'indefinite')+AV('opacity','.6;0','3.9',3,'indefinite')+'</circle>';
+ o+=fg(3,1.5,T(480,380,34,'EMPTY CANVAS','#c9d6ef',{ls:10}))+fg(5,1.5,T(480,424,24,'nothing here yet','#8fa3c4'));
+ return o}
+function sc1(){var r=rnd(3),o='';
+ o+='<circle cx="190" cy="120" r="150" fill="url(#gSun)" opacity="0">'+F(0,2)+'</circle><circle cx="190" cy="120" r="34" fill="#fff0b8" opacity="0">'+F(0,2)+'</circle>';
+ o+='<path d="M0 380Q160 320 320 372T640 360T960 340V540H0Z" fill="#8a5a22" opacity="0">'+F(.2,1.5)+'</path>';
+ o+='<path d="M0 430Q200 372 400 420T800 410T960 395V540H0Z" fill="url(#gSand)" opacity="0">'+F(.5,1.5)+'</path>';
+ o+='<g transform="translate(400 470)"><g><path d="M-170 0C-120 -10 -70 -70 -30 -118C-12 -138 12 -138 30 -118C70 -70 120 -10 170 0Z" fill="url(#gSand)" stroke="#ffe3a0" stroke-opacity=".6"/>'+SCL(1.5,4.5,1,.02,1,1)+'</g></g>';
+ var cols=['#ffe3a0','#e9b25a','#fff1c8','#c98d3a','#f4cd7a'];
+ for(var i=0;i<46;i++){var x=400+(r()-.5)*70,b=1.6+i*.09;o+='<circle cx="'+x.toFixed(0)+'" cy="-10" r="'+(2+r()*2.4).toFixed(1)+'" fill="'+cols[i%5]+'" opacity="0">'+AN('cy',-10,(344+r()*30).toFixed(0),b.toFixed(2),1.3)+F(b,.1)+'</circle>'}
+ var mag='<circle cx="0" cy="0" r="132" fill="#091226" stroke="#ffe08a" stroke-width="5"/><circle cx="0" cy="0" r="132" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="12"/>'+
+ '<g stroke="#9fb4d4" stroke-width="5"><line x1="0" y1="-8" x2="-62" y2="46"/><line x1="0" y1="-8" x2="62" y2="46"/></g>'+
+ '<circle cx="0" cy="-12" r="40" fill="#5b9bff" stroke="#dbe9ff" stroke-width="2"><animate attributeName="r" values="40;43;40" dur="2.4s" repeatCount="indefinite"/></circle>'+T(0,-3,26,'Si','#04122b',{w:800})+
+ '<circle cx="-66" cy="52" r="26" fill="#ff5c6c" stroke="#ffd0d4" stroke-width="2"><animate attributeName="r" values="26;28;26" dur="2s" repeatCount="indefinite"/></circle>'+T(-66,61,22,'O','#fff',{w:800})+
+ '<circle cx="66" cy="52" r="26" fill="#ff5c6c" stroke="#ffd0d4" stroke-width="2"><animate attributeName="r" values="26;28;26" dur="2.2s" repeatCount="indefinite"/></circle>'+T(66,61,22,'O','#fff',{w:800})+T(0,112,28,'SiO₂','#ffe08a',{w:800});
+ o+='<path d="M430 360L690 190M430 372L690 330" stroke="#ffe08a" stroke-opacity=".5" stroke-dasharray="6 8" fill="none" opacity="0">'+F(5.5,1)+'</path>';
+ o+='<g transform="translate(760 262)" opacity="0"><g>'+mag+SCL(0,.01,1,1,1,1)+'</g>'+F(5.5,1.2)+'</g>';
+ o+=fg(8,1.2,T(760,432,26,'zoomed in 100 million times','#c3d3ea',{w:600}));
+ return o}
+function sc2(){var o='',r=rnd(5);
+ o+='<g opacity="0"><circle cx="480" cy="400" r="190" fill="#ff7a1a" opacity=".35" filter="url(#blur)"/>'+F(1,3)+'</g>';
+ // crucible
+ o+='<path d="M290 260H670L630 480H330Z" fill="#26222a" stroke="#6a6270" stroke-width="3"/><path d="M290 260H670" stroke="#9a92a6" stroke-width="6"/>';
+ o+='<clipPath id="cr"><path d="M302 268H658L622 470H338Z"/></clipPath><g clip-path="url(#cr)"><rect x="290" y="470" width="380" height="220" fill="url(#gMelt)">'+AN('y',470,330,1,7)+'</rect>'+
+   '<g opacity="0"><ellipse cx="480" cy="340" rx="150" ry="10" fill="#fff5c0" opacity=".7"><animate attributeName="rx" values="140;160;140" dur="2s" repeatCount="indefinite"/></ellipse>'+F(8,2)+'</g></g>';
+ o+='<path d="M290 260H670L630 480H330Z" fill="none" stroke="#b6aebf" stroke-opacity=".5"/>';
+ // electrodes + arc
+ [[420,0],[540,0]].forEach(function(e,i){o+='<g><rect x="'+(e[0]-20)+'" y="-120" width="40" height="330" rx="6" fill="url(#gMetal)" stroke="#111" opacity=".95"/><rect x="'+(e[0]-6)+'" y="-120" width="12" height="330" fill="#fff" opacity=".12"/>'+TR(0,2,0,-60,0,0)+'</g>'});
+ o+='<g filter="url(#glow)" opacity="0"><path d="M440 218L452 230L444 236L458 246L470 232L478 242L490 226L500 238L520 220" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M440 218L452 230L444 236L458 246L470 232L478 242L490 226L500 238L520 220" stroke="#9fd8ff" stroke-width="7" fill="none" opacity=".5"/>'+AV('opacity','1;.35;1;.6;1','2',.5,'indefinite')+'</g>';
+ // falling sand and carbon
+ for(var i=0;i<26;i++){var c=i%2?'#ffe3a0':'#14121a',x=330+r()*300,b=.6+i*.22;o+='<circle cx="'+x.toFixed(0)+'" cy="-10" r="'+(4+r()*4).toFixed(1)+'" fill="'+c+'" stroke="'+(i%2?'#c98d3a':'#6a6270')+'" opacity="0">'+AN('cy',-10,(290+r()*30).toFixed(0),b.toFixed(2),1.1)+F(b,.05)+FO(b+1.1,.3)+'</circle>'}
+ // CO bubbles
+ for(var j=0;j<14;j++){var x=360+r()*240,b=4+j*.45;o+='<circle cx="'+x.toFixed(0)+'" cy="440" r="'+(5+r()*7).toFixed(1)+'" fill="none" stroke="#e8f6ff" stroke-width="2" opacity="0">'+AN('cy',440,110,b.toFixed(2),3.6,'indefinite')+AV('opacity','0;.9;.9;0',b.toFixed(2),3.6,'indefinite')+'</circle>'}
+ o+=fg(5,1.2,T(760,150,28,'CO gas escapes','#e8f6ff',{a:'middle'}))+fg(5,1.2,'<path d="M640 168Q700 220 660 296" fill="none" stroke="#e8f6ff" stroke-opacity=".6" stroke-dasharray="5 6"/>');
+ // thermometer
+ o+='<g transform="translate(110 120)"><rect x="-16" y="0" width="32" height="300" rx="16" fill="#0a1020" stroke="#8fa3c4"/><clipPath id="th"><rect x="-10" y="6" width="20" height="288" rx="10"/></clipPath><g clip-path="url(#th)"><rect x="-12" y="294" width="24" height="288" fill="url(#gMelt)">'+AN('y',294,28,.5,8)+'</rect></g><circle cx="0" cy="316" r="26" fill="#e2561b" stroke="#8fa3c4"/></g>';
+ o+=fg(7,1.5,T(110,100,32,'1,900 °C','#ffc247',{w:800}));
+ o+=fg(10,1.5,T(480,520,30,'liquid silicon collects at the bottom','#ffe08a',{w:700}));
+ return o}
+function sc3(){var r=rnd(9),o='',tpass=7;
+ o+='<g><rect x="110" y="238" width="740" height="64" rx="32" fill="url(#gCylV)"/><rect x="110" y="238" width="740" height="64" rx="32" fill="#3a2b22" opacity=".42"/></g>';
+ o+='<clipPath id="rodc"><rect x="110" y="238" width="740" height="64" rx="32"/></clipPath><g clip-path="url(#rodc)"><rect x="110" y="238" width="0" height="64" fill="url(#gCylV)">'+AN('width',0,740,1.2,tpass)+'</rect></g>';
+ // impurity dots
+ for(var i=0;i<46;i++){var x=150+r()*640,y=252+r()*36,arr=1.2+(x-110)/740*tpass;o+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="'+(2.4+r()*3).toFixed(1)+'" fill="#2a1d2e" stroke="#ff9a52" stroke-width="1.2">'+AN('cx',x.toFixed(0),(815+r()*28).toFixed(0),arr.toFixed(2),Math.max(.6,(850-x)/740*tpass*.55))+'</circle>'}
+ // heater ring
+ o+='<g><g>'+TR(1.2,tpass,0,0,630,0)+
+  '<ellipse cx="150" cy="270" rx="46" ry="78" fill="#ff9a2e" opacity=".22" filter="url(#blur)"/><rect x="118" y="238" width="64" height="64" fill="#ffb340" opacity=".38"/>'+
+  '<path d="M150 192A16 78 0 0 1 150 348" fill="none" stroke="#ffcf7a" stroke-width="9" opacity=".95" filter="url(#glow)"/><path d="M150 192A16 78 0 0 0 150 348" fill="none" stroke="#c46a18" stroke-width="9"/></g></g>';
+ o+=fg(8.8,1.2,T(250,200,30,'clean silicon','#9be59b',{w:700}))+fg(8.8,1.2,T(790,200,28,'dirty end','#ff9a52',{w:700}))+fg(8.8,1.2,'<path d="M760 335V312M820 335V312" stroke="#ff9a52" stroke-width="3"/><path d="M742 336H838" stroke="#ff9a52" stroke-width="3" stroke-dasharray="6 5"/>')+fg(9.2,1.2,T(790,376,24,'cut off and thrown away','#ffc3a0',{w:600}));
+ o+=fg(10.2,1.4,T(480,452,34,'fewer than 1 stranger atom in 1,000,000,000','#ffe08a',{w:800}));
+ return o}
+function sc4(){var d=D[3],o='',cx=480;
+ var dd=d?d.d:null,L=d?d.len_mm:null;
+ var ip='';if(!dd){dd=[];L=[];for(var i=0;i<140;i++){var l=i*10,t=l<140?5:l<320?5+295*(l-140)/180:l<1250?300:300-295*(l-1250)/150;dd.push(t);L.push(l)}}
+ var left=[],right=[];for(var i=0;i<dd.length;i++){var y=72+L[i]*.22,h=Math.max(1.1,dd[i]*.17);left.push((cx-h).toFixed(1)+' '+y.toFixed(1));right.push((cx+h).toFixed(1)+' '+y.toFixed(1))}
+ ip='M'+left.join('L')+'L'+right.reverse().join('L')+'Z';
+ o+='<g opacity="0"><ellipse cx="480" cy="430" rx="240" ry="120" fill="#ff7a1a" opacity=".35" filter="url(#blur)"/>'+F(.2,2)+'</g>';
+ o+='<clipPath id="ic"><rect x="0" y="-700" width="960" height="772">'+AN('height',772,1080,1,11)+'</rect></clipPath>';
+ o+='<g><g clip-path="url(#ic)"><g>'+'<line x1="480" y1="-700" x2="480" y2="48" stroke="#c9d3e6" stroke-width="2"/><rect x="468" y="40" width="24" height="34" rx="3" fill="url(#gMetal)"/><path d="'+ip+'" fill="url(#gCyl)" stroke="#e8f1ff" stroke-opacity=".5"/>'+
+   [0,1,2,3,4,5,6,7,8,9,10,11,12,13].map(function(i){return '<path d="M'+(cx-51)+' '+(150+i*16)+'Q480 '+(155+i*16)+' '+(cx+51)+' '+(150+i*16)+'" stroke="#fff" stroke-opacity=".10" fill="none"/>'}).join('')+'</g></g>'+TR(1,11,0,328,0,20)+'</g>';
+ // crucible & melt (drawn over the bottom of ingot so it looks submerged)
+ o+='<path d="M300 400H660L640 500H320Z" fill="#26222a" stroke="#6a6270" stroke-width="3"/><ellipse cx="480" cy="402" rx="176" ry="14" fill="url(#gMelt)"/><ellipse cx="480" cy="402" rx="60" ry="6" fill="#fff6c2" opacity=".75"><animate attributeName="rx" values="50;70;50" dur="2.4s" repeatCount="indefinite"/></ellipse>';
+ o+='<path d="M300 400V520M660 400V520" stroke="#6a6270" stroke-width="3" opacity="0"/>';
+ // spin arrow
+ o+=fg(2,1,'<path d="M540 90q40 -8 60 14" fill="none" stroke="#6fe3ff" stroke-width="4" stroke-linecap="round"/><path d="M596 90l8 16l-18 2" fill="#6fe3ff" stroke="#6fe3ff" stroke-width="2"/>')+fg(2,1,T(650,86,24,'spins','#6fe3ff',{w:600,a:'start'}));
+ o+=fg(2.4,1,T(690,370,26,'pulled up slowly','#e8f1ff',{w:600,a:'start'}))+fg(2.4,1,'<path d="M620 356v-70" stroke="#e8f1ff" stroke-width="3" marker-end="url(#ar)"/><path d="M612 296l8 -16l8 16" fill="none" stroke="#e8f1ff" stroke-width="3"/>');
+ o+=fg(5,1,T(220,152,24,'seed crystal','#ffe08a',{w:600,a:'middle'}))+fg(5,1,'<path d="M290 160H462" stroke="#ffe08a" stroke-width="2" stroke-dasharray="4 5"/>');
+ o+=fg(13,1.5,T(810,250,26,'ingot','#ffe08a',{w:800,a:'middle'}))+fg(13,1.5,'<path d="M760 262H545" stroke="#ffe08a" stroke-width="2" stroke-dasharray="4 5"/>')+fg(13,1.5,T(810,282,22,'one perfect crystal','#c3d3ea',{w:500,a:'middle'}));
+ return o}
+function sc5(){var N=12,o='',D4=D[4],cnt=D4?D4.count:1081;
+ var sx=100,w=40;
+ o+='<g>';
+ for(var i=0;i<N;i++){var x=sx+i*w,sh=40+i*0;
+  o+='<g><rect x="'+x+'" y="196" width="'+(w+1)+'" height="148" fill="url(#gCylV)"/><ellipse cx="'+(x+w)+'" cy="270" rx="22" ry="74" fill="url(#gCyl)" stroke="#e8f1ff" stroke-opacity=".35"/>'+TR(4.6,2.6,0,0,i*12,0)+'</g>'}
+ o+='</g>';
+ o+='<ellipse cx="'+sx+'" cy="270" rx="22" ry="74" fill="url(#gCyl)" stroke="#e8f1ff" stroke-opacity=".5"/>';
+ // wire web moving down then up
+ var web='';for(var i=0;i<=N;i++){var x=sx+i*w+w;web+='<line x1="'+x+'" y1="150" x2="'+x+'" y2="360" stroke="#ffe08a" stroke-width="1.6" opacity=".95"/>'}
+ o+='<g><g opacity="0">'+web+F(1.2,.4)+TR(1.2,3.2,0,-190,0,0)+FO(4.4,.4)+'</g></g>';
+ o+=fg(1.2,1,T(480,120,28,'a wire thinner than a hair, coated in diamond dust','#ffe08a',{w:700}));
+ // chosen wafer pops out
+ o+='<g opacity="0"><circle cx="815" cy="270" r="78" fill="url(#gWafer)" stroke="#e8f1ff" stroke-opacity=".6"/><path d="M783 342Q815 351 847 342" fill="none" stroke="#04122b" stroke-width="4"/>'+F(7.2,1.4)+'</g>';
+ o+='<g opacity="0"><path d="M600 214Q660 160 726 228" fill="none" stroke="#ffe08a" stroke-width="3" stroke-dasharray="6 6"/><path d="M716 214l14 16l-20 6" fill="#ffe08a" stroke="#ffe08a" stroke-width="2"/>'+F(6.8,1)+'</g>';
+ o+=fg(8,1.2,T(815,382,30,'1 wafer','#ffe08a',{w:800}));
+ o+=fg(10,1.5,T(480,470,34,'× '+cnt.toLocaleString()+' wafers from one ingot','#e8f1ff',{w:800}));
+ return o}
+function sc6(){var o='';
+ o+='<g opacity="0"><circle cx="480" cy="268" r="205" fill="#5a8bff" opacity=".25" filter="url(#blur)"/>'+F(.2,2)+'</g>';
+ o+='<g opacity="0"><circle cx="480" cy="268" r="172" fill="url(#gWafer)" stroke="#e8f1ff" stroke-opacity=".7" stroke-width="2"/><path d="M450 436Q480 444 510 436" fill="none" stroke="#04122b" stroke-width="5"/>'+
+  '<clipPath id="wc"><circle cx="480" cy="268" r="170"/></clipPath><g clip-path="url(#wc)"><rect x="-200" y="80" width="90" height="400" fill="#fff" opacity=".28" transform="rotate(18 480 268)">'+AN('x',-300,1000,2.5,3.6,'indefinite')+'</rect></g>'+F(.3,2)+'</g>';
+ o+=fg(4,1.2,'<path d="M308 242V300" stroke="#ffe08a"/><path d="M308 268H652" stroke="#ffe08a" stroke-width="2" stroke-dasharray="6 6" opacity=".0"/>');
+ // width dimension line
+ o+=fg(4,1.2,'<path d="M308 500H652" stroke="#ffe08a" stroke-width="2"/><path d="M308 490V510M652 490V510" stroke="#ffe08a" stroke-width="2"/>')+fg(4.4,1.2,T(480,530,26,'300 mm wide (about a large pizza)','#ffe08a',{w:700}));
+ // thickness side view
+ o+=fg(7,1.2,'<rect x="796" y="198" width="9" height="140" rx="2" fill="url(#gCylV)" stroke="#e8f1ff" stroke-opacity=".6"/><path d="M738 198h20M738 338h20" stroke="#ffe08a" stroke-width="2" opacity="0"/>')+fg(7.4,1.2,T(820,364,24,'0.775 mm thick','#ffe08a',{w:700,a:'middle'}))+fg(7.4,1.2,T(820,392,22,'like a credit card','#c3d3ea',{w:500,a:'middle'}));
+ o+=fg(9,1.4,T(150,470,28,'a blank canvas','#e8f1ff',{w:800,a:'middle'}));
+ return o}
+function sc7(){var dl=D[5],lines=dl?dl.lines:null,o='';
+ function prof(arr){var n=arr.length,pts=[],i;for(i=0;i<n;i++)pts.push((X0+i*(720/(n-1))).toFixed(1)+' '+(330-arr[i]*70).toFixed(1));return 'M'+pts.join('L')+'L840 450L120 450Z'}
+ function mk(i){var s=[];for(var k=0;k<64;k++)s.push(0);return s}
+ if(!lines){lines=[];var rr=rnd(21);for(var f=0;f<6;f++){var a=[],amp=[.46,.3,.18,.1,.05,.01][f];for(var i=0;i<64;i++)a.push(amp*Math.sin(i*.9+f)*(.6+rr()*.8));lines.push(a)}}
+ var vals=lines.map(prof).join(';');
+ o+='<path d="'+prof(lines[0])+'" fill="url(#gSi)" opacity=".62"><animate attributeName="d" values="'+vals+'" keyTimes="0;.12;.3;.55;.8;1" begin="2s" dur="10s" fill="freeze"/></path>';
+ o+='<path d="'+prof(lines[0]).replace(/L840 450L120 450Z/,'')+'" fill="none" stroke="#e8f1ff" stroke-width="3" stroke-linejoin="round" opacity=".95"><animate attributeName="d" values="'+lines.map(function(a){return prof(a).replace(/L840 450L120 450Z/,'')}).join(';')+'" keyTimes="0;.12;.3;.55;.8;1" begin="2s" dur="10s" fill="freeze"/></path>';
+ o+='<g opacity=".9">'+lattice(SUBROWS.slice(1),30,'#c9d8f2',5.5,7,{dope:1})+'</g>';
+ // polishing pad
+ o+='<g><g opacity="0"><rect x="360" y="170" width="240" height="46" rx="12" fill="url(#gMetal)" stroke="#e8f1ff" stroke-opacity=".5"/><rect x="340" y="214" width="280" height="18" rx="8" fill="#c9a96a"/><line x1="480" y1="170" x2="480" y2="90" stroke="#9aa6c0" stroke-width="10"/>'+F(1,1)+AV('transform','translate(-170 0);translate(170 0);translate(-170 0)',2,5.5,2)+'</g></g>';
+ o+=fg(1.4,1,T(480,64,26,'spinning pad + gritty liquid','#ffe08a',{w:700,a:'middle'}));
+ o+=fg(1.6,1.2,T(150,300,24,'rough: bumps 4 nm tall','#ff9a52',{w:700,a:'start'}));
+ o+='<g opacity="0">'+T(150,300,24,'smooth: bumps almost gone','#9be59b',{w:700,a:'start'})+F(11,1)+'</g>';
+ o+=fg(1.2,1.2,'<rect x="140" y="272" width="2" height="2" fill="none"/>');
+ o+=fg(12,1.2,T(480,500,28,'1 nm = one billionth of a metre','#c3d3ea',{w:600}));
+ return o}
+function wafer(cx,cy,r,notch){return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="url(#gWafer)" stroke="#e8f1ff" stroke-opacity=".7" stroke-width="2"/>'+(notch?'<path d="M'+(cx-20)+' '+(cy+r-4)+'Q'+cx+' '+(cy+r+4)+' '+(cx+20)+' '+(cy+r-4)+'" fill="none" stroke="#04122b" stroke-width="5"/>':'')}
+function specks(n,seed,cx,cy,R){var r=rnd(seed),a=[];for(var i=0;i<n;i++){var ang=r()*6.283,rad=Math.sqrt(r())*(R-8);a.push([cx+Math.cos(ang)*rad,cy+Math.sin(ang)*rad,1.6+r()*3.2])}return a}
+function sc8(){var d=D[6],o='',N=110,cx=420,cy=290,R=150,sp=specks(N,31,cx,cy,R);
+ var steps=d?d.steps:['Start','SC-1 scrub','Rinse','SC-2 bath','Rinse','HF dip','Spin dry'];
+ var cnt=d?d.counts:[600000,110000,50000,12000,6000,2400,1200],st=d?d.start:600000;
+ var remain=cnt.map(function(c){return Math.round(N*c/st)});
+ var t0=1.6,dt=1.55;
+ o+=wafer(cx,cy,R,true);
+ sp.forEach(function(p,i){var gone=-1;for(var j=1;j<7;j++){if(i>=remain[j]){gone=j;break}}
+  var tt=gone<0?null:(t0+gone*dt+(i%7)*.08);
+  o+='<circle cx="'+p[0].toFixed(0)+'" cy="'+p[1].toFixed(0)+'" r="'+p[2].toFixed(1)+'" fill="#1b1424" stroke="#ff9a52" stroke-width="1">'+(tt!==null?FO(tt,.7)+AN('cy',p[1].toFixed(0),(p[1]+60).toFixed(0),tt,.9):'')+'</circle>'});
+ // water spray
+ var r=rnd(77);o+='<g opacity="0">'+F(1.2,.8);
+ [cx-70,cx,cx+70].forEach(function(x){o+='<rect x="'+(x-9)+'" y="96" width="18" height="30" rx="4" fill="url(#gMetal)"/>';for(var k=0;k<12;k++){var b=(r()*1.2).toFixed(2);o+='<line x1="'+(x+(r()-.5)*14).toFixed(0)+'" y1="130" x2="'+(x+(r()-.5)*40).toFixed(0)+'" y2="170" stroke="#8fd8ff" stroke-width="2.4" stroke-linecap="round" opacity=".85">'+AV('y1','130;250',b,.9,'indefinite')+AV('y2','165;285',b,.9,'indefinite')+AV('opacity','.9;0',b,.9,'indefinite')+'</line>'}});
+ o+='</g>';
+ // step names
+ for(var j=1;j<7;j++){var a=t0+(j-1)*dt+.2;o+='<g opacity="0">'+T(730,200,28,steps[j],'#ffe08a',{w:800})+T(730,232,22,Math.round(100*(1-cnt[j]/st))+'% of specks gone','#c3d3ea',{w:500})+'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.85;1" begin="'+a.toFixed(2)+'s" dur="'+dt+'s" fill="freeze"/></g>'}
+ // progress bar of 7 steps
+ for(var j=0;j<7;j++){o+='<rect x="'+(610+j*40)+'" y="280" width="32" height="12" rx="6" fill="#1a2640" stroke="#2a3a5c"/><rect x="'+(610+j*40)+'" y="280" width="32" height="12" rx="6" fill="#ffb340" opacity="0">'+F(t0+j*dt,.4)+'</rect>'}
+ o+=fg(1,1,T(730,340,22,'7 washes','#8fa3c4',{w:600}));
+ return o}
+function star(x,y,s,b){return '<g transform="translate('+x+' '+y+')"><path d="M0 -'+s+'Q2 -2 '+s+' 0Q2 2 0 '+s+'Q-2 2 -'+s+' 0Q-2 -2 0 -'+s+'Z" fill="#fff" opacity="0">'+AV('opacity','0;1;0',b,1.4,'indefinite')+'<animateTransform attributeName="transform" type="scale" values="0.3;1;0.3" begin="'+b+'s" dur="1.4s" repeatCount="indefinite"/></path></g>'}
+function sc9(){var d=D[6],o='',cx=480,cy=270,R=170;
+ o+='<g opacity="0"><circle cx="'+cx+'" cy="'+cy+'" r="'+(R+36)+'" fill="#45e08a" opacity=".22" filter="url(#blur)"/>'+F(.2,2)+'</g>';
+ o+='<g opacity="0">'+wafer(cx,cy,R,true)+'<clipPath id="w9"><circle cx="'+cx+'" cy="'+cy+'" r="'+(R-2)+'"/></clipPath><g clip-path="url(#w9)"><rect x="-200" y="60" width="80" height="420" fill="#fff" opacity=".3" transform="rotate(18 480 270)">'+AN('x',-300,1000,1.5,3,'indefinite')+'</rect></g>'+F(.1,1.2)+'</g>';
+ [[390,190,16,2],[560,230,20,2.7],[470,340,14,3.4],[600,340,12,1.8],[350,300,12,4]].forEach(function(s){o+=star(s[0],s[1],s[2],s[3])});
+ o+='<g opacity="0"><circle cx="740" cy="140" r="40" fill="#0b2a16" stroke="#45e08a" stroke-width="4"/><path d="M722 140l13 14l24 -28" fill="none" stroke="#45e08a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'+F(3,1)+'</g>';
+ var rem=d?d.end:1177,st=d?d.start:600000;
+ o+=fg(5,1.4,T(480,500,30,rem.toLocaleString()+' specks left out of '+st.toLocaleString(),'#9be59b',{w:800}));
+ return o}
+function sc10(){var o='',cx=480,cy=270,R=150;
+ o+='<g opacity="0"><circle cx="'+cx+'" cy="'+cy+'" r="'+(R+30)+'" fill="#5a8bff" opacity=".22" filter="url(#blur)"/>'+F(.2,1.5)+'</g>';
+ o+='<g>'+wafer(cx,cy,R,true)+'<circle cx="'+cx+'" cy="'+(cy-R+18)+'" r="6" fill="#ffe08a"/>'+ROT(.6,5,0,2160,cx,cy)+'</g>';
+ var r=rnd(55);for(var i=0;i<22;i++){var a=r()*6.283,b=(.8+r()*3.6).toFixed(2),x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R;o+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="3" fill="#8fd8ff" opacity="0">'+AN('cx',x.toFixed(0),(cx+Math.cos(a)*(R+130)).toFixed(0),b,1.1)+AN('cy',y.toFixed(0),(cy+Math.sin(a)*(R+130)).toFixed(0),b,1.1)+AV('opacity','0;.9;0',b,1.1)+'</circle>'}
+ o+=fg(1,1,T(480,60,30,'spinning dry','#ffe08a',{w:800}));
+ o+=fg(6.4,1.2,T(480,500,30,'bare, fresh silicon: ready for layer 1','#ffe08a',{w:800}));
+ o+='<g opacity="0"><rect x="680" y="120" width="190" height="58" rx="14" fill="#0b1220" stroke="#6fe3ff"/>'+T(775,146,20,'acid dip','#6fe3ff',{w:700})+T(775,168,17,'removes glass skin','#c3d3ea',{w:500})+F(6.8,1)+'</g>';
+ return o}
+function atomsCol(){return ''}
+function sc11(){var d=D[7],o='';
+ o+=slab();
+ o+='<g opacity="0">'+'<rect x="'+X0+'" y="270" width="720" height="60" fill="url(#gEpi)" opacity=".35"/>'+F(1.5,1)+'</g>';
+ o+=lattice(EPIROWS,30,'#8fc2ff',5.5,11,{drop:1.5,step:2.4});
+ // gas cloud
+ o+='<g opacity="0"><path d="M120 120q60 -50 130 -10t130 -10t130 10t130 -10t130 10v70h-650z" fill="#6fb2ff" opacity=".22" filter="url(#glow)"/>'+T(480,128,24,'hot gas carrying silicon atoms','#bcd8ff',{w:700})+F(.6,1.4)+'</g>';
+ // heater glow
+ o+='<g opacity="0"><rect x="100" y="478" width="760" height="16" rx="8" fill="#ff7a1a" opacity=".6" filter="url(#glow)"/>'+T(480,520,24,'1,100 °C','#ffc247',{w:800})+F(.6,1.4)+'</g>';
+ o=W(o);
+ o+=fg(11,1.2,brace(808,270,330,'new layer','#8fc2ff','r'))+fg(11.6,1.2,brace(808,330,450,'wafer','#c9d8f2','r'));
+ o+=fg(12.4,1.4,T(480,214,28,'thickness: about 5 µm (a hair is 70 µm)','#ffe08a',{w:800}));
+ return o}
+function sc12(){var o='';
+ o+=slab()+epi();
+ o+='<rect x="'+X0+'" y="270" width="720" height="0" fill="url(#gGlass)"><animate attributeName="y" from="270" to="240" begin="1.5s" dur="8s" fill="freeze"/><animate attributeName="height" from="0" to="30" begin="1.5s" dur="8s" fill="freeze"/></rect>';
+ o+='<path d="M'+X0+' 240H'+X1+'" stroke="#e6fbff" stroke-opacity=".8" opacity="0">'+F(9.4,.4)+'</path>';
+ var r=rnd(41);for(var i=0;i<16;i++){var x=150+r()*660,b=(r()*3).toFixed(2);o+='<path d="M'+x.toFixed(0)+' 250q10 -20 0 -40t0 -40" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0">'+AV('opacity','0;.6;0',(1+r()*4).toFixed(2),2.6,'indefinite')+'<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -50" begin="'+b+'s" dur="2.6s" repeatCount="indefinite"/></path>'}
+ o=W(o);o+=fg(.6,1.2,T(480,130,26,'steam + 1,000 °C','#e8f6ff',{w:800}));
+ o+=fg(9.6,1.2,brace(808,240,270,'glass','#bff6ff','r'));
+ var wm=D[8]?D[8].wet_min:76;o+=fg(10.4,1.4,T(480,205,28,'a 0.5 µm glass shield in about '+wm+' minutes','#ffe08a',{w:800}));
+ return o}
+function sc13(){var o='';
+ o+=glass()+slab()+epi();
+ o+='<g opacity="0"><rect x="'+X0+'" y="450" width="720" height="16" rx="3" fill="url(#gGold)" transform="translate(0 0)"/>'+F(3.5,3.5)+'</g>';
+ o+='<g opacity="0"><ellipse cx="480" cy="520" rx="120" ry="18" fill="#ffb340" opacity=".7" filter="url(#glow)"/>'+F(.6,1)+'</g>';
+ var r=rnd(14);for(var i=0;i<30;i++){var x=140+r()*680,b=(1+r()*5).toFixed(2);o+='<circle cx="'+x.toFixed(0)+'" cy="520" r="3.4" fill="#ffd36a" opacity="0">'+AN('cy',520,474,b,1.1,'indefinite')+AV('opacity','0;1;0',b,1.1,'indefinite')+'</circle>'}
+ o+=fg(1,1.2,T(250,520,22,'hot gold vapor','#ffe08a',{w:700,a:'middle'}));
+ o=W(o);
+ o+=fg(7.2,1.2,brace(808,450,466,'gold film','#ffe08a','r'));
+ o+=fg(8.6,1.4,T(480,160,34,'the “door” on the back','#ffe08a',{w:800}))+fg(9.6,1.4,T(480,200,24,'electricity will enter and leave here (ground)','#c3d3ea',{w:600}));
+ return o}
+function W(x){return '<g transform="translate(-50 0)">'+x+'</g>'}
+var WX1=376,WX2=584;
+function glassWin(open,b){ /* glass with two windows; open: animate windows opening at time b */
+ var o='';
+ if(!open)return '<rect x="'+X0+'" y="240" width="'+(WX1-X0-20)+'" height="30" fill="url(#gGlass)"/><rect x="'+(WX1+20)+'" y="240" width="'+(WX2-WX1-40)+'" height="30" fill="url(#gGlass)"/><rect x="'+(WX2+20)+'" y="240" width="'+(X1-WX2-20)+'" height="30" fill="url(#gGlass)"/>';
+ return '<rect x="'+X0+'" y="240" width="'+(WX1-X0-20)+'" height="30" fill="url(#gGlass)"/><rect x="'+(WX1+20)+'" y="240" width="'+(WX2-WX1-40)+'" height="30" fill="url(#gGlass)"/><rect x="'+(WX2+20)+'" y="240" width="'+(X1-WX2-20)+'" height="30" fill="url(#gGlass)"/>'}
+function stackBase(){return gold()+slab()+epi()}
+function sc14(){var o=stackBase();
+ // resist
+ o+='<rect x="'+X0+'" y="226" width="720" height="14" fill="#ff8fb0" opacity="0">'+F(.8,1.2)+'</rect>';
+ o+=glass();
+ o+='<rect x="'+X0+'" y="226" width="720" height="14" fill="#ff8fb0" opacity="0">'+F(.8,1.2)+'</rect>';
+ // mask with 2 slits
+ o+='<g><g opacity="0">'+'<rect x="'+X0+'" y="120" width="'+(WX1-X0-20)+'" height="16" fill="#202638" stroke="#8793ad"/><rect x="'+(WX1+20)+'" y="120" width="'+(WX2-WX1-40)+'" height="16" fill="#202638" stroke="#8793ad"/><rect x="'+(WX2+20)+'" y="120" width="'+(X1-WX2-20)+'" height="16" fill="#202638" stroke="#8793ad"/>'+F(2.2,1)+'</g></g>';
+ // light beams
+ o+='<g opacity="0"><path d="M'+(WX1-20)+' 136L'+(WX1+20)+' 136L'+(WX1+20)+' 226L'+(WX1-20)+' 226Z" fill="#fff6c2" opacity=".75" filter="url(#glow)"/><path d="M'+(WX2-20)+' 136L'+(WX2+20)+' 136L'+(WX2+20)+' 226L'+(WX2-20)+' 226Z" fill="#fff6c2" opacity=".75" filter="url(#glow)"/>'+AV('opacity','0;1;1;0',4,3)+'</g>';
+ o+='<g opacity="0">'+T(480,86,26,'light through a stencil','#fff1b0',{w:800})+'<animate attributeName="opacity" values="0;1;1;0" begin="3.4" dur="3.6s" fill="freeze"/></g>';
+ // mask leaves
+ o+='<rect x="0" y="0" width="0" height="0">'+'</rect>';
+ // exposed resist spots -> darker, then glass windows dissolve
+ o+='<g opacity="0"><rect x="'+(WX1-20)+'" y="226" width="40" height="44" fill="#1a2640"/><rect x="'+(WX2-20)+'" y="226" width="40" height="44" fill="#1a2640"/>'+F(9.4,1.5)+'</g>';
+ // bare silicon showing in windows (epi top)
+ o+='<g opacity="0"><rect x="'+(WX1-20)+'" y="268" width="40" height="4" fill="#bfe0ff"/><rect x="'+(WX2-20)+'" y="268" width="40" height="4" fill="#bfe0ff"/>'+F(10.2,1.2)+'</g>';
+ // acid drops
+ [WX1,WX2].forEach(function(x,i){for(var k=0;k<4;k++){var b=(7+k*.5+i*.2).toFixed(2);o+='<circle cx="'+x+'" cy="150" r="5" fill="#a6ff9b" opacity="0">'+AN('cy',150,262,b,.9)+AV('opacity','0;1;0',b,.9)+'</circle>'}});
+ o+=fg(7,1.2,T(480,86,26,'acid dissolves the exposed glass','#c8ffbe',{w:800}));
+ o+=fg(11.2,1.2,T(WX1,214,22,'window','#ffe08a',{w:700}))+fg(11.2,1.2,T(WX2,214,22,'window','#ffe08a',{w:700}));
+ o+=fg(11.6,1.2,'<path d="M'+WX1+' 298H'+WX2+'" stroke="#ffe08a" stroke-width="2" opacity="0"/>');
+ o+=fg(12.6,1.4,'<path d="M'+WX1+' 190V176H'+WX2+'V190" fill="none" stroke="#6fe3ff" stroke-width="2.5"/>')+fg(12.6,1.4,T(480,164,26,'only 50 µm apart','#6fe3ff',{w:800}));
+ return W(o)}
+function openStack(){ // glass with two windows opened
+ return gold()+slab()+epi()+'<rect x="'+X0+'" y="240" width="'+(WX1-X0-20)+'" height="30" fill="url(#gGlass)"/><rect x="'+(WX1+20)+'" y="240" width="'+(WX2-WX1-40)+'" height="30" fill="url(#gGlass)"/><rect x="'+(WX2+20)+'" y="240" width="'+(X1-WX2-20)+'" height="30" fill="url(#gGlass)"/><path d="M'+(WX1-20)+' 270H'+(WX1+20)+'M'+(WX2-20)+' 270H'+(WX2+20)+'" stroke="#bfe0ff" stroke-width="3"/>'}
+function holes(x,y,n,seed,b0,toX){var r=rnd(seed),s='';for(var i=0;i<n;i++){var b=(b0+r()*4).toFixed(2),ex=x+(r()-.2)*(toX?toX:60),ey=y+30+r()*140;s+='<g opacity="0"><circle cx="0" cy="0" r="7" fill="none" stroke="#ff7b9a" stroke-width="2"/><path d="M-3.5 0H3.5M0 -3.5V3.5" stroke="#ff7b9a" stroke-width="2"/>'+AV('opacity','0;1;1;0',b,3.4,'indefinite')+'<animateTransform attributeName="transform" type="translate" from="'+x+' '+(y+4)+'" to="'+ex.toFixed(0)+' '+ey.toFixed(0)+'" begin="'+b+'s" dur="3.4s" repeatCount="indefinite"/></g>'}return s}
+function sc15(){var o=openStack();
+ o+='<g><g>'+needle(WX1,268,-18,200,'#ffe08a')+TR(1,3,-60,-150,0,0)+'</g></g>';
+ o+='<g opacity="0"><circle cx="'+WX1+'" cy="268" r="14" fill="none" stroke="#ffe08a" stroke-width="3">'+AV('r','6;40',4,1.6,'indefinite')+AV('opacity','.9;0',4,1.6,'indefinite')+'</circle>'+F(4,.3)+'</g>';
+ o+=holes(WX1,274,9,17,4.4,70);
+ o+='<g opacity="0"><path d="M'+(WX1-62)+' 66Q'+(WX1-100)+' 40 '+(WX1-190)+' 52" fill="none" stroke="#ffe08a" stroke-width="3"/>'+T(WX1-196,60,24,'input','#ffe08a',{w:800,a:'end'})+F(3.8,1)+'</g>';
+ o+=fg(5,1.2,T(WX1+40,196,26,'emitter needle','#ffe08a',{w:800,a:'start'}))+fg(5,1.2,T(WX1+40,222,22,'+0.4 V, small push','#ffc3a0',{w:600,a:'start'}));
+ o+=fg(7,1.4,T(700,330,24,'holes spread into the crystal','#ff9ab0',{w:700,a:'middle'}))+fg(9,1.4,T(700,358,20,'a hole = a missing electron that acts like a + charge','#c3d3ea',{w:500,a:'middle'}));
+ return W(o)}
+function sc16(){var d=D[9],o=openStack();
+ var nx=d?d.nx:44,ny=d?d.ny:26,V=d?d.v:null,cw=720/nx,ch=(450-270)/ny,vmin=d?d.vmin:-3,vmax=d?d.vmax:.4;
+ if(!V){V=[];for(var j=0;j<ny;j++){var row=[];for(var i=0;i<nx;i++){var dx1=(i-.355*nx),dx2=(i-.645*nx),dy=j+.6;row.push(.4*Math.exp(-Math.hypot(dx1,dy)/6)-3*Math.exp(-Math.hypot(dx2,dy)/6))}V.push(row)}}
+ var heat='';for(var j=0;j<ny;j++)for(var i=0;i<nx;i++){var v=V[j][i],c,al;if(v<0){var u=Math.min(1,v/vmin);c='rgb('+Math.round(70-u*40)+','+Math.round(140+u*30)+',255)';al=.08+.8*Math.pow(u,.7)}else{var u=Math.min(1,v/vmax);c='rgb(255,'+Math.round(150-u*60)+','+Math.round(70-u*30)+')';al=.08+.8*Math.pow(u,.7)}
+  heat+='<rect x="'+(X0+i*cw).toFixed(1)+'" y="'+(270+j*ch).toFixed(1)+'" width="'+(cw+.6).toFixed(1)+'" height="'+(ch+.6).toFixed(1)+'" fill="'+c+'" fill-opacity="'+al.toFixed(2)+'"/>'}
+ o+='<g opacity="0"><g>'+heat+'</g>'+F(5,2)+'</g>';
+ var arr='';for(var j=1;j<ny-1;j+=3)for(var i=2;i<nx-2;i+=3){var gx=-(V[j][i+1]-V[j][i-1])/2,gy=-(V[j+1][i]-V[j-1][i])/2,m=Math.hypot(gx,gy);if(m<.02)continue;var l=Math.min(16,6+m*40),ux=gx/m,uy=gy/m,x=X0+(i+.5)*cw,y=270+(j+.5)*ch;
+  arr+='<path d="M'+(x-ux*l/2).toFixed(1)+' '+(y-uy*l/2).toFixed(1)+'L'+(x+ux*l/2).toFixed(1)+' '+(y+uy*l/2).toFixed(1)+'" stroke="#fff" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round"/><circle cx="'+(x+ux*l/2).toFixed(1)+'" cy="'+(y+uy*l/2).toFixed(1)+'" r="1.7" fill="#fff"/>'}
+ o+='<g opacity="0">'+arr+F(6.4,2)+'</g>';
+ o+='<g>'+needle(WX1,268,-18,200,'#ffe08a')+'</g><g><g>'+needle(WX2,268,18,200,'#ff9ab0')+TR(.8,2.6,60,-150,0,0)+'</g></g>';
+ o+='<g opacity="0"><circle cx="'+WX2+'" cy="268" r="14" fill="none" stroke="#ff9ab0" stroke-width="3">'+AV('r','6;40',3.4,1.6,'indefinite')+AV('opacity','.9;0',3.4,1.6,'indefinite')+'</circle>'+F(3.4,.3)+'</g>';
+ // holes streaming emitter -> collector
+ var r=rnd(23),h='';for(var i=0;i<10;i++){var b=(8+i*.55).toFixed(2);h+='<g opacity="0"><circle cx="0" cy="0" r="6.5" fill="#0b1220" stroke="#ff7b9a" stroke-width="2"/><path d="M-3 0H3M0 -3V3" stroke="#ff7b9a" stroke-width="2"/>'+AV('opacity','0;1;1;0',b,2.6,'indefinite')+'<animateMotion path="M'+WX1+' 278Q480 '+(340+r()*40).toFixed(0)+' '+WX2+' 278" begin="'+b+'s" dur="2.6s" repeatCount="indefinite"/></g>'}
+ o+=h;
+ o+=fg(2.2,1.2,T(WX2+40,196,26,'collector needle','#ff9ab0',{w:800,a:'start'}))+fg(2.2,1.2,T(WX2+40,222,22,'−3 V, big pull','#ffc3a0',{w:600,a:'start'}));
+ o+=fg(1.6,1.2,T(WX1-20,196,26,'emitter','#ffe08a',{w:800,a:'end'}));
+ o+=fg(6.4,1.2,T(480,500,24,'colour = voltage · arrows = push direction','#c3d3ea',{w:600}));
+ o+=fg(11,1.4,T(480,130,26,'holes from the first needle steer the current at the second','#ffe08a',{w:800}));
+ return W(o)}
+function sc17(){var o='',cx=480;
+ // metal header base
+ o+='<ellipse cx="'+cx+'" cy="420" rx="170" ry="30" fill="url(#gMetal)" stroke="#e6edf8" stroke-opacity=".5"/><rect x="'+(cx-170)+'" y="396" width="340" height="24" fill="url(#gMetal)"/><ellipse cx="'+cx+'" cy="396" rx="170" ry="30" fill="url(#gMetal)" stroke="#e6edf8" stroke-opacity=".5"/><ellipse cx="'+cx+'" cy="392" rx="140" ry="20" fill="#1a2234"/>';
+ // leads
+ [[cx-70,'E','#ffe08a'],[cx,'B','#c9d8f2'],[cx+70,'C','#ff9ab0']].forEach(function(l){o+='<rect x="'+(l[0]-4)+'" y="420" width="8" height="90" fill="url(#gGold)" opacity="0">'+F(5,1)+'</rect>'+fg(6,1,T(l[0],534,26,l[1],l[2],{w:800}))});
+ // chip + needles
+ o+='<g><rect x="'+(cx-34)+'" y="376" width="68" height="14" rx="2" fill="url(#gSi)"/><rect x="'+(cx-34)+'" y="373" width="68" height="5" fill="url(#gEpi)"/>'+needle(cx-10,374,-30,60,'#ffe08a').replace('translate('+(cx-10)+' 374)','translate('+(cx-10)+' 374) scale(.45)')+needle(cx+10,374,30,60,'#ff9ab0').replace('translate('+(cx+10)+' 374)','translate('+(cx+10)+' 374) scale(.45)')+'</g>';
+ o+='<g opacity="0">'+'<path d="M'+(cx-10)+' 372Q'+(cx-40)+' 340 '+(cx-70)+' 396" fill="none" stroke="#ffe08a" stroke-width="2.5"/><path d="M'+(cx+10)+' 372Q'+(cx+40)+' 340 '+(cx+70)+' 396" fill="none" stroke="#ff9ab0" stroke-width="2.5"/>'+F(1.5,1.5)+'</g>';
+ // cap descends
+ o+='<g><g>'+'<path d="M'+(cx-160)+' 392V300Q'+(cx-160)+' 170 '+cx+' 170Q'+(cx+160)+' 170 '+(cx+160)+' 300V392Z" fill="url(#gMetal)" stroke="#e6edf8" stroke-opacity=".5"/><path d="M'+(cx-120)+' 300Q'+(cx-120)+' 200 '+(cx-40)+' 190" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="10" stroke-linecap="round"/><rect x="'+(cx-160)+'" y="378" width="320" height="14" fill="#8793ad"/>'+TR(3.2,2.2,0,-260,0,0)+'</g></g>';
+ o+='<g opacity="0">'+T(480,100,28,'mounted on a metal base, needles locked in place','#ffe08a',{w:800})+'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.8;1" begin="1" dur="4.2s" fill="freeze"/></g>';
+ o+=fg(5.6,1.2,T(480,80,30,'sealed in a can: protected from air and moisture','#e8f1ff',{w:800}));
+ return o}
+function wavePath(arr,x0,w,yc,amp,maxv){var n=arr.length,p=[];for(var i=0;i<n;i++)p.push((x0+i*w/(n-1)).toFixed(1)+' '+(yc-arr[i]/maxv*amp).toFixed(1));return 'M'+p.join('L')}
+function sc18(){var d=D[10],o='';
+ var vin=d?d.vin:null,vout=d?d.vout:null,G=d?d.voltage_gain:43;
+ if(!vin){vin=[];vout=[];for(var i=0;i<121;i++){vin.push(.03*Math.sin(i/121*Math.PI*4));vout.push(-1.3*Math.sin(i/121*Math.PI*4))}}
+ var mi=0,mo=0;vin.forEach(function(v){mi=Math.max(mi,Math.abs(v))});vout.forEach(function(v){mo=Math.max(mo,Math.abs(v))});
+ // device (small can)
+ var dev='<ellipse cx="0" cy="130" rx="86" ry="15" fill="url(#gMetal)"/><rect x="-86" y="116" width="172" height="14" fill="url(#gMetal)"/><path d="M-80 118V70Q-80 12 0 12Q80 12 80 70V118Z" fill="url(#gMetal)" stroke="#e6edf8" stroke-opacity=".5"/><path d="M-60 70Q-60 28 -20 22" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round"/>'+
+  '<rect x="-38" y="130" width="5" height="64" fill="url(#gGold)"/><rect x="-2.5" y="130" width="5" height="64" fill="url(#gGold)"/><rect x="33" y="130" width="5" height="64" fill="url(#gGold)"/>';
+ o+='<g opacity="0"><g transform="translate(150 190)">'+dev+'</g>'+F(.2,1)+'</g>';
+ o+=fg(.8,1,T(150,420,24,'Point Contact Device','#ffe08a',{w:800}));
+ // input wire to device, output wire
+ o+='<g opacity="0"><path d="M30 392H112" stroke="#6fe3ff" stroke-width="3"/><path d="M30 392l12 -8v16z" fill="#6fe3ff"/>'+T(36,372,22,'in','#6fe3ff',{w:800,a:'start'})+F(1.2,1)+'</g>';
+ // scope
+ o+='<g opacity="0"><rect x="330" y="50" width="590" height="400" rx="20" fill="#06101a" stroke="#4a5d86" stroke-width="3"/><rect x="346" y="66" width="558" height="368" rx="12" fill="#02070c" stroke="#1d3a2a"/>'+F(1,1)+'</g>';
+ var gr='';for(var i=0;i<=11;i++)gr+='<line x1="'+(356+i*50)+'" y1="76" x2="'+(356+i*50)+'" y2="424" stroke="#2f5b46" stroke-opacity=".35"/>';for(var j=0;j<=7;j++)gr+='<line x1="356" y1="'+(76+j*50)+'" x2="906" y2="'+(76+j*50)+'" stroke="#2f5b46" stroke-opacity=".35"/>';
+ o+=fg(1.4,1,gr);
+ var pin=wavePath(vin,356,550,336,38,mi||1),pout=wavePath(vout,356,550,170,78,mo||1);
+ o+='<path d="'+pin+'" fill="none" stroke="#6fe3ff" stroke-width="4" stroke-linejoin="round" stroke-dasharray="1400" stroke-dashoffset="1400" filter="url(#glow)">'+AN('stroke-dashoffset',1400,0,3,4)+'</path>';
+ o+='<path d="'+pout+'" fill="none" stroke="#ffb340" stroke-width="4.5" stroke-linejoin="round" stroke-dasharray="1400" stroke-dashoffset="1400" filter="url(#glow)">'+AN('stroke-dashoffset',1400,0,5.4,4)+'</path>';
+ o+=fg(3.2,1,T(364,100,24,'small wiggle in (0.12 mA)','#6fe3ff',{w:800,a:'start'})).replace('y="100"','y="396"');
+ o+=fg(5.6,1,T(364,100,24,'big wiggle out','#ffb340',{w:800,a:'start'}));
+ o+=fg(9.6,1.4,T(780,250,92,'×'+Math.round(G),'#ffe08a',{w:900}));
+ o+=fg(9.8,1.4,T(780,282,22,'voltage gain','#ffe08a',{w:700}));
+ o+=fg(12.5,1.5,T(640,478,26,'the same trick powers every phone and AI chip','#e8f1ff',{w:800}));
+ return o}
+var SCENES=[
+ {job:0,dur:12000,h:'We are starting from nothing.',p:'No wafer. No metal. Not even sand. In the next few minutes you will watch one tiny electronic part get built from zero: a Point Contact Device. It is the kind of part that Bell Labs scientists used to build the very first transistor, back in 1947.',term:['Transistor','a tiny switch with no moving parts. A small signal on one side controls a bigger flow on the other. Your phone holds billions of them.'],fn:sc0,label:'The empty canvas'},
+ {job:0,dur:13000,h:'It starts with sand.',p:'Ordinary beach sand is mostly silicon dioxide: one silicon atom holding hands with two oxygen atoms. After oxygen, silicon is the most common ingredient in the Earth’s crust.',term:['Silicon','a hard, shiny grey element. It is a semiconductor: sometimes it lets electricity through and sometimes it blocks it, and we get to decide which.'],fn:sc1,label:'Sand'},
+ {job:1,dur:15000,h:'Cook the sand. Steal the oxygen.',p:'In a huge furnace, much hotter than lava, carbon grabs the oxygen out of the sand and floats away as gas. Liquid silicon is left behind, about 98% pure. That is fine for making metal, but nowhere near clean enough for a chip.',term:['Smelting','heating a raw material until it separates into the useful part and the waste.'],fn:sc2,label:'Sand becomes silicon'},
+ {job:2,dur:15000,h:'Make it astonishingly clean.',p:'A chip needs silicon so pure that fewer than one atom in a billion is a stranger, like one drop of ink in a backyard swimming pool. A hot ring slides slowly along a silicon rod. Impurities prefer to stay melted, so the ring sweeps them to one end, and that end is cut off.',term:['Purity','how little of anything else is mixed in. Chip silicon is called “nine nines” pure: 99.9999999%.'],fn:sc3,label:'Purify'},
+ {job:3,dur:16000,h:'Grow one giant crystal.',p:'A tiny seed crystal is dipped into melted silicon and lifted very slowly while it spins. Atoms line up behind the seed and copy its perfect pattern, until one huge solid cylinder is pulled out: an ingot. A computer steers the heat every second to keep it the right thickness.',term:['Crystal and ingot','a crystal is atoms stacked in a perfectly repeating pattern, like oranges in a crate. An ingot is the big finished cylinder.'],fn:sc4,label:'The ingot'},
+ {job:4,dur:15000,h:'Slice it like bread.',pf:function(d){return 'A wire thinner than a hair, coated with diamond dust, cuts the ingot into round slices about as thick as a credit card. Each slice is a wafer. One ingot gives '+(d?d.count.toLocaleString():'over a thousand')+' of them.'},p:'',term:['Wafer','a thin, round slice of crystal. Chips are built on its surface.'],fn:sc5,label:'Slicing wafers'},
+ {job:0,dur:13000,h:'One wafer. A blank canvas.',p:'Here is one slice, all by itself. It looks like a mirror, but up close it is still rough from the saw. Everything we build from now on will sit on this surface, in layers thinner than a speck of dust.',term:['Substrate','the base that everything else is built on, like the ground floor of a skyscraper.'],fn:sc6,label:'One wafer'},
+ {job:5,dur:14000,h:'Polish it smoother than glass.',pf:function(d){return 'A spinning pad and a gritty liquid polish the wafer until it is smooth to within a few atoms. Our lab computer simulated '+(d?'a '+d.N+' × '+d.N+' map of the surface':'the surface')+' being polished: the bumps melt from '+(d?d.start_nm:4)+' nm down to '+(d?d.end_nm:0.24)+' nm.'},p:'',term:['Roughness','how tall the tiny bumps are, measured in nanometres. One nanometre is a billionth of a metre.'],fn:sc7,label:'Polishing'},
+ {job:6,dur:16000,h:'Wash away every speck.',p:'At this size, a speck of dust is a boulder and would ruin the part. The wafer takes seven baths in chemicals and ultra-pure water to lift away dust, grease and traces of metal. Watch the specks wash off.',term:['Cleanroom','a factory room where filtered air removes almost all dust. People inside wear full white “bunny suits”.'],fn:sc8,label:'Cleaning'},
+ {job:6,dur:11000,h:'Squeaky clean.',pf:function(d){return 'After seven washes our lab computer counted what was left: '+(d?d.removed_pct+'% of '+d.start.toLocaleString()+' simulated specks were gone':'almost every speck was gone')+'. The wafer now shines like a mirror.'},p:'',term:['Contamination','any unwanted dust, oil or metal. Even one atom of the wrong metal in the wrong place can spoil a device.'],fn:sc9,label:'Clean'},
+ {job:0,dur:12000,h:'Dry it. Strip it. Ready.',p:'The wafer is spun dry at high speed, then dipped briefly in acid to remove the thin skin of glass that forms when silicon meets air. Now the surface is bare, fresh silicon, ready for the first layer.',term:['Native oxide','silicon “rusts” in minutes, forming a skin of glass only a few atoms thick.'],fn:sc10,label:'Prepared wafer'},
+ {job:7,dur:16000,h:'Layer 1: grow a fresh crystal skin.',p:'Hot gas containing silicon flows over the wafer at about 1,100 °C. Atoms settle in perfect rows and extend the crystal upward: a brand new layer about 5 micrometres thick. We choose how much phosphorus to mix in, which sets how well this layer conducts.',term:['Epitaxy','growing a new crystal layer that continues the pattern of the crystal underneath. A micrometre (µm) is a thousandth of a millimetre.'],fn:sc11,label:'Layer 1 · crystal skin'},
+ {job:8,dur:14000,h:'Layer 2: a shield made of glass.',pf:function(d){return 'Heat the wafer in steam and the top of the silicon turns into glass (silicon dioxide), a perfect insulator. Our lab computer solved the growth: steam makes a 0.5 µm shield in about '+(d?d.wet_min:76)+' minutes, while dry oxygen would need about '+(d?d.dry_hours:28)+' hours.'},p:'',term:['Insulator','a material that blocks electricity. Glass is a very good one.'],fn:sc12,label:'Layer 2 · glass'},
+ {job:0,dur:13000,h:'Layer 3: a door on the back.',p:'Now we coat the back of the wafer with a thin film of metal. It gives electricity a way in and out of the crystal: the “ground” connection every circuit needs.',term:['Contact','metal touching the crystal so current can flow in or out.'],fn:sc13,label:'Layer 3 · back contact'},
+ {job:0,dur:16000,h:'Layer 4: open two tiny windows.',p:'Light shines through a stencil onto a light-sensitive coating. Acid then dissolves the glass in two small spots, only 50 micrometres apart, exposing bare silicon. This print-with-light trick is how every modern chip gets its patterns.',term:['Lithography','printing patterns with light, like a camera working in reverse.'],fn:sc14,label:'Layer 4 · windows'},
+ {job:0,dur:14000,h:'Layer 5: the emitter needle.',p:'A metal tip, sharper than a pin, is pressed onto the first window. A small positive voltage makes it inject “holes” into the crystal. This is the control input of our device.',term:['Hole','a missing electron. It behaves like a positive charge drifting through the crystal.'],fn:sc15,label:'Layer 5 · emitter'},
+ {job:9,dur:16000,h:'Layer 6: the collector needle.',pf:function(d){return 'A second tip lands 50 micrometres away with a strong negative voltage. Our lab computer solved the electric field between the two needles ('+(d?d.iterations.toLocaleString()+' calculation sweeps':'thousands of calculation sweeps')+'). Holes from the first needle are pulled toward the second and change how much current flows there.'},p:'',term:['Electric field','the invisible push that moves electric charges. Colours show voltage; arrows show which way charges are pushed.'],fn:sc16,label:'Layer 6 · collector'},
+ {job:0,dur:13000,h:'Seal it in a can.',p:'The tiny crystal is mounted on a metal base, the two needles are locked in place, and a cap seals out air and moisture. Three wires come out: emitter, base and collector.',term:['Package','the protective housing, with wires you can solder into a circuit.'],fn:sc17,label:'Packaged'},
+ {job:10,dur:20000,last:1,h:'It works: small in, big out.',pf:function(d){return 'A tiny wiggle at the emitter becomes a much bigger swing at the collector: a voltage gain of about '+(d?Math.round(d.voltage_gain):43)+'×. Our lab computer followed '+(d?d.holes.toLocaleString():'tens of thousands of')+' holes as they random-walked from needle to needle. This amplifying trick, shrunk a billion times, is inside every phone, game console and AI chip.'},p:'',term:['Amplifier','a part that makes a weak signal stronger without changing its shape.'],fn:sc18,label:'It works!'}
+];
+/* ---------- data cards ---------- */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function scaleF(a,lo,hi,A,B){return function(v){return A+(v-lo)/(hi-lo||1)*(B-A)}}
+function axes(W,H,L,R,Tp,B,xl,yl,xt,yt){var s='<path d="M'+L+' '+Tp+'V'+B+'H'+R+'" fill="none" stroke="#4a5d86"/>';s+='<text x="'+((L+R)/2)+'" y="'+(H-3)+'" text-anchor="middle" font-size="11" fill="#8fa3c4">'+xl+'</text><text x="10" y="'+((Tp+B)/2)+'" font-size="11" fill="#8fa3c4" text-anchor="middle" transform="rotate(-90 10 '+((Tp+B)/2)+')">'+yl+'</text>';
+ (xt||[]).forEach(function(t){s+='<text x="'+t[0]+'" y="'+(B+13)+'" text-anchor="middle" font-size="10" fill="#8fa3c4">'+t[1]+'</text>'});(yt||[]).forEach(function(t){s+='<text x="'+(L-4)+'" y="'+(t[0]+3)+'" text-anchor="end" font-size="10" fill="#8fa3c4">'+t[1]+'</text><line x1="'+L+'" y1="'+t[0]+'" x2="'+R+'" y2="'+t[0]+'" stroke="#4a5d86" stroke-opacity=".25"/>'});return s}
+function pl(xs,ys,fx,fy,col,w,dash){var p=[];for(var i=0;i<xs.length;i++)p.push(fx(xs[i]).toFixed(1)+' '+fy(ys[i]).toFixed(1));return '<path d="M'+p.join('L')+'" fill="none" stroke="'+col+'" stroke-width="'+(w||2.4)+'" stroke-linejoin="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>'}
+function chart(job,d){var W=340,H=190,L=44,R=326,Tp=10,B=160,s='<svg viewBox="0 0 '+W+' '+H+'">';
+ if(job===1){var fx=scaleF(0,0,60,L,R),fy=scaleF(0,0,1,B,Tp);s+=axes(W,H,L,R,Tp,B,'minutes in the furnace','silicon made',[[L,'0'],[(L+R)/2,'30'],[R,'60']],[[B,'0%'],[(B+Tp)/2,'50%'],[Tp,'100%']]);
+  var up=d.t.map(function(t,i){return fx(t).toFixed(1)+' '+fy(d.hi[i]).toFixed(1)}),dn=d.t.map(function(t,i){return fx(t).toFixed(1)+' '+fy(d.lo[i]).toFixed(1)}).reverse();s+='<path d="M'+up.join('L')+'L'+dn.join('L')+'Z" fill="#ffb340" opacity=".25"/>'+pl(d.t,d.mean,fx,fy,'#ffb340',2.8)}
+ else if(job===2){var fx=scaleF(1,1,10,L,R),fy=scaleF(0,0,-12,Tp,B);s+=axes(W,H,L,R,Tp,B,'zone passes','stranger atoms (10^x)',[[L,'1'],[R,'10']],[[Tp,'1'],[Tp+(B-Tp)/3,'10⁻⁴'],[Tp+2*(B-Tp)/3,'10⁻⁸'],[B,'10⁻¹²']]);s+=pl(d.passes,d.level,fx,fy,'#6fe3ff',2.8)+d.passes.map(function(p,i){return '<circle cx="'+fx(p).toFixed(1)+'" cy="'+fy(d.level[i]).toFixed(1)+'" r="3.4" fill="#6fe3ff"/>'}).join('')+'<line x1="'+L+'" y1="'+fy(-9)+'" x2="'+R+'" y2="'+fy(-9)+'" stroke="#45e08a" stroke-dasharray="5 4"/><text x="'+(R-4)+'" y="'+(fy(-9)-5)+'" text-anchor="end" font-size="10" fill="#45e08a">1 in a billion</text>'}
+ else if(job===3){var fx=scaleF(0,0,1400,L,R),fy=scaleF(0,0,320,B,Tp);s+=axes(W,H,L,R,Tp,B,'crystal length (mm)','width (mm)',[[L,'0'],[(L+R)/2,'700'],[R,'1400']],[[B,'0'],[fy(150),'150'],[fy(300),'300']]);s+=pl(d.len_mm,d.target,fx,fy,'#8fa3c4',2,'5 4')+pl(d.len_mm,d.d,fx,fy,'#ffb340',2.8)+'<text x="'+(L+8)+'" y="'+(Tp+12)+'" font-size="10" fill="#ffb340">━ actual</text><text x="'+(L+68)+'" y="'+(Tp+12)+'" font-size="10" fill="#8fa3c4">┅ target</text>'}
+ else if(job===4){var mx=Math.max.apply(null,d.hist),bw=(R-L)/d.hist.length;s+=axes(W,H,L,R,Tp,B,'wafer thickness (µm)','wafers',[[L,d.bins[0].toFixed(0)],[(L+R)/2,d.mean.toFixed(0)],[R,d.bins[d.bins.length-1].toFixed(0)]],[[B,'0'],[Tp+4,mx]]);d.hist.forEach(function(h,i){var hh=(B-Tp-4)*h/mx;s+='<rect x="'+(L+i*bw+1).toFixed(1)+'" y="'+(B-hh).toFixed(1)+'" width="'+(bw-2).toFixed(1)+'" height="'+hh.toFixed(1)+'" fill="#ffb340" opacity=".85" rx="2"/>'})}
+ else if(job===5){var xs=d.rms.map(function(_,i){return i}),fx=scaleF(0,0,40,L,R),fy=scaleF(0,0,4.2,B,Tp);s+=axes(W,H,L,R,Tp,B,'polishing time','bump height (nm)',[[L,'0'],[R,'end']],[[B,'0'],[fy(2),'2'],[fy(4),'4']]);s+=pl(xs,d.rms,fx,fy,'#6fe3ff',2.8)}
+ else if(job===6){var mx=Math.log10(d.counts[0]),bw=(R-L)/d.counts.length;s+=axes(W,H,L,R,Tp,B,'cleaning step','specks left (log scale)',[],[[B,'1'],[Tp+4,'600k']]);d.counts.forEach(function(c,i){var hh=(B-Tp-4)*Math.log10(Math.max(c,1))/mx;s+='<rect x="'+(L+i*bw+4).toFixed(1)+'" y="'+(B-hh).toFixed(1)+'" width="'+(bw-8).toFixed(1)+'" height="'+hh.toFixed(1)+'" fill="'+(i?'#6fe3ff':'#ff9a52')+'" opacity=".85" rx="3"/><text x="'+(L+i*bw+bw/2).toFixed(1)+'" y="'+(B+13)+'" text-anchor="middle" font-size="8.5" fill="#8fa3c4">'+(i===0?'start':i)+'</text>'})}
+ else if(job===7){var fx=scaleF(0,-1,6,L,R),fy=scaleF(0,10,19.5,B,Tp);s+=axes(W,H,L,R,Tp,B,'depth (µm): substrate ← | → new layer','phosphorus (10^x /cm³)',[[fx(0),'edge'],[fx(5),'5']],[[fy(15),'15'],[fy(19),'19']]);s+=pl(d.depth,d.c0,fx,fy,'#8fa3c4',2,'5 4')+pl(d.depth,d.c600,fx,fy,'#ffb340',2.8)+'<text x="'+(L+8)+'" y="'+(Tp+12)+'" font-size="10" fill="#8fa3c4">┅ at start</text><text x="'+(L+76)+'" y="'+(Tp+12)+'" font-size="10" fill="#ffb340">━ after 10 min</text>'}
+ else if(job===8){var fx=scaleF(0,0,6,L,R),fy=scaleF(0,0,1.2,B,Tp);s+=axes(W,H,L,R,Tp,B,'hours at 1,000 °C','glass thickness (µm)',[[L,'0'],[(L+R)/2,'3'],[R,'6']],[[B,'0'],[fy(.5),'0.5'],[Tp,'1.2']]);s+='<line x1="'+L+'" y1="'+fy(.5)+'" x2="'+R+'" y2="'+fy(.5)+'" stroke="#45e08a" stroke-dasharray="5 4"/>'+pl(d.hours,d.dry,fx,fy,'#8fa3c4',2.4)+pl(d.hours,d.wet,fx,fy,'#6fe3ff',2.8)+'<text x="'+(L+8)+'" y="'+(Tp+12)+'" font-size="10" fill="#6fe3ff">━ steam</text><text x="'+(L+56)+'" y="'+(Tp+12)+'" font-size="10" fill="#8fa3c4">━ dry oxygen</text>'}
+ else if(job===9){var row=d.v[0],xs=row.map(function(_,i){return i}),fx=scaleF(0,0,row.length-1,L,R),fy=scaleF(0,d.vmin,d.vmax,B,Tp);s+=axes(W,H,L,R,Tp,B,'position along the surface','voltage (V)',[[fx(d.nx*.355),'emitter'],[fx(d.nx*.645),'collector']],[[fy(d.vmax),d.vmax],[fy(0),'0'],[fy(d.vmin),d.vmin]]);s+=pl(xs,row,fx,fy,'#ff9ab0',2.8)}
+ else if(job===10){var fx=scaleF(0,0,4,L,R),mx=Math.max.apply(null,d.ic),fy=scaleF(0,0,mx,B,Tp);s+=axes(W,H,L,R,Tp,B,'emitter current (mA)','collector current (mA)',[[L,'0'],[R,'4']],[[B,'0'],[Tp+4,mx.toFixed(1)]]);s+=pl(d.ie,d.ic,fx,fy,'#ffb340',3)+d.ie.map(function(v,i){return '<circle cx="'+fx(v).toFixed(1)+'" cy="'+fy(d.ic[i]).toFixed(1)+'" r="3" fill="#ffb340"/>'}).join('')+'<text x="'+(L+10)+'" y="'+(Tp+14)+'" font-size="11" fill="#ffe08a">current gain α = '+d.alpha+'</text>'}
+ return s+'</svg>'}
+function sub(job,d){if(!d)return '';var F=[null,function(){return 'Furnace runs, each with a slightly different temperature: '+d.runs.toLocaleString()},function(){return '10 sweeps of a molten zone along a '+d.rod_cells+'-cell silicon rod. Result: 10^'+d.final_log+' stranger atoms left.'},function(){return 'Diameter of the crystal over '+d.steps.toLocaleString()+' mm of growth, steered by a heater controller. Error: only '+d.rms_err+' mm.'},function(){return 'Every one of the '+d.count.toLocaleString()+' cuts, with wire drift and wear. Average thickness '+d.mean+' µm.'},function(){return 'A '+d.N+'×'+d.N+' height map smoothed 40 times, then the roughness measured each time.'},function(){return d.start.toLocaleString()+' dust specks through 7 cleaning steps. Left at the end: '+d.end.toLocaleString()+'.'},function(){return 'One-dimensional diffusion of phosphorus at the boundary, 10 minutes at 1,100 °C. Blur width: '+d.width_um+' µm.'},function(){return 'Deal–Grove oxide growth, steam vs. dry oxygen. Steam reaches 0.5 µm in '+d.wet_min+' minutes.'},function(){return 'Laplace’s equation solved on a 220×130 grid in '+d.iterations.toLocaleString()+' sweeps. Strongest push: '+d.emax+' V per cell.'},function(){return d.holes.toLocaleString()+' holes random-walking from needle to needle. Gain '+d.alpha+' in current, ×'+Math.round(d.voltage_gain)+' in voltage.'}];return F[job]()}
+function ago(a){return a<5?'just now':a<90?a+' s ago':Math.round(a/60)+' min ago'}
+var cur=-1;
+function renderLive(){var sc=SCENES[cur],job=sc.job,el=$('live');
+ if(!job){var done=Object.keys(ST).filter(function(k){return ST[k].state==='done'}).length;el.innerHTML='<div class="hd"><span class="pill'+(done<10?' wait':'')+'"><i></i>'+(done<10?'Crew warming up':'Crew ready')+'</span></div><h3>10 real computers are standing by</h3><p class="sub">'+done+' of 10 machines in our lab have reported in. Each one will simulate a different step of the build. The step it is running appears here, with its real numbers.</p><p class="meta">Scroll down to meet the crew.</p>';return}
+ var d=D[job],s=ST[job]||{},n=NODES[job],badge=s.state==='done'?'<span class="pill"><i></i>Computed live</span>':(s.state==='bad'?'<span class="pill wait"><i></i>Preview data</span>':'<span class="pill wait"><i></i>Waiting for the lab</span>');
+ el.innerHTML='<div class="hd">'+badge+'<span class="meta">'+n[0]+' · Node '+job+' · '+n[1]+'</span></div><h3>'+esc(JOBTITLE[job])+'</h3>'+(d?'<p class="sub">'+esc(sub(job,d))+'</p>'+chart(job,d)+'<p class="meta">Infrastructure · '+(s.rerouted?'backup machine':(s.cores||'?')+' threads')+' · finished in '+(s.ms!=null?(s.ms<1?'<1':s.ms):'?')+' ms · '+ago(s.age||0)+'</p>':'<p class="sub">This machine is working on it now&hellip;</p>')}
+function renderCrew(){var h='';for(var i=1;i<=10;i++){var s=ST[i]||{},n=NODES[i],c=s.state==='done'?'done':s.state==='bad'?'bad':s.state==='run'?'run':'';
+  h+='<div class="chip '+c+(cur>=0&&SCENES[cur].job===i?' act':'')+'"><span class="st"></span><div class="v">'+n[0]+' · Node '+i+'</div><div class="m">'+n[1]+'</div><div class="i">Infrastructure'+(s.rerouted?' · backup machine used':(s.cores?' · '+s.cores+' threads':''))+'</div><div class="j">'+(s.state==='done'?s.ms+' ms · '+JOBTITLE[i]:s.state==='bad'?'offline: preview data':s.state==='run'?'connecting…':'standing by')+'</div></div>'}
+ $('crew').innerHTML=h}
+/* ---------- player ---------- */
+var svgEl=null,playing=true,sceneT0=0,elapsed=0,timer=null,switching=false;
+function buildDots(){var h='';SCENES.forEach(function(_,i){h+='<b data-i="'+i+'" title="'+esc(SCENES[i].label)+'"></b>'});$('dots').innerHTML=h;[].forEach.call($('dots').children,function(b){b.onclick=function(){go(+b.dataset.i)}})}
+function setDots(){[].forEach.call($('dots').children,function(b,i){b.className=i===cur?'on':(i<cur?'past':'')})}
+function go(i,seek){if(switching&&seek==null)return;i=Math.max(0,Math.min(SCENES.length-1,i));var first=cur<0;switching=true;$('again').classList.remove('on');
+ var st=$('stage'),mn=$('main');if(!first&&seek==null){st.classList.add('out');mn.classList.add('out')}
+ setTimeout(function(){cur=i;var sc=SCENES[i];st.innerHTML='<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">'+DEFS+'<g>'+sc.fn()+'</g></svg>';svgEl=st.firstChild;
+  $('cstep').textContent='Step '+i+' of '+(SCENES.length-1)+' · '+sc.label;$('chead').textContent=sc.h;$('cp').textContent=sc.pf?sc.pf(D[sc.job]):sc.p;$('cterm').innerHTML='<b>Word to know: '+esc(sc.term[0])+'.</b> '+esc(sc.term[1]);$('badge').textContent='Step '+i+' of '+(SCENES.length-1);
+  setDots();renderLive();renderCrew();elapsed=0;sceneT0=Date.now();
+  if(seek!=null){var sv=svgEl;sv.pauseAnimations();sv.setCurrentTime(seek);playing=false;$('pp').innerHTML='&#9654;';[400,1200,2500].forEach(function(ms){setTimeout(function(){sv.pauseAnimations();sv.setCurrentTime(seek);window.__t=sv.getCurrentTime();if(q.dbg)$('badge').textContent='T='+sv.getCurrentTime().toFixed(1)+' want '+seek+' @'+ms},ms)})}
+  else if(!playing)svgEl.pauseAnimations();
+  st.classList.remove('out');mn.classList.remove('out');switching=false},first||seek!=null?0:900)}
+function tick(){if(!playing||cur<0||switching)return;var sc=SCENES[cur];var e=elapsed+(Date.now()-sceneT0);$('prog').style.width=Math.min(100,(cur+Math.min(1,e/sc.dur))/SCENES.length*100)+'%';
+ if(e>=sc.dur){if(sc.last){playing=false;$('pp').innerHTML='&#9654;';$('again').classList.add('on')}else go(cur+1)}}
+function pause(){if(!playing)return;elapsed+=Date.now()-sceneT0;playing=false;$('pp').innerHTML='&#9654;';if(svgEl)svgEl.pauseAnimations()}
+function resume(){if(playing)return;playing=true;sceneT0=Date.now();$('pp').innerHTML='&#10074;&#10074;';if(svgEl)svgEl.unpauseAnimations()}
+$('pp').onclick=function(){playing?pause():resume()};$('prev').onclick=function(){go(cur-1)};$('next').onclick=function(){go(cur+1)};
+$('replay').onclick=function(){playing=true;$('pp').innerHTML='&#10074;&#10074;';go(0)};
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);else if(e.key===' '){e.preventDefault();playing?pause():resume()}});
+document.addEventListener('visibilitychange',function(){if(document.hidden&&playing){pause();window.__autop=1}else if(!document.hidden&&window.__autop){window.__autop=0;resume()}});
+/* ---------- lab connection ---------- */
+function onEv(o){
+ if(o.ev==='start'){for(var i=1;i<=10;i++)if(!ST[i])ST[i]={state:'run'}}
+ else if(o.ev==='job'){D[o.node]=o.data;ST[o.node]={state:'done',ms:o.ms,cores:o.cores,age:o.age||0,rerouted:o.rerouted};}
+ else if(o.ev==='job_error'){ST[o.node]={state:'bad'}}
+ else if(o.ev==='error'){for(var i=1;i<=10;i++)if(!ST[i]||ST[i].state==='run')ST[i]={state:'bad'}}
+ renderCrew();if(cur>=0){renderLive()}}
+function connect(){var es;try{es=new EventSource('/gpu-api/pcd')}catch(e){onEv({ev:'error'});return}
+ es.onmessage=function(m){try{var o=JSON.parse(m.data);if(o.ev==='end'){es.close();for(var i=1;i<=10;i++)if(ST[i]&&ST[i].state==='run')ST[i]={state:'bad'};renderCrew();if(cur>=0)renderLive();return}onEv(o)}catch(e){}};
+ es.onerror=function(){es.close();for(var i=1;i<=10;i++)if(!ST[i]||ST[i].state==='run')ST[i]={state:'bad'};renderCrew();if(cur>=0)renderLive()}}
+buildDots();renderCrew();
+if(q.scene!=null){setTimeout(function(){go(+q.scene,+(q.t||0))},+(q.wait||0))}else go(0);
+if(q.data){fetch(q.data).then(function(r){return r.json()}).then(function(a){a.forEach(onEv)})}
+if(q.noconnect==null)connect();
+timer=setInterval(tick,200);
+</script><div class="cfs2-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><footer class="cfs2-ftr">
+  <div class="cfs2-in">
+    <div class="cfs2-top">
+      <div class="cfs2-about"><a class="cfs2-brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>
+        <p>Free simulators, demos and lessons for AI chip design and semiconductor engineering.</p></div>
+      <div><h4>Platform</h4><ul>
+        <li><a href="/#simulators">Live simulators</a></li><li><a href="/#demos">Device demos</a></li>
+        <li><a href="/#stack">AI chip stack</a></li><li><a href="/directory/">Course &amp; tool directory</a></li></ul></div>
+      <div><h4>Learn</h4><ul>
+        <li><a href="/glossary.php">Semiconductor glossary</a></li><li><a href="/blog.php">Engineering blog</a></li>
+        </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li>
+        <li><a href="/request-assessment/">Request an assessment</a></li></ul></div>
+      <div><h4>Privacy &amp; Legal</h4><ul>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><button type="button" class="cfs2-link" data-privacy-settings>Privacy &amp; cookie settings</button></li>
+        <li><a href="/privacy/#cookies">Cookie policy</a></li>
+        <li><a href="/privacy/#us-states">Your privacy choices</a></li>
+        <li><a href="/terms/">Terms of Use</a></li></ul></div>
+    </div>
+    <div class="cfs2-bot">
+      <div>&copy; 2026 Chip Foundry Services LLC. All rights reserved.</div>
+      <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><button type="button" class="cfs2-link" data-privacy-settings>Cookie settings</button><a href="/contact/">Contact</a></nav>
+    </div>
+  </div>
+</footer>
+<script src="/assets/cfs-v2.js?v=3" defer></script><script>(function(){var h=document.getElementById('cfs2Hdr'),b=document.getElementById('cfs2Menu');if(h&&b)b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+document.querySelectorAll('[data-privacy-settings]').forEach(function(x){x.addEventListener('click',function(){window.googlefc=window.googlefc||{};window.googlefc.callbackQueue=window.googlefc.callbackQueue||[];window.googlefc.callbackQueue.push(function(){if(typeof window.googlefc.showRevocationMessage==='function')window.googlefc.showRevocationMessage();});if(!window.googlefc.showRevocationMessage)location.href='/privacy/#consent';});});})();</script>
+</body></html>

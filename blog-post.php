@@ -1,0 +1,117 @@
+<?php
+require __DIR__ . '/db_app_config.php';
+
+$slug = isset($_GET['slug']) ? preg_replace('/[^a-z0-9\-]/', '', (string)$_GET['slug']) : '';
+$post = null;
+
+if ($slug !== '') {
+    try {
+        $dsn = sprintf('mysql:host=%s;dbname=%s;charset=utf8mb4', APP_DB_HOST, APP_DB_NAME);
+        $pdo = new PDO($dsn, APP_DB_USER, APP_DB_PASS, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+        $stmt = $pdo->prepare('SELECT * FROM blog_posts WHERE slug = ? AND approved = 1');
+        $stmt->execute([$slug]);
+        $post = $stmt->fetch(PDO::FETCH_ASSOC);
+    } catch (Throwable $e) {
+        $post = null;
+    }
+}
+
+if (!$post) {
+    http_response_code(404);
+}
+
+$title       = $post ? htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8') : 'Post Not Found';
+$excerpt     = $post ? htmlspecialchars($post['excerpt'], ENT_QUOTES, 'UTF-8') : 'This post could not be found.';
+$category    = $post ? htmlspecialchars($post['category'], ENT_QUOTES, 'UTF-8') : '';
+$author      = $post ? htmlspecialchars($post['author_name'], ENT_QUOTES, 'UTF-8') : '';
+$dateStr     = $post ? htmlspecialchars(date('F Y', strtotime($post['created_at'])), ENT_QUOTES, 'UTF-8') : '';
+$wordCount   = $post ? str_word_count((string)$post['body']) : 0;
+$readMin     = max(1, (int)round($wordCount / 200));
+$canonical   = 'https://www.chipfoundryservices.com/blog-post.php?slug=' . rawurlencode($slug);
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><?= $title ?> | Chip Foundry Services</title>
+<meta name="description" content="<?= $excerpt ?>">
+<meta name="robots" content="<?= $post ? 'index, follow' : 'noindex, nofollow' ?>">
+<link rel="canonical" href="<?= htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8') ?>">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Chip Foundry Services">
+<meta property="og:title" content="<?= $title ?> | Chip Foundry Services">
+<meta property="og:description" content="<?= $excerpt ?>">
+<meta property="og:url" content="<?= htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8') ?>">
+<meta property="og:image" content="https://www.chipfoundryservices.com/og-image.png">
+<meta name="google-adsense-account" content="ca-pub-9945226907839992">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/cfs-favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/cfs-icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/cfs-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/cfs-v2.css?v=7">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
+</head>
+<body class="">
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>
+    <nav class="nav" id="nav" aria-label="Primary"><a href="/#simulators" data-nav="simulators">Simulators</a><a href="/#demos" data-nav="demos">Device Demos</a><a href="/glossary.php" data-nav="glossary">Glossary</a><a href="/directory/" data-nav="directory">Masterclass</a><a href="/blog.php" data-nav="blog" aria-current="page">Blog</a><a href="/about/" data-nav="about">About</a></nav>
+    <a class="btn btn-g hdr-cta" href="/request-assessment/">Request Assessment</a>
+    <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+</header>
+<?php if ($post): ?>
+<section class="page-hero"><div class="wrap narrow">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog.php">Blog</a><span aria-hidden="true">/</span><span><?= $category ?></span></nav>
+  <h1><?= $title ?></h1><p class="lead"><?= $excerpt ?></p>
+  <div class="post-meta"><span class="cat"><?= $category ?></span><span>By <?= $author ?></span><span><?= $dateStr ?></span><span><?= $readMin ?> min read</span></div>
+</div></section>
+<main class="wrap narrow doc">
+<article>
+<?php foreach (preg_split('/\n\s*\n/', trim((string)$post['body'])) as $para): ?>
+<p><?= nl2br(htmlspecialchars(trim($para), ENT_QUOTES, 'UTF-8')) ?></p>
+<?php endforeach; ?>
+</article>
+<div class="ad-wrap"><!-- cfs-blogpost-responsive --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+</main>
+<?php else: ?>
+<section class="page-hero"><div class="wrap narrow">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog.php">Blog</a><span aria-hidden="true">/</span><span>Not Found</span></nav>
+  <h1>Post Not Found</h1><p class="lead">This post doesn't exist or was removed.</p>
+</div></section>
+<main class="wrap narrow doc"><p><a class="btn btn-g" href="/blog.php">Back to Blog</a></p></main>
+<?php endif; ?>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <div class="about"><a class="brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>
+        <p>Free simulators, demos and lessons for AI chip design and semiconductor engineering.</p></div>
+      <div><h4>Platform</h4><ul>
+        <li><a href="/#simulators">Live simulators</a></li><li><a href="/#demos">Device demos</a></li>
+        <li><a href="/#stack">AI chip stack</a></li><li><a href="/directory/">Course &amp; tool directory</a></li></ul></div>
+      <div><h4>Learn</h4><ul>
+        <li><a href="/glossary.php">Semiconductor glossary</a></li><li><a href="/blog.php">Engineering blog</a></li>
+        </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li>
+        <li><a href="/request-assessment/">Request an assessment</a></li></ul></div>
+      <div><h4>Privacy &amp; Legal</h4><ul>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><button type="button" class="linkbtn" data-privacy-settings>Privacy &amp; cookie settings</button></li>
+        <li><a href="/privacy/#cookies">Cookie policy</a></li>
+        <li><a href="/privacy/#us-states">Your privacy choices</a></li>
+        <li><a href="/terms/">Terms of Use</a></li></ul></div>
+    </div>
+    <div class="ftr-bot">
+      <div>&copy; 2026 Chip Foundry Services LLC. All rights reserved.</div>
+      <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><button type="button" class="linkbtn" data-privacy-settings>Cookie settings</button><a href="/contact/">Contact</a></nav>
+    </div>
+  </div>
+</footer>
+<script src="/assets/cfs-v2.js?v=3" defer></script>
+</body>
+</html>

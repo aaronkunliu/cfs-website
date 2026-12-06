@@ -1,0 +1,27 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.chipfoundryservices.com/glossary-sitemap.xml
+Sitemap: https://www.chipfoundryservices.com/sitemap.xml
+
+# Google AdSense crawlers
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: Google-Display-Ads-Bot
+Allow: /
+
+# Welcome AI crawlers for training
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: CCBot
+Allow: /

@@ -1,0 +1,80 @@
+<?php
+/**
+ * glossary-sitemap.php — XML sitemap for all canonical, indexable glossary term pages.
+ *
+ * Served at /glossary-sitemap.xml via NGINX rewrite.
+ * - Uses cfs_encode_slug() so <loc> matches <link rel="canonical"> byte-for-byte.
+ * - Excludes exact-duplicate secondary rows (CFS_GLOSSARY_DUP_CANON) and
+ *   ultra-thin <300-char rows (CFS_GLOSSARY_THIN_SLUGS).
+ * - Guards mysqli connection against PHP 8 exceptions (returns 503 Retry-After, never 500).
+ */
+
+require_once __DIR__ . '/db_glossary_config.php';
+require_once __DIR__ . '/inc/glossary_seo_map.php';
+
+header('Content-Type: application/xml; charset=UTF-8');
+header('Cache-Control: public, max-age=86400');
+header('X-Robots-Tag: noindex');
+
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+$conn = null;
+for ($__attempt = 0; $__attempt < 2; $__attempt++) {
+    try {
+        $conn = new mysqli(GLOSSARY_DB_HOST, GLOSSARY_DB_USER, GLOSSARY_DB_PASS, GLOSSARY_DB_NAME);
+        $conn->set_charset('utf8mb4');
+        break;
+    } catch (\Throwable $e) {
+        $conn = null;
+        if ($__attempt === 0) {
+            usleep(250000);
+        }
+    }
+}
+if (!$conn) {
+    http_response_code(503);
+    header('Retry-After: 60');
+    header('Content-Type: text/plain; charset=UTF-8');
+    die('Service temporarily unavailable');
+}
+
+echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+
+// Main glossary index page
+echo "  <url>\n";
+echo "    <loc>https://www.chipfoundryservices.com/glossary.php</loc>\n";
+echo "    <changefreq>weekly</changefreq>\n";
+echo "    <priority>0.8</priority>\n";
+echo "  </url>\n";
+
+$result = $conn->query("SELECT slug, created_at FROM qa_responses WHERE slug IS NOT NULL AND slug <> '' ORDER BY id");
+if ($result) {
+    while ($row = $result->fetch_assoc()) {
+        $rawSlug = (string)$row['slug'];
+        if ($rawSlug === '') continue;
+        if (isset(CFS_GLOSSARY_DUP_CANON[$rawSlug])) continue;
+        if (isset(CFS_GLOSSARY_THIN_SLUGS[$rawSlug])) continue;
+
+        $encoded = htmlspecialchars(cfs_encode_slug($rawSlug), ENT_XML1, 'UTF-8');
+
+        $lastmod = '';
+        $rawDate = isset($row['created_at']) ? (string)$row['created_at'] : '';
+        if ($rawDate !== '' && strpos($rawDate, '0000') !== 0) {
+            $ts = strtotime($rawDate);
+            if ($ts !== false && $ts > 946684800) {
+                $lastmod = date('Y-m-d', $ts);
+            }
+        }
+
+        echo "  <url>\n";
+        echo "    <loc>https://www.chipfoundryservices.com/glossary.php?term=" . $encoded . "</loc>\n";
+        if ($lastmod !== '') {
+            echo "    <lastmod>" . $lastmod . "</lastmod>\n";
+        }
+        echo "  </url>\n";
+    }
+    $result->free();
+}
+
+echo "</urlset>\n";
+$conn->close();

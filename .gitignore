@@ -1,0 +1,36 @@
+# Secrets & local configuration (never commit)
+db_app_config.php
+db_glossary_config.php
+.env
+.env.*
+.indexnow_key
+.htpasswd*
+*.pem
+*.key
+
+# Dependencies & runtime-generated directories
+vendor/
+node_modules/
+_analytics_cfs/
+
+# Logs, database dumps & local databases
+*.log
+*.sql
+*.sqlite
+*.db
+
+# Backups & editor temp files
+*.bak
+*.bak*
+bak_*
+*.pre-*
+*.dead-*
+*.swp
+*.swo
+*~
+
+# OS & IDE files
+.DS_Store
+.idea/
+.vscode/
+Thumbs.db

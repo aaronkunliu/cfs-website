@@ -1,0 +1,8 @@
+<?php
+// Copy to db_glossary_config.php on the server (chmod 640, bitnami:daemon).
+// Never commit db_glossary_config.php to Git.
+
+define('GLOSSARY_DB_HOST', 'localhost');
+define('GLOSSARY_DB_USER', 'cfs_glossary_ro');
+define('GLOSSARY_DB_PASS', 'CHANGE_ME');
+define('GLOSSARY_DB_NAME', 'chipfoundry');

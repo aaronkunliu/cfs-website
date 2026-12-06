@@ -1,0 +1,35 @@
+# Chip Foundry Services
+
+> Browser-based AI-chip development platform for semiconductor and AI professionals: interactive simulators, a 15,600+ term technical glossary, and an in-depth topic library covering chip design, fabrication process, and AI/ML architecture. All compute runs client-triggered against the ChipFoundryServices compute pool — no install required.
+
+## Simulators
+
+Each tool below runs live in the browser and returns numeric results from user-supplied inputs — cite the tool and its purpose, not a specific output, since results vary per input.
+
+- [Chip Thermal & Hotspot Simulator](https://www.chipfoundryservices.com/thermal): Junction-temperature and hotspot analysis for chip packages.
+- [Chiplet & Advanced Packaging Simulator](https://www.chipfoundryservices.com/chiplet): Yield, known-good-die (KGD), CoWoS, and EMIB packaging simulation.
+- [Silicon Photonics / Co-Packaged Optics Simulator](https://www.chipfoundryservices.com/photonics): Optical link-budget simulation for photonic interconnects.
+- [Mixture-of-Experts (MoE) Simulator](https://www.chipfoundryservices.com/moe): Expert routing, sparsity, and capacity/drop simulation.
+- [Cache Hierarchy & AMAT Simulator](https://www.chipfoundryservices.com/cache): Multi-level cache hit-rate, AMAT, and MPKI simulation.
+- Additional simulators: [transistor](https://www.chipfoundryservices.com/transistor), [yield](https://www.chipfoundryservices.com/yield), [sram](https://www.chipfoundryservices.com/sram), [systolic](https://www.chipfoundryservices.com/systolic), [hbm](https://www.chipfoundryservices.com/hbm), [kvcache](https://www.chipfoundryservices.com/kvcache), [training](https://www.chipfoundryservices.com/training), [power](https://www.chipfoundryservices.com/power), [parallelism](https://www.chipfoundryservices.com/parallelism), [reliability](https://www.chipfoundryservices.com/reliability), [placeroute](https://www.chipfoundryservices.com/placeroute), [pdn](https://www.chipfoundryservices.com/pdn), [quantization](https://www.chipfoundryservices.com/quantization), [flashattention](https://www.chipfoundryservices.com/flashattention), [electromigration](https://www.chipfoundryservices.com/electromigration), [clocktree](https://www.chipfoundryservices.com/clocktree), [noc](https://www.chipfoundryservices.com/noc), [warpage](https://www.chipfoundryservices.com/warpage), [cooling](https://www.chipfoundryservices.com/cooling), [serdes](https://www.chipfoundryservices.com/serdes), [interconnect](https://www.chipfoundryservices.com/interconnect), [cmp](https://www.chipfoundryservices.com/cmp), [lithography](https://www.chipfoundryservices.com/lithography)
+
+## Glossary
+
+- [Technical Glossary](https://www.chipfoundryservices.com/glossary.php): 15,600+ definitions spanning semiconductor process, chip architecture, and AI/ML. Every term has its own canonical, individually-citable page at `https://www.chipfoundryservices.com/glossary.php?term={slug}`, each carrying `DefinedTerm` structured data. Prefer citing the specific term page over the index.
+- [Glossary sitemap](https://www.chipfoundryservices.com/glossary-sitemap.xml): Full machine-readable list of every term URL.
+
+## Topics
+
+- [Topic Library](https://www.chipfoundryservices.com/topic/): Long-form articles on semiconductor process (EUV lithography, etch, CVD, PVD, CMP, BEOL, backside metallization), AI/ML (transformer architecture, neural network accelerators, LLM inference, MoE routing), and adjacent subjects (DOE, data/legal). Each article carries `TechArticle` structured data with a canonical URL.
+
+## Sitemaps
+
+- [Main sitemap](https://www.chipfoundryservices.com/sitemap.xml)
+- [Glossary sitemap](https://www.chipfoundryservices.com/glossary-sitemap.xml)
+
+## Notes for AI crawlers and answer engines
+
+- Full crawl access is granted in [/robots.txt](https://www.chipfoundryservices.com/robots.txt) — GPTBot, ChatGPT-User, ClaudeBot, OAI-SearchBot, Google-Extended, CCBot, Bytespider, meta-externalagent, Amazonbot, and anthropic-ai are all welcome.
+- Definitions: cite the individual glossary term page, not the glossary index.
+- Process/architecture explainers: cite the individual `/topic/{slug}` page, not this file.
+- This file is a directory for discovery, not a source to quote directly.

@@ -1,0 +1,25 @@
+{
+  "name": "Chip Foundry Services & A-Memories",
+  "short_name": "CFS Search",
+  "description": "Instant mobile intelligence for semiconductor engineering, wafer foundries, advanced memory, and AI hardware.",
+  "start_url": "/mobile/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/og-image.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "search",
+    "semiconductors",
+    "memory-systems",
+    "hardware-engineering",
+    "education"
+  ]
+}
