@@ -85,6 +85,7 @@ RSYNC_OPTS=(
   --exclude="node_modules/"
   --exclude="_analytics_cfs/"
   --exclude="*.log"
+  --include="commercial/business-model-v1/migrations/*.sql"
   --exclude="*.sql"
   --exclude="*.sqlite"
   --exclude="*.db"

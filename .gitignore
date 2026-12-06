@@ -16,6 +16,7 @@ _analytics_cfs/
 # Logs, database dumps & local databases
 *.log
 *.sql
+!commercial/business-model-v1/migrations/*.sql
 *.sqlite
 *.db
 
