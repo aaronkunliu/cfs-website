@@ -7,6 +7,7 @@ header('Cache-Control: public, max-age=3600');
 header('X-Robots-Tag: noindex');
 
 require_once __DIR__ . '/db_app_config.php';
+require_once __DIR__ . '/inc/content_policy.php';
 
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
@@ -88,6 +89,7 @@ try {
     }
     foreach ($mdSlugs as $slug) {
         if (isset($dbSlugs[$slug])) continue; // 301s to /glossary.php?term=$slug
+        if (cfs_is_offtopic_topic_slug($slug)) continue;
         $emit('/topics/' . $slug, '0.7', 'monthly');
     }
     try {

@@ -15,6 +15,7 @@ require_once $CFS_ROOT . '/db_glossary_config.php';
 require_once $CFS_ROOT . '/glossary_helpers.php';
 require_once __DIR__ . '/inc/cfs_chrome.php';
 require_once __DIR__ . '/inc/glossary_seo_map.php';
+require_once __DIR__ . '/inc/content_policy.php';
 
 header('Content-Type: text/html; charset=UTF-8');
 
@@ -178,6 +179,11 @@ function render_term_page(array $row, string $slug, mysqli $conn): void {
     $canonSlug = CFS_GLOSSARY_DUP_CANON[$slug] ?? $slug;
     $canonicalUrl = 'https://www.chipfoundryservices.com/glossary.php?term=' . htmlspecialchars(cfs_encode_slug($canonSlug), ENT_QUOTES, 'UTF-8');
     $isThinRow = isset(CFS_GLOSSARY_THIN_SLUGS[$slug]) || mb_strlen(trim((string)$response), 'UTF-8') < 600;
+    $isOfftopicTerm = cfs_is_offtopic_glossary_slug($slug);
+    $isNonIndexable = $isThinRow || $isOfftopicTerm;
+    if ($isOfftopicTerm) {
+        header('X-Robots-Tag: noindex, nofollow');
+    }
 
     // JSON-LD
     $definedTermJsonLd = emit_defined_term_jsonld($row, $slug);
@@ -200,7 +206,7 @@ function render_term_page(array $row, string $slug, mysqli $conn): void {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $titleAttr ?></title>
     <meta name="description" content="<?= $metaDescAttr ?>">
-    <?= cfs_robots($isThinRow ? 'noindex, follow' : 'index, follow') ?>
+    <?= cfs_robots($isOfftopicTerm ? 'noindex, nofollow' : ($isThinRow ? 'noindex, follow' : 'index, follow')) ?>
     <meta property="og:title" content="<?= $titleAttr ?>">
     <meta property="og:description" content="<?= $metaDescAttr ?>">
     <meta property="og:url" content="<?= $canonicalUrl ?>">
@@ -210,7 +216,7 @@ function render_term_page(array $row, string $slug, mysqli $conn): void {
     <meta name="twitter:title" content="<?= $titleAttr ?>">
     <meta name="twitter:description" content="<?= $metaDescAttr ?>">
     <link rel="canonical" href="<?= $canonicalUrl ?>">
-    <?= cfs_head_common(!$isThinRow) ?>
+    <?= cfs_head_common(!$isNonIndexable) ?>
     <style>
 .term-hero h1{text-transform:capitalize}
 .g-search{position:relative;display:block;max-width:640px;margin-top:22px;border:1px solid #4d4d4d;background:#1a1a1a;border-radius:28px;padding:22px 72px 56px 26px;min-height:126px;transition:border-color .2s,box-shadow .2s}

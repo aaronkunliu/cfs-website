@@ -6,6 +6,7 @@
  * Read-only: touches no database, no site content. Cached ~45s on disk.
  */
 header('Content-Type: application/json; charset=utf-8');
+header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: public, max-age=45');
 header('X-Content-Type-Options: nosniff');
 

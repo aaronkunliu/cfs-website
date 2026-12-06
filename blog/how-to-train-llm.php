@@ -274,7 +274,7 @@
             
             <div class="cta">
                 <h3>Explore AI Terminology</h3>
-                <p>Browse 5,000+ AI definitions in our comprehensive glossary.</p>
+                <p>Browse 19,000+ semiconductor and AI definitions in our comprehensive glossary.</p>
                 <a href="/glossary.php?domain=ai">Browse AI Glossary →</a>
             </div>
             
@@ -288,7 +288,7 @@
 </article>
 <?php require __DIR__ . "/../inc/blog_comments.php"; cfs_render_blog_comments("how-to-train-llm"); ?>
 <div class="ad-wrap"><!-- cfs-home-responsive article --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
-<aside class="cta-band"><div><h3>Explore 29,000+ technical terms</h3><p>Definitions for chip manufacturing, devices and AI, with diagrams and equations.</p></div>
+<aside class="cta-band"><div><h3>Explore 19,000+ technical terms</h3><p>Definitions for chip manufacturing, devices and AI, with diagrams and equations.</p></div>
 <div class="acts"><a class="btn btn-g" href="/glossary.php?domain=ai">Open the glossary <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a></div></aside>
 <nav class="related" aria-label="More articles"><div class="related-title">More articles</div><div class="chips-l"><a href="/blog/what-is-euv-lithography.php">What is EUV Lithography? Complete Guide</a><a href="/blog/tsmc-vs-intel-vs-samsung.php">TSMC vs Intel vs Samsung: Foundry Comparison</a></div></nav>
 </main>

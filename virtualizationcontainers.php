@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-adsense-account" content="ca-pub-9945226907839992">
+    <meta name="robots" content="noindex, nofollow">
     <title>Virtualization and Containers | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Virtualization and Containers: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. The comprehensive masterclass in virtualization and containerization: trap-and-emulate, hardware-assisted virtualization (VT-x, AMD-V, VMCS, EPT, SLAT), para-virtualization (virtio), Linux namespaces (PID, NET, MNT, IPC, UTS, USER, CGROUP), cgroups v1 vs v2, OCI runc container runtimes, overlayfs, microVMs (Firecracker, Cloud-Hypervisor), and confidential computing VMs (AMD SEV-SNP, Intel TDX).">
     <link rel="canonical" href="https://www.chipfoundryservices.com/virtualizationcontainers.php">
@@ -633,7 +633,7 @@ declare(strict_types=1);
 .cfs2-ad{max-width:1240px;margin:36px auto 0;padding:0 24px}
 ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:600px){.cfs2-ad{padding:0 16px}.cfs2-in{padding:0 16px}.cfs2-brand{font-size:15.5px}.cfs2-brand img{width:30px;height:30px}.cfs2-top{grid-template-columns:1fr 1fr}}
-</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+</style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -2155,7 +2155,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
-<div class="cfs2-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><footer class="cfs2-ftr">
+<footer class="cfs2-ftr">
   <div class="cfs2-in">
     <div class="cfs2-top">
       <div class="cfs2-about"><a class="cfs2-brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>

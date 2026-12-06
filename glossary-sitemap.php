@@ -11,6 +11,7 @@
 
 require_once __DIR__ . '/db_glossary_config.php';
 require_once __DIR__ . '/inc/glossary_seo_map.php';
+require_once __DIR__ . '/inc/content_policy.php';
 
 header('Content-Type: application/xml; charset=UTF-8');
 header('Cache-Control: public, max-age=86400');
@@ -54,6 +55,7 @@ if ($result) {
         if ($rawSlug === '') continue;
         if (isset(CFS_GLOSSARY_DUP_CANON[$rawSlug])) continue;
         if (isset(CFS_GLOSSARY_THIN_SLUGS[$rawSlug])) continue;
+        if (cfs_is_offtopic_glossary_slug($rawSlug)) continue;
 
         $encoded = htmlspecialchars(cfs_encode_slug($rawSlug), ENT_XML1, 'UTF-8');
 

@@ -1,6 +1,6 @@
 # Chip Foundry Services
 
-> Browser-based AI-chip development platform for semiconductor and AI professionals: interactive simulators, a 15,600+ term technical glossary, and an in-depth topic library covering chip design, fabrication process, and AI/ML architecture. All compute runs client-triggered against the ChipFoundryServices compute pool — no install required.
+> Browser-based AI-chip development platform for semiconductor and AI professionals: interactive simulators, a 19,000+ term technical glossary, and an in-depth topic library covering chip design, fabrication process, and AI/ML architecture. All compute runs client-triggered against the ChipFoundryServices compute pool — no install required.
 
 ## Simulators
 
@@ -15,7 +15,7 @@ Each tool below runs live in the browser and returns numeric results from user-s
 
 ## Glossary
 
-- [Technical Glossary](https://www.chipfoundryservices.com/glossary.php): 15,600+ definitions spanning semiconductor process, chip architecture, and AI/ML. Every term has its own canonical, individually-citable page at `https://www.chipfoundryservices.com/glossary.php?term={slug}`, each carrying `DefinedTerm` structured data. Prefer citing the specific term page over the index.
+- [Technical Glossary](https://www.chipfoundryservices.com/glossary.php): 19,000+ definitions spanning semiconductor process, chip architecture, and AI/ML. Every term has its own canonical, individually-citable page at `https://www.chipfoundryservices.com/glossary.php?term={slug}`, each carrying `DefinedTerm` structured data. Prefer citing the specific term page over the index.
 - [Glossary sitemap](https://www.chipfoundryservices.com/glossary-sitemap.xml): Full machine-readable list of every term URL.
 
 ## Topics

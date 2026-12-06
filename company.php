@@ -8,6 +8,7 @@
  * Fallback: cfs_company_data.js parsed inline (for bootstrap before DB sync).
  */
 header('Content-Type: text/html; charset=UTF-8');
+header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: public, max-age=300');
 header('X-Content-Type-Options: nosniff');
 
@@ -62,7 +63,7 @@ $jsonLdStr = json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICOD
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-adsense-account" content="ca-pub-9945226907839992">
+<meta name="robots" content="noindex, nofollow">
 <title><?= $title ?></title>
 <meta name="description" content="<?= $desc ?>">
 <link rel="canonical" href="<?= $canonical ?>">
@@ -174,7 +175,7 @@ a{color:#76b900;text-decoration:none}a:hover{text-decoration:underline}
 .cfs2-ad{max-width:1240px;margin:36px auto 0;padding:0 24px}
 ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:600px){.cfs2-ad{padding:0 16px}.cfs2-in{padding:0 16px}.cfs2-brand{font-size:15.5px}.cfs2-brand img{width:30px;height:30px}.cfs2-top{grid-template-columns:1fr 1fr}}
-</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
+</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -452,7 +453,7 @@ foreach ($stratBlocks as $label => $text): if ($text): ?>
   }).catch(function(){});
 })();
 </script>
-<div class="cfs2-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><footer class="cfs2-ftr">
+<footer class="cfs2-ftr">
   <div class="cfs2-in">
     <div class="cfs2-top">
       <div class="cfs2-about"><a class="cfs2-brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>

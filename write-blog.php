@@ -88,8 +88,8 @@
   <p class="hint">Plain text, paragraphs separated by a blank line. No HTML. Max 20,000 characters.</p>
 
   <div class="actions">
-    <button type="submit" class="btn btn-g">Publish Post</button>
-    <span class="char-count">Posts publish immediately and are visible to all visitors.</span>
+    <button type="submit" class="btn btn-g">Submit for Review</button>
+    <span class="char-count">Submissions are reviewed by editors before appearing on /blog.php.</span>
   </div>
 </form>
 </main>
