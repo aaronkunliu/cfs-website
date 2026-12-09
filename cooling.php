@@ -19,7 +19,7 @@ header('Content-Type: text/html; charset=utf-8');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
-<title>Datacenter Chip Cooling Loop Simulator — Cold Plate, Two-Phase &amp; Air Thermal Resistance Network, Junction Temperature &amp; Pump/Fan Overhead | ChipFoundryServices</title>
+<title>Datacenter Chip Cooling Loop Simulator — Cold Plate, Two-Phase &amp; Air Thermal Resistance Network, Junction Temperature &amp; Pump/Fan Overhead | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/cooling">
 <meta name="description" content="Run a datacenter cooling-loop simulation for an AI accelerator in your browser — computed on the ChipFoundryServices compute pool. As training/inference silicon pushes past 700 W–1 kW per package, the heat path stops being 'chip → heatsink → air' and becomes a thermal resistance network from the junction, through two thermal-interface layers (TIM1, TIM2) and a copper lid, into a liquid cold plate (or a two-phase/immersion microchannel evaporator), and finally out to the facility coolant. This reduced-order model sums the series conduction resistances, the convective film resistance to the coolant, and the caloric resistance (the coolant heats up as it carries the heat away) into theta_JA, computes the junction temperature Tj = coolant_inlet + Q·theta_JA against Tj_max, and reports the pump/fan power as a fraction of TDP. It sweeps coolant flow and chip power to expose the Tj curves and the cooling-overhead trade. A cooling design ships only if it stays under Tj_max AND keeps the parasitic overhead under budget. Reduced-order educational model of liquid cold-plate, two-phase and air cooling for AI chips.">
 <style>
@@ -140,6 +140,7 @@ header('Content-Type: text/html; charset=utf-8');
 .cfs2-nav{display:flex;gap:4px;flex:1}
 .cfs2-nav a{color:#e6e6e6;text-decoration:none;font-size:14.5px;font-weight:500;padding:8px 12px;border-bottom:2px solid transparent}
 .cfs2-nav a:hover{color:#76b900}.cfs2-nav a[aria-current="page"]{color:#fff;border-bottom-color:#76b900}
+.cfs2-nav .cfs2-cta-mobile{display:none}
 .cfs2-cta{display:inline-flex;align-items:center;height:40px;padding:0 16px;background:#76b900;color:#000;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
 .cfs2-cta:hover{background:#8fd400}
 .cfs2-menu{display:none;margin-left:auto;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
@@ -156,18 +157,20 @@ header('Content-Type: text/html; charset=utf-8');
 @media (max-width:1080px){.cfs2-top{grid-template-columns:repeat(2,1fr)}.cfs2-about{grid-column:1/-1}.cfs2-nav a{padding:8px;font-size:14px}}
 @media (max-width:900px){.cfs2-nav,.cfs2-cta{display:none}.cfs2-menu{display:block}
  .cfs2-hdr.open .cfs2-nav{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:#000;border-bottom:1px solid #222;padding:8px 16px 16px}
- .cfs2-hdr.open .cfs2-nav a{padding:13px 8px;border-bottom:1px solid #1e1e1e;font-size:16px}}
+ .cfs2-hdr.open .cfs2-nav a{padding:13px 8px;border-bottom:1px solid #1e1e1e;font-size:16px}
+ .cfs2-hdr.open .cfs2-nav .cfs2-cta-mobile{display:inline-flex;justify-content:center;align-items:center;margin-top:12px;padding:0 16px;height:44px;border-bottom:0;background:#76b900;color:#000;font-weight:700;font-size:15px}}
 .cfs2-ad{max-width:1240px;margin:36px auto 0;padding:0 24px;min-height:280px}
 ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:600px){.cfs2-ad{padding:0 16px}.cfs2-in{padding:0 16px}.cfs2-brand{font-size:15.5px}.cfs2-brand img{width:30px;height:30px}.cfs2-top{grid-template-columns:1fr 1fr}}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/assets/cfs-sim-dark.css?v=1">
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
   <div class="cfs2-in">
     <a class="cfs2-brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>
-    <nav class="cfs2-nav" id="cfs2Nav" aria-label="Primary"><a href="/#simulators" data-nav="simulators">Simulators</a><a href="/#demos" data-nav="demos">Device Demos</a><a href="/glossary.php" data-nav="glossary">Glossary</a><a href="/directory/" data-nav="directory">Masterclass</a><a href="/blog.php" data-nav="blog">Blog</a><a href="/about/" data-nav="about">About</a></nav>
-    <a class="cfs2-cta" href="/request-assessment/#request">Request Assessment</a>
+    <nav class="cfs2-nav" id="cfs2Nav" aria-label="Primary"><a href="/simulators/" data-nav="simulators" aria-current="page">Simulators</a><a href="/device-demos/" data-nav="demos">Device Demos</a><a href="/glossary.php" data-nav="glossary">Glossary</a><a href="/directory/" data-nav="directory">Masterclass</a><a href="/blog.php" data-nav="blog">Blog</a><a href="/about/" data-nav="about">About</a></nav>
+    <a class="cfs2-cta" href="/request-assessment/">Request Assessment</a>
     <button class="cfs2-menu" id="cfs2Menu" aria-label="Open menu" aria-expanded="false" aria-controls="cfs2Nav"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
   </div>
 </header>
@@ -701,7 +704,7 @@ run();   // run once on load with defaults
       <div class="cfs2-about"><a class="cfs2-brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>
         <p>Free simulators, demos and lessons for AI chip design and semiconductor engineering.</p></div>
       <div><h4>Platform</h4><ul>
-        <li><a href="/#simulators">Live simulators</a></li><li><a href="/#demos">Device demos</a></li>
+        <li><a href="/simulators/">Live simulators</a></li><li><a href="/device-demos/">Device demos</a></li>
         <li><a href="/#stack">AI chip stack</a></li><li><a href="/directory/">Course &amp; tool directory</a></li></ul></div>
       <div><h4>Learn</h4><ul>
         <li><a href="/glossary.php">Semiconductor glossary</a></li><li><a href="/blog.php">Engineering blog</a></li>
@@ -722,7 +725,7 @@ run();   // run once on load with defaults
     </div>
   </div>
 </footer>
-<script src="/assets/cfs-v2.js?v=3" defer></script><script>(function(){var h=document.getElementById('cfs2Hdr'),b=document.getElementById('cfs2Menu');if(h&&b)b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+<script src="/assets/cfs-v2.js?v=4" defer></script><script>(function(){var h=document.getElementById('cfs2Hdr'),b=document.getElementById('cfs2Menu');if(h&&b)b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
 document.querySelectorAll('[data-privacy-settings]').forEach(function(x){x.addEventListener('click',function(){window.googlefc=window.googlefc||{};window.googlefc.callbackQueue=window.googlefc.callbackQueue||[];window.googlefc.callbackQueue.push(function(){if(typeof window.googlefc.showRevocationMessage==='function')window.googlefc.showRevocationMessage();});if(!window.googlefc.showRevocationMessage)location.href='/privacy/#consent';});});})();</script>
 </body>
 </html>

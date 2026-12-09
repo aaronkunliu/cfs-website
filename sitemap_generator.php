@@ -27,6 +27,8 @@ $emit = function(string $path, string $priority = '0.7', string $changefreq = 'm
 // 1. Core site pages
 $corePages = [
     ['/', '1.0', 'daily'],
+    ['/simulators/', '0.9', 'weekly'],
+    ['/device-demos/', '0.9', 'weekly'],
     ['/glossary.php', '0.8', 'weekly'],
     ['/blog.php', '0.8', 'weekly'],
     ['/blog/what-is-euv-lithography.php', '0.8', 'monthly'],

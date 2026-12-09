@@ -218,7 +218,7 @@ function render_term_page(array $row, string $slug, mysqli $conn): void {
     <link rel="canonical" href="<?= $canonicalUrl ?>">
     <?= cfs_head_common(!$isNonIndexable) ?>
     <style>
-.term-hero h1{text-transform:capitalize}
+.term-hero h1{text-transform:none}
 .g-search{display:flex;max-width:640px;margin-top:24px;background:#141414;border:2px solid #333;transition:border-color .15s}
 .g-search:focus-within{border-color:var(--g)}
 .g-search input{flex:1;min-width:0;border:0;outline:0;padding:0 16px;height:52px;font:500 16px var(--f);color:#f0f0f0;background:#141414}
@@ -379,7 +379,7 @@ $heroTitleHtml = strpos(trim($displayTitleHtml), ' ') !== false
         <div><h3>Take <?= $termNameHtml ?> further</h3><p>Ask our AI assistant about this term, or have our engineers assess it against your process.</p></div>
         <div class="acts">
             <a class="btn btn-g" href="<?= CFS_HOME ?>#ask=<?= rawurlencode($termName) ?>">Ask about this term</a>
-            <a class="btn btn-o" href="/request-assessment/#request">Request an assessment</a>
+            <a class="btn btn-o" href="/request-assessment/">Request an assessment</a>
         </div>
     </aside>
 </main>

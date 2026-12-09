@@ -1,0 +1,105 @@
+/* Shared CFS v2 dark theme for all 32 live simulator pages */
+:root{
+  --green:#76b900;
+  --ink:#f2f2f2;
+  --muted:#a3a3a3;
+  --line:#2a2a2a;
+  --bg:#0a0a0a;
+}
+body{
+  background:#0a0a0a!important;
+  color:#f2f2f2!important;
+  font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif!important;
+}
+.wrap{
+  max-width:1240px!important;
+  padding:32px 24px 64px!important;
+}
+h1{
+  font-size:clamp(26px,3.2vw,36px)!important;
+  font-weight:800!important;
+  letter-spacing:-.025em!important;
+  color:#fff!important;
+  margin:0 0 8px!important;
+}
+.lede{
+  color:#cfcfcf!important;
+  font-size:15px!important;
+  max-width:860px;
+}
+.lede a{color:#76b900!important}
+.card{
+  background:#141414!important;
+  border:1px solid #2a2a2a!important;
+  border-radius:6px!important;
+  box-shadow:none!important;
+  color:#f2f2f2!important;
+}
+label{color:#e6e6e6!important}
+.val{color:#76b900!important}
+.sect{color:#a3a3a3!important}
+input[type=range]{accent-color:#76b900!important}
+select,input[type=number],input[type=text]{
+  background:#0e0e0e!important;
+  border:1px solid #333!important;
+  color:#f2f2f2!important;
+  border-radius:4px!important;
+}
+select:focus,input[type=number]:focus,input[type=text]:focus{
+  outline:none;
+  border-color:#76b900!important;
+}
+.preset{
+  background:#1c1c1c!important;
+  border:1px solid #333!important;
+  color:#e6e6e6!important;
+  border-radius:4px!important;
+}
+.preset:hover{
+  border-color:#76b900!important;
+  color:#76b900!important;
+}
+button.run{
+  background:#76b900!important;
+  color:#000!important;
+  border-radius:4px!important;
+  font-weight:700!important;
+}
+button.run:hover{background:#8fd400!important}
+/* Keep simulation SVG canvas light so dark physics curves, axes, and labels remain crisp */
+.viz{
+  background:#f8fafc!important;
+  border:1px solid #2a2a2a!important;
+  border-radius:6px!important;
+  color:#16181d!important;
+}
+.vizcap{color:#a3a3a3!important}
+table{color:#e6e6e6!important}
+th{color:#a3a3a3!important;border-bottom-color:#2a2a2a!important}
+td{border-bottom-color:#242424!important;color:#f0f0f0!important}
+.node{color:#a3a3a3!important}
+.node b{color:#76b900!important}
+.verdict{border:1px solid #2a2a2a}
+.warn{background:#2d1215!important;color:#ff9b9b!important;border:1px solid #5c2228}
+.err{color:#ff8a8a!important}
+.kb h2{color:#fff!important}
+.kb .src{color:#9a9a9a!important}
+.kb .src a{color:#76b900!important}
+.kb-body{color:#d6d6d6!important}
+.kb-body h2,.kb-body h3,.kb-body h4,.kb-body strong{color:#fff!important}
+.kb-body a{color:#76b900!important}
+.kb-body .kb-tablewrap{border-color:#2a2a2a!important}
+.kb-body table.kb-table{background:#111!important;color:#e6e6e6!important}
+.kb-body table.kb-table th{background:#1a1a1a!important;color:#fff!important;border-color:#2a2a2a!important}
+.kb-body table.kb-table td{border-color:#242424!important;color:#d6d6d6!important}
+.kb-body table.kb-table tbody tr:nth-child(even) td{background:#141414!important}
+.kb-pre{background:#111!important;color:#e6e6e6!important;border:1px solid #2a2a2a}
+.kb-fn{background:#1a1a1a!important;border-color:#333!important;color:#f0f0f0!important}
+.kb-fn span,.kb-fgh span{color:#a3a3a3!important}
+.kb-fg{background:#141414!important;border-color:#3a3a3a!important}
+.kb-fl{color:#76b900!important}
+.api{color:#a3a3a3!important}
+.api code,.api pre{background:#111!important;border:1px solid #2a2a2a;color:#e6e6e6!important}
+@media (max-width:600px){
+  .wrap{padding:24px 16px 48px!important}
+}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Semiconductor &amp; GPU Device Demos | Chip Foundry Services</title>
+<meta name="description" content="Explore 34 interactive, animated semiconductor device and GPU architecture demos — from the cat's-whisker detector and FinFET/GAAFET to 2,000-step CPU, Transformer, and VRAM lessons.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.chipfoundryservices.com/device-demos/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chip Foundry Services">
+<meta property="og:title" content="Interactive Semiconductor &amp; GPU Device Demos | Chip Foundry Services">
+<meta property="og:description" content="Step through the history and physics of transistors, memory cells, process flows, and GPU clusters with 34 hands-on animated demos.">
+<meta property="og:url" content="https://www.chipfoundryservices.com/device-demos/">
+<meta property="og:image" content="https://www.chipfoundryservices.com/og-image.png">
+<meta name="google-adsense-account" content="ca-pub-9945226907839992">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/cfs-favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/cfs-icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/cfs-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/cfs-v2.css?v=9">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
+<style>
+.sec{padding:48px 0 72px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--l2);margin-bottom:28px}
+.tabs{display:flex;overflow-x:auto}
+.tab{background:none;border:0;border-bottom:3px solid transparent;font:600 15px var(--f);color:var(--d2);padding:12px 18px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--g)}
+.filter-box{display:flex;align-items:center;gap:10px;padding-bottom:8px}
+.filter-box input{background:#141414;border:1px solid var(--l2);color:#f0f0f0;font:500 14px var(--f);padding:9px 14px;width:260px;max-width:100%}
+.filter-box input:focus{outline:none;border-color:var(--g)}
+.filter-count{font-size:13px;color:var(--t3);white-space:nowrap}
+.demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.demo-card{display:flex;flex-direction:column;background:#141414;border:1px solid var(--l2);padding:22px 22px 20px;text-decoration:none;color:var(--d1);transition:border-color .15s,box-shadow .15s,transform .15s;position:relative}
+.demo-card:hover{border-color:var(--g);box-shadow:0 10px 30px rgba(0,0,0,.4);transform:translateY(-2px)}
+.demo-card:after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:3px;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.demo-card:hover:after{transform:scaleX(1)}
+.demo-tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g);border:1px solid rgba(118,185,0,.35);background:rgba(118,185,0,.1);padding:3px 8px;margin-bottom:12px}
+.demo-card h3{font-size:17.5px;line-height:1.3;margin:0 0 14px;font-weight:700}
+.go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:#fff}
+.demo-card:hover .go{color:var(--g)}
+.demo-card[hidden]{display:none}
+.empty-msg{display:none;padding:32px;text-align:center;color:var(--t3);border:1px solid var(--l2);background:#141414}
+.empty-msg.show{display:block}
+.cross-links{margin-top:44px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px 28px;background:#141414;border:1px solid var(--l2);border-left:4px solid var(--g)}
+.cross-links h3{margin:0 0 4px;font-size:19px}
+.cross-links p{margin:0;color:var(--t2);font-size:15px}
+@media (max-width:960px){.demo-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.demo-grid{grid-template-columns:1fr}.filter-box{width:100%}.filter-box input{flex:1}}
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>
+    <nav class="nav" id="nav" aria-label="Primary"><a href="/simulators/" data-nav="simulators">Simulators</a><a href="/device-demos/" data-nav="demos" aria-current="page">Device Demos</a><a href="/glossary.php" data-nav="glossary">Glossary</a><a href="/directory/" data-nav="directory">Masterclass</a><a href="/blog.php" data-nav="blog">Blog</a><a href="/about/" data-nav="about">About</a><a class="btn btn-g nav-cta-mobile" href="/request-assessment/">Request Assessment</a></nav>
+    <a class="btn btn-g hdr-cta" href="/request-assessment/">Request Assessment</a>
+    <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Device Demos</span></nav>
+    <div class="eyebrow" style="margin-top:14px">34 Interactive Animated Lessons</div>
+    <h1>Semiconductor &amp; GPU <span>Device Demos</span></h1>
+    <p class="sub">Step through the history and physics of transistors, memory cells, 2,000-step fab process flows, and GPU clusters with hands-on animated visualizations.</p>
+  </div>
+</section>
+<main class="sec">
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="tabs" role="tablist" aria-label="Filter device demos">
+        <button class="tab" role="tab" aria-selected="true" data-f="all">All (34)</button>
+        <button class="tab" role="tab" aria-selected="false" data-f="transistor">Transistors</button>
+        <button class="tab" role="tab" aria-selected="false" data-f="power">Power &amp; Memory</button>
+        <button class="tab" role="tab" aria-selected="false" data-f="arch">GPU, CPU &amp; AI</button>
+        <button class="tab" role="tab" aria-selected="false" data-f="process">Process Flows</button>
+      </div>
+      <div class="filter-box">
+        <label for="demoFilter" class="sr">Filter device demos</label>
+        <input id="demoFilter" type="search" placeholder="Filter demos (e.g. GAAFET, GPU, DRAM)…">
+        <span class="filter-count" id="demoCount">34 shown</span>
+      </div>
+    </div>
+    <div class="demo-grid" id="demoGrid"><a class="demo-card" data-g="transistor" href="/gpu-demo/gaa.html"><span class="demo-tag">Transistor Physics & History</span><h3>Nanosheet GAAFET Demo</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="transistor" href="/gpu-demo/finfet.html"><span class="demo-tag">Transistor Physics & History</span><h3>FinFET Demo</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="transistor" href="/gpu-demo/cmos.html"><span class="demo-tag">Transistor Physics & History</span><h3>CMOS Inverter Demo</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="arch" href="/gpu-demo/gpu.html"><span class="demo-tag">GPU, CPU & AI Architecture</span><h3>GPU Architecture Visualizer</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="arch" href="/gpu-demo/"><span class="demo-tag">GPU, CPU & AI Architecture</span><h3>Live GPU Matrix Multiplication Demo</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="transistor" href="/gpu-demo/point-contact.html"><span class="demo-tag">Transistor Physics & History</span><h3>Point-Contact Device Demo</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="transistor" href="/gpu-demo/cats-whisker.html"><span class="demo-tag">Transistor Physics & History</span><h3>Cat’s-Whisker Detector Demo</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="transistor" href="/gpu-demo/grown-junction.html"><span class="demo-tag">Transistor Physics & History</span><h3>Grown-Junction Transistor Demo</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="transistor" href="/gpu-demo/alloy-junction.html"><span class="demo-tag">Transistor Physics & History</span><h3>Alloy-Junction Transistor Demo</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="transistor" href="/gpu-demo/surface-barrier.html"><span class="demo-tag">Transistor Physics & History</span><h3>Surface-Barrier Transistor Demo</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="transistor" href="/gpu-demo/drift-field.html"><span class="demo-tag">Transistor Physics & History</span><h3>Drift-Field Transistor Demo</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="transistor" href="/gpu-demo/silicon-mesa.html"><span class="demo-tag">Transistor Physics & History</span><h3>Silicon Mesa Transistor Demo</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="transistor" href="/gpu-demo/silicon-planar.html"><span class="demo-tag">Transistor Physics & History</span><h3>Silicon Planar Transistor Demo</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="transistor" href="/gpu-demo/bipolar.html"><span class="demo-tag">Transistor Physics & History</span><h3>Bipolar Transistor Demo</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="transistor" href="/gpu-demo/field-effect.html"><span class="demo-tag">Transistor Physics & History</span><h3>Field-Effect Transistor Demo</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="power" href="/gpu-demo/floating-gate.html"><span class="demo-tag">Power, Memory & Fab</span><h3>Floating-Gate MOSFET Demo</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="power" href="/gpu-demo/pwr.html"><span class="demo-tag">Power, Memory & Fab</span><h3>Power MOSFET Demo</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="power" href="/gpu-demo/igb.html"><span class="demo-tag">Power, Memory & Fab</span><h3>IGBT Demo</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="power" href="/gpu-demo/sic.html"><span class="demo-tag">Power, Memory & Fab</span><h3>SiC MOSFET Demo</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="power" href="/gpu-demo/trn.html"><span class="demo-tag">Power, Memory & Fab</span><h3>Trench MOSFET Demo</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="power" href="/gpu-demo/dra.html"><span class="demo-tag">Power, Memory & Fab</span><h3>DRAM 1T1C Cell Demo</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="power" href="/gpu-demo/sra.html"><span class="demo-tag">Power, Memory & Fab</span><h3>6T SRAM Cell Demo</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="power" href="/gpu-demo/hel.html"><span class="demo-tag">Power, Memory & Fab</span><h3>Backside Helium Leak Troubleshooting</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="arch" href="/gpu-demo/cluster.html"><span class="demo-tag">GPU, CPU & AI Architecture</span><h3>10-GPU Cluster Demo</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="arch" href="/gpu-demo/trf.html"><span class="demo-tag">GPU, CPU & AI Architecture</span><h3>Transformer: Attention Is All You Need (2,000 Steps)</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="arch" href="/gpu-demo/cmp.html"><span class="demo-tag">GPU, CPU & AI Architecture</span><h3>Computer Architecture: Power Button to Web Page (2,000 Steps)</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="process" href="/gpu-demo/cfe.html"><span class="demo-tag">Process Flow · 2,000 Steps</span><h3>CFET Film Stacks and Process Flow (2,000 Steps)</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="process" href="/gpu-demo/gaf.html"><span class="demo-tag">Process Flow · 2,000 Steps</span><h3>GAA Film Stacks and Process Flow (2,000 Steps)</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="process" href="/gpu-demo/nnd.html"><span class="demo-tag">Process Flow · 2,000 Steps</span><h3>3D NAND Film Stacks and Process Flow (2,000 Steps)</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="process" href="/gpu-demo/dfl.html"><span class="demo-tag">Process Flow · 2,000 Steps</span><h3>DRAM Film Stacks and Process Flow (2,000 Steps)</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="arch" href="/gpu-demo/isa.html"><span class="demo-tag">GPU, CPU & AI Architecture</span><h3>From C Code to Transistors (2,000 Steps)</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="arch" href="/gpu-demo/cpu.html"><span class="demo-tag">GPU, CPU & AI Architecture</span><h3>CPU Architecture, From Nothing (2,000 Steps)</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="arch" href="/gpu-demo/vrm.html"><span class="demo-tag">GPU, CPU & AI Architecture</span><h3>VRAM: GDDR and HBM, Component by Component</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a><a class="demo-card" data-g="arch" href="/gpu-demo/lat.html"><span class="demo-tag">GPU, CPU & AI Architecture</span><h3>SR, Gated SR and D Latches (2,000 Steps)</h3><span class="go">Launch demo <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a></div>
+    <div class="empty-msg" id="demoEmpty">No device demos match that filter. Try a broader keyword or switch back to All.</div>
+    <div class="cross-links">
+      <div>
+        <h3>Want quantitative engineering simulations?</h3>
+        <p>Run 32 live browser-based simulators covering plasma etch, EUV lithography, HBM, KV-cache, and advanced packaging.</p>
+      </div>
+      <a class="btn btn-g" href="/simulators/">Explore Live Simulators <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
+    </div>
+  </div>
+</main>
+<div class="ad-wrap"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab'),cards=Array.from(document.querySelectorAll('#demoGrid .demo-card')),
+      qIn=document.getElementById('demoFilter'),cnt=document.getElementById('demoCount'),emp=document.getElementById('demoEmpty'),cat='all';
+  function apply(){
+    var q=(qIn.value||'').trim().toLowerCase(),shown=0;
+    cards.forEach(function(c){
+      var okCat=(cat==='all'||c.getAttribute('data-g')===cat);
+      var okQ=(!q||c.textContent.toLowerCase().indexOf(q)!==-1);
+      var vis=okCat&&okQ;c.hidden=!vis;if(vis)shown++;
+    });
+    cnt.textContent=shown+' shown';
+    emp.classList.toggle('show',shown===0);
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected',x===t?'true':'false');});
+    cat=t.getAttribute('data-f');apply();
+  });});
+  qIn.addEventListener('input',apply);
+})();
+</script>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <div class="about"><a class="brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>
+        <p>Free simulators, demos and lessons for AI chip design and semiconductor engineering.</p></div>
+      <div><h4>Platform</h4><ul>
+        <li><a href="/simulators/">Live simulators</a></li><li><a href="/device-demos/">Device demos</a></li>
+        <li><a href="/#stack">AI chip stack</a></li><li><a href="/directory/">Course &amp; tool directory</a></li></ul></div>
+      <div><h4>Learn</h4><ul>
+        <li><a href="/glossary.php">Semiconductor glossary</a></li><li><a href="/blog.php">Engineering blog</a></li>
+        </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li>
+        <li><a href="/request-assessment/">Request an assessment</a></li></ul></div>
+      <div><h4>Privacy &amp; Legal</h4><ul>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><button type="button" class="linkbtn" data-privacy-settings>Privacy &amp; cookie settings</button></li>
+        <li><a href="/privacy/#cookies">Cookie policy</a></li>
+        <li><a href="/privacy/#us-states">Your privacy choices</a></li>
+        <li><a href="/terms/">Terms of Use</a></li></ul></div>
+    </div>
+    <div class="ftr-bot">
+      <div>&copy; 2026 Chip Foundry Services LLC. All rights reserved.</div>
+      <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><button type="button" class="linkbtn" data-privacy-settings>Cookie settings</button><a href="/contact/">Contact</a></nav>
+    </div>
+  </div>
+</footer>
+<script src="/assets/cfs-v2.js?v=4" defer></script>
+</body>
+</html>

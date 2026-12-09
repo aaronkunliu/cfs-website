@@ -247,6 +247,22 @@ function format_term_display_title(string $term): string {
         'fet' => 'FET',
         'finfet' => 'FinFET',
         'gaafet' => 'GAAFET',
+        'cfet' => 'CFET',
+        'cowos' => 'CoWoS',
+        'mes' => 'MES',
+        'ate' => 'ATE',
+        'oee' => 'OEE',
+        'feol' => 'FEOL',
+        'beol' => 'BEOL',
+        'pdn' => 'PDN',
+        'noc' => 'NoC',
+        'cts' => 'CTS',
+        'sta' => 'STA',
+        'rtl' => 'RTL',
+        'vram' => 'VRAM',
+        'gddr' => 'GDDR',
+        'ddr' => 'DDR',
+        'hpc' => 'HPC',
         'mosfet' => 'MOSFET',
         'cmos' => 'CMOS',
         'bjt' => 'BJT',
@@ -1241,7 +1257,11 @@ function md_to_html(string $response): string {
     // Restore math spans in KaTeX-ready containers
     $html = preg_replace_callback('/\x01M(\d+)\x01/', function ($m) use ($math) {
         $entry = $math[(int)$m[1]];
-        $escaped = htmlspecialchars($entry['code'], ENT_QUOTES, 'UTF-8');
+        $code = $entry['code'];
+        // Repair known automated-LaTeX-conversion artifacts (e.g., FinFET -> F \in \mathrm{FET})
+        $code = preg_replace('/F\s*\\\\in\s*\\\\mathrm\{FET\}/', '\\\\mathrm{FinFET}', $code);
+        $code = preg_replace('/(?<![a-zA-Z\\\\])silon(?=[_\s}])/', '\\\\epsilon', $code);
+        $escaped = htmlspecialchars($code, ENT_QUOTES, 'UTF-8');
         return $entry['block']
             ? '<div class="math-block" data-math-block="true">' . $escaped . '</div>'
             : '<span class="math-inline" data-math-inline="true">' . $escaped . '</span>';

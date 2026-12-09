@@ -25,6 +25,7 @@ img,svg{display:block}
 .nav a{color:#e6e6e6;text-decoration:none;font-size:14.5px;font-weight:500;padding:8px 12px;border-bottom:2px solid transparent}
 .nav a:hover{color:var(--g)}
 .nav a[aria-current="page"]{color:#fff;border-bottom-color:var(--g)}
+.nav .nav-cta-mobile{display:none}
 .hdr .btn{height:40px;font-size:14px;padding:0 16px}
 .menu{display:none;margin-left:auto;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
 .menu svg{width:26px;height:26px;margin:auto}
@@ -118,6 +119,8 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
  .nav,.hdr .hdr-cta{display:none}.menu{display:block}
  .hdr.open .nav{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:#000;border-bottom:1px solid #222;padding:8px 16px 16px}
  .hdr.open .nav a{padding:13px 8px;border-bottom:1px solid #1e1e1e;font-size:16px}
+ .hdr.open .nav .nav-cta-mobile{display:inline-flex;justify-content:center;align-items:center;margin-top:12px;padding:0 16px;height:44px;border-bottom:0;background:var(--g);color:#000;font-weight:700;font-size:15px}
+ .hdr.open .nav .nav-cta-mobile:hover{background:var(--g2);color:#000}
  .doc .comparison-grid{grid-template-columns:1fr}
 }
 @media (max-width:600px){
