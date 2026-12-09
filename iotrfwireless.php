@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="RF Connectivity & Wireless Transceivers | CFS Masterclasses">
     <meta property="og:description" content="The engineering science of RF connectivity and integrated transceivers for IoT platforms: Bluetooth Low Energy (BLE 5.4), IEEE 802.15.4 (Zigbee/Thread), Wi-Fi HaLow (802.11ah), sub-GHz unlicensed ISM band radios, ultra-low-power wake-up receivers (WuRx), on-chip high-Q spiral inductors, integrated baluns, and RF-SOI front-end switches.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotrfwireless.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Photonics & Optical Devices | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on process fabrication of silicon photonics and integrated optical IoT components: deep ultraviolet (DUV) lithography for $450\,\text{nm}$ silicon wire waveguides, reactive ion etching with sub-nanometer sidewall roughness ($< 1\,\text{nm}$ RMS) to minimize Rayleigh scattering, selective epitaxial growth of germanium on silicon for near-infrared photodetectors, chemical-mechanical polishing (CMP) for grating couplers, and integrated titanium/TiN resistive micro-heaters for thermo-optic phase tuning.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotphotonicsprocess.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

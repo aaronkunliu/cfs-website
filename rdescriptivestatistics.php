@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Descriptive Statistics | CFS Masterclasses">
     <meta property="og:description" content="Measures of location, dispersion, skewness, kurtosis, cross-tabulations, covariance, and correlation metrics.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/rdescriptivestatistics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

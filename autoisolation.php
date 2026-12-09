@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automotive STI and Device Isolation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass covering STI trench etching, flowable CVD gap-fill, CMP dishing prevention, deep trench isolation (>100V DTI), and corner rounding for zero leakage.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoisolation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

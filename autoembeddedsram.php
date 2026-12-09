@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automotive Embedded SRAM | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring 6T/8T bitcells, static noise margin at 150°C, ECC architectures, alpha/neutron soft-error rates, BIST/BISR repair, and zero-defect screening.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoembeddedsram.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

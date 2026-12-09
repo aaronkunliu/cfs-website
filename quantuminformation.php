@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Information | CFS Masterclasses">
     <meta property="og:description" content="Quantum information processes information encoded in quantum states. Core foundations include qubits, quantum entanglement, the no-cloning theorem, Schumacher quantum data compression, Holevo's bound, and quantum teleportation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantuminformation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

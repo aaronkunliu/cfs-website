@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automotive In-Vehicle Networking | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring CAN-FD transceivers, ±70V fault protection, 1000BASE-T1 PAM3 Ethernet, DPI RF immunity, and 25Gbps time-sensitive networking backbones.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoinvehiclenetworking.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

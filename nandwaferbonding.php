@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="CMOS-to-Array Wafer Bonding | CFS Masterclasses">
     <meta property="og:description" content="Advanced frontier masterclass on CMOS-to-Array Wafer Bonding in 3D NAND (such as Xtacking): wafer-to-wafer direct hybrid bonding (oxide-oxide direct fusion plus copper-copper metallic bonding), sub-micron bond pitch ($< 1.0\,\mu\text{m}$), overlay alignment ($< 100\,\text{nm}$), surface roughness engineering ($R_q < 0.2\,\text{nm}$), and independent modular optimization of array and logic wafers.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandwaferbonding.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

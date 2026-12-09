@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Sputtering | CFS Masterclasses">
     <meta property="og:description" content="Physical sputtering occurs when energetic ions transfer kinetic energy through collision cascades, ejecting surface atoms. Governed by ion mass, target atomic mass, ion energy, angle of incidence, and surface binding energy.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmasputtering.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

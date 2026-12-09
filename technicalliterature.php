@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Technical Literature | CFS Masterclasses">
     <meta property="og:description" content="Attending over IEEE, SEMI standards, patent databases, equipment manuals, and internal whitepapers to inform engineering decisions.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/technicalliterature.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Core Fill and Channel-Hole Closure | CFS Masterclasses">
     <meta property="og:description" content="Masterclass on Core Fill and Channel-Hole Closure: atomic layer deposition (ALD) of silicon dioxide core dielectric inside the hollow channel, void-free seam-free seam minimization, top channel recess etching, n+ doped polysilicon drain plug formation, and chemical-mechanical planarization (CMP) isolation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandcorefill.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

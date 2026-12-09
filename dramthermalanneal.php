@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Thermal Oxidation, Diffusion and Annealing | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on thermal processing in DRAM manufacturing: gate dielectric thermal oxidation, sacrificial oxide growth, in-situ radical oxidation in trenches, rapid thermal annealing (RTA), sub-millisecond laser spike annealing (LSA), dopant activation without smearing, and low thermal budgets.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramthermalanneal.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

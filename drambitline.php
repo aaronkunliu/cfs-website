@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Bitline and Bitline-Contact Applications | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on DRAM bitline and bitline-contact technology: Direct Contact (DC) etching to silicon active areas, doped polysilicon and titanium nitride barrier plugs, low-resistivity CVD/PVD tungsten bitlines, silicon nitride spacers, and dielectric air spacers for minimizing parasitic bitline capacitance ($C_{BL}$).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/drambitline.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

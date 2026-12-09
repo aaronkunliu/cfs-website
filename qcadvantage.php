@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Advantage | CFS Masterclasses">
     <meta property="og:description" content="Quantum advantage means a quantum system performs a computational task meaningfully better than the best possible classical alternative. Credible claims require strict accounting: task definition, runtime, energy consumption, data loading costs, and classical verification.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcadvantage.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Calculus of Variations | CFS Masterclasses">
     <meta property="og:description" content="Calculus of variations optimizes entire functions or trajectories rather than individual numbers. A functional J[y] = int L(x,y,y')dx has stationary paths satisfying the Euler-Lagrange equation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculusvariations.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

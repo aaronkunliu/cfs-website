@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Process-Kit Applications | CFS Masterclasses">
     <meta property="og:description" content="The precision materials science, mechanical engineering, and lifecycle management of semiconductor process kits and chamber consumables for IoT manufacturing: single-crystal silicon and silicon carbide (SiC) focus rings, dual-temperature electrostatic chucks (ESC) with backside helium cooling, ceramic showerheads and gas distribution plates, RF ground shields, wear kinetics under corrosive fluorocarbon/chlorine plasmas, and mean-time-between-cleans (MTBC) optimization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotprocesskits.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

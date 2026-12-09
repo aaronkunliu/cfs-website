@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Staircase Contact Liner, Metallization & CMP | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring high-aspect staircase contact liner/barrier deposition (ALD TiN/TaN), CVD/ALD tungsten or molybdenum contact plug fill, void-free superfill across 8µm contact holes, contact chemical mechanical planarization (CMP), and wordline contact chain electrical testing for 3D NAND.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowstaircasecontactmetallization.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

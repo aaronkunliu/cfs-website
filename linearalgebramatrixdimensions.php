@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Matrix Dimensions | CFS Masterclasses">
     <meta property="og:description" content="An m x n matrix has m rows and n columns. Dimension compatibility is essential: if A is m x n and x is n x 1, then Ax is m x 1. Understanding dimensions prevents fundamental computational errors.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebramatrixdimensions.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

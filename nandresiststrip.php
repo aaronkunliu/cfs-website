@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Photoresist Strip and Ash | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on photoresist strip and plasma ash in 3D NAND manufacturing: downstream microwave oxygen/nitrogen ($O_2/N_2$) plasma ashing, hardened polymer crust stripping from high-dose implants, sulfuric-peroxide mixture (SPM / piranha) wet cleaning, and zero gate dielectric/substrate loss.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandresiststrip.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

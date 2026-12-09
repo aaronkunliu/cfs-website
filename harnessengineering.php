@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Harness Engineering | CFS Masterclasses">
     <meta property="og:description" content="The rigorous science of building test environments, evaluation harnesses, simulation benches, and continuous verification pipelines: unit test assertions, hardware-in-the-loop (HIL) emulation, LLM benchmark scaffolds (pass@k), chaos fault injection, and coverage-guided fuzz testing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/harnessengineering.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

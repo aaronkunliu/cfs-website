@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Common-Source-Line and Slit Fill | CFS Masterclasses">
     <meta property="og:description" content="Advanced process integration masterclass on Common-Source-Line (CSL) and Slit Fill: conformal spacer dielectric deposition inside wordline divider slits, anisotropic spacer etch-back to open substrate source contacts, self-aligned heavy source implantation, tungsten/ruthenium metal fill, and chemical-mechanical planarization (CMP).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandcslslitfill.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

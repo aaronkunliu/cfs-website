@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Wafer Acceptance Testing (WAT) & RF PCM | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in scribe-line Process Control Monitor (PCM) parametric testing: DC parametric extraction (Vth, Ron, Idset), high-frequency S-parameter measurement (fT, fmax), minimum noise figure (NFmin), IP3 linearity, and gate oxide integrity.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowwaferacceptancetest.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

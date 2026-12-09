@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Conformal Vertical Channel Deposition & Crystallization | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring ultra-thin conformal amorphous silicon ALD (6-10nm), hollow 'macaroni' channel architecture, solid-phase crystallization (SPC), grain boundary trap passivations, laser annealing, electron mobility enhancement, and string read current for 3D NAND.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowverticalchannel.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

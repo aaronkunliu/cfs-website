@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Photoresist Coating | CFS Masterclasses">
     <meta property="og:description" content="The master science and process engineering of photoresist coating: Meyerhofer centrifugal spin dynamics, HMDS vapor priming, BARC anti-reflective stacks, photoacid generators (PAG), multi-layer hardmasks, Edge Bead Removal (EBR), and sub-20nm EUV metal oxide resist formulations.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/photoresistcoating.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

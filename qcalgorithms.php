@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Algorithms | CFS Masterclasses">
     <meta property="og:description" content="Major quantum-algorithm domains include integer factoring, unstructured search, quantum simulation, phase estimation, linear systems, and optimization. Quantum advantage must be evaluated against the best classical algorithms including data loading and error correction overhead.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcalgorithms.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Power Pre-Epi Chemical Clean | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in chemical surface conditioning: RCA SC-1 organic particle removal, mega-sonic agitation, dilute hydrofluoric native oxide stripping, SC-2 metallic decontamination, ozonated water passivation, and Marangoni surface tension drying.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerflowinitialclean.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="STI Trench Etching and Corner Rounding | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in anisotropic inductively coupled plasma (ICP) silicon trench etching (Cl2/HBr/O2), sidewall taper angle control (85-88°), and sacrificial oxidation for trench top-corner rounding to eliminate subthreshold kink effects.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowstitrenchetch.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

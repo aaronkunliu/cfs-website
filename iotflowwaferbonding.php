@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Direct Oxide-to-Oxide & Hybrid Cu-Cu Wafer Bonding | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass detailing high-precision wafer alignment (<150nm), room-temperature spontaneous SiO2-SiO2 contact wave propagation, thermal annealing (300-350°C), and atomic Cu-Cu direct interdiffusion.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotflowwaferbonding.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Central Workflow | CFS Masterclasses">
     <meta property="og:description" content="The central linear algebra workflow: Represent quantities as vectors -> encode relationships in matrices -> transform or solve -> analyze structure -> interpret the result across scientific computing, semiconductor fabrication, and machine intelligence.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebracentralworkflow.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

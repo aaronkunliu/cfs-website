@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Ambipolar Diffusion | CFS Masterclasses">
     <meta property="og:description" content="Electrons diffuse faster than ions due to lower mass. The resulting electric field restrains electrons and accelerates ions, causing coupled transport: ambipolar diffusion preserves quasi-neutrality.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmaambipolardiffusion.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

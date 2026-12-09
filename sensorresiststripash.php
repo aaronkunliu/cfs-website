@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Sensor Photoresist Strip and Ash | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass covering microwave downstream oxygen plasma ashing, >30µm thick resist stripping, fluorocarbon polymer veil removal, zero substrate loss, and stiction prevention.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorresiststripash.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

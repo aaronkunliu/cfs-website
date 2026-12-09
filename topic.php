@@ -285,7 +285,7 @@ if ($isOfftopicTopic) {
 <meta name="twitter:image"      content="https://www.chipfoundryservices.com/og-image.png">
 <link rel="canonical" href="<?=$canonical?>">
 <link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+<link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
 <script defer src="/assets/katex/katex.min.js"></script>
 <script defer src="/assets/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
 <style>

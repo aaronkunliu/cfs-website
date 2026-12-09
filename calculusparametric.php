@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Parametric Calculus | CFS Masterclasses">
     <meta property="og:description" content="Parametric curves are described by x=x(t), y=y(t). Their slope is dy/dx = (dy/dt)/(dx/dt). Parametric calculus is useful for particle trajectories, robotics, curves, waves, and equipment motion.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculusparametric.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

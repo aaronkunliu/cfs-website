@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Peripheral CMOS Applications | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on 3D NAND peripheral CMOS circuitry: high-voltage Dickson and charge-pump generators ($> 20\,\text{V}$ for program pulses), low-voltage logic, sense amplifiers and page buffers, multi-plane row/column decoders, temperature-compensated bias networks, and high-speed multi-gigabit PHY transceivers.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandperiphery.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

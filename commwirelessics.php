@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Wi-Fi, Bluetooth, Cellular & Satellite ICs | CFS Masterclasses">
     <meta property="og:description" content="In-depth masterclass exploring multi-protocol wireless SoCs: Wi-Fi 7 (4096-QAM), Bluetooth 5.4 Channel Sounding, 5G NR carrier aggregation, and 3GPP Rel-17/18 direct satellite-to-cell links.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commwirelessics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

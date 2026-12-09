@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Optional Starting Silicon Epitaxy | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring pre-epitaxial hydrogen bake, thermal oxide desorption, dichlorosilane (SiH2Cl2) chemical vapor deposition, in-situ p-type boron doping, carbon/oxygen interface trapping, stacking fault suppression, and ultra-flat epitaxial layers for 3D NAND memory.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowstartingepitaxy.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

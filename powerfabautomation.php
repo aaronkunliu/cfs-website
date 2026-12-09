@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Power Wafer Handling and Factory Automation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring thin wafer Bernoulli non-contact end-effectors, FOUP N2 purging (<0.1 ppb AMC), Taiko warped wafer alignment, MES Q-time dispatching, and 100% die traceability.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerfabautomation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

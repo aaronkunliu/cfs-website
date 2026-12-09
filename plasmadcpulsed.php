@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Direct-Current and Pulsed Plasmas | CFS Masterclasses">
     <meta property="og:description" content="Pulsed plasmas modulate RF power to control gas-phase chemistry, eliminate feature charging, and tailor ion-energy distributions. Pulsing source and bias RF power with synchronized phase and duty cycle enables extreme etch selectivity and aspect ratio control.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmadcpulsed.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

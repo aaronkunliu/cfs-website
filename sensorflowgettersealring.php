@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Non-Evaporable Getter & Seal Rings | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in getter deposition and seal ring engineering: nano-crystalline Zr-V-Ti non-evaporable getter (NEG) thin films, vacuum sorption of H2, H2O, CO, CO2, eutectic Au-Sn/Al-Ge seal rings, glass frit printing, and high-vacuum cavity pressure retention.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowgettersealring.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

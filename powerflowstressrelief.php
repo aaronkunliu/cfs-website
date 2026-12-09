@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Backside Stress-Relief Etch & CMP | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in grinding damage removal and stress relief: spin-etch wet chemical etching (HF/HNO3/H2SO4), atmospheric downstream plasma (ADP) dry stress relief, backside chemical mechanical polishing (CMP), fracture strength restoration, and wafer warp metrology.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerflowstressrelief.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="ALD High-k Capacitor Dielectric (ZAZ / STO) | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring capacitor surface pre-clean, atomic layer deposition of ZrO2/Al2O3/ZrO2 (ZAZ) high-k nanolaminates, perovskite SrTiO3 (STO) integration, Equivalent Oxide Thickness (EOT < 0.35nm) scaling, ozone post-treatment, thermal crystallization anneals, and leakage minimization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowcapacitordielectric.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

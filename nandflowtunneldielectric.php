@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Band-Engineered Tunnel Dielectric Stack | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring bandgap-engineered tunnel dielectric stacks (SiO2/SiN/SiO2 or ONO), sub-nanometer thickness control, Fowler-Nordheim quantum tunneling acceleration at high fields, ultra-low direct tunneling leakage at retention fields, interface passivation, and stress-induced leakage current (SILC) suppression for 3D NAND.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowtunneldielectric.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

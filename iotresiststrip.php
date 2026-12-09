@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Resist Strip & Ash Applications | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on photoresist stripping, plasma ashing, and residue clean applications for IoT wafer fabrication: downstream microwave oxygen plasma ashing ($O(^3P)$ radicals), atomic hydrogen stripping for sensitive gate oxides, removal of heavily implanted crust layers without substrate loss, post-metal etch solvent stripping, and supercritical fluid residue extraction on delicate suspended sensor micro-structures.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotresiststrip.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

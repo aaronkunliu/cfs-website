@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="MOL Contacts and DRAM Peripheral Interconnect | CFS Masterclasses">
     <meta property="og:description" content="The engineering science of DRAM Middle-of-Line (MOL) contacts and local interconnects: connecting dense cell array wordlines/bitlines to peripheral CMOS logic, wordline stitch strap vias, tungsten plug fill with TiN barriers, contact resistance minimization ($R_c$), and dielectric isolation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/drammolcontacts.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

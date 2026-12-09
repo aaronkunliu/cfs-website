@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Incoming Wafer Inspection & Genealogy | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in automated robotic FOUP loading, laser wafer identification reading, front/back/bevel defect inspection, bow/warp interferometry, TXRF metallic screening, and end-to-end IATF 16949 wafer genealogy tracking.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowincominginspection.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

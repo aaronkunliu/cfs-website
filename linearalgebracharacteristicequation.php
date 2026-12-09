@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Characteristic Equation | CFS Masterclasses">
     <meta property="og:description" content="Eigenvalues satisfy the characteristic equation $\det(A - \lambda I) = 0$, whose roots are the matrix spectrum. For large systems, numerical eigensolvers generally avoid explicitly expanding the characteristic polynomial due to polynomial root sensitivity.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebracharacteristicequation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

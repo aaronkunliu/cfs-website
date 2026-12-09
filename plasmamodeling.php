@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Plasma Modeling | CFS Masterclasses">
     <meta property="og:description" content="Plasma simulation bridges atomic collision cross sections and wafer-scale equipment design. Computational modeling spans a multi-scale hierarchy: 0D volume-averaged global models, 1D-3D fluid drift-diffusion equations, kinetic particle-in-cell codes, and hybrid multi-physics platforms.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmamodeling.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

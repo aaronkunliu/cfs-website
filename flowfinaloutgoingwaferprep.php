@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Final Outgoing Wafer Preparation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass detailing the final operations of wafer fabrication: post-probe DI water rinse and bake, final automated visual inspection, electronic wafer map validation, clean shipping container packing (FOSB/FOUP), and release to assembly.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/flowfinaloutgoingwaferprep.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

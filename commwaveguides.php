@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Silicon Waveguide Formation | CFS Masterclasses">
     <meta property="og:description" content="Engineering masterclass on silicon waveguide formation: 220nm SOI strip/rib waveguides, sidewall roughness smoothing, sub-0.5 dB/cm propagation loss, bend radius optimization, and thermo-optic micro-heaters.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commwaveguides.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

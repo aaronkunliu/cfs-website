@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Plasma-Enhanced Deposition | CFS Masterclasses">
     <meta property="og:description" content="Plasma-enhanced chemical vapor deposition (PECVD) leverages high-energy electrons to dissociate precursor gases, depositing high-quality dielectric, semiconductor, and hardmask films at low substrate temperatures (200 to 400 °C) compatible with sub-2nm BEOL thermal budgets.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmapecvd.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

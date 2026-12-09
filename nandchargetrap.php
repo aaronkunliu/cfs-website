@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Charge-Trap 3D NAND Device Physics | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on Charge-Trap 3D NAND device physics: silicon nitride ($\text{Si}_3\text{N}_4$) trap layers, engineered tunneling dielectrics (BE-SONOS), Fowler-Nordheim electron injection, threshold voltage ($V_{th}$) distribution control across TLC/QLC states, detrapping kinetics, and temperature-accelerated retention models.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandchargetrap.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

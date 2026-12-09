@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Angles and Cosine Similarity | CFS Masterclasses">
     <meta property="og:description" content="The angle between two vectors satisfies $\cos\theta = (u^T v) / (||u|| ||v||)$. Cosine similarity compares documents, technical questions, embeddings, process signatures, wafer patterns, and customer inquiries.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebraanglescosinesimilarity.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

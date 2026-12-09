@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Positive-Definite Matrices | CFS Masterclasses">
     <meta property="og:description" content="A symmetric matrix A is positive definite if $x^T A x > 0$ for all non-zero x. Positive-definite matrices arise in energy models, covariance matrices, convex optimization, least-squares normal equations, and Hessian matrices near local minima.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebrapositivedefinite.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Plasma Etch & Selective Removal | CFS Masterclasses">
     <meta property="og:description" content="The plasma physics, chemistry, and equipment engineering of reactive ion etching for IoT systems: Inductively Coupled Plasma (ICP) etching of dielectric stacks, cyclic Bosch etch-passivation cycles for high-aspect-ratio MEMS trenches ($> 30:1$), atomic layer etching (ALE) for sub-nanometer logic gate recess, selective wet and vapor HF release, suppressing profile distortion (micro-trenching, bowing, footing), and endpoint-triggered over-etch control.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotplasmaetch.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

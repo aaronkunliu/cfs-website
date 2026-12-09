@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Computational Chemistry | CFS Masterclasses">
     <meta property="og:description" content="Predicts molecular and reaction behavior using computers: quantum-chemical calculations, DFT, molecular dynamics, Monte Carlo simulation, reaction-path calculations, kinetic modeling, ML potentials.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/chemistrycomputational.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Capacitor Mold-Stack Applications | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on DRAM capacitor mold-stack deposition: fabricating ultra-thick (1.5 to 2.5 $\mu\text{m}$) dielectric stacks composed of alternating doped oxide layers (PSG/BPSG/TEOS) and silicon nitride/carbon-doped nitride (SiN/SiCN) mechanical support meshes, stress engineering, and 300mm wafer bow suppression.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramcapacitormold.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

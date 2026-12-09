@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Spin | CFS Masterclasses">
     <meta property="og:description" content="Spin is an intrinsic quantum property with no classical rotating-object equivalent. Electrons carry spin $s = 1/2$, with projections $\pm\hbar/2$. Spin is fundamental to the Pauli exclusion principle, ferromagnetism, spintronics, and quantum computing qubits.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumspin.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

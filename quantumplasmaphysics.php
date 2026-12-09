@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Plasma Physics | CFS Masterclasses">
     <meta property="og:description" content="Quantum plasma effects emerge when the thermal de Broglie wavelength exceeds inter-particle spacing ($n \lambda_{\text{dB}}^3 \gtrsim 1$) or Fermi energy exceeds thermal energy ($E_F > k_B T$). Formulations include the Wigner-Poisson system and Quantum Hydrodynamics (QHD).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumplasmaphysics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

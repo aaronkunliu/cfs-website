@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Well Formation & Channel Implantation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass covering screen oxide growth, twin-well and triple-well architectures, MeV high-energy deep N-wells, retrograde well profiles, anti-punchthrough implants, and high-temperature activation annealing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/flowwellformation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

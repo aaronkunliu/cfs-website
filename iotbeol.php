@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="BEOL Interconnect Applications | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on Back-End-of-Line (BEOL) interconnect integration for IoT, RF, and power ICs: multi-tier copper dual-damascene metallization (M1 through M8), ultra-thick top aluminum/copper metal layers ($3\text{–}6\,\mu\text{m}$) for high-Q spiral inductors and low-IR power routing, low-k intermetal dielectrics (IMD, $k \approx 2.5\text{–}3.0$), moisture barrier capping layers, and electromigration lifetime modeling under continuous high-temperature stress.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotbeol.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

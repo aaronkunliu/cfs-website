@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="BEOL Via Patterning & High-Aspect Etch | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring intermetal via photolithography (193nm ArFi / EUV), hardmask pattern transfer, anisotropic plasma etching of low-k dielectrics, stopping on thin barrier/cap layers, cap breakthrough, clean chemistry, and via CD control for 3D NAND.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowviapatterningetch.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

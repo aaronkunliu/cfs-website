@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="SiC High-Temperature Implantation & Carbon Cap | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in high-temperature (500°C) aluminum ion implantation, carbon protective cap deposition, ultra-high-temperature activation annealing (1650°C-1750°C), carbon cap oxygen strip, and junction termination extension (JTE).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowsicjunctions.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum State | CFS Masterclasses">
     <meta property="og:description" content="A quantum state encapsulates all physical information required to predict measurement probabilities. Pure states are vectors $|\psi\rangle$ in Hilbert space, while mixed statistical states are represented by density matrices $\rho$.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumstate.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

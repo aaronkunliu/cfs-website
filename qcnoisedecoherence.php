@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Noise and Decoherence | CFS Masterclasses">
     <meta property="og:description" content="Quantum information degrades through environmental interactions: longitudinal energy relaxation ($T_1$), transverse dephasing ($T_2$), control errors, crosstalk, leakage, photon loss, and material defects. Useful operations require gate times $t_g \ll T_1, T_2$.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcnoisedecoherence.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

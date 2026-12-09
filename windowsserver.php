@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Windows Server | CFS Masterclasses">
     <meta property="og:description" content="Server roles: Active Directory, DNS, DHCP, IIS web server, File Services, Failover Clustering, and Hyper-V host operations.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/windowsserver.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

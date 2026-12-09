@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Integration Techniques | CFS Masterclasses">
     <meta property="og:description" content="Common integration methods include substitution (reverse chain rule), integration by parts (reverse product rule), partial fractions, trigonometric substitution, and numerical quadrature.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculusintegrationtechniques.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Metrology & Inspection Applications | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on in-line semiconductor metrology, defect inspection, and statistical quality control for IoT foundries: low-landing energy Critical Dimension SEM (CD-SEM), spectroscopic ellipsometry and optical scatterometry (OCD / RCWA), white-light interferometry and confocal microscopy for 3D MEMS membrane profiling, broadband darkfield defect inspection, acoustic microscopy for package voiding, and Six-Sigma $C_{pk}$ monitoring.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotmetrology.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

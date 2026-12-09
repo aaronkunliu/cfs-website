@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Column Space | CFS Masterclasses">
     <meta property="og:description" content="The column space contains every possible output of A: C(A) = {Ax}. The equation Ax = b is solvable exactly if and only if b belongs to the column space of A.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebracolumnspace.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

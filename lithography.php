@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Lithography | CFS Masterclasses">
     <meta property="og:description" content="The master science and optical engineering of semiconductor lithography: Abbe and Rayleigh diffraction criteria, KrF/ArF excimer lasers, immersion ArFi (NA=1.35), Source-Mask Optimization (SMO), multi-patterning pitch division (SADP/SAQP), Mo/Si Bragg mirror EUV optics, and 0.55 High-NA anamorphic scanners.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/lithography.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

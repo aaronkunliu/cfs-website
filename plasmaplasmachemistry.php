@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Plasma Chemistry | CFS Masterclasses">
     <meta property="og:description" content="Plasma chemistry operates far from thermodynamic equilibrium. Energetic electrons dissociate stable feed gases (CF4, C4F8, SF6, NF3, Cl2, HBr, O2, NH3) into reactive radicals that perform selective etching and thin-film deposition at low wafer temperatures.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmaplasmachemistry.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

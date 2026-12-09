@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Deep Trench Isolation & HV Guard Rings | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in Bosch DRIE deep silicon trench etching (10 to 25µm), dielectric oxide liner, polysilicon refill, CMP planarization, junction isolation, and guard rings isolating sensitive 1.2V logic from 48V/100V power stages.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowhighvoltageisolation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

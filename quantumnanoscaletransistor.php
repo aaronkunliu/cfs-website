@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Nanoscale Transistor Quantum Physics | CFS Masterclasses">
     <meta property="og:description" content="The complete physical chain of advanced transistors: Atomic composition -> crystal potential -> electronic band structure -> confined energy states -> carrier populations -> scattering and tunneling -> terminal current and capacitance -> power, performance, area (PPA), and reliability.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumnanoscaletransistor.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

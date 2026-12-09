@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Bayesian Statistics in R | CFS Masterclasses">
     <meta property="og:description" content="Bayesian statistics in R: priors, likelihood, posteriors, MCMC, Gibbs sampling, Metropolis-Hastings, Stan and JAGS integration, and hierarchical models.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/rbayesianstatistics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

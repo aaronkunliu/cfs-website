@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automotive Wafer Handling and Factory Automation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass detailing OHT vehicle transport, FOUP N2 purging (<0.1 ppb AMC), robotic transfer vibration (<0.2g), MES Q-time dispatching, and 100% die-level traceability.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autofabautomation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Superposition | CFS Masterclasses">
     <meta property="og:description" content="If $|\psi_1\rangle$ and $|\psi_2\rangle$ are valid solutions, then linear combination $|\psi\rangle = c_1|\psi_1\rangle + c_2|\psi_2\rangle$ is also a valid state when normalized. Superposition underpins interference, qubits, coherent transport, and quantum algorithms.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumsuperposition.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

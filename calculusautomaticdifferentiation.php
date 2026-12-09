@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automatic Differentiation | CFS Masterclasses">
     <meta property="og:description" content="Automatic differentiation calculates exact derivatives by systematically applying the chain rule to computer operations. It differs from symbolic differentiation and finite differences.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculusautomaticdifferentiation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

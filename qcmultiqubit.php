@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Multi-Qubit Systems | CFS Masterclasses">
     <meta property="og:description" content="An n-qubit register possesses a state space of dimension 2^n: $|\psi\rangle = \sum c_x |x\rangle$. Measurement reveals only one n-bit classical string, not all 2^n amplitudes directly. Quantum algorithms must make desired solutions statistically observable.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcmultiqubit.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

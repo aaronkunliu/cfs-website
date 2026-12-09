@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Networking | CFS Masterclasses">
     <meta property="og:description" content="A quantum network interconnects distributed quantum processors, sensors, and memories via shared entanglement: quantum channels, photonic interfaces, quantum memories, entanglement repeaters, and routing protocols. It complements rather than replaces classical networks.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcnetworking.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

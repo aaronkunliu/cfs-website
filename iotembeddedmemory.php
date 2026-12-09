@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Embedded Memory & eNVM Architecture | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on embedded memory subsystems for smart IoT and edge edge AI devices: low-voltage SRAM bitcell stability ($V_{min} < 0.5\,\text{V}$), read/write assist circuits, embedded Flash (eFlash) SuperFlash architectures, and emerging non-volatile memories including Spin-Transfer Torque MRAM (STT-MRAM), filamentary RRAM (OxRAM), and Phase-Change Memory (ePCM) for instant-on zero-leakage standby.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotembeddedmemory.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Thyristor and Related Applications | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass covering phase-control thyristors, emitter shorts critical dV/dt, TRIAC AC switches, GTO/IGCT unity-gain turn-off, and multi-gigawatt UHVDC transmission valves.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerthyristorapp.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Coordinate Transformations | CFS Masterclasses">
     <meta property="og:description" content="Multivariable integrals use Cartesian, polar, cylindrical, spherical, or curvilinear coordinates. The Jacobian determinant adjusts volume or area elements during coordinate changes: dA = r dr d theta.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculuscoordinatetransformations.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

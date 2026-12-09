@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Prompt and policy optimization | CFS Masterclasses">
     <meta property="og:description" content="Improving instructions, reasoning procedures, tool-selection rules, memory policies, and agent behavior.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/promptpolicyoptimization.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

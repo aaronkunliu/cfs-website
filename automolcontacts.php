@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automotive MOL Contacts and Local Interconnect | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring Self-Aligned Contacts (SAC), Siconi dry cleans, ALD tungsten/cobalt plug fill, specific contact resistivity <10⁻⁸ Ω·cm², and wraparound GAA contacts.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/automolcontacts.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

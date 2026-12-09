@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automotive SiC MOSFET Applications | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring planar and double-trench 4H-SiC MOSFETs, NO gate oxide nitridation, short-circuit withstand physics, BPD stacking fault suppression, and 350kW EV powertrains.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autosicmosfetprocess.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Wafer Manufacturing | CFS Masterclasses">
     <meta property="og:description" content="Interactive masterclasses covering semiconductor wafer fabrication from Level 1 to Level 7 and 300mm megafab yield optimization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/wafermanufacturing.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')    renderMath();
     window.addEventListener('load', renderMath);

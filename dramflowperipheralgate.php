@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Peripheral CMOS Multi-Oxide Gate Formation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring peripheral CMOS active cleaning, multi-thickness gate oxide growth, high-voltage I/O driver dielectrics (>3.3V), core low-voltage logic oxides (<1.0V), dual-gate photolithography, polysilicon/dummy gate deposition, and high-precision peripheral gate etching.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowperipheralgate.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

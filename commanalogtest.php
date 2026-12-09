@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Analog & RF Testing Applications | CFS Masterclasses">
     <meta property="og:description" content="Complete masterclass on analog and RF testing: multi-port VNA S-parameters, on-wafer GSG probe de-embedding up to 220 GHz, Y-factor noise figure testing, two-tone IIP3, 4096-QAM EVM, and load-pull analysis.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commanalogtest.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

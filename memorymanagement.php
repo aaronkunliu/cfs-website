@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Memory Management | CFS Masterclasses">
     <meta property="og:description" content="The complete science of computer memory architectures: physical vs virtual memory, paging, 4-level/5-level page table walking, TLB caching, page replacement algorithms, Buddy and SLAB allocators, Transparent Huge Pages, NUMA, and CXL disaggregated memory pools.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/memorymanagement.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

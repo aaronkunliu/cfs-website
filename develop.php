@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Develop | CFS Masterclasses">
     <meta property="og:description" content="The master science and chemical engineering of semiconductor photoresist development: 2.38% TMAH aqueous dissolution, Mack model kinetics, Negative Tone Development (NTD) with organic solvents, puddle fluid boundary layers, Laplace capillary pattern collapse prevention, and zero-meniscus dry develop processing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/develop.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

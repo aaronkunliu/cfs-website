@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Replacement Metal Gate (RMG) HKMG | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in gate-last HKMG integration: ILD0 CMP dummy gate reveal, selective dummy poly strip, interfacial oxide, ALD HfO2, dual workfunction metal stacks (TiAl for nMOS, TiN/TaN for pMOS), tungsten gate fill, and gate CMP.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowreplacementmetalgate.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

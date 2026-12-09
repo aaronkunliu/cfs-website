@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Spintronics | CFS Masterclasses">
     <meta property="og:description" content="Spintronics utilizes electron spin in addition to charge. Core phenomena include Giant Magnetoresistance (GMR), Tunneling Magnetoresistance (TMR), Spin-Transfer Torque (STT), Spin-Orbit Torque (SOT), and the Spin Hall Effect, powering high-density non-volatile MRAM.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumspintronics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

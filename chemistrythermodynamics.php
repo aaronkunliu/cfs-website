@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Chemical Thermodynamics | CFS Masterclasses">
     <meta property="og:description" content="Chemical thermodynamics determines energetic feasibility and equilibrium: Internal energy, enthalpy, entropy, Gibbs free energy, heat capacity, chemical potential. Delta G = Delta H - T Delta S.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/chemistrythermodynamics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Backside Laser Thermal Anneal (LTA) | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in thermal-budget-restricted backside activation: pulsed green/UV laser thermal annealing (LTA), nanosecond surface melting kinetics (1414°C), zero thermal transfer to frontside metallization (<350°C), sheet resistance mapping, and defect-free regrowth.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerflowbacksideactivation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

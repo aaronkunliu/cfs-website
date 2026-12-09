@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Mechanics | CFS Masterclasses">
     <meta property="og:description" content="Quantum mechanics: physical phenomena at atomic and subatomic scales; wave functions, operators, uncertainty, Schrödinger equation, tunneling, and entanglement.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/physicsquantummechanics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

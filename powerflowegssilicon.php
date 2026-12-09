@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Electronic-Grade Silicon Production | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring quartzite reduction to metallurgical-grade silicon (MGS), trichlorosilane (SiHCl3) fluidized bed synthesis, multi-column fractional distillation, Siemens CVD polysilicon deposition, and ppb-level boron/phosphorus contamination metrology for vertical power device substrates.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerflowegssilicon.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

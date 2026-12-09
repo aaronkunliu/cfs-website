@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Distributed and Cloud Operating Systems | CFS Masterclasses">
     <meta property="og:description" content="The definitive masterclass in distributed and cloud-scale operating systems: Remote Procedure Calls (RPC, gRPC), logical time and vector clocks, distributed shared memory, consensus protocols (Paxos, Raft), distributed filesystems (NFS, Ceph, GFS), cluster scheduling (Kubernetes, Borg), distributed locks (Chubby, ZooKeeper, etcd), RDMA fabrics, and planet-scale autonomous cloud operating systems.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/distributedcloudos.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Backside Cavity & Acoustic/Pressure Ports | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in backside micromachining: double-sided infrared alignment, backside DRIE or anisotropic wet chemical etching (KOH/TMAH), acoustic ports for microphones, pressure ports for barometers, microfluidic channels, and buried oxide etch-stop detection.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowbacksidecavity.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

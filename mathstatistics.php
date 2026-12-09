@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Statistics | CFS Masterclasses">
     <meta property="og:description" content="Statistics: turning observed data into estimates, explanations, predictions, and decisions; MLE, Neyman-Pearson lemma, confidence intervals, and decision theory.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/mathstatistics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

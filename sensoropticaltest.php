@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Optical and Imaging Test | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring calibrated light source wafer probers, Quantum Efficiency (QE) spectra, Dark Signal Non-Uniformity (DSNU), Photo Response Non-Uniformity (PRNU), and temporal noise.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensoropticaltest.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

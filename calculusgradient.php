@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Gradient | CFS Masterclasses">
     <meta property="og:description" content="The gradient nabla f points in the direction of greatest local increase. The negative gradient is fundamental to optimization: x_{k+1} = x_k - eta nabla f(x_k), the basis of gradient descent in ML.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculusgradient.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

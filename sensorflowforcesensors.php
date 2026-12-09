@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Flow and Force Sensors | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring calorimetric and anemometric thermal flow sensors, piezoresistive multi-axis force/torque cells, tactile tactile arrays, and harsh industrial fluidics.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowforcesensors.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Performance Engineering | CFS Masterclasses">
     <meta property="og:description" content="Maximizing compute throughput per watt across heterogeneous tensor cores and vector execution units: instructions per cycle (IPC), Amdahl's and Gustafson's laws, superscalar out-of-order execution, branch prediction accuracy, arithmetic intensity, and Williams' Roofline Model.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/performanceengineering.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

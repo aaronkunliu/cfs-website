@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="MEMS Structural Layers & Stress Control | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in automotive MEMS structural films: thick polysilicon deposition (5 to 30µm), sacrificial oxide films, anchor patterning, residual stress/stress gradient minimization, and piezoelectric AlN/PZT deposition.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowmemsstructural.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

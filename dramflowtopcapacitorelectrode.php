@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Top Capacitor Plate Electrode & Isolation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring conformal atomic layer deposition (ALD) of titanium nitride (TiN) / ruthenium (Ru) top electrodes, bulk plate gapfilling with doped poly-SiGe / tungsten, common plate counter-electrode voltage biasing (Vplate = VDD/2), plate isolation photolithography, and selective dry etching.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowtopcapacitorelectrode.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

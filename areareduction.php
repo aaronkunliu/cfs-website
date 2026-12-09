@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Area Reduction | CFS Masterclasses">
     <meta property="og:description" content="Optimizing nanometer silicon real estate across standard cell architectures to full-chip physical floorplanning: track height scaling from 12T to 3T CFETs, contacted poly pitch (CPP), metal pitch routability, cell whitespace minimization, macro packing, pin access congestion, and die-per-wafer (DPW) geometric yield equations.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/areareduction.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

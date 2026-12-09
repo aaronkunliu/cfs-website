@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Initial Surface Preparation Clean | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in RCA SC-1 organic/particle clean, dilute HF native oxide removal, SC-2 metallic desorption, spin-rinse and Marangoni/IPA vapor drying, and dehydration bake for automotive cleanroom processing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowinitialclean.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

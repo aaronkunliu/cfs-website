@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automotive Electrical and Functional Wafer Test | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring vertical MEMS probe cards, tri-temp wafer sort (-40°C to 150°C), Static/Dynamic PAT screening, wafer-level burn-in (WLBI), and >99.8% ASIL D test coverage.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoelectricaltest.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

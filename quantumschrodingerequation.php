@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Schrödinger Equation | CFS Masterclasses">
     <meta property="og:description" content="The time-dependent Schrödinger equation $i\hbar \partial_t |\psi(t)\rangle = \hat{H}|\psi(t)\rangle$ governs the continuous unitary evolution of non-relativistic quantum systems. In position space, the kinetic energy operator is $-(\hbar^2/2m)\nabla^2$.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumschrodingerequation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

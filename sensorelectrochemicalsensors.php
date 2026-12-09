@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Electrochemical Sensors | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring 3-electrode micro-cells (working, counter, reference), screen-printed and microfabricated Au/Pt/AgCl electrodes, cyclic voltammetry, glucose meters, and toxic gas detection.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorelectrochemicalsensors.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

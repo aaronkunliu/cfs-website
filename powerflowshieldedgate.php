@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Shielded & Split Gate Formation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in advanced shielded-gate (split-gate) power MOSFETs: lower shield electrode deposition, inter-electrode dielectric (IED) thick oxidation, upper control-gate polysilicon fill, shield-to-source grounding, and high-frequency figure-of-merit (FOM = Ron × Qgd) optimization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerflowshieldedgate.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

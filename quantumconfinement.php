@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Confinement | CFS Masterclasses">
     <meta property="og:description" content="When structural dimensions shrink below the electron de Broglie wavelength ($L \lesssim \lambda_{\text{dB}}$), spatial confinement quantizes the allowed energy spectrum into subbands, widening the effective bandgap: $\Delta E \propto \hbar^2 / (2m^* L^2)$.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumconfinement.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

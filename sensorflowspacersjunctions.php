@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Spacers & Strained Source/Drain Junctions | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in transistor spacer and junction formation: offset dielectric spacers, shallow source/drain extension (SDE) implants, low-k main spacers (SiN/SiOCN), deep N+/P+ source/drain implants, rapid thermal activation spike annealing, and sheet resistance metrology.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowspacersjunctions.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

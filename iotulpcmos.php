@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Ultra-Low-Power CMOS Logic | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on ultra-low-power (ULP) and low-leakage CMOS logic: sub-threshold ($V_{dd} < V_{th}$) and near-threshold computing, subthreshold swing physics ($S = \ln(10) \frac{k_B T}{q}(1 + C_d/C_{ox})$), fine-grained power gating with sleep transistors, state retention flip-flops (SRFF), dynamic voltage and frequency scaling (DVFS), and forward/reverse body biasing in 22nm/28nm FD-SOI platforms.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotulpcmos.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

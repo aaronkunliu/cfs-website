@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Nanochemistry | CFS Masterclasses">
     <meta property="og:description" content="Nanochemistry studies materials whose dimensions create size-dependent behavior: nanoparticles, quantum dots, nanowires, nanotubes, 2D materials, self-assembly, high surface-to-volume ratio.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/chemistrynanochemistry.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

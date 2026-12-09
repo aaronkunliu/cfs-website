@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Integrated Passive and Isolation Applications | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass covering deep trench capacitors (>200 nF/mm²), 5kVrms reinforced galvanic isolation barriers, CMTI > 150 kV/µs, sub-10 ppm/°C thin-film resistors, and 3D IPDs.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerpassivesisolation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

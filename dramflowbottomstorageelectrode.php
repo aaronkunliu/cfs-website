@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="ALD Bottom Storage Electrode (TiN/Ru) | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring capacitor hole pre-clean, native oxide strip on storage contacts, ultra-conformal atomic layer deposition (ALD) of titanium nitride (TiN) / ruthenium (Ru) bottom electrodes, 100% step coverage inside 60:1 aspect ratio cylinders, sacrificial temporary fill, and CMP node separation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowbottomstorageelectrode.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

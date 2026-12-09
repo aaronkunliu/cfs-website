@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Windows Networking | CFS Masterclasses">
     <meta property="og:description" content="Ethernet and Wi-Fi, TCP/IP, SMB 3.1.1, DNS/DHCP, Windows Filtering Platform, Remote Desktop, and PowerShell remoting.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/windowsnetworking.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

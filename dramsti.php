@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Shallow Trench Isolation and Active Area | CFS Masterclasses">
     <meta property="og:description" content="The complete engineering science of DRAM Shallow Trench Isolation (STI) and active area patterning: high-aspect-ratio trench etching, silicon nitride oxidation liners, flowable CVD (FCVD) void-free oxide gapfill, chemical mechanical polishing (CMP) stop on nitride, and angled active area island layouts for 6F² cells.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramsti.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

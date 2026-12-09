@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Deep-Well Formation & Triple-Well Isolation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring MeV high-energy deep N-well (DNW) implantation, noise isolation between RF/analog and digital ULP logic, substrate cross-talk suppression, and triple-well architectures.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotflowdeepwell.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

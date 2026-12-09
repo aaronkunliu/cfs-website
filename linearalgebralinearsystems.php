@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Systems of Linear Equations | CFS Masterclasses">
     <meta property="og:description" content="A system of linear equations $A\mathbf{x}=\mathbf{b}$ can have one unique solution, infinitely many solutions, or no solution. Geometric and algebraic criteria determine consistency and solution manifold structure.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebralinearsystems.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

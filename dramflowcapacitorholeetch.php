@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="High-Aspect-Ratio (>60:1) Capacitor Hole Etch | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring pattern transfer into thick amorphous carbon hardmask, cryogenic wafer cooling (-80°C), multi-frequency high-power RF plasma etching, deep fluorocarbon plasma chemistry, bowing/twisting suppression, high-aspect-ratio hole endpoint detection, and contact landing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowcapacitorholeetch.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

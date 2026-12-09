@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Core Dielectric Oxide Fill & Recess | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring dielectric silicon oxide gapfill inside hollow vertical macaroni channels (>70:1 AR), seam and void elimination, densification annealing, selective wet/plasma recess of the top core oxide, exposing the channel silicon rim, and clean preparation for 3D NAND drain plugs.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowcorefill.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

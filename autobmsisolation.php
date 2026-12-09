@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Battery-Management and Isolation Devices | CFS Masterclasses">
     <meta property="og:description" content="7-level comprehensive masterclass covering millivolt-accuracy cell monitoring, 800V galvanic isolation, >150kV/µs CMTI capacitive barriers, EIS spectroscopy, and ASIL D safety.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autobmsisolation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

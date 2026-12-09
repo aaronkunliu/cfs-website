@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="MOL Contacts & Local Interconnect | CFS Masterclasses">
     <meta property="og:description" content="The materials science and device integration of Middle-of-Line (MOL) contact plugs and local interconnects: contact hole dry etching through thick pre-metal dielectric (PMD), self-aligned contacts (SAC), atomic layer deposited Ti/TiN adhesion and diffusion barriers, CVD and ALD tungsten plug fill, low contact resistivity ($\rho_c < 10^{-8}\,\Omega\cdot\text{cm}^2$), and high-voltage breakdown clearance between adjacent contacts in BCD and PMIC blocks.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotmolcontacts.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

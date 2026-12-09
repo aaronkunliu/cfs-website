@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Bipolar | CFS Masterclasses">
     <meta property="og:description" content="Shockley's 1948 junction revolution: minority carrier injection across ultra-thin bases, current gain beta, Ebers-Moll modeling, Early voltage, Kirk base push-out, and sub-terahertz SiGe Heterojunction Bipolar Transistors.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/bipolar.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

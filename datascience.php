@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Data Science | CFS Masterclasses">
     <meta property="og:description" content="The complete end-to-end discipline of turning raw signals into predictive models and actionable insight: exploratory data analysis, hypothesis testing, supervised and unsupervised learning, deep neural representations, and scalable production machine learning pipelines.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/datascience.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

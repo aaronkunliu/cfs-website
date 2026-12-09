@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Coplanar Waveguides & Transmission Lines | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in grounded coplanar waveguide (GCPW) and microstrip transmission line design, characteristic impedance engineering (50 Ohm ± 2%), dielectric dispersion minimization, and low attenuation up to 100 GHz.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowtransmissionlines.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

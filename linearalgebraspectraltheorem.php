@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Spectral Theorem | CFS Masterclasses">
     <meta property="og:description" content="A real symmetric matrix can be factored as $A = Q\Lambda Q^T$, where Q is orthogonal, Lambda is diagonal with purely real eigenvalues, and eigenvectors can be chosen orthonormal. This theorem underpins covariance, quantum mechanics, and optimization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebraspectraltheorem.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

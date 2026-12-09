@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Offset Spacer & Extension Engineering | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring conformal atomic layer deposition (ALD) of low-k spacer dielectrics (SiBCN, SiOCN), anisotropic spacer dry etching, ultra-shallow source/drain extensions (SDE), halo/pocket implants, and millisecond annealing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/flowoffsetspacers.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

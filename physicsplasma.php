@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Plasma Physics | CFS Masterclasses">
     <meta property="og:description" content="Plasma physics: ionized gases containing electrons, ions, radicals, and neutral species; Debye shielding, plasma frequency, electron temperature, and CCP/ICP reactors.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/physicsplasma.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

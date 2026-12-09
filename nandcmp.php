@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="CMP and Planarization | CFS Masterclasses">
     <meta property="og:description" content="The advanced engineering science of Chemical-Mechanical Planarization (CMP) in 3D NAND: planarization of severe staircase topography ($> 8\,\mu\text{m}$ pre-CMP steps), high-selectivity ceria ($\text{CeO}_2$) slurries for dielectric polish, tungsten gate overburden CMP, copper dual-damascene polish, and wafer within-die (WID) uniformity control.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandcmp.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

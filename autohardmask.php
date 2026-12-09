@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automotive Hardmask and Pattern Transfer | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring amorphous carbon (APF), TiN metallic hardmasks, SADP pitch-walking mitigation, ALE atomic layer pattern transfer, and zero-pinhole stripping.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autohardmask.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

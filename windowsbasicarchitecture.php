@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Windows Basic Architecture | CFS Masterclasses">
     <meta property="og:description" content="The 6-tier execution stack: Hardware -> Windows kernel and drivers -> system services -> Windows APIs and runtimes -> applications -> users and administrators.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/windowsbasicarchitecture.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

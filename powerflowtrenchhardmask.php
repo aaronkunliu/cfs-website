@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Trench Hardmask Pattern & Open | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in sub-micron trench hardmask engineering: pad oxide stress buffering, LPCVD silicon nitride/CVD TEOS oxide deposition, deep-UV BARC/resist patterning, anisotropic fluorocarbon plasma open, and CD-SEM profile verification.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerflowtrenchhardmask.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

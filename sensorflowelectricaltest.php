@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Mixed-Signal Sensor Wafer Probe (ATE) | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in mixed-signal sensor probe testing: automated test equipment (ATE) architectures, low-noise capacitive readout testing (<1 aF resolution), ADC/DAC linearity, bandgap reference verification, built-in self-test (BIST) electrostatic actuation, and wafer map binning.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowelectricaltest.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

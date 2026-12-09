@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Self-Aligned Bitline Contact (DC) Formation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring bitline contact hardmask deposition, direct contact (DC) lithography, high-aspect-ratio self-aligned contact (SAC) etching between buried wordlines, native oxide pre-clean, titanium/cobalt silicide formation, doped polysilicon/tungsten plug fill, and contact CMP.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowbitlinecontact.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

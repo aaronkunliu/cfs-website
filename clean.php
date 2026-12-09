@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Clean | CFS Masterclasses">
     <meta property="og:description" content="The microscopic surface physics, chemical thermodynamics, and fluid dynamics of semiconductor contamination control: Werner Kern's RCA Standard Cleans (SC-1 particle lift-off & SC-2 metallic trace desorption), dilute HF oxide stripping, megasonic acoustic streaming boundary layer thinning, Marangoni surface-tension gradient drying, cryogenic aerosol cleaning, and sub-2nm GAA CFET defect-free surface preparation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/clean.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

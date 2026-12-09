@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Thermal and Nonthermal Plasmas | CFS Masterclasses">
     <meta property="og:description" content="Plasmas divide fundamentally into thermal (LTE: Te approx Ti approx Tg, high collision rates, atmospheric torches) and nonthermal (non-LTE: Te >> Ti approx Tg, low pressure glow discharges, semiconductor etching/CVD).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmathermalnonthermal.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

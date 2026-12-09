@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="FET | CFS Masterclasses">
     <meta property="og:description" content="The ubiquitous engine of modern computing: voltage-controlled channel conduction from JFET and MESFET to silicon MOSFETs, surface potential, body effect, gradual channel approximation, subthreshold swing, DIBL, and complementary logic switching.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/fet.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

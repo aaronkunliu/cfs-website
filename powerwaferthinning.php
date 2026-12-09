@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Power Wafer Thinning | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring diamond wheel grinding, wet chemical stress relief, temporary carrier bonding, Taiko self-supporting edge rings, SiC substrate thinning, and <30µm 3D power stacks.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerwaferthinning.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

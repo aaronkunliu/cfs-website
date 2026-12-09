@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Plasma Chamber Cleaning | CFS Masterclasses">
     <meta property="og:description" content="Deposition and etch processes deposit residual polymeric and dielectric films on chamber walls, altering wall recombination coefficients, shedding killer particles, and causing recipe drift. Remote NF3 plasma sources and in-situ fluorine/oxygen cleans restore pristine wall boundaries.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmachambercleaning.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

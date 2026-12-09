@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="DRAM Capacitor Electrode Applications | CFS Masterclasses">
     <meta property="og:description" content="The materials physics and atomic-scale deposition science of DRAM capacitor electrodes: ultra-conformal Atomic Layer Deposition (ALD) of titanium nitride (TiN) bottom electrodes, noble metal ruthenate (Ru) films, top electrode plate filling, work function ($\Phi_m$) alignment with high-k conduction bands, and cylinder vs pillar geometries.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramcapacitorelectrode.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

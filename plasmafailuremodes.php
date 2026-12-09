@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Common Plasma-Science Failure Modes | CFS Masterclasses">
     <meta property="og:description" content="Systematic root-cause analysis of critical failure modes in plasma equipment: sheath collapse, unipolar micro-arcing, recipe drift due to chamber wall seasoning loss, RF match hunting, reactant gas starvation, focus ring erosion, and particulate burst showers.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmafailuremodes.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

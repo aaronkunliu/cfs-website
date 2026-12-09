@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automotive Statistical Screening (PAT & DPAT) | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in Part-Average Testing (PAT), Dynamic Part-Average Testing (DPAT), Statistical Bin Limits (SBL), Good-Die-in-a-Bad-Neighborhood (GDIBN) outlier removal, and achieving <1 DPPM automotive zero-defect quality.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowstatisticalscreening.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

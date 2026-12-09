@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Mass Spectrometry | CFS Masterclasses">
     <meta property="og:description" content="Mass spectrometry separates and detects ions based on mass-to-charge ratio. Applications: molecular identification, gas analysis, contamination monitoring, isotope analysis, plasma chemistry, leak detection (RGA, SIMS).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/chemistrymassspectrometry.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

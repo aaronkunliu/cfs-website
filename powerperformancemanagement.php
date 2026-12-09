@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Power and Performance Management | CFS Masterclasses">
     <meta property="og:description" content="The definitive masterclass in operating system power efficiency and performance optimization: ACPI power states, CPU sleep C-states, P-states and dynamic voltage/frequency scaling (DVFS), schedutil CPUFreq governor, Energy-Aware Scheduling (EAS), big.LITTLE / DynamIQ heterogeneous cores, Intel RAPL power capping, thermal throttling, Linux perf and flame graphs, eBPF in-kernel telemetry, zero-copy I/O, and autonomous AI power governors.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerperformancemanagement.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

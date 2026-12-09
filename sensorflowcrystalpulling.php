@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Sensor Monocrystalline Ingot Growth | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in Czochralski single-crystal silicon growth for sensors: Dash neck dislocation elimination, crystal orientation control (<100> and <110> for anisotropic etching), diameter control, oxygen/carbon precipitation engineering, and point-defect management.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowcrystalpulling.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

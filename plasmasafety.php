@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Plasma Safety | CFS Masterclasses">
     <meta property="og:description" content="Semiconductor plasma processing involves severe hazards: multi-kW high-voltage RF radiation, pyrophoric, toxic, flammable, and corrosive gases (SiH4, NF3, Cl2, HBr, WF6, BCl3), intense UV/VUV optical emissions, extreme vacuum/pressure differentials, and hazardous exhaust byproducts.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmasafety.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

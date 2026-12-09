@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Transistor Devices | CFS Masterclasses">
     <meta property="og:description" content="From water-pipe valves to quantum subbands and TCAD compact modeling: the complete 7-level masterclass in semiconductor device physics.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/transistordevices.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')    renderMath();
     window.addEventListener('load', renderMath);

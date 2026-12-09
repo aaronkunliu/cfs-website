@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Mobile Operating Systems | CFS Masterclasses">
     <meta property="og:description" content="The definitive masterclass in mobile operating system engineering: Android (AOSP, Linux kernel modifications, Binder IPC, Android Runtime ART, Zygote, SurfaceFlinger, Project Treble, Low-Memory Killer Daemon LMKD) and iOS/iPadOS (XNU/Darwin microkernel, Mach IPC, Cocoa Touch, Metal, SpringBoard, Jetsam, Secure Enclave Processor SEP), touch latency optimization, thermal budgeting, background execution limits, and biometric security.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/mobileoperatingsystems.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

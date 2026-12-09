@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Variational Quantum Algorithms | CFS Masterclasses">
     <meta property="og:description" content="Variational quantum algorithms combine parameterized quantum circuits (ansätze) with classical numerical optimization: prepare state $|\psi(\theta)\rangle$, measure cost Hamiltonian expectation value, update parameters classically, and repeat. Core challenges include barren plateaus and shot noise.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcvariationalalgorithms.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

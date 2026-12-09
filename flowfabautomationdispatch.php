@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automated Fab Material Handling & FOUP Dispatch | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring Automated Material Handling Systems (AMHS), Overhead Hoist Transport (OHT) vehicles, Front Opening Unified Pod (FOUP) purging, SEMI SECS/GEM communications, Q-time automation, and dynamic dispatching algorithms.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/flowfabautomationdispatch.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

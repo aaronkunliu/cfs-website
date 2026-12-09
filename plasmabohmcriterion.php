@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Bohm Criterion | CFS Masterclasses">
     <meta property="og:description" content="For a stable sheath to form, ions must enter the sheath with at least the Bohm velocity (ion sound speed): u_B = sqrt(k_B * T_e / M_i). This fundamental stability criterion mandates the existence of a quasi-neutral presheath where ions are accelerated before entering the non-neutral sheath.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmabohmcriterion.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

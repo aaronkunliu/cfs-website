@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Wafer Handling & Factory Automation | CFS Masterclasses">
     <meta property="og:description" content="Complete masterclass on fab automation: FOUP/AMHS overhead hoist vehicles, Bernoulli edge-grip robot handling for thin/bowed wafers, SECS/GEM300 protocols, queue-time (Q-time) management, and lights-out digital twins.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commfabautomation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Radio-Frequency Sheaths | CFS Masterclasses">
     <meta property="og:description" content="In RF discharges, the sheath oscillates with time. The sheath voltage and thickness expand and contract during the RF cycle, creating complex ion-energy dynamics, harmonic generation, self-bias voltages, and stochastic collisionless electron heating.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmarfsheaths.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

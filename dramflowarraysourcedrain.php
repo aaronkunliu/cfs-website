@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Array Source/Drain Implantation & Activation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring array source/drain ion implantation, phosphorus/arsenic dopant species, extension shallow junction formation, anti-punchthrough suppression, rapid thermal annealing (RTA), sub-millisecond laser spike annealing, and junction leakage suppression for 64ms+ DRAM retention.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowarraysourcedrain.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

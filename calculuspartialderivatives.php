@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Partial Derivatives | CFS Masterclasses">
     <meta property="og:description" content="A partial derivative measures change in one variable while holding others fixed: df/dx_i. In fab process models Y=f(T,P,F,W), dY/dT measures local sensitivity of yield to temperature.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculuspartialderivatives.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

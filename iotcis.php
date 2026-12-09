@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="CMOS Image Sensors Architecture | CFS Masterclasses">
     <meta property="og:description" content="The device physics and architecture of CMOS Image Sensors (CIS) for smart IoT edge vision: 4-Transistor (4T) pinned photodiode (PPD) active pixel operation, Backside Illumination (BSI) wafer bonding, quantum efficiency (QE), full-well capacity (FWC), kTC noise cancellation via Correlated Double Sampling (CDS), sub-micron pixel scaling, and ultra-low-power event-driven vision.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotcis.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Hardmask & Pattern Transfer | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on hardmask engineering and pattern transfer for advanced IoT, MEMS, and power semiconductor fabrication: thick amorphous carbon layers (ACL / PECVD carbon), spin-on carbon (SOC) planarizing films, silicon oxynitride (SiON) dielectric caps, atomic layer deposited TiN and Ru metal hardmasks, etch selectivities exceeding 60:1 for deep silicon and trench Bosch processes, and stress-neutral film balancing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iothardmask.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

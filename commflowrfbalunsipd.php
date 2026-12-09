@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="High-Q Spiral Inductors, Baluns and IPDs | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in high quality factor (Q > 25-40) spiral inductors, monolithic integrated passive devices (IPD), 1:1 and 1:2 baluns, directional couplers, and Wilkinson power dividers for cellular and radar communications.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowrfbalunsipd.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

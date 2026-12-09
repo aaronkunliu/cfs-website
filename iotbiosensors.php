@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Environmental, Chemical & Biosensors | CFS Masterclasses">
     <meta property="og:description" content="The material science, microfabrication, and surface functionalization of environmental and biomedical sensors for smart IoT: Ion-Sensitive Field-Effect Transistors (ISFET) for pH and DNA sequencing, suspended low-power dielectric micro-hotplates for metal-oxide (MOX) gas sensing ($< 15\,\text{mW}$ at 350°C), electrochemical gold/platinum micro-electrodes, microfluidic channel integration in silicone/glass, and bioreceptor self-assembled monolayers (SAM).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotbiosensors.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

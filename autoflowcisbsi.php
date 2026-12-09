@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="CIS Backside Illumination & Microlenses | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in wafer-to-wafer direct bonding to logic carriers, coarse/fine mechanical backgrinding down to 2-3µm, chemical stress relief, backside passivation, Bayer color filter arrays, and reflowed polymer microlenses.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowcisbsi.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

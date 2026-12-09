@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="CMOS & Digital Testing Applications | CFS Masterclasses">
     <meta property="og:description" content="Complete masterclass on digital testing: ATE architectures, scan compression DFT, at-speed transition delay fault screening, Logic/Memory BIST with BISR, high-parallelism wafer probing, and speed binning.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commdigitaltest.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

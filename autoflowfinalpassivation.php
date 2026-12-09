@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Final Passivation & Polyimide Buffer | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in dual-layer SiO2/Si3N4 hermetic moisture barrier passivation, photosensitive polyimide (PI) or polybenzoxazole (PBO) stress buffer coating, dry pad opening etching, and harsh environmental qualification.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowfinalpassivation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

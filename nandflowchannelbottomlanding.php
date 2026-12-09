@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Channel-Bottom Source Connection & Selective Epi Plug | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring bottom native oxide removal, selective epitaxial growth (SEG) of silicon in high-aspect channel hole bottoms, bottom contact resistance, dopant diffusion, activation annealing, and electrical grounding to the common source line for 3D NAND.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowchannelbottomlanding.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Photonic Quantum Computing | CFS Masterclasses">
     <meta property="og:description" content="Photonic quantum computing encodes information in photons traveling through waveguide circuits. Advantages include room-temperature propagation and natural networking. Challenges include deterministic single-photon generation, photon loss, and two-qubit gate probabilistic bottlenecks.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcphotoniccomputing.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

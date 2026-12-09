@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Apple Hardware | CFS Masterclasses">
     <meta property="og:description" content="Hardware engineering, Apple silicon SoC architectures, unified memory, thermal design, and system-level packaging for professional Mac computing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/applehardware.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

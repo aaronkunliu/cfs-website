@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="LU Decomposition | CFS Masterclasses">
     <meta property="og:description" content="LU factorization expresses $A = LU$ (or $PA = LU$ with partial pivoting), where L is unit lower triangular and U is upper triangular. It is the primary workhorse for solving general square linear systems across scientific computing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebralu.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

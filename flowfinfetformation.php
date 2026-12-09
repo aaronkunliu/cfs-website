@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="FinFET Fin Formation & Recess | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass covering Self-Aligned Double/Quadruple Patterning (SADP/SAQP), fin hardmask stacks, cryogenic anisotropic silicon fin etching, fin profile verticality >89°, fin oxidation damage repair, and oxide recess.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/flowfinfetformation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

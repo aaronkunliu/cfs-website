@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Thyristor, SCR, TRIAC and GTO | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring P-N-P-N regenerative latching, critical dV/dt and dI/dt protection, TRIAC four-quadrant triggering, GTO/IGCT unity-gain turn-off, and 12GW UHVDC valves.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerthyristors.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

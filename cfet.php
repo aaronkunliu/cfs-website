@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="CFET | CFS Masterclasses">
     <meta property="og:description" content="The ultimate 3D CMOS revolution: vertically stacking nFET nanosheets directly on top of pFET nanosheets, slashing standard cell footprint by 50%, monolithic vs sequential 3D integration, high-aspect-ratio vertical etching, dual-work-function metal isolation, through-dielectric vias, and backside power delivery.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/cfet.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

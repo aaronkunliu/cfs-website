@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Piezoresistive & Capacitive Pressure Sensor | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in pressure sensor completion: thin deformable silicon membranes (2–20 µm), implanted piezoresistors configured in a 4-element Wheatstone bridge, capacitive absolute pressure cavities, overpressure mechanical stops, and burst pressure testing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowpressuresensor.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

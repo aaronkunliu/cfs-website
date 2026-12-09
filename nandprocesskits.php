@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Process-Kit Applications | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive engineering masterclass on semiconductor Process-Kit Applications in 3D NAND: single-crystal silicon and silicon carbide (SiC) focus rings, edge edge-ring erosion dynamics, dual-zone electrostatic chucks (ESC), ceramic gas distribution showerheads, plasma chamber consumable degradation, and wafer edge yield optimization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandprocesskits.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

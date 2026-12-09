@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Entanglement | CFS Masterclasses">
     <meta property="og:description" content="Entanglement occurs when a multi-particle quantum state cannot be factored into product states of individual subsystems: $|\Psi\rangle \neq |\psi_A\rangle \otimes |\psi_B\rangle$. Entangled states exhibit non-local correlations that enable quantum teleportation and quantum computing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumentanglement.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

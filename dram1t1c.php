@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="1T1C Bitcell Physics | CFS Masterclasses">
     <meta property="og:description" content="The definitive masterclass on the 1-Transistor 1-Capacitor (1T1C) DRAM memory cell: charge-sharing equations, signal sensing margins, subthreshold leakage, GIDL suppression, high-k dielectric polarization, and retention physics.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dram1t1c.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

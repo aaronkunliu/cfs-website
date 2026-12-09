@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Classical Mechanics | CFS Masterclasses">
     <meta property="og:description" content="Classical mechanics: motion and forces at ordinary scales and speeds; Newton's laws, work and energy, momentum, rotation, oscillations, collisions, and rigid-body mechanics.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/physicsclassicalmechanics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

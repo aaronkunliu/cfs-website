@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Rank | CFS Masterclasses">
     <meta property="og:description" content="The rank of a matrix is the number of independent directions represented by its rows or columns. Rank determines independent constraints, column/row space dimension, data redundancy, and model identifiability.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebrarank.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

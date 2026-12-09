@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Network Processors & Switching ASICs | CFS Masterclasses">
     <meta property="og:description" content="Masterclass covering terabit packet processing engines, TCAM search tables, 51.2T/102.4T switch ASICs, 224G SerDes integration, and co-packaged optics architectures.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commnetworkasic.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

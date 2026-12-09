@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Application and Runtime Support | CFS Masterclasses">
     <meta property="og:description" content="The authoritative masterclass in application execution layers: API vs ABI contracts, syscall wrappers, glibc vs musl, stdio buffering, ELF binaries, dynamic linker ld.so, GOT/PLT lazy binding, jemalloc arenas, TLS, signal frames, DWARF stack unwinding, package management, and WebAssembly (WASI).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/applicationruntimesupport.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

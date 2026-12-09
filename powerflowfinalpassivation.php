@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Final Passivation & Polyimide Buffer | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in dual-layer dielectric and polymer passivation: PECVD silicon oxide and hermetic silicon nitride deposition, spin-coating photosensitive polyimide (PI) / polybenzoxazole (PBO) stress buffers, vacuum thermal cure (300°C–350°C), and film stress metrology.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerflowfinalpassivation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

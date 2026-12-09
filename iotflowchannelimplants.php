@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Multi-VT Channel & Threshold Engineering | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring 4-way multi-threshold doping: Ultra-Low Leakage (ULL/eHVT), High-VT (HVT), Standard-VT (SVT), and Low-VT (LVT), halo/pocket doping, and DIBL suppression.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotflowchannelimplants.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

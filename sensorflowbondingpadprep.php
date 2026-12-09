@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Hybrid Bonding Pad Preparation & CMP | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in direct Cu-SiO2 hybrid bonding preparation: ultra-flat chemical mechanical planarization (CMP), copper pad dishing control (<2 nm), dielectric erosion minimization, surface plasma activation (N2/Ar/O2), and Angstrom-level RMS surface roughness conditioning.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowbondingpadprep.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Effective Mass | CFS Masterclasses">
     <meta property="og:description" content="Electrons in a periodic crystal accelerate under external fields as though they possess an effective mass: $m^* = \hbar^2 (d^2E/dk^2)^{-1}$. The effective mass connects band curvature to carrier mobility, density of states, and anisotropic multi-valley transport.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumeffectivemass.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

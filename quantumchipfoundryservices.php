@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Application to Chip Quantum and Foundry Quantum | CFS Masterclasses">
     <meta property="og:description" content="Quantum physics provides the microscopic foundation for the entire ChipFoundryServices technology chain: Materials (bonding, bands), Devices (tunneling, subbands), Design (variability), Manufacturing (metrology), Infrastructure, AI, and Autonomous Agents.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumchipfoundryservices.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

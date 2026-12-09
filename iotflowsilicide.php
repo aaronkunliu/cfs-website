@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Self-Aligned Silicide (Salicide) Formation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass detailing pre-metal cleans, PVD nickel-platinum (NiPt) deposition, two-step rapid thermal annealing (RTA-1 / RTA-2), selective metal stripping, and low-resistance NiSi stabilization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotflowsilicide.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

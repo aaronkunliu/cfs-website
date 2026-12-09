@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="CMOS ASIC Screen Oxide & Well Modules | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in CMOS sensor interface well engineering: sacrificial screen oxide growth, deep N-well implantation, retrograde analog P-wells, triple-well noise isolation, high-voltage sensor drive wells (12V–40V), guard rings, and high-temperature drive-in activation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowscreenoxidewells.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

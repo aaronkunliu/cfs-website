@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automotive GaN HEMT & p-GaN Gate | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in normally-off enhancement-mode (e-mode) GaN HEMTs: selective p-GaN gate etching, low-resistance ohmic contacts, gate and source field plates, dynamic on-resistance suppression, and automotive power qualification.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowganhemt.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Static Electrical Wafer Probing | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in static parametric power wafer sort: high-voltage/high-current probers, vertical chuck drain contact, needle and membrane probe cards, measurement of Vth, Idss, Igss, Rdson, BVdss, gm, and body diode forward voltage (Vsd) across 100% of production dies.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerflowstaticelectricaltest.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

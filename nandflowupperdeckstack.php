@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Upper-Deck ONON Stack Deposition | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring upper-deck alternating SiO2/Si3N4 deposition, active wordline tiers, string select gate (SSG) tiers, top dummy wordlines, cumulative film stress across 200–300 total layers, wafer bow mitigation (>6µm physical stack), and deck interface adhesion for 3D NAND.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowupperdeckstack.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

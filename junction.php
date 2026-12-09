@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Junction | CFS Masterclasses">
     <meta property="og:description" content="The foundational atomistic building block of all semiconductor devices: thermal equilibrium, Poisson band bending, built-in potential, Shockley ideal diode equation, junction capacitance, avalanche breakdown, and heterojunction bandgap engineering.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/junction.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

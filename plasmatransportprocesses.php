@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Transport Processes | CFS Masterclasses">
     <meta property="og:description" content="Plasma transport includes: Diffusion, drift, convection, mobility, thermal transport, ambipolar diffusion, cross-field transport, and surface loss. Flux: Gamma_s = n_s * mu_s * E - D_s * grad(n_s) + n_s * u.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmatransportprocesses.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

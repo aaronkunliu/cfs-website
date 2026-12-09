@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Windows Security | CFS Masterclasses">
     <meta property="og:description" content="Microsoft Defender, Defender Firewall, Secure Boot, TPM, BitLocker, Credential Guard, Device Guard, Application Control, and Windows Sandbox.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/windowssecurity.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

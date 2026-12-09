@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Storage-Node Contact Applications | CFS Masterclasses">
     <meta property="og:description" content="The specialized process engineering of DRAM Storage-Node Contacts (SNC): Buried Contact (BC) etching between tightly pitched bitlines, self-aligned contact (SAC) selectivity over silicon nitride spacers, phosphorus-doped polysilicon plugs, metal-semiconductor contact resistance ($R_c$), and ohmic silicide landing interfaces.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramstoragenode.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

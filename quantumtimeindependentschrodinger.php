@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Time-Independent Schrödinger Equation | CFS Masterclasses">
     <meta property="og:description" content="For stationary states, separation of variables produces the eigenvalue problem $\hat{H}\psi_n = E_n\psi_n$. Allowed eigenstates $\psi_n$ have constant probability densities and definite energies $E_n$, forming an orthonormal basis.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumtimeindependentschrodinger.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

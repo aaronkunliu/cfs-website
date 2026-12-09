@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Gates | CFS Masterclasses">
     <meta property="og:description" content="Quantum gates transform quantum states through unitary operations: $|\psi_{\text{out}}\rangle = U|\psi_{\text{in}}\rangle$ with $U^\dagger U = I$. Core single-qubit gates include Pauli X (bit flip), Pauli Y, Pauli Z (phase flip), Hadamard H, Phase S, T gate, and continuous rotations Rx, Ry, Rz.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcgates.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

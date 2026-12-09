@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Embedded SRAM Applications | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on embedded Static RAM (eSRAM) for low-power IoT microcontrollers: standard 6T high-density bitcells ($< 0.03\,\mu\text{m}^2$), 8T and 10T dual-port sub-threshold bitcells, static noise margin (SNM) optimization, transient write assist (negative bitline, wordline boost), sleep-mode data retention scaling ($V_{ret} \approx 0.4\,\text{V}$), and alpha/neutron radiation soft-error rate (SER) hardening.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotembeddedsram.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

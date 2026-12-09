@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Plasma Reactor Engineering | CFS Masterclasses">
     <meta property="og:description" content="Industrial plasma reactor engineering integrates chamber geometry, electrode design, dielectric windows, gas showerheads, vacuum pumping conductance, wall coatings (Y2O3, Al2O3), and dual-zone electrostatic chucks (ESC) to deliver ultra-uniform processing across 300mm wafers.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmareactorengineering.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

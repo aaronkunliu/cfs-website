@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automotive MEMS Applications | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring airbag crash accelerometers, TPMS pressure sensors, 250-bar in-cylinder combustion sensors, tactical-grade 6-DoF IMUs, PMUT park assist, and ASIL D safety.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/automemsapplications.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

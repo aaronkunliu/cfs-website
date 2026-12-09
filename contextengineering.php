@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Context Engineering | CFS Masterclasses">
     <meta property="og:description" content="The architectural engineering of information flow in attention-based language models: Byte-Pair Encoding limits, Rotary Position Embeddings (RoPE), KV cache memory optimization, prompt prefix caching, selective context distillation, and long-context needle-in-a-haystack retrieval.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/contextengineering.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

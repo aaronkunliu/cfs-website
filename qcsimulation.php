@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Simulation | CFS Masterclasses">
     <meta property="og:description" content="Quantum simulation uses quantum hardware to model intractable quantum systems: molecular bonding, reaction pathways, magnetic materials, and semiconductor defects. Trotter-Suzuki decomposition and block encoding map physical Hamiltonians into quantum circuits.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcsimulation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

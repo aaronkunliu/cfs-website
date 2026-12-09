@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Simulators | CFS Masterclasses">
     <meta property="og:description" content="Classical simulators are critical for algorithm debugging, noise modeling, and hardware verification. Techniques include state-vector simulators ($2^n$ memory), density-matrix simulators ($4^n$ memory), stabilizer simulators (thousands of qubits), and tensor-network contractions.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcsimulators.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

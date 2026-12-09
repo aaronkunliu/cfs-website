@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Deck Stacking and Deck-to-Deck Connection | CFS Masterclasses">
     <meta property="og:description" content="Advanced engineering masterclass on 3D NAND deck stacking and deck interface integration: inter-deck dielectric deposition and CMP planarization, high-precision alignment marks, channel-to-channel landing pad etch and punch-through, interface resistance suppression, and mechanical stability across multi-tier deck boundaries.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nanddeckconnection.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

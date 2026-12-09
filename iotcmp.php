@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="CMP & Planarization | CFS Masterclasses">
     <meta property="og:description" content="The tribology, chemical kinetics, and machine engineering of Chemical-Mechanical Planarization (CMP) for IoT, analog, and sensor platforms: shallow trench isolation (STI) CMP with high-selectivity ceria slurries, tungsten contact plug CMP, copper dual-damascene polish with minimal dishing and erosion, polymer planarization CMP for MEMS cavity capping, and real-time motor torque / optical endpoint detection.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotcmp.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

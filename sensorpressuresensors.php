@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Pressure Sensor Applications | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring piezoresistive and capacitive pressure sensors, anisotropic KOH/TMAH vs DRIE cavity etching, harsh media isolation, tire pressure monitoring (TPMS), and barometers.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorpressuresensors.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

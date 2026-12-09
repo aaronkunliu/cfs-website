@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Condition Number | CFS Masterclasses">
     <meta property="og:description" content="The condition number $\kappa(A) = ||A|| ||A^{-1}||$ measures sensitivity to input perturbations. A large condition number means small input errors produce massive solution errors. Ill-conditioning stems from nearly dependent columns, poor scaling, or inadequate design.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebraconditionnumber.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

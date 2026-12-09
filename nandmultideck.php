@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Multi-Deck Stacking Architecture | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on multi-deck 3D NAND architectures: single-deck aspect ratio scaling walls ($>70:1$), double-deck and triple-deck manufacturing flows, inter-deck dielectric bonding, channel-to-channel landing overlay tolerances ($< 3\,\text{nm}$), and wafer warpage stress compensation across thick dielectric films.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandmultideck.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

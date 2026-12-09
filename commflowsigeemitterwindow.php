@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Nanoscale Emitter Window and Poly Emitter | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in sub-100nm self-aligned emitter window dry etch, interfacial oxide passivation, in-situ arsenic-doped polysilicon emitter deposition, and rapid thermal anneal for ultra-shallow emitter-base junctions.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowsigeemitterwindow.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

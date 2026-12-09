@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Contact Etch-Stop Layer & ILD0 | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring contact etch-stop layer (CESL) stress liners, flowable CVD (FCVD) oxide fill around high-aspect dummy gates, steam curing, ILD0 CMP stopping on dummy poly, and dishing control.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/flowild0cesl.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

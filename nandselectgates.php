@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="String-Select and Ground-Select Gates | CFS Masterclasses">
     <meta property="og:description" content="Masterclass on String-Select and Ground-Select Gate architecture and process integration: top Drain Select Gates (SGD), bottom Ground Select Gates (SGS), string selection cut isolation lithography, threshold voltage ($V_{th}$) stability, body effect, sub-femtoampere off-state leakage, and high-frequency string multiplexing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandselectgates.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

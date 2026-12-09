@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="P-Body Implantation & Drive-In | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in power MOSFET body junction formation: boron ion implantation through screen oxide, multi-energy chaining, high-temperature thermal drive-in diffusion (1050°C–1150°C), vertical channel length determination, and junction depth metrology.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerflowbodyimplantation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

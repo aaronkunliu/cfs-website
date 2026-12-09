@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Replacement-Gate Sacrificial-Layer Removal | CFS Masterclasses">
     <meta property="og:description" content="Definitive masterclass on sacrificial nitride wet chemical removal in 3D NAND: hot phosphoric acid ($\text{H}_3\text{PO}_4$) chemistry ($150^\circ\text{C}$ to $165^\circ\text{C}$), silica-water replenishment, infinite selectivity ($S > 100:1$) over silicon oxide, mass transport through high-aspect lateral cavities, and post-strip chemical rinse drying.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandsacrificialremoval.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

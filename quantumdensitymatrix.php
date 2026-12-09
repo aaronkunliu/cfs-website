@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Density Matrix | CFS Masterclasses">
     <meta property="og:description" content="The density matrix $\rho = \sum p_i |\psi_i\rangle\langle\psi_i|$ represents both pure quantum superpositions and mixed statistical ensembles. Expectation values are computed via $\langle A\rangle = \operatorname{Tr}(\rho\hat{A})$. Time evolution follows the von Neumann equation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumdensitymatrix.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

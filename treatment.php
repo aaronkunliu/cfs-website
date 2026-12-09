@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Treatment | CFS Masterclasses">
     <meta property="og:description" content="The master science and thermal physics of post-implant wafer treatment: Rapid Thermal Annealing (RTA), Solid-Phase Epitaxial Regrowth (SPER), sub-millisecond Flash Lamp Annealing (FLA), non-melt Laser Spike Annealing (LSA), self-aligned nickel-platinum silicidation (NiPtSi), and sub-400°C microwave annealing for 3D CFET logic.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/treatment.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

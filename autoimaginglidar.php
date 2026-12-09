@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="CMOS Image Sensors, SPAD and LiDAR | CFS Masterclasses">
     <meta property="og:description" content="7-level comprehensive curriculum covering >140dB HDR CMOS image sensors, LED flicker mitigation, SPAD dToF arrays, wafer-to-wafer Cu-Cu bonding, and FMCW coherent LiDAR.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoimaginglidar.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

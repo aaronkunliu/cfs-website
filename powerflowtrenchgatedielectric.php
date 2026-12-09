@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Trench Gate Dielectric Synthesis | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in trench gate oxide formation: thick bottom oxide (TBO) selective growth, sidewall gate oxide thermal growth (30–100 nm), in-situ nitric oxide (NO) nitridation, interface-state density (Dit) reduction, and charge-to-breakdown (QBD) reliability qualification.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerflowtrenchgatedielectric.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

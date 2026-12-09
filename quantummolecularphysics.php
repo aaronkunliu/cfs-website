@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Molecular Quantum Physics | CFS Masterclasses">
     <meta property="og:description" content="Quantum mechanics explains covalent bonding, molecular orbital theory (LCAO), vibrational-rotational spectra, and chemical reaction pathways. The Born-Oppenheimer approximation decouples fast electronic motion from slow nuclear motion.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantummolecularphysics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

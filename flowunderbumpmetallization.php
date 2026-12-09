@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Under-Bump Metallization | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring Under-Bump Metallization (UBM): bond pad surface plasma preclean, sputtering adhesion/barrier layers (Ti/Cu, TiW/Cu, Cr/Cu/Au), Redistribution Layers (RDL), selective wet chemical etching, and intermetallic prevention.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/flowunderbumpmetallization.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

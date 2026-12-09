@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automotive MCU and Embedded NVM | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive 7-level masterclass spanning lockstep CPU cores, embedded nonvolatile memory (eFlash/eMRAM), AEC-Q100 Grade 0 qualification, and ASIL D safety architectures.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/automcu.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

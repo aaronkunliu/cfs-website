@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Parallel and High-Performance Computing in R | CFS Masterclasses">
     <meta property="og:description" content="Parallel and high-performance computing in R: parallel processing (parallel, future, foreach), vectorization optimization, C++ integration (Rcpp), memory profiling, and GPU computing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/rparallelhpc.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

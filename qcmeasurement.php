@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Measurement | CFS Masterclasses">
     <meta property="og:description" content="Measurement converts quantum state $|\psi\rangle = \sum c_x |x\rangle$ into a classical outcome x with probability P(x) = |c_x|^2, collapsing the wavefunction. Because outcomes are probabilistic, circuits execute multiple repetitions called shots to reconstruct probability distributions.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcmeasurement.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

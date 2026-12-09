@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Application Platform | CFS Masterclasses">
     <meta property="og:description" content="Native macOS software development with Swift, Objective-C, C/C++, SwiftUI, AppKit, Metal, Core ML, Xcode, and cross-platform stacks.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/macosappplatform.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

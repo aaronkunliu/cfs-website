@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Semiconductor Mathematics | CFS Masterclasses">
     <meta property="og:description" content="Semiconductor mathematics: Poisson's equation, drift-diffusion transport, continuity equations, Fermi-Dirac statistics, Boltzmann transport, plasma sheaths, and TCAD solvers.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/mathsemiconductor.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

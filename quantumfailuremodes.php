@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Common Modeling Failure Modes | CFS Masterclasses">
     <meta property="og:description" content="Common technical failures in quantum modeling include using classical Maxwell-Boltzmann statistics for degenerate carriers, neglecting boundary conditions, confusing probability amplitudes with probabilities, omitting normalization, and misapplying effective mass models.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumfailuremodes.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

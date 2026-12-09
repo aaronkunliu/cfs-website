@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Matrices | CFS Masterclasses">
     <meta property="og:description" content="A matrix is a rectangular array representing a linear transformation, a system of equations, a dataset, a graph, a covariance structure, a physical operator, or neural-network weights across advanced computational systems.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebramatrices.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Singular-Value Decomposition | CFS Masterclasses">
     <meta property="og:description" content="Every matrix can be decomposed as $A = U\Sigma V^T$. Singular values in Sigma measure transformation strength along orthogonal directions. SVD supports rank determination, data compression, noise filtering, pseudoinverses, PCA, and model reduction.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebrasvd.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

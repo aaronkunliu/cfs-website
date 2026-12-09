@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Plasma Sheaths | CFS Masterclasses">
     <meta property="og:description" content="A plasma sheath is a thin boundary layer that forms between a bulk plasma and any solid surface (chamber wall, electrode, wafer). Because electrons are much lighter and move much faster than ions, surfaces absorb more electrons and charge negatively, repelling electrons and accelerating positive ions.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmasheaths.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

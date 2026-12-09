@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Thin-Film Deposition Applications (CVD, PVD, ALD, Plating) | CFS Masterclasses">
     <meta property="og:description" content="Complete masterclass on deposition processes for communications: CVD/PECVD claddings, sub-angstrom ALD dielectrics, PVD barrier sputtering, compound metal evaporation, and electroplated thick RF copper.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commthinfilm.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

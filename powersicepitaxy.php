@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="SiC Crystal and Epitaxy | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass covering PVT crystal boules, BPD-to-TED conversion >99%, 4° off-axis step-controlled CVD, Z1/2 lifetime enhancement, and 200mm wafer scaling.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powersicepitaxy.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>
