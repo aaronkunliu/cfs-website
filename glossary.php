@@ -18,6 +18,7 @@ require_once __DIR__ . '/inc/glossary_seo_map.php';
 require_once __DIR__ . '/inc/content_policy.php';
 
 header('Content-Type: text/html; charset=UTF-8');
+header('Cache-Control: public, max-age=60, stale-while-revalidate=300');
 
 // ─── Single DB connection (read-only user) with PHP 8 exception guard + retry ─
 
@@ -161,8 +162,8 @@ exit;
 // ═══════════════════════════════════════════════════════════════════════════════
 
 function render_term_page(array $row, string $slug, mysqli $conn): void {
-    // Cache for CDN
-    header('Cache-Control: public, max-age=3600');
+    // Short cache with stale-while-revalidate so deploys propagate quickly
+    header('Cache-Control: public, max-age=60, stale-while-revalidate=300');
 
     $keywords = $row['keywords'];
     $response = $row['response'];
@@ -335,6 +336,7 @@ body{background:#0a0a0a;color:#d6d6d6}
 .tool-cta p{color:#bbb}
 .tool-cta h2{color:#f2f2f2}
 .cta-band{background:#000}
+@media (max-width:768px){.definition table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}.definition .math-block{padding:.85rem .9rem;font-size:.95rem}}
 @media (max-width:600px){.g-search input{height:48px}.g-search button{width:48px}.definition{font-size:16px}}
 </style>
     <script type="application/ld+json"><?= $definedTermJsonLd ?></script>
