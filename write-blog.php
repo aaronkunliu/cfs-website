@@ -14,9 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/cfs-v2.css?v=7">
+<link rel="stylesheet" href="/assets/cfs-v2.css?v=8">
 <style>
-.write-form{max-width:720px;margin:0 auto}
+.write-form{max-width:720px;margin:0}
 .write-form label{display:block;font-weight:600;margin:22px 0 8px;font-size:14px;color:#ddd}
 .write-form label:first-of-type{margin-top:0}
 .write-form input[type=text],.write-form select,.write-form textarea{width:100%;background:#141414;border:1px solid var(--l2);color:#f0f0f0;padding:12px 14px;font-size:15px;font-family:inherit;border-radius:4px}
@@ -40,9 +40,10 @@
     <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
   </div>
 </header>
-<section class="page-hero"><div class="wrap narrow">
+<section class="page-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog.php">Blog</a><span aria-hidden="true">/</span><span>Write a Post</span></nav>
-  <h1>Write a Blog Post</h1><p class="sub">Share a semiconductor, chip design, or AI engineering insight with the community. Submissions are reviewed before publishing.</p>
+  <div class="eyebrow">Community Contribution</div>
+  <h1>Write a <span>Blog Post</span></h1><p class="sub">Share a semiconductor, chip design, or AI engineering insight with the community. Submissions are reviewed before publishing.</p>
 </div></section>
 <main class="wrap narrow doc">
 <?php if (isset($_GET['submitted']) && $_GET['submitted'] === '1'): ?>

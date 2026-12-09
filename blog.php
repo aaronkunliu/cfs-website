@@ -80,16 +80,17 @@ try {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/cfs-v2.css?v=7">
+<link rel="stylesheet" href="/assets/cfs-v2.css?v=8">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
 <style>
 .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .post{display:flex;flex-direction:column;border:1px solid var(--l2);padding:26px;text-decoration:none;color:#f0f0f0;background:#141414;position:relative}
 .post:hover{border-color:var(--g)}
+.post:hover h2{color:var(--g2)}
 .post .post-meta{color:#9a9a9a;margin:0 0 12px}
 .post h2{font-size:22px;line-height:1.25;margin:0 0 10px;letter-spacing:-.01em;border:0;padding:0;display:block}
 .post p{color:#bbb;margin:0 0 18px;font-size:15px}
-.post .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px}
+.post .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--g)}
 @media (max-width:900px){.posts{grid-template-columns:1fr}}
 </style>
 </head>
@@ -104,7 +105,8 @@ try {
 </header>
 <section class="page-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Blog</span></nav>
-  <h1>Engineering Blog</h1><p class="sub">In-depth articles on semiconductor manufacturing, chip design, foundries and generative AI.</p>
+  <div class="eyebrow">Technical Articles &amp; Engineering Notes</div>
+  <h1>Engineering <span>Blog</span></h1><p class="sub">In-depth articles on semiconductor manufacturing, chip design, foundries and generative AI.</p>
   <a class="btn btn-g" href="/write-blog.php" style="margin-top:16px;display:inline-flex">Write a Post</a>
 </div></section>
 <main class="wrap doc"><div class="posts">

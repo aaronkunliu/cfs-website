@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/cfs-v2.css?v=7">
+<link rel="stylesheet" href="/assets/cfs-v2.css?v=8">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
 <meta name="keywords" content="LLM training, large language model, pre-training, fine-tuning, RLHF, GPT, transformer, machine learning, AI training">
 <meta property="article:published_time" content="">
@@ -44,9 +44,10 @@
     <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
   </div>
 </header>
-<section class="page-hero"><div class="wrap narrow">
+<section class="page-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog.php">Blog</a><span aria-hidden="true">/</span><span>Generative AI</span></nav>
-  <h1>How to Train an LLM: Step-by-Step Guide</h1><p class="lead">From data collection to RLHF—everything you need to know about training Large Language Models like GPT-4, Claude, and Llama.</p>
+  <div class="eyebrow">Generative AI Guide</div>
+  <h1>How to Train an LLM: <span>Step-by-Step Guide</span></h1><p class="lead">From data collection to RLHF—everything you need to know about training Large Language Models like GPT-4, Claude, and Llama.</p>
   <div class="post-meta"><span class="cat">Generative AI</span><span>By Michael Qiao</span><span>Updated December 2026</span><span>12 min read</span></div>
 </div></section>
 <main class="wrap narrow doc">

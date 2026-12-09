@@ -219,13 +219,12 @@ function render_term_page(array $row, string $slug, mysqli $conn): void {
     <?= cfs_head_common(!$isNonIndexable) ?>
     <style>
 .term-hero h1{text-transform:capitalize}
-.g-search{position:relative;display:block;max-width:640px;margin-top:22px;border:1px solid #4d4d4d;background:#1a1a1a;border-radius:28px;padding:22px 72px 56px 26px;min-height:126px;transition:border-color .2s,box-shadow .2s}
-.g-search:hover{border-color:#666}
-.g-search:focus-within{border-color:#888;box-shadow:0 0 0 1px #888}
-.g-search input{display:block;width:100%;border:0;outline:0;background:transparent;font:400 17px var(--f);color:#ececec}
-.g-search input::placeholder{color:#888}
-.g-search button{position:absolute;right:18px;bottom:18px;border:0;background:#fff;color:#0d0d0d;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:transform .12s ease}
-.g-search button:hover{transform:scale(1.05)}
+.g-search{display:flex;max-width:640px;margin-top:24px;background:#141414;border:2px solid #333;transition:border-color .15s}
+.g-search:focus-within{border-color:var(--g)}
+.g-search input{flex:1;min-width:0;border:0;outline:0;padding:0 16px;height:52px;font:500 16px var(--f);color:#f0f0f0;background:#141414}
+.g-search input::placeholder{color:#8a8a8a}
+.g-search button{border:0;background:var(--g);color:#000;width:54px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background .15s}
+.g-search button:hover{background:var(--g2)}
 .g-search button svg{width:18px;height:18px;display:block}
 .definition{font-size:17px;line-height:1.8;color:#222}
 .definition p{margin:0 0 1rem}
@@ -293,51 +292,49 @@ function render_term_page(array $row, string $slug, mysqli $conn): void {
 .doc .related-grid{display:flex;flex-wrap:wrap;gap:8px}
 .doc .related-grid a{display:inline-block;padding:7px 13px;border:1px solid var(--l2);text-decoration:none;font-size:14px;color:#111;text-transform:capitalize}
 .doc .related-grid a:hover{border-color:#000}
-/* ─── CFS-DARK: glossary dark theme, scoped to this page only ─── */
-body{background:#0d0d0d;color:#c9d1d9}
+/* ─── CFS-DARK: glossary dark theme, aligned with main platform ─── */
+body{background:#0a0a0a;color:#d6d6d6}
 .page-hero{background:#000}
-.doc p,.doc li{color:#c9d1d9}
-.doc h2{color:#e6edf3;border-top-color:#76b900}
-.doc h3,.doc h4{color:#e6edf3}
-.doc a{color:#9ecbff}
-.doc a:hover{color:#76b900}
-.doc .meta{color:#8b98a5}
-.doc .card{background:#161b22;border-left-color:#76b900}
-.doc table{color:#c9d1d9}
-.doc th,.doc td{border-color:#30363d}
-.doc th{background:#161b22;color:#e6edf3}
-.doc tr:nth-child(even) td{background:#11161d}
-.doc code{background:#161b22;color:#e6edf3}
-.doc .tech{background:#161b22;color:#e6edf3}
-.doc .info-box{background:#161b22;color:#c9d1d9}
-.doc .info-box.key-point{background:#132b0a}
-.doc .step-box{border-color:#30363d}
-.doc .company-card{border-color:#30363d}
-.doc .company-card h3{color:#e6edf3}
-.chips-l a,.doc .related-grid a{background:#161b22;border-color:#30363d;color:#e6edf3}
-.chips-l a:hover,.doc .related-grid a:hover{border-color:#76b900}
-.related{border-top-color:#30363d}
-.related h2,.related-title{color:#8b98a5}
-.definition{color:#c9d1d9}
-.definition h1,.definition h2,.definition h3,.definition h4,.definition h5{color:#e6edf3}
-.definition h5{color:#8b98a5}
-.definition hr{border-top-color:#30363d}
-.definition .math-block{background:#161b22;border-color:#30363d;color:#e6edf3}
-.definition .flow-node{background:#161b22;border-color:#30363d}
+.doc p,.doc li{color:#d6d6d6}
+.doc h2{color:#f2f2f2}
+.doc h3,.doc h4{color:#f2f2f2}
+.doc .meta{color:#9a9a9a}
+.doc .card{background:#141414;border-color:#2a2a2a;border-left-color:#76b900}
+.doc table{color:#d6d6d6}
+.doc th,.doc td{border-color:#2a2a2a}
+.doc th{background:#141414;color:#f2f2f2}
+.doc tr:nth-child(even) td{background:#111}
+.doc code{background:#141414;color:#f2f2f2}
+.doc .tech{background:#141414;color:#f2f2f2}
+.doc .info-box{background:#141414;border-color:#2a2a2a;border-left-color:#76b900;color:#d6d6d6}
+.doc .info-box.key-point{background:#13200a}
+.doc .step-box{border-color:#2a2a2a}
+.doc .company-card{border-color:#2a2a2a}
+.doc .company-card h3{color:#f2f2f2}
+.chips-l a,.doc .related-grid a{background:#141414;border-color:#2a2a2a;color:#f0f0f0}
+.chips-l a:hover,.doc .related-grid a:hover{border-color:#76b900;color:#76b900}
+.related{border-top-color:#2a2a2a}
+.related h2,.related-title{color:#9a9a9a}
+.definition{color:#d6d6d6}
+.definition h1,.definition h2,.definition h3,.definition h4,.definition h5{color:#f2f2f2}
+.definition h5{color:#9a9a9a}
+.definition hr{border-top-color:#2a2a2a}
+.definition .math-block{background:#141414;border-color:#2a2a2a;color:#f2f2f2}
+.definition .flow-node{background:#141414;border-color:#2a2a2a}
 .definition .flow-node.flow-tone-green{background:#113c2e}
 .definition .flow-node.flow-tone-orange{background:#4a2d0f}
 .definition .flow-node.flow-tone-blue{background:#102a4a}
 .definition .flow-node.flow-tone-red{background:#4a1515}
 .definition .flow-node.flow-tone-purple{background:#2d1f4a}
-.definition .flow-node-title{color:#e6edf3}
-.definition .flow-node-sub{color:#9aa4b2}
-.definition .flow-arrow{color:#6b7684}
+.definition .flow-node-title{color:#f2f2f2}
+.definition .flow-node-sub{color:#9a9a9a}
+.definition .flow-arrow{color:#777}
 .definition .flow-loop{color:#76b900}
-.tool-cta{background:#161b22;border-color:#30363d}
-.tool-cta p{color:#9aa4b2}
-.tool-cta h2{color:#e6edf3}
+.tool-cta{background:#141414;border-color:#2a2a2a}
+.tool-cta p{color:#bbb}
+.tool-cta h2{color:#f2f2f2}
 .cta-band{background:#000}
-@media (max-width:600px){.g-search{padding:18px 60px 50px 20px;min-height:110px}.g-search button{right:14px;bottom:14px;width:40px;height:40px}.definition{font-size:16px}}
+@media (max-width:600px){.g-search input{height:48px}.g-search button{width:48px}.definition{font-size:16px}}
 </style>
     <script type="application/ld+json"><?= $definedTermJsonLd ?></script>
     <script type="application/ld+json"><?= $breadcrumbJsonLd ?></script>
@@ -347,9 +344,15 @@ body{background:#0d0d0d;color:#c9d1d9}
 </head>
 <body>
 <?= cfs_header('glossary') ?>
-<section class="page-hero term-hero"><div class="wrap narrow">
+<?php
+$heroTitleHtml = strpos(trim($displayTitleHtml), ' ') !== false
+    ? preg_replace('/\s+(\S+)\s*$/', ' <span>$1</span>', trim($displayTitleHtml), 1)
+    : $displayTitleHtml;
+?>
+<section class="page-hero term-hero"><div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="<?= CFS_HOME ?>">Home</a><span aria-hidden="true">/</span><a href="<?= CFS_G ?>">Glossary</a><span aria-hidden="true">/</span><span><?= $termNameHtml ?></span></nav>
-    <h1 data-term="<?= $termNameHtml ?>"><?= $displayTitleHtml ?></h1>
+    <div class="eyebrow">Semiconductor &amp; AI Glossary</div>
+    <h1 data-term="<?= $termNameHtml ?>"><?= $heroTitleHtml ?></h1>
     <form method="get" action="<?= CFS_G ?>" role="search" class="g-search">
         <label class="sr" for="gq">Search the glossary</label>
         <input id="gq" type="text" name="term" placeholder="">
@@ -491,10 +494,10 @@ function render_related_terms(mysqli $conn, int $id, string $keywords, string $s
 function cfs_i18n_block(): string {
     return <<<'HTML'
 <style>
-  #cfsLangBtn{position:fixed;top:14px;right:14px;z-index:99999;background:#10a37f;color:#fff;border:none;
-    padding:8px 14px;border-radius:8px;font-weight:600;font-size:.9rem;cursor:pointer;line-height:1;
+  #cfsLangBtn{position:fixed;top:14px;right:14px;z-index:99999;background:#76b900;color:#000;border:none;
+    padding:8px 14px;border-radius:4px;font-weight:700;font-size:.9rem;cursor:pointer;line-height:1;
     box-shadow:0 2px 8px rgba(0,0,0,.4);transition:background .2s;}
-  #cfsLangBtn:hover{background:#0d8a6b;}
+  #cfsLangBtn:hover{background:#8fd400;}
   #google_translate_element{position:absolute!important;left:-9999px!important;top:-9999px!important;height:0;overflow:hidden;}
   .goog-te-banner-frame.skiptranslate,.goog-te-gadget-icon,#goog-gt-tt,.goog-te-balloon-frame{display:none!important;}
   .goog-te-gadget{font-size:0!important;}
@@ -640,52 +643,38 @@ function render_index_page(mysqli $conn): void {
     <link rel="canonical" href="<?= htmlspecialchars($canonUrl, ENT_QUOTES, 'UTF-8') ?>">
     <?= cfs_head_common(!$isOutOfRange) ?>
     <style>
-.g-search{position:relative;display:block;max-width:640px;margin-top:22px;border:1px solid #4d4d4d;background:#1a1a1a;border-radius:28px;padding:22px 72px 56px 26px;min-height:126px;transition:border-color .2s,box-shadow .2s}
-.g-search:hover{border-color:#666}
-.g-search:focus-within{border-color:#888;box-shadow:0 0 0 1px #888}
-.g-search input{display:block;width:100%;border:0;outline:0;background:transparent;font:400 17px var(--f);color:#ececec}
-.g-search input::placeholder{color:#888}
-.g-search button{position:absolute;right:18px;bottom:18px;border:0;background:#fff;color:#0d0d0d;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:transform .12s ease}
-.g-search button:hover{transform:scale(1.05)}
+.g-search{display:flex;max-width:640px;margin-top:24px;background:#141414;border:2px solid #333;transition:border-color .15s}
+.g-search:focus-within{border-color:var(--g)}
+.g-search input{flex:1;min-width:0;border:0;outline:0;padding:0 16px;height:52px;font:500 16px var(--f);color:#f0f0f0;background:#141414}
+.g-search input::placeholder{color:#8a8a8a}
+.g-search button{border:0;background:var(--g);color:#000;width:54px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background .15s}
+.g-search button:hover{background:var(--g2)}
 .g-search button svg{width:18px;height:18px;display:block}
-.gtabs{display:flex;gap:0;margin-top:26px;border-bottom:1px solid #333;overflow-x:auto}
+.gtabs{display:flex;gap:0;margin-top:26px;border-bottom:1px solid #2a2a2a;overflow-x:auto}
 .gtabs a{color:#cfcfcf;text-decoration:none;padding:11px 18px;font-weight:600;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
+.gtabs a:hover{color:var(--g)}
 .gtabs a.active{color:#fff;border-bottom-color:var(--g)}
 .letters{display:flex;flex-wrap:wrap;gap:6px;margin:26px 0 8px}
-.letters a{min-width:38px;text-align:center;padding:8px 0;border:1px solid var(--l2);text-decoration:none;font-weight:600;font-size:14px;color:#111}
-.letters a:hover{border-color:#000}
-.letters a.active{background:#000;color:#fff;border-color:#000}
-.gstats{color:#666;font-size:14px;margin:14px 0 22px}
+.letters a{min-width:38px;text-align:center;padding:8px 0;border:1px solid var(--l2);text-decoration:none;font-weight:600;font-size:14px;color:#d6d6d6;background:#141414}
+.letters a:hover{border-color:var(--g);color:#fff}
+.letters a.active{background:var(--g);color:#000;border-color:var(--g)}
+.gstats{color:var(--t3);font-size:14px;margin:14px 0 22px}
 .entries{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.entry{border:1px solid var(--l2);padding:20px 22px;background:#fff}
+.entry{border:1px solid var(--l2);padding:20px 22px;background:#141414;transition:border-color .15s}
+.entry:hover{border-color:var(--g)}
 .entry h3{font-size:18px;margin:0 0 4px;text-transform:capitalize}
-.entry h3 a{text-decoration:none;color:#111}
-.entry h3 a:hover{color:var(--gd)}
-.entry .kw{color:#888;font-size:13px;margin:0 0 8px}
-.entry p{margin:0;font-size:15px;line-height:1.6;color:#444}
+.entry h3 a{text-decoration:none;color:#fff}
+.entry h3 a:hover{color:var(--g)}
+.entry .kw{color:var(--t3);font-size:13px;margin:0 0 8px}
+.entry p{margin:0;font-size:15px;line-height:1.6;color:#bbb}
 .pagination{display:flex;gap:6px;justify-content:center;margin-top:32px;flex-wrap:wrap}
-.page-link{padding:9px 14px;border:1px solid var(--l2);text-decoration:none;color:#111;font-weight:600;font-size:14px}
-.page-link:hover{border-color:#000}
+.page-link{padding:9px 14px;border:1px solid var(--l2);text-decoration:none;color:#d6d6d6;background:#141414;font-weight:600;font-size:14px}
+.page-link:hover{border-color:var(--g);color:#fff}
 .page-link.active{background:var(--g);border-color:var(--g);color:#000}
-.page-jump{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;color:#555;font-size:14px}
-.page-jump input{width:6rem;height:40px;border:1px solid var(--l2);padding:0 10px;font:500 15px var(--f)}
+.page-jump{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;color:var(--t3);font-size:14px}
+.page-jump input{width:6rem;height:40px;border:1px solid var(--l2);background:#141414;color:#f2f2f2;padding:0 10px;font:500 15px var(--f)}
 .page-jump button{height:40px}
-/* ─── CFS-DARK: glossary dark theme, scoped to this page only ─── */
-body{background:#0d0d0d;color:#c9d1d9}
-.letters a{border-color:#30363d;color:#c9d1d9}
-.letters a:hover{border-color:#76b900}
-.letters a.active{background:#76b900;color:#000;border-color:#76b900}
-.gstats{color:#8b98a5}
-.entry{background:#161b22;border-color:#30363d}
-.entry h3 a{color:#e6edf3}
-.entry h3 a:hover{color:#76b900}
-.entry .kw{color:#8b98a5}
-.entry p{color:#9aa4b2}
-.page-link{border-color:#30363d;color:#c9d1d9;background:#161b22}
-.page-link:hover{border-color:#76b900}
-.page-link.active{background:#76b900;border-color:#76b900;color:#000}
-.page-jump{color:#9aa4b2}
-.page-jump input{border-color:#30363d;background:#161b22;color:#e6edf3}
+body{background:#0a0a0a;color:#d6d6d6}
 @media (max-width:760px){.entries{grid-template-columns:1fr}}
 </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTermSet","name":"Chip Foundry Services Technical Glossary","url":"https://www.chipfoundryservices.com/glossary.php"}</script>
@@ -695,7 +684,8 @@ body{background:#0d0d0d;color:#c9d1d9}
 <?= cfs_header('glossary') ?>
 <section class="page-hero"><div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="<?= CFS_HOME ?>">Home</a><span aria-hidden="true">/</span><span>Glossary</span></nav>
-    <h1>Semiconductor &amp; AI Glossary</h1>
+    <div class="eyebrow">Technical Knowledge Base</div>
+    <h1>Semiconductor &amp; <span>AI Glossary</span></h1>
     <p class="sub"><?= number_format($totalRows) ?> technical terms and definitions, with diagrams and equations, covering chip manufacturing, devices, packaging and generative AI.</p>
     <form method="get" action="<?= CFS_G ?>" role="search" class="g-search">
         <label class="sr" for="gq">Search the glossary</label>
@@ -876,31 +866,27 @@ function render_404(mysqli $conn, ?string $term = null): void {
     <?= cfs_robots('noindex, follow') ?>
     <?= cfs_head_common(false) ?>
     <style>
-.g-search{position:relative;display:block;max-width:640px;margin-top:22px;border:1px solid #4d4d4d;background:#1a1a1a;border-radius:28px;padding:22px 72px 56px 26px;min-height:126px;transition:border-color .2s,box-shadow .2s}
-.g-search:hover{border-color:#666}
-.g-search:focus-within{border-color:#888;box-shadow:0 0 0 1px #888}
-.g-search input{display:block;width:100%;border:0;outline:0;background:transparent;font:400 17px var(--f);color:#ececec}
-.g-search input::placeholder{color:#888}
-.g-search button{position:absolute;right:18px;bottom:18px;border:0;background:#fff;color:#0d0d0d;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:transform .12s ease}
-.g-search button:hover{transform:scale(1.05)}
+.g-search{display:flex;max-width:640px;margin-top:24px;background:#141414;border:2px solid #333;transition:border-color .15s}
+.g-search:focus-within{border-color:var(--g)}
+.g-search input{flex:1;min-width:0;border:0;outline:0;padding:0 16px;height:52px;font:500 16px var(--f);color:#f0f0f0;background:#141414}
+.g-search input::placeholder{color:#8a8a8a}
+.g-search button{border:0;background:var(--g);color:#000;width:54px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background .15s}
+.g-search button:hover{background:var(--g2)}
 .g-search button svg{width:18px;height:18px;display:block}
 .suggest{list-style:none;padding:0;margin:8px 0 24px;display:flex;flex-wrap:wrap;gap:8px}
-.suggest a{display:inline-block;padding:8px 14px;border:1px solid var(--l2);text-decoration:none;color:#111;text-transform:capitalize}
-/* ─── CFS-DARK: glossary dark theme, scoped to this page only ─── */
-body{background:#0d0d0d;color:#c9d1d9}
-.suggest a{border-color:#30363d;color:#c9d1d9;background:#161b22}
-.suggest a:hover{border-color:#76b900}
-main p,.doc p{color:#c9d1d9}
-main a,.doc a{color:#9ecbff}
-main strong,.doc strong{color:#e6edf3}
-.suggest a:hover{border-color:#000}
+.suggest a{display:inline-block;padding:8px 14px;border:1px solid #2a2a2a;text-decoration:none;color:#f0f0f0;background:#141414;text-transform:capitalize}
+.suggest a:hover{border-color:#76b900;color:#76b900}
+body{background:#0a0a0a;color:#d6d6d6}
+main p,.doc p{color:#d6d6d6}
+main strong,.doc strong{color:#f2f2f2}
 </style>
 </head>
 <body>
 <?= cfs_header('glossary') ?>
-<section class="page-hero"><div class="wrap narrow">
+<section class="page-hero"><div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="<?= CFS_HOME ?>">Home</a><span aria-hidden="true">/</span><a href="<?= CFS_G ?>">Glossary</a><span aria-hidden="true">/</span><span>Search</span></nav>
-    <h1><?= $isSearch ? 'Search results for &ldquo;' . $safeTerm . '&rdquo;' : 'Term not found' ?></h1>
+    <div class="eyebrow">Glossary Search</div>
+    <h1><?= $isSearch ? 'Search results for <span>&ldquo;' . $safeTerm . '&rdquo;</span>' : 'Term <span>not found</span>' ?></h1>
     <form method="get" action="<?= CFS_G ?>" role="search" class="g-search">
         <label class="sr" for="gq">Search the glossary</label>
         <input id="gq" type="text" name="term" value="<?= $safeTerm ?>" placeholder="Search the glossary…">

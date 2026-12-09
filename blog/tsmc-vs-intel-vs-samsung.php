@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/cfs-v2.css?v=7">
+<link rel="stylesheet" href="/assets/cfs-v2.css?v=8">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
 <meta name="keywords" content="TSMC, Intel, Samsung, foundry comparison, semiconductor, chip manufacturing, 3nm, 2nm, process node">
 <meta property="article:published_time" content="">
@@ -44,9 +44,10 @@
     <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
   </div>
 </header>
-<section class="page-hero"><div class="wrap narrow">
+<section class="page-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog.php">Blog</a><span aria-hidden="true">/</span><span>Semiconductor</span></nav>
-  <h1>TSMC vs Intel vs Samsung: Foundry Comparison</h1><p class="lead">The three companies fighting for semiconductor supremacy. Who leads in technology, capacity, and the 2nm transition now underway?</p>
+  <div class="eyebrow">Foundry Ecosystem Analysis</div>
+  <h1>TSMC vs Intel vs Samsung: <span>Foundry Comparison</span></h1><p class="lead">The three companies fighting for semiconductor supremacy. Who leads in technology, capacity, and the 2nm transition now underway?</p>
   <div class="post-meta"><span class="cat">Semiconductor</span><span>By Kun Liu</span><span>Updated December 2026</span><span>10 min read</span></div>
 </div></section>
 <main class="wrap narrow doc">

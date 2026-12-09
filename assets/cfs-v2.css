@@ -5,7 +5,8 @@ body{margin:0;font-family:var(--f);color:var(--d1);background:#0a0a0a;line-heigh
 a{color:inherit}
 img,svg{display:block}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-.narrow{max-width:900px}
+.narrow{max-width:var(--max)}
+.narrow > p,.narrow > ul,.narrow > ol,.narrow > h2,.narrow > h3,.narrow > h4,.narrow > article,.narrow > .definition,.narrow > .card,.narrow > .info-box,.narrow > .step-box,.narrow > .code-block,.narrow > .comments,.narrow > .related,.narrow > .write-form{max-width:900px}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
 .btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;font:600 15px var(--f);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .btn-g{background:var(--g);color:#000}.btn-g:hover{background:var(--g2)}
@@ -32,6 +33,7 @@ img,svg{display:block}
 .page-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000 30%,transparent)}
 .page-hero .wrap{position:relative;padding-top:56px;padding-bottom:52px}
 .page-hero h1{font-size:clamp(32px,4.4vw,52px);line-height:1.06;letter-spacing:-.03em;font-weight:800;margin:12px 0 14px}
+.page-hero h1 span{color:var(--g)}
 .page-hero p.sub{font-size:18px;color:var(--t2);max-width:760px;margin:0}
 .page-hero .meta{color:var(--t3);font-size:14px;margin-top:6px}
 .crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:13.5px;color:var(--t3)}
@@ -39,7 +41,11 @@ img,svg{display:block}
 .crumbs span[aria-hidden]{color:#666}
 /* content typography (doc pages, articles) */
 .doc{padding-top:48px;padding-bottom:72px;background:#0a0a0a}
-.doc h2{font-size:26px;line-height:1.2;letter-spacing:-.02em;font-weight:800;margin:44px 0 12px;display:block;color:var(--t1)}
+.doc h2{font-size:26px;line-height:1.2;letter-spacing:-.02em;font-weight:800;margin:44px 0 12px;display:block;color:var(--t1);position:relative;padding-top:12px}
+.doc h2::before{content:"";position:absolute;left:0;top:0;width:44px;height:3px;background:var(--g)}
+.doc .related h2::before,.doc .tool-cta h2::before,.doc .post h2::before,.doc .dgroup h2::before{display:none}
+.doc .related h2,.doc .tool-cta h2,.doc .post h2{padding-top:0}
+.doc h2 span,.sec-h h2 span,.dgroup h2 span{color:var(--g)}
 .doc h3{font-size:19px;margin:26px 0 8px;font-weight:700;color:var(--t1)}
 .doc h4{font-size:16px;margin:18px 0 6px;color:var(--t1)}
 .doc p,.doc li{font-size:16.5px;line-height:1.75;color:#d6d6d6}
@@ -47,8 +53,12 @@ img,svg{display:block}
 .doc li{margin:5px 0}
 .doc a{color:#fff;text-decoration:none}
 .doc a:hover{color:var(--g2)}
+.doc p a,.doc li a,.doc .card a,.doc td a,.doc .meta a{color:var(--g);text-decoration:underline;text-underline-offset:3px}
+.doc p a:hover,.doc li a:hover,.doc .card a:hover,.doc td a:hover,.doc .meta a:hover{color:var(--g2)}
+.doc .toc a{color:#e6e6e6;text-decoration:none}
+.doc .toc a:hover{color:var(--g);text-decoration:underline}
 .doc .meta{color:var(--t3);font-size:14px;margin-bottom:22px}
-.doc .card{background:var(--l1);padding:18px 22px;margin:22px 0}
+.doc .card{background:var(--l1);border:1px solid var(--l2);border-left:4px solid var(--g);padding:18px 22px;margin:22px 0}
 .doc table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}
 .doc th,.doc td{border:1px solid var(--l2);padding:10px 12px;text-align:left;vertical-align:top;color:#d6d6d6}
 .doc th{background:#161616;color:#fff;font-weight:600}
@@ -63,7 +73,7 @@ img,svg{display:block}
 .post-meta .cat{color:var(--g);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:12px}
 .doc .highlight{background:linear-gradient(transparent 58%,rgba(118,185,0,.35) 0);font-weight:600;color:#fff}
 .doc .tech{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--l1);color:#e6e6e6;padding:1px 5px}
-.doc .info-box{background:var(--l1);border-left:4px solid #fff;padding:16px 20px;margin:22px 0}
+.doc .info-box{background:var(--l1);border:1px solid var(--l2);border-left:4px solid var(--g);padding:16px 20px;margin:22px 0}
 .doc .info-box.key-point{background:#13200a}
 .doc .info-box h4{margin:0 0 6px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--t1)}
 .doc .info-box p:last-child{margin-bottom:0}
@@ -71,13 +81,13 @@ img,svg{display:block}
 .doc .step-box{border:1px solid var(--l2);padding:18px 22px;margin:20px 0}
 .doc .step-box h3{margin-top:0}
 .doc .comparison-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}
-.doc .company-card{border:1px solid var(--l2);border-top:4px solid #fff;padding:18px 18px 10px}
+.doc .company-card{border:1px solid var(--l2);border-top:4px solid var(--g);padding:18px 18px 10px}
 .doc .company-card.winner{box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .doc .company-card h3{margin:0 0 8px}
 .doc .company-card ul{padding-left:18px}
 .doc .company-card li{font-size:15px}
 /* cta + related */
-.cta-band{background:#000;color:#fff;padding:30px 32px;margin:44px 0 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta-band{background:#000;color:#fff;border:1px solid var(--l2);border-top:3px solid var(--g);padding:30px 32px;margin:44px 0 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .cta-band h3{margin:0 0 4px;font-size:21px;color:#fff}
 .cta-band p{margin:0;color:var(--t2);font-size:15.5px}
 .cta-band .acts{display:flex;gap:10px;flex-wrap:wrap}
@@ -130,6 +140,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 .comment-body{margin:0;color:var(--t2);white-space:pre-wrap}
 .comment-form{display:flex;flex-direction:column;gap:8px;max-width:520px}
 .comment-form label{font-size:13px;color:var(--t3);margin-top:6px}
-.comment-form input[type=text],.comment-form textarea{background:#fff;border:1px solid #22c55e;border-radius:8px;padding:10px 12px;color:#111;font:inherit;resize:vertical}
+.comment-form input[type=text],.comment-form textarea{background:#141414;border:1px solid var(--l2);border-radius:4px;padding:10px 12px;color:#f0f0f0;font:inherit;resize:vertical}
+.comment-form input[type=text]:focus,.comment-form textarea:focus{outline:none;border-color:var(--g)}
 .comment-form .hp-field{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .comment-form button{margin-top:10px;align-self:flex-start}

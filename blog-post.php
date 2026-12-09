@@ -56,7 +56,7 @@ $canonical   = 'https://www.chipfoundryservices.com/blog-post.php?slug=' . rawur
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/cfs-v2.css?v=7">
+<link rel="stylesheet" href="/assets/cfs-v2.css?v=8">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
 <?php if ($post): ?>
 <script type="application/ld+json"><?= json_encode([
@@ -85,10 +85,15 @@ $canonical   = 'https://www.chipfoundryservices.com/blog-post.php?slug=' . rawur
     <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
   </div>
 </header>
-<?php if ($post): ?>
-<section class="page-hero"><div class="wrap narrow">
+<?php if ($post):
+  $titleDisplay = strpos(trim($title), ' ') !== false
+      ? preg_replace('/\s+(\S+)\s*$/', ' <span>$1</span>', trim($title), 1)
+      : $title;
+?>
+<section class="page-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog.php">Blog</a><span aria-hidden="true">/</span><span><?= $category ?></span></nav>
-  <h1><?= $title ?></h1><p class="lead"><?= $excerpt ?></p>
+  <div class="eyebrow"><?= $category ?></div>
+  <h1><?= $titleDisplay ?></h1><p class="lead"><?= $excerpt ?></p>
   <div class="post-meta"><span class="cat"><?= $category ?></span><span>By <?= $author ?></span><span><?= $dateStr ?></span><span><?= $readMin ?> min read</span></div>
 </div></section>
 <main class="wrap narrow doc">
@@ -100,9 +105,10 @@ $canonical   = 'https://www.chipfoundryservices.com/blog-post.php?slug=' . rawur
 <div class="ad-wrap"><!-- cfs-blogpost-responsive --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 </main>
 <?php else: ?>
-<section class="page-hero"><div class="wrap narrow">
+<section class="page-hero"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog.php">Blog</a><span aria-hidden="true">/</span><span>Not Found</span></nav>
-  <h1>Post Not Found</h1><p class="lead">This post doesn't exist or was removed.</p>
+  <div class="eyebrow">Engineering Blog</div>
+  <h1>Post <span>Not Found</span></h1><p class="lead">This post doesn't exist or was removed.</p>
 </div></section>
 <main class="wrap narrow doc"><p><a class="btn btn-g" href="/blog.php">Back to Blog</a></p></main>
 <?php endif; ?>
