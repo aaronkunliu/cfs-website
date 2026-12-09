@@ -1,6 +1,6 @@
 <?php
 // Network-on-chip (NoC) latency & throughput simulator — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs
 // the mesh radix, topology (mesh vs torus), injection rate, packet size, link
 // width, router frequency, router pipeline depth, link cycles, virtual channels,
 // buffer depth and latency budget to /edge/noc (same-origin). NGINX routes it to
@@ -20,7 +20,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>Network-on-Chip (NoC) Simulator — Mesh/Torus Hop Latency, Bisection Bandwidth, Saturation Throughput &amp; Queueing | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/noc">
-<meta name="description" content="Run an on-chip network (NoC) latency &amp; throughput simulation in your browser — computed on the ChipFoundryServices compute pool. Compute the average hop count for uniform traffic on a k×k mesh or torus, the zero-load latency H·(router + link) + serialization, and the queueing latency that diverges as offered load approaches saturation. See how the network bisection caps the per-node saturation injection rate as ~1/k, how a torus doubles the bisection (and throughput) at the cost of longer wraparound links, and how virtual channels and buffering recover a fraction of the ideal bisection limit. Reduced-order educational model of the interconnect fabric behind many-core CPUs, GPUs and AI accelerators.">
+<meta name="description" content="Run an on-chip network (NoC) latency &amp; throughput simulation in your browser — computed on the Chip Foundry Services compute pool. Compute the average hop count for uniform traffic on a k×k mesh or torus, the zero-load latency H·(router + link) + serialization, and the queueing latency that diverges as offered load approaches saturation. See how the network bisection caps the per-node saturation injection rate as ~1/k, how a torus doubles the bisection (and throughput) at the cost of longer wraparound links, and how virtual channels and buffering recover a fraction of the ideal bisection limit. Reduced-order educational model of the interconnect fabric behind many-core CPUs, GPUs and AI accelerators.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -315,7 +315,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>Network-on-Chip (NoC) Latency &amp; Throughput Simulator</h1>
   <p class="lede">
     Model <b>whether the on-chip network keeps up</b> with the cores it connects &mdash; then run it: the simulation
-    executes on the ChipFoundryServices distributed compute pool. Cores, caches and memory controllers talk over a
+    executes on the Chip Foundry Services distributed compute pool. Cores, caches and memory controllers talk over a
     packet-switched fabric, usually a <code>k&times;k</code> <b>mesh</b> or <b>torus</b> of routers. A packet crossing
     <code>H</code> hops pays, per hop, a router pipeline plus a link traversal; its tail then serializes one flit per
     cycle &mdash; <b>zero-load latency</b> <code>T&#8320; = H&middot;(t_r + t_w) + L</code>. As offered load rises,

@@ -1,6 +1,6 @@
 <?php
 // BEOL interconnect RC + electromigration simulator — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs
 // the wire geometry to /edge/interconnect (same-origin), NGINX routes it to the
 // compute node, the node computes the size-effect resistivity, distributed-RC
 // delay and Black's-equation electromigration lifetime and returns JSON, and we
@@ -16,7 +16,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>Interconnect RC Delay &amp; Electromigration Simulator | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/interconnect">
-<meta name="description" content="Run a copper BEOL interconnect simulation in your browser — computed on the ChipFoundryServices compute pool. Explore size-effect resistivity, distributed RC signal delay, and Black's-equation electromigration lifetime.">
+<meta name="description" content="Run a copper BEOL interconnect simulation in your browser — computed on the Chip Foundry Services compute pool. Explore size-effect resistivity, distributed RC signal delay, and Black's-equation electromigration lifetime.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -320,7 +320,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>Interconnect RC Delay &amp; Electromigration Simulator</h1>
   <p class="lede">
     Set a copper back-end-of-line (BEOL) wire geometry and run it — the simulation executes on the
-    ChipFoundryServices distributed compute pool and returns the size-effect resistivity rise,
+    Chip Foundry Services distributed compute pool and returns the size-effect resistivity rise,
     the distributed-line 50% RC signal delay, and the Black's-equation electromigration lifetime
     that bounds how much current the wire survives. Below ~40&nbsp;nm the wire, not the transistor,
     sets the clock. Reduced-order educational model. See also the

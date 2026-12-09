@@ -1,6 +1,6 @@
 <?php
 // LLM quantization / low-precision (INT8 / INT4 / FP8) simulator — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs
 // the model shape (params, hidden dim, layers, context length, decode batch) and the
 // quantization plan (weight / activation / KV-cache bit-widths and the weight group
 // size) plus the hardware (HBM bandwidth, FP16 TOPS) to /edge/quantization
@@ -20,7 +20,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>LLM Quantization Simulator — INT8 / INT4 / FP8 Weight, Activation &amp; KV-Cache Precision, Memory Compression, Decode Speed-up &amp; Accuracy Retention | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/quantization">
-<meta name="description" content="Run an LLM quantization / low-precision simulation in your browser — computed on the ChipFoundryServices compute pool. See how moving weights, activations and the KV-cache from FP16 down to 8-bit or 4-bit trades numerical fidelity for memory and speed: the memory footprint shrinks linearly with bit-width (plus per-group scale overhead = 16/group_size effective bits), decode throughput rises because decode is memory-bound (fewer bytes read per token), and accuracy follows a uniform-quantization SQNR proxy (6.02·bits + 1.76 − 20·log10(crest)) where coarse group sizes and activation/KV outliers set the error. Get the compression ratio, decode speed-up, compute speed-up (FP8/INT8 ≈ 2×, INT4 ≈ 4×), per-source SQNR and a quality-retention estimate — the same W-A-KV bit-width and group-size trade-offs that decide whether post-training quantization is near-lossless or needs QAT.">
+<meta name="description" content="Run an LLM quantization / low-precision simulation in your browser — computed on the Chip Foundry Services compute pool. See how moving weights, activations and the KV-cache from FP16 down to 8-bit or 4-bit trades numerical fidelity for memory and speed: the memory footprint shrinks linearly with bit-width (plus per-group scale overhead = 16/group_size effective bits), decode throughput rises because decode is memory-bound (fewer bytes read per token), and accuracy follows a uniform-quantization SQNR proxy (6.02·bits + 1.76 − 20·log10(crest)) where coarse group sizes and activation/KV outliers set the error. Get the compression ratio, decode speed-up, compute speed-up (FP8/INT8 ≈ 2×, INT4 ≈ 4×), per-source SQNR and a quality-retention estimate — the same W-A-KV bit-width and group-size trade-offs that decide whether post-training quantization is near-lossless or needs QAT.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -324,7 +324,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>LLM Quantization &amp; Low-Precision Simulator</h1>
   <p class="lede">
     Model <b>what dropping an LLM to 8-bit or 4-bit actually buys &mdash; and costs</b> &mdash; then run it: the
-    simulation executes on the ChipFoundryServices compute pool. Lowering the precision of <b>weights</b>,
+    simulation executes on the Chip Foundry Services compute pool. Lowering the precision of <b>weights</b>,
     <b>activations</b> and the <b>KV-cache</b> shrinks the footprint (bytes fall linearly with bit-width, plus a
     per-group scale overhead of <code>16 / group_size</code> effective bits), and because <b>decode is
     memory-bound</b>, fewer bytes read per token means <b>more tokens/s</b>. Compute (matmul) only speeds up when

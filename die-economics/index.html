@@ -6,65 +6,71 @@
 <title>Die Economics · Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/die-economics/">
 <meta name="description" content="Wafer cost to cost-per-good-die: silicon, probe, package &amp; final test, NRE amortization, and per-wafer profitability.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/cfs-favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/cfs-icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/cfs-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/cfs-v2.css?v=11">
 <style>
-  :root{ --bg:#0e0e12; --panel:#16161a; --border:#2a2a32; --text:#e8e8ee; --muted:#9a9aa4; --accent:#ce93d8; --cyan:#4dd0e1; --green:#0F7A4A; }
-  *{ box-sizing:border-box; }
-  body{ margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; }
-  a{ color:inherit; text-decoration:none; }
-  .topbar{ position:sticky; top:0; z-index:10; display:flex; align-items:center; gap:14px; padding:14px 20px; background:rgba(14,14,18,.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
-  .topbar .back{ font-size:14px; color:var(--muted); padding:6px 10px; border-radius:8px; transition:.15s; }
-  .topbar .back:hover{ background:rgba(123,31,162,.18); color:#fff; }
-  .topbar .ttl{ font-size:15px; font-weight:700; }
-  .topbar .web-tag{ font-size:10px; font-weight:700; color:#0e0e12; background:var(--cyan); border-radius:5px; padding:2px 7px; letter-spacing:.03em; }
-  .wrap{ max-width:1240px; margin:0 auto; padding:24px 24px 48px; }
-  h1{ font-size:28px; margin:0 0 4px; }
-  .sub{ color:var(--muted); font-size:14px; margin:0 0 24px; }
-  .cols{ display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start; }
-  .sec-t{ font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); margin:0 0 10px; }
-  .panel{ background:var(--panel); border:1px solid var(--border); border-radius:14px; overflow:hidden; margin-bottom:18px; }
-  .seg{ display:flex; gap:6px; padding:14px; }
-  .seg button{ flex:1; background:transparent; border:1px solid var(--border); color:var(--text); font-size:14px; padding:9px 0; border-radius:9px; cursor:pointer; transition:.15s; }
-  .seg button.on{ background:var(--green); border-color:var(--green); color:#fff; font-weight:600; }
-  .field{ display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-top:1px solid var(--border); gap:12px; }
-  .field:first-child{ border-top:none; }
-  .field .lab{ font-size:14px; }
-  .field .hint{ font-size:11px; color:var(--muted); margin-top:2px; }
-  .field .inbox{ display:flex; align-items:center; gap:7px; }
-  .field input{ width:112px; text-align:right; background:#0e0e12; border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:15px; color:var(--text); outline:none; }
-  .field input:focus{ border-color:var(--green); }
-  .field .unit{ font-size:13px; color:var(--muted); min-width:34px; }
-  .hero{ background:linear-gradient(135deg,#0F7A4A,#08512F); border-radius:14px; padding:22px; text-align:center; margin-bottom:18px; }
-  .hero .k{ font-size:12px; opacity:.85; letter-spacing:.4px; }
-  .hero .v{ font-size:44px; font-weight:800; line-height:1.05; margin-top:2px; }
-  .hero .d{ font-size:12px; opacity:.9; margin-top:4px; }
-  .hero .m{ font-size:12px; opacity:.95; margin-top:6px; font-weight:600; }
-  .rows{ background:var(--panel); border:1px solid var(--border); border-radius:14px; overflow:hidden; margin-bottom:18px; }
-  .r{ display:flex; align-items:baseline; justify-content:space-between; padding:12px 16px; border-top:1px solid var(--border); gap:10px; }
-  .r:first-child{ border-top:none; }
-  .r.tot{ background:rgba(255,255,255,.03); }
-  .r .rl{ font-size:14px; color:var(--muted); }
-  .r.tot .rl{ color:var(--text); font-weight:600; }
-  .r .rv{ font-size:16px; font-weight:600; text-align:right; }
-  .r .rs{ font-size:11px; color:var(--muted); margin-top:1px; }
-  .barwrap{ padding:16px; }
-  .bar{ display:flex; height:16px; border-radius:8px; overflow:hidden; background:#0e0e12; margin-bottom:14px; }
-  .leg{ display:flex; align-items:center; justify-content:space-between; padding:7px 0; font-size:13px; }
-  .leg .lft{ display:flex; align-items:center; gap:8px; color:var(--muted); }
-  .dot{ width:11px; height:11px; border-radius:3px; }
-  .note{ font-size:12px; color:var(--muted); line-height:1.55; padding:4px 2px 0; }
-  @media(max-width:720px){ .cols{ grid-template-columns:1fr; } }
-  @media(max-width:600px){ .wrap{ padding:16px 14px 36px; } .topbar{ padding:12px 14px; gap:8px; flex-wrap:wrap; } .field{ flex-wrap:wrap; gap:8px; } .field .inbox{ margin-left:auto; } .hero .v{ font-size:34px; } }
+  :root{ --de-bg:#0a0a0a; --de-panel:#141414; --de-border:#262626; --de-text:#ececec; --de-muted:#9ca3af; --de-accent:#76b900; }
+  body{ margin:0; background:var(--de-bg); color:var(--de-text); -webkit-font-smoothing:antialiased; }
+  .de-main{ max-width:1240px; margin:0 auto; padding:28px 24px 48px; }
+  .de-main .cols{ display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start; }
+  .de-main .sec-t{ font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--de-accent); margin:0 0 10px; }
+  .de-main .panel{ background:var(--de-panel); border:1px solid var(--de-border); border-radius:10px; overflow:hidden; margin-bottom:18px; }
+  .de-main .seg{ display:flex; gap:6px; padding:14px; }
+  .de-main .seg button{ flex:1; background:transparent; border:1px solid var(--de-border); color:var(--de-text); font-size:14px; font-family:inherit; padding:9px 0; border-radius:6px; cursor:pointer; transition:.15s; }
+  .de-main .seg button.on{ background:var(--de-accent); border-color:var(--de-accent); color:#000; font-weight:700; }
+  .de-main .field{ display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-top:1px solid var(--de-border); gap:12px; }
+  .de-main .field:first-child{ border-top:none; }
+  .de-main .field .lab{ font-size:14px; }
+  .de-main .field .hint{ font-size:11px; color:var(--de-muted); margin-top:2px; }
+  .de-main .field .inbox{ display:flex; align-items:center; gap:7px; }
+  .de-main .field input{ width:112px; text-align:right; background:#0a0a0a; border:1px solid var(--de-border); border-radius:6px; padding:8px 10px; font-size:15px; color:var(--de-text); outline:none; }
+  .de-main .field input:focus{ border-color:var(--de-accent); }
+  .de-main .field .unit{ font-size:13px; color:var(--de-muted); min-width:34px; }
+  .de-main .hero{ background:linear-gradient(135deg,#182606,#0e1704); border:1px solid rgba(118,185,0,.45); border-radius:10px; padding:22px; text-align:center; margin-bottom:18px; }
+  .de-main .hero .k{ font-size:12px; color:#b8e66b; letter-spacing:.08em; font-weight:700; }
+  .de-main .hero .v{ font-size:44px; font-weight:800; line-height:1.05; margin-top:4px; color:#fff; }
+  .de-main .hero .d{ font-size:12.5px; color:#cfcfcf; margin-top:6px; }
+  .de-main .hero .m{ font-size:12.5px; color:#b8e66b; margin-top:6px; font-weight:600; }
+  .de-main .rows{ background:var(--de-panel); border:1px solid var(--de-border); border-radius:10px; overflow:hidden; margin-bottom:18px; }
+  .de-main .r{ display:flex; align-items:baseline; justify-content:space-between; padding:12px 16px; border-top:1px solid var(--de-border); gap:10px; }
+  .de-main .r:first-child{ border-top:none; }
+  .de-main .r.tot{ background:rgba(118,185,0,.07); }
+  .de-main .r .rl{ font-size:14px; color:var(--de-muted); }
+  .de-main .r.tot .rl{ color:#fff; font-weight:600; }
+  .de-main .r .rv{ font-size:16px; font-weight:600; text-align:right; color:#fff; }
+  .de-main .r .rs{ font-size:11px; color:var(--de-muted); margin-top:1px; }
+  .de-main .barwrap{ padding:16px; }
+  .de-main .bar{ display:flex; height:16px; border-radius:8px; overflow:hidden; background:#0a0a0a; margin-bottom:14px; }
+  .de-main .leg{ display:flex; align-items:center; justify-content:space-between; padding:7px 0; font-size:13px; }
+  .de-main .leg .lft{ display:flex; align-items:center; gap:8px; color:var(--de-muted); }
+  .de-main .dot{ width:11px; height:11px; border-radius:3px; }
+  .de-main .note{ font-size:12.5px; color:var(--de-muted); line-height:1.6; padding:4px 2px 0; }
+  @media(max-width:720px){ .de-main .cols{ grid-template-columns:1fr; } }
+  @media(max-width:600px){ .de-main{ padding:20px 16px 36px; } .de-main .field{ flex-wrap:wrap; gap:8px; } .de-main .field .inbox{ margin-left:auto; } .de-main .hero .v{ font-size:34px; } }
 </style>
 </head>
 <body>
-  <div class="topbar">
-    <a class="back" href="/">&#8249;&nbsp; Chip Foundry Services</a>
-    <span class="ttl">Die Economics</span>
-    <span class="web-tag">Web</span>
-  </div>
+<header class="hdr" id="hdr">
   <div class="wrap">
-    <h1>Wafer Cost &amp; Die Economics</h1>
-    <p class="sub">From wafer price through probe, package, and NRE amortization to cost per shipped die and per-wafer profit. Live recompute.</p>
+    <a class="brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>
+    <nav class="nav" id="nav" aria-label="Primary"><a href="/simulators/" data-nav="simulators">Simulators</a><a href="/device-demos/" data-nav="demos">Device Demos</a><a href="/glossary.php" data-nav="glossary">Glossary</a><a href="/directory/" data-nav="directory">Masterclass</a><a href="/blog.php" data-nav="blog">Blog</a><a href="/about/" data-nav="about">About</a><a class="btn btn-g nav-cta-mobile" href="/request-assessment/">Request Assessment</a></nav>
+    <a class="btn btn-g hdr-cta" href="/request-assessment/">Request Assessment</a>
+    <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+</header>
+<section class="page-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/simulators/">Simulators</a><span aria-hidden="true">/</span><span>Wafer Cost &amp; Die Economics</span></nav>
+  <div class="eyebrow">Interactive Cost Model</div>
+  <h1>Wafer Cost &amp; <span>Die Economics</span></h1>
+  <p class="lead">From wafer price through probe, package, and NRE amortization to cost per shipped die and per-wafer profit. Live recompute.</p>
+</div></section>
+<main class="de-main">
     <div class="cols">
       <div>
         <div class="sec-t">Wafer</div>
@@ -85,7 +91,35 @@
         <div id="out"></div>
       </div>
     </div>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <div class="about"><a class="brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>
+        <p>Free simulators, demos and lessons for AI chip design and semiconductor engineering.</p></div>
+      <div><h4>Platform</h4><ul>
+        <li><a href="/simulators/">Live simulators</a></li><li><a href="/device-demos/">Device demos</a></li>
+        <li><a href="/#stack">AI chip stack</a></li><li><a href="/directory/">Masterclass</a></li></ul></div>
+      <div><h4>Learn</h4><ul>
+        <li><a href="/glossary.php">Semiconductor glossary</a></li><li><a href="/blog.php">Engineering blog</a></li>
+        </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li>
+        <li><a href="/request-assessment/">Request an assessment</a></li></ul></div>
+      <div><h4>Privacy &amp; Legal</h4><ul>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><button type="button" class="linkbtn" data-privacy-settings>Privacy &amp; cookie settings</button></li>
+        <li><a href="/privacy/#cookies">Cookie policy</a></li>
+        <li><a href="/privacy/#us-states">Your privacy choices</a></li>
+        <li><a href="/terms/">Terms of Use</a></li></ul></div>
+    </div>
+    <div class="ftr-bot">
+      <div>&copy; 2026 Chip Foundry Services LLC. All rights reserved.</div>
+      <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><button type="button" class="linkbtn" data-privacy-settings>Cookie settings</button><a href="/contact/">Contact</a></nav>
+    </div>
   </div>
+</footer>
+<script src="/assets/cfs-v2.js?v=4" defer></script>
 <script>
   var waferMm=300, inp={};
   function num(v,def){ var n=parseFloat(v); return isFinite(n)?n:def; }

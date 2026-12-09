@@ -13,7 +13,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>Plasma Etch Simulator | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/simulate">
-<meta name="description" content="Run a plasma etch (RIE/ICP) trench-profile simulation in your browser — computed on the ChipFoundryServices compute pool. Explore depth, undercut, sidewall angle and aspect ratio.">
+<meta name="description" content="Run a plasma etch (RIE/ICP) trench-profile simulation live on the Chip Foundry Services compute pool. Explore depth, undercut, sidewall angle, and aspect ratio.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --si2:#2d3a4f; --mask:#c9922e; }
   *{ box-sizing:border-box; }
@@ -139,7 +139,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>Plasma Etch Trench Simulator</h1>
   <p class="lede">
     Set an RIE/ICP etch recipe and run it — the simulation executes on the
-    ChipFoundryServices distributed compute pool and returns the predicted trench
+    Chip Foundry Services distributed compute pool and returns the predicted trench
     profile: depth, undercut, sidewall angle and aspect ratio. Reduced-order
     educational model. See also the <a href="/edge/">compute-pool status</a>.
   </p>

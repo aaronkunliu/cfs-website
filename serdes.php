@@ -1,6 +1,6 @@
 <?php
 // SerDes / die-to-die link-budget simulator — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs
 // the per-lane data rate, the modulation (NRZ / PAM4), the channel class
 // (on-package interposer / organic substrate / long-reach PCB) and reach, the
 // number of lanes, the bump pitch and shoreline, the TX swing, the FEC choice,
@@ -22,7 +22,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>SerDes &amp; Die-to-Die Link-Budget Simulator — NRZ vs PAM4, Channel Insertion Loss, Eye/Q/BER, FEC Coding Gain, pJ/bit &amp; Beachfront Bandwidth | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/serdes">
-<meta name="description" content="Run a high-speed SerDes link-budget simulation in your browser — computed on the ChipFoundryServices compute pool. Close (or fail to close) a die-to-die or board lane: a rate R with b bits/symbol runs at baud R/b and Nyquist baud/2; channel insertion loss IL=reach*(k_skin*sqrt(f)+k_diel*f) shrinks the received swing; the eye is swing/(levels-1); noise is the RSS of crosstalk, residual ISI and a thermal floor; Q=half-eye/noise gives raw BER=erfc(Q/√2), and RS-FEC (KP4) buys coding gain down to 1e-15. Model NRZ vs PAM4, on-package interposer / organic / long-reach PCB channels, link margin in dB, pJ/bit and lane power, the beachfront lane fit at a given bump pitch, and the fastest rate a channel can carry — the signal-integrity trade-offs behind UCIe/BoW chiplet links, 112G/224G PAM4 and OIF-CEI, at Intel, TSMC, AMD, Nvidia, Marvell, Broadcom and Synopsys.">
+<meta name="description" content="Run a high-speed SerDes link-budget simulation in your browser — computed on the Chip Foundry Services compute pool. Close (or fail to close) a die-to-die or board lane: a rate R with b bits/symbol runs at baud R/b and Nyquist baud/2; channel insertion loss IL=reach*(k_skin*sqrt(f)+k_diel*f) shrinks the received swing; the eye is swing/(levels-1); noise is the RSS of crosstalk, residual ISI and a thermal floor; Q=half-eye/noise gives raw BER=erfc(Q/√2), and RS-FEC (KP4) buys coding gain down to 1e-15. Model NRZ vs PAM4, on-package interposer / organic / long-reach PCB channels, link margin in dB, pJ/bit and lane power, the beachfront lane fit at a given bump pitch, and the fastest rate a channel can carry — the signal-integrity trade-offs behind UCIe/BoW chiplet links, 112G/224G PAM4 and OIF-CEI, at Intel, TSMC, AMD, Nvidia, Marvell, Broadcom and Synopsys.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -326,7 +326,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>SerDes &amp; Die-to-Die Link-Budget Simulator</h1>
   <p class="lede">
     Model <b>whether a high-speed serial lane closes its link budget &mdash; and how fast you can push it</b>
-    &mdash; then run it: the simulation executes on the ChipFoundryServices compute pool. A lane at rate
+    &mdash; then run it: the simulation executes on the Chip Foundry Services compute pool. A lane at rate
     <code>R</code> with <code>b</code> bits/symbol runs at baud <code>R/b</code>, Nyquist <code>baud/2</code>;
     <b>PAM4</b> (b=2) halves that frequency vs <b>NRZ</b> &mdash; less channel loss &mdash; but splits the swing
     into 3 sub-eyes a third the height. <b>Channel insertion loss</b>

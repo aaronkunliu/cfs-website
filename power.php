@@ -1,6 +1,6 @@
 <?php
 // Chip power & thermal-budget simulator — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs
 // the device geometry (transistor count, die area, switched capacitance), the
 // operating point (core voltage, clock, activity factor, interconnect fraction)
 // and the thermal/power envelope (leakage density, junction-to-ambient thermal
@@ -20,7 +20,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>Chip Power &amp; Thermal-Budget Simulator — Dynamic aCV²f, Leakage, Junction Temp, TDP &amp; Max Clock | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/power">
-<meta name="description" content="Run a chip power & thermal-budget simulation in your browser — computed on the ChipFoundryServices compute pool. Model where a processor's watts go: dynamic switching power (activity × capacitance × voltage² × frequency), interconnect/wire power, and thermally-coupled leakage that doubles roughly every 15 °C. Solve the junction-temperature fixed point (Tj = ambient + θ_JA × total power), check the design against its TDP and Tjmax, detect thermal runaway when the leakage–temperature feedback loop diverges, and find the thermal-limited maximum clock — the same dynamic-vs-leakage, voltage-vs-frequency trade-offs that set an AI accelerator's power envelope.">
+<meta name="description" content="Run a chip power & thermal-budget simulation in your browser — computed on the Chip Foundry Services compute pool. Model where a processor's watts go: dynamic switching power (activity × capacitance × voltage² × frequency), interconnect/wire power, and thermally-coupled leakage that doubles roughly every 15 °C. Solve the junction-temperature fixed point (Tj = ambient + θ_JA × total power), check the design against its TDP and Tjmax, detect thermal runaway when the leakage–temperature feedback loop diverges, and find the thermal-limited maximum clock — the same dynamic-vs-leakage, voltage-vs-frequency trade-offs that set an AI accelerator's power envelope.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -324,7 +324,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>Chip Power &amp; Thermal-Budget Simulator</h1>
   <p class="lede">
     Model <b>where a processor&rsquo;s watts go</b> &mdash; then run it: the simulation executes on
-    the ChipFoundryServices distributed compute pool. Every switching transistor burns <b>dynamic power</b>
+    the Chip Foundry Services distributed compute pool. Every switching transistor burns <b>dynamic power</b>
     &asymp; <code>activity &times; C &times; V&sup2; &times; f</code> &mdash; quadratic in voltage, linear in clock &mdash;
     and the wires add <b>interconnect power</b> on top. But the design also leaks: <b>static leakage</b> rises
     with temperature and <b>doubles roughly every 15&nbsp;&deg;C</b>, so leakage heats the die, which raises

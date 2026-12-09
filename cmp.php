@@ -15,7 +15,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>CMP Planarization &amp; Dishing / Erosion Simulator | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/cmp">
-<meta name="description" content="Run a chemical-mechanical polishing (CMP) planarization simulation in your browser — computed on the ChipFoundryServices compute pool. Explore Preston removal rate, step-height decay, dishing and erosion.">
+<meta name="description" content="Run a chemical-mechanical polishing (CMP) planarization simulation in your browser — computed on the Chip Foundry Services compute pool. Explore Preston removal rate, step-height decay, dishing and erosion.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -319,7 +319,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>CMP Planarization &amp; Dishing / Erosion Simulator</h1>
   <p class="lede">
     Set a chemical-mechanical polishing recipe and run it — the simulation executes on the
-    ChipFoundryServices distributed compute pool and returns the Preston removal rate, the
+    Chip Foundry Services distributed compute pool and returns the Preston removal rate, the
     step-height planarization over time, and the over-polish defects (dishing in wide features,
     erosion in dense arrays). Reduced-order educational model. See also the
     <a href="/simulate">plasma-etch</a>, <a href="/deposition">deposition</a> and

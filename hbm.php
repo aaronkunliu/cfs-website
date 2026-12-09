@@ -1,6 +1,6 @@
 <?php
 // HBM memory-bandwidth roofline simulator — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs
 // the HBM stack geometry (stacks, bus width, per-pin data rate), the DRAM
 // access pattern (row-hit rate, read/write mix, banks, access size) and the
 // LLM workload (model params, precision, batch) to /edge/hbm (same-origin),
@@ -19,7 +19,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>HBM Memory-Bandwidth Simulator — DRAM Efficiency, Latency &amp; LLM Token Rate | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/hbm">
-<meta name="description" content="Run an HBM (High-Bandwidth Memory) bandwidth roofline simulation in your browser — computed on the ChipFoundryServices compute pool. Model HBM3/HBM3E stacks, effective vs peak bandwidth from DRAM efficiency (row-buffer hit rate, read/write turnaround, refresh), page-hit and random latency, and the memory-bound LLM decode token rate that bandwidth gates — why AI inference scales with bandwidth, not FLOPs.">
+<meta name="description" content="Run an HBM (High-Bandwidth Memory) bandwidth roofline simulation in your browser — computed on the Chip Foundry Services compute pool. Model HBM3/HBM3E stacks, effective vs peak bandwidth from DRAM efficiency (row-buffer hit rate, read/write turnaround, refresh), page-hit and random latency, and the memory-bound LLM decode token rate that bandwidth gates — why AI inference scales with bandwidth, not FLOPs.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -323,7 +323,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>HBM Memory-Bandwidth Simulator</h1>
   <p class="lede">
     Model a stacked <b>High-Bandwidth Memory</b> subsystem &mdash; the HBM3/HBM3E stacks that feed a GPU or
-    AI accelerator &mdash; then run it: the simulation executes on the ChipFoundryServices distributed compute
+    AI accelerator &mdash; then run it: the simulation executes on the Chip Foundry Services distributed compute
     pool. From the stack geometry (<b>stacks &times; bus width &times; per-pin data rate</b>) it computes the
     <b>peak</b> bandwidth, then the <b>effective</b> bandwidth the controller actually delivers after
     <b>DRAM efficiency</b> losses &mdash; row-buffer page misses, read/write bus turnaround, and refresh &mdash;

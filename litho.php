@@ -17,7 +17,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>Lithography Aerial-Image Simulator | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/lithography">
-<meta name="description" content="Model projection-lithography imaging — the aerial-image cross-section, printed CD, image contrast and NILS, k1, the Rayleigh resolution limit, depth of focus and exposure latitude. Explore numerical aperture, partial coherence, off-axis illumination, phase-shift masks and EUV vs 193i. Computed on the ChipFoundryServices compute pool.">
+<meta name="description" content="Model projection-lithography imaging — the aerial-image cross-section, printed CD, image contrast and NILS, k1, the Rayleigh resolution limit, depth of focus and exposure latitude. Explore numerical aperture, partial coherence, off-axis illumination, phase-shift masks and EUV vs 193i. Computed on the Chip Foundry Services compute pool.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --cur:#2f6fb3; --thr:#c0392b; }
   *{ box-sizing:border-box; }
@@ -154,7 +154,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
     image contrast and NILS, the k1 factor and Rayleigh resolution limit, depth
     of focus and exposure latitude. Explore numerical aperture, partial
     coherence, off-axis illumination (annular / dipole), attenuated phase-shift
-    masks, defocus, and EUV vs 193i immersion. Runs on the ChipFoundryServices
+    masks, defocus, and EUV vs 193i immersion. Runs on the Chip Foundry Services
     distributed compute pool. Reduced-order educational model. See also the
     <a href="/simulate">etch</a>, <a href="/deposition">deposition</a> and
     <a href="/infer">inference</a> simulators and the

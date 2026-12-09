@@ -1,6 +1,6 @@
 <?php
 // Silicon-photonics / co-packaged-optics (CPO) optical link-budget simulator —
-// customer-facing page. Heavy lifting runs on the ChipFoundryServices compute
+// customer-facing page. Heavy lifting runs on the Chip Foundry Services compute
 // pool: this page POSTs the laser launch power, the modulator/coupler/waveguide/
 // fibre/WDM loss stack, the receiver responsivity + TIA noise, the modulation
 // format and data rate, and the WDM channel count + laser wall-plug efficiency
@@ -23,9 +23,9 @@ header('Content-Type: text/html; charset=utf-8');
 <meta name="description" content="Calculate silicon photonics and co-packaged optics link margin, receiver sensitivity, WDM bandwidth, optical loss, BER, and energy per bit online.">
 <meta name="keywords" content="silicon photonics simulator, optical link budget calculator, co-packaged optics, CPO simulator, WDM bandwidth, receiver sensitivity, optical loss">
 <link rel="canonical" href="https://www.chipfoundryservices.com/photonics">
-<meta property="og:type" content="website"><meta property="og:site_name" content="ChipFoundryServices"><meta property="og:title" content="Silicon Photonics Link Budget Simulator"><meta property="og:description" content="Model co-packaged optics link margin, WDM bandwidth, receiver sensitivity, and pJ/bit."><meta property="og:url" content="https://www.chipfoundryservices.com/photonics"><meta property="og:image" content="https://www.chipfoundryservices.com/og-image.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Chip Foundry Services"><meta property="og:title" content="Silicon Photonics Link Budget Simulator"><meta property="og:description" content="Model co-packaged optics link margin, WDM bandwidth, receiver sensitivity, and pJ/bit."><meta property="og:url" content="https://www.chipfoundryservices.com/photonics"><meta property="og:image" content="https://www.chipfoundryservices.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Silicon Photonics Link Budget Simulator"><meta name="twitter:description" content="Free online CPO optical link-budget and WDM simulator."><meta name="twitter:image" content="https://www.chipfoundryservices.com/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Silicon Photonics Link Budget Simulator","url":"https://www.chipfoundryservices.com/photonics","applicationCategory":"EngineeringApplication","operatingSystem":"Web browser","description":"Online silicon photonics and co-packaged optics link-budget simulator.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ChipFoundryServices LLC","url":"https://www.chipfoundryservices.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Silicon Photonics Link Budget Simulator","url":"https://www.chipfoundryservices.com/photonics","applicationCategory":"EngineeringApplication","operatingSystem":"Web browser","description":"Online silicon photonics and co-packaged optics link-budget simulator.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Chip Foundry Services LLC","url":"https://www.chipfoundryservices.com/"}}</script>
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -182,7 +182,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>Silicon Photonics / Co-Packaged Optics Link-Budget Simulator</h1>
   <p class="lede">
     Model <b>whether a co-packaged optical link closes</b> &mdash; then run it: the simulation executes on the
-    ChipFoundryServices distributed compute pool. As AI training clusters outgrow the reach and energy of copper
+    Chip Foundry Services distributed compute pool. As AI training clusters outgrow the reach and energy of copper
     SerDes, the interconnect moves onto the package as <b>silicon photonics</b>. An integrated laser feeds a
     ring/Mach&ndash;Zehnder <b>modulator</b>; light couples off the die through a grating/edge <b>coupler</b> into
     fibre, travels to a remote package, couples back in and lands on a Ge <b>photodetector + TIA</b>. Two things gate

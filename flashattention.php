@@ -1,6 +1,6 @@
 <?php
 // FlashAttention kernel simulator — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs
 // the attention shape (batch, heads, sequence length, head dim), the precision
 // (element bytes), the tiling (SRAM budget, block size, causal flag) and the
 // hardware (HBM bandwidth, BF16 TOPS) to /edge/flashattention (same-origin),
@@ -20,7 +20,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>FlashAttention Simulator — Tiled Online-Softmax Attention, HBM Traffic (Linear vs Quadratic), Roofline Arithmetic Intensity, SRAM Tiling &amp; Kernel Speed-up | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/flashattention">
-<meta name="description" content="Run a FlashAttention kernel simulation in your browser — computed on the ChipFoundryServices compute pool. See why standard attention is memory-bound: it materializes the full S×S scores matrix in HBM, so its memory traffic grows quadratically with sequence length. FlashAttention tiles Q, K and V into SRAM blocks and runs an online softmax, so it never writes the matrix and its HBM traffic is linear in S — the reduction naive/FA grows as S/(2·head_dim). On the roofline this lifts arithmetic intensity above the machine balance, flipping attention from memory-bandwidth-bound to compute-bound at the same FLOPs. Get the HBM traffic for both kernels, the S×S matrix FlashAttention avoids, the arithmetic intensity, the SRAM tile fit (4·block·head_dim·bytes), the memory-vs-compute bottleneck and the wall-clock speed-up — the tiling and precision trade-offs behind long-context Transformer training and inference.">
+<meta name="description" content="Run a FlashAttention kernel simulation in your browser — computed on the Chip Foundry Services compute pool. See why standard attention is memory-bound: it materializes the full S×S scores matrix in HBM, so its memory traffic grows quadratically with sequence length. FlashAttention tiles Q, K and V into SRAM blocks and runs an online softmax, so it never writes the matrix and its HBM traffic is linear in S — the reduction naive/FA grows as S/(2·head_dim). On the roofline this lifts arithmetic intensity above the machine balance, flipping attention from memory-bandwidth-bound to compute-bound at the same FLOPs. Get the HBM traffic for both kernels, the S×S matrix FlashAttention avoids, the arithmetic intensity, the SRAM tile fit (4·block·head_dim·bytes), the memory-vs-compute bottleneck and the wall-clock speed-up — the tiling and precision trade-offs behind long-context Transformer training and inference.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -324,7 +324,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>FlashAttention Kernel Simulator</h1>
   <p class="lede">
     Model <b>why FlashAttention is the kernel behind long-context Transformers</b> &mdash; then run it: the
-    simulation executes on the ChipFoundryServices compute pool. Standard attention writes the full
+    simulation executes on the Chip Foundry Services compute pool. Standard attention writes the full
     <code>S&times;S</code> scores matrix to HBM, so its memory traffic grows <b>quadratically</b> with sequence
     length &mdash; and softmax reads it back several times, leaving the tensor cores starved.
     <b>FlashAttention</b> tiles <b>Q</b>, <b>K</b> and <b>V</b> into blocks that fit in on-chip <b>SRAM</b> and

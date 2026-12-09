@@ -1,6 +1,6 @@
 <?php
 // LLM training-memory simulator — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs
 // the model geometry (params, layers, hidden dim), the training workload
 // (micro-batch, sequence length, precision) and the cluster (GPU count, per-GPU
 // HBM, ZeRO/FSDP stage, activation checkpointing) to /edge/training (same-origin),
@@ -20,7 +20,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>LLM Training-Memory Simulator — Model States, ZeRO/FSDP Sharding, Activations &amp; GPU Fit | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/training">
-<meta name="description" content="Run an LLM training-step memory simulation in your browser — computed on the ChipFoundryServices compute pool. Model the per-GPU HBM a training step needs: mixed-precision Adam model states (weights + gradients + fp32 master + Adam moments = 16 bytes/param), activation memory that scales with batch × sequence × hidden × layers, how ZeRO/FSDP stages 1–3 shard optimizer/gradients/parameters across the data-parallel degree, how activation checkpointing trades compute for memory, whether a step fits in GPU HBM, and the minimum GPU count a run needs — why training is far hungrier than inference.">
+<meta name="description" content="Run an LLM training-step memory simulation in your browser — computed on the Chip Foundry Services compute pool. Model the per-GPU HBM a training step needs: mixed-precision Adam model states (weights + gradients + fp32 master + Adam moments = 16 bytes/param), activation memory that scales with batch × sequence × hidden × layers, how ZeRO/FSDP stages 1–3 shard optimizer/gradients/parameters across the data-parallel degree, how activation checkpointing trades compute for memory, whether a step fits in GPU HBM, and the minimum GPU count a run needs — why training is far hungrier than inference.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -324,7 +324,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>LLM Training-Memory Simulator</h1>
   <p class="lede">
     Model the <b>memory a single LLM training step</b> needs &mdash; then run it: the simulation executes on
-    the ChipFoundryServices distributed compute pool. Inference only caches weights and the KV cache; <b>training
+    the Chip Foundry Services distributed compute pool. Inference only caches weights and the KV cache; <b>training
     is far hungrier</b>. A mixed-precision Adam step holds, for every parameter, a low-precision weight and
     gradient plus an fp32 master weight and Adam&rsquo;s two moments &mdash; the classic <b>16 bytes per
     parameter</b> of <b>model states</b> &mdash; on top of the <b>activations</b> saved for the backward pass,

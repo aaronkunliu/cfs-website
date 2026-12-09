@@ -1,6 +1,6 @@
 <?php
 // 6T SRAM bit-cell stability simulator — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs
 // the cell geometry (Vdd, Vt, cell ratio, pull-up ratio, mismatch, array size)
 // to /edge/sram (same-origin), NGINX routes it to the compute node, the node
 // solves the two cross-coupled inverters node-by-node, extracts the hold and
@@ -19,7 +19,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>6T SRAM Bit-Cell Stability Simulator — SNM, Write Margin &amp; Vmin | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/sram">
-<meta name="description" content="Run a 6T SRAM stability simulation in your browser — computed on the ChipFoundryServices compute pool. Explore the butterfly curve and hold/read Static Noise Margin, the cell-ratio read-stability trade, the pull-up-ratio write margin, and the statistical Vth-mismatch Vmin of a large cache array for AI accelerators.">
+<meta name="description" content="Run a 6T SRAM stability simulation in your browser — computed on the Chip Foundry Services compute pool. Explore the butterfly curve and hold/read Static Noise Margin, the cell-ratio read-stability trade, the pull-up-ratio write margin, and the statistical Vth-mismatch Vmin of a large cache array for AI accelerators.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -323,7 +323,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>6T SRAM Bit-Cell Stability Simulator</h1>
   <p class="lede">
     Set a bit-cell operating point &mdash; supply, threshold, cell ratio, pull-up ratio, mismatch and array
-    size &mdash; then run it: the simulation executes on the ChipFoundryServices distributed compute pool. It
+    size &mdash; then run it: the simulation executes on the Chip Foundry Services distributed compute pool. It
     solves the two cross-coupled inverters node-by-node to trace the butterfly curve, extracts the hold and
     read Static Noise Margin from the largest nested square (Seevinck 45&deg; method), sweeps the word-line to
     find the write margin, and rolls a statistical local-Vth-mismatch model up to the array <b>Vmin</b> &mdash;

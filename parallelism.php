@@ -1,6 +1,6 @@
 <?php
 // 3D-parallelism (TP × PP × DP) distributed-training simulator — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs
 // the model shape (params, hidden dim, layers, sequence length), the cluster
 // (GPU count, per-GPU compute TFLOPS and interconnect bandwidth) and the
 // parallelism plan (tensor-parallel degree, pipeline-parallel degree, micro-batch,
@@ -20,7 +20,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>3D-Parallelism &amp; All-Reduce Simulator — Tensor / Pipeline / Data Parallel, MFU, Pipeline Bubble &amp; Distributed-Training Scaling | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/parallelism">
-<meta name="description" content="Run a 3D-parallelism (tensor × pipeline × data parallel) distributed-training simulation in your browser — computed on the ChipFoundryServices compute pool. See how an LLM training step splits across a GPU cluster (num_gpus = TP × PP × DP): roofline the per-GPU compute (6 × params × tokens FLOPs), then add the exposed tensor-parallel activation all-reduces, the pipeline point-to-point sends and fill/drain bubble (PP−1)/(micro-batches+PP−1), and the gradient all-reduce overlapped with the backward pass. Get the step time, strong-scaling efficiency / model-FLOPs utilisation (MFU), the dominant communication bottleneck, and token throughput — the same TP-vs-PP-vs-DP and interconnect-bandwidth trade-offs that set how efficiently a Transformer trains on hundreds of accelerators.">
+<meta name="description" content="Run a 3D-parallelism (tensor × pipeline × data parallel) distributed-training simulation in your browser — computed on the Chip Foundry Services compute pool. See how an LLM training step splits across a GPU cluster (num_gpus = TP × PP × DP): roofline the per-GPU compute (6 × params × tokens FLOPs), then add the exposed tensor-parallel activation all-reduces, the pipeline point-to-point sends and fill/drain bubble (PP−1)/(micro-batches+PP−1), and the gradient all-reduce overlapped with the backward pass. Get the step time, strong-scaling efficiency / model-FLOPs utilisation (MFU), the dominant communication bottleneck, and token throughput — the same TP-vs-PP-vs-DP and interconnect-bandwidth trade-offs that set how efficiently a Transformer trains on hundreds of accelerators.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -324,7 +324,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>3D-Parallelism &amp; All-Reduce Simulator</h1>
   <p class="lede">
     Model <b>how an LLM training step splits across a GPU cluster</b> &mdash; then run it: the simulation
-    executes on the ChipFoundryServices distributed compute pool. A run is cut along three orthogonal axes
+    executes on the Chip Foundry Services distributed compute pool. A run is cut along three orthogonal axes
     whose product must divide the cluster, <code>num_gpus = TP &times; PP &times; DP</code>.
     <b>Tensor parallel</b> (TP) shards each layer&rsquo;s matmuls and pays <b>four activation all-reduces per
     layer</b> &mdash; bandwidth-hungry, so keep it inside one NVLink node. <b>Pipeline parallel</b> (PP) cuts the

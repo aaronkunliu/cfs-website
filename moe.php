@@ -1,6 +1,6 @@
 <?php
 // Mixture-of-Experts (MoE) routing simulator — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs
 // the MoE shape (batch, sequence length, expert count, top-k), the expert FFN
 // size (d_model, d_ff), the routing (capacity factor, load imbalance) and the
 // expert-parallel hardware (devices, network bandwidth, BF16 TOPS, precision)
@@ -23,9 +23,9 @@ header('Content-Type: text/html; charset=utf-8');
 <meta name="description" content="Simulate MoE top-k routing, expert capacity, token drops, padding waste, active parameters, compute savings, and expert-parallel all-to-all traffic.">
 <meta name="keywords" content="Mixture of Experts simulator, MoE routing simulator, top-k routing, expert capacity, token drop, expert parallelism, all-to-all communication">
 <link rel="canonical" href="https://www.chipfoundryservices.com/moe">
-<meta property="og:type" content="website"><meta property="og:site_name" content="ChipFoundryServices"><meta property="og:title" content="Mixture-of-Experts Routing Simulator"><meta property="og:description" content="Model MoE routing balance, expert capacity, token drops, padding waste, and all-to-all traffic."><meta property="og:url" content="https://www.chipfoundryservices.com/moe"><meta property="og:image" content="https://www.chipfoundryservices.com/og-image.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Chip Foundry Services"><meta property="og:title" content="Mixture-of-Experts Routing Simulator"><meta property="og:description" content="Model MoE routing balance, expert capacity, token drops, padding waste, and all-to-all traffic."><meta property="og:url" content="https://www.chipfoundryservices.com/moe"><meta property="og:image" content="https://www.chipfoundryservices.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Mixture-of-Experts Routing Simulator"><meta name="twitter:description" content="Free online MoE routing and expert-parallel performance simulator."><meta name="twitter:image" content="https://www.chipfoundryservices.com/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Mixture-of-Experts Routing Simulator","url":"https://www.chipfoundryservices.com/moe","applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","description":"Online MoE routing, capacity, compute, and communication simulator.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ChipFoundryServices LLC","url":"https://www.chipfoundryservices.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Mixture-of-Experts Routing Simulator","url":"https://www.chipfoundryservices.com/moe","applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","description":"Online MoE routing, capacity, compute, and communication simulator.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Chip Foundry Services LLC","url":"https://www.chipfoundryservices.com/"}}</script>
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -329,7 +329,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>Mixture-of-Experts Routing Simulator</h1>
   <p class="lede">
     Model <b>why sparse Mixture-of-Experts is how frontier LLMs scale parameters without scaling compute</b>
-    &mdash; then run it: the simulation executes on the ChipFoundryServices compute pool. A dense Transformer
+    &mdash; then run it: the simulation executes on the Chip Foundry Services compute pool. A dense Transformer
     runs every token through one big feed-forward network; a <b>MoE</b> layer replaces it with <code>N</code>
     experts and a <b>gating network</b> that routes each token to only its <b>top-k</b>, so just
     <code>k / N</code> of the parameters are <b>active</b> and the layer does about

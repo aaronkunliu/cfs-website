@@ -1,6 +1,6 @@
 <?php
 // Cache-hierarchy / Average Memory Access Time simulator — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs
 // the working-set size, the L1/L2/L3 capacities and access latencies, the line
 // size, the core clock, the reference locality, the accesses per kilo-instruction,
 // the memory latency and bandwidth, the memory-level parallelism (MLP) and the
@@ -23,9 +23,9 @@ header('Content-Type: text/html; charset=utf-8');
 <meta name="description" content="Calculate L1, L2, and L3 hit rates, average memory access time, LLC MPKI, stall CPI, memory bandwidth demand, and cache performance bottlenecks.">
 <meta name="keywords" content="cache hierarchy simulator, AMAT calculator, average memory access time, L1 L2 L3 cache, LLC MPKI, memory bandwidth calculator, stall CPI">
 <link rel="canonical" href="https://www.chipfoundryservices.com/cache">
-<meta property="og:type" content="website"><meta property="og:site_name" content="ChipFoundryServices"><meta property="og:title" content="Cache Hierarchy &amp; AMAT Simulator"><meta property="og:description" content="Model L1/L2/L3 hit rates, AMAT, LLC MPKI, stall CPI, and bandwidth bottlenecks."><meta property="og:url" content="https://www.chipfoundryservices.com/cache"><meta property="og:image" content="https://www.chipfoundryservices.com/og-image.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Chip Foundry Services"><meta property="og:title" content="Cache Hierarchy &amp; AMAT Simulator"><meta property="og:description" content="Model L1/L2/L3 hit rates, AMAT, LLC MPKI, stall CPI, and bandwidth bottlenecks."><meta property="og:url" content="https://www.chipfoundryservices.com/cache"><meta property="og:image" content="https://www.chipfoundryservices.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Cache Hierarchy &amp; AMAT Simulator"><meta name="twitter:description" content="Free online cache hierarchy and average memory access time simulator."><meta name="twitter:image" content="https://www.chipfoundryservices.com/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cache Hierarchy and AMAT Simulator","url":"https://www.chipfoundryservices.com/cache","applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","description":"Online cache hierarchy and average memory access time simulator.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ChipFoundryServices LLC","url":"https://www.chipfoundryservices.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cache Hierarchy and AMAT Simulator","url":"https://www.chipfoundryservices.com/cache","applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","description":"Online cache hierarchy and average memory access time simulator.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Chip Foundry Services LLC","url":"https://www.chipfoundryservices.com/"}}</script>
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -329,7 +329,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>Cache Hierarchy &amp; Average Memory Access Time Simulator</h1>
   <p class="lede">
     Model <b>how a memory hierarchy serves a working set &mdash; and what actually bounds the workload</b>
-    &mdash; then run it: the simulation executes on the ChipFoundryServices compute pool. A working set of
+    &mdash; then run it: the simulation executes on the Chip Foundry Services compute pool. A working set of
     <code>W</code> bytes spans <code>W/line</code> cache lines; each level's cumulative hit rate follows a
     <b>Zipf coverage</b> law <code>H(cov) = cov<sup>1-locality</sup></code> where
     <code>cov = capacity / working&nbsp;set</code> &mdash; more capacity or higher <b>locality</b> lifts the

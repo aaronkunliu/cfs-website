@@ -98,9 +98,36 @@ $canonical   = 'https://www.chipfoundryservices.com/blog-post.php?slug=' . rawur
 </div></section>
 <main class="wrap narrow doc">
 <article>
-<?php foreach (preg_split('/\n\s*\n/', trim((string)$post['body'])) as $para): ?>
-<p><?= nl2br(htmlspecialchars(trim($para), ENT_QUOTES, 'UTF-8')) ?></p>
-<?php endforeach; ?>
+<?php
+$blocks = preg_split('/\r?\n\s*\r?\n/', trim((string)$post['body'])) ?: [];
+foreach ($blocks as $block):
+    $block = trim($block);
+    if ($block === '') continue;
+    $lines = preg_split('/\r?\n/', $block) ?: [];
+    if (count($lines) === 1 && preg_match('/^##\s+(.+)$/', $lines[0], $hm)) {
+        echo '<h2>' . htmlspecialchars(trim($hm[1]), ENT_QUOTES, 'UTF-8') . "</h2>\n";
+        continue;
+    }
+    if (count($lines) === 1 && preg_match('/^###\s+(.+)$/', $lines[0], $hm)) {
+        echo '<h3>' . htmlspecialchars(trim($hm[1]), ENT_QUOTES, 'UTF-8') . "</h3>\n";
+        continue;
+    }
+    $allList = true;
+    foreach ($lines as $ln) {
+        if (!preg_match('/^-\s+\S/', trim($ln))) { $allList = false; break; }
+    }
+    if ($allList) {
+        echo "<ul>\n";
+        foreach ($lines as $ln) {
+            $item = preg_replace('/^-\s+/', '', trim($ln));
+            echo '<li>' . htmlspecialchars($item, ENT_QUOTES, 'UTF-8') . "</li>\n";
+        }
+        echo "</ul>\n";
+        continue;
+    }
+    echo '<p>' . nl2br(htmlspecialchars($block, ENT_QUOTES, 'UTF-8')) . "</p>\n";
+endforeach;
+?>
 </article>
 <div class="ad-wrap"><!-- cfs-blogpost-responsive --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 </main>

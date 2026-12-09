@@ -1,7 +1,7 @@
 <?php
 // EDA place-and-route simulator (Rent's-rule wirelength + routing congestion +
 // logic/interconnect timing) — customer-facing page. Heavy lifting runs on the
-// ChipFoundryServices compute pool: this page POSTs the design size (instance
+// Chip Foundry Services compute pool: this page POSTs the design size (instance
 // count, average fanout, Rent exponent), the floorplan (placement utilization,
 // aspect ratio, standard-cell area), the back-end resources (metal-layer count,
 // routing pitch) and the timing target (clock frequency) to /edge/placeroute
@@ -22,7 +22,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>EDA Place-and-Route Simulator — Rent's-Rule Wirelength, Routing Congestion, Fmax &amp; Timing-Slack vs Placement Utilization | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/placeroute">
-<meta name="description" content="Run a physical-design place-and-route simulation in your browser — computed on the ChipFoundryServices compute pool. Estimate the average net length from Rent's rule (wirelength grows as N^(p-0.5) with the Rent exponent p and standard-cell pitch), balance routing demand against the track supply the metal stack provides to get a routing-congestion number, and walk a logic + interconnect critical path — including a congestion-driven detour penalty — to get the maximum clock frequency Fmax and timing slack. Sweep across placement utilization to expose the density/congestion/timing sweet spot: denser packing shortens wires and helps timing until routing congestion forces detours and it turns around. See the same wirelength, congestion, metal-layer, routing-pitch and utilization trade-offs that decide whether a block routes clean and closes timing at the datacenter, GPU-block and congested corners.">
+<meta name="description" content="Run a physical-design place-and-route simulation in your browser — computed on the Chip Foundry Services compute pool. Estimate the average net length from Rent's rule (wirelength grows as N^(p-0.5) with the Rent exponent p and standard-cell pitch), balance routing demand against the track supply the metal stack provides to get a routing-congestion number, and walk a logic + interconnect critical path — including a congestion-driven detour penalty — to get the maximum clock frequency Fmax and timing slack. Sweep across placement utilization to expose the density/congestion/timing sweet spot: denser packing shortens wires and helps timing until routing congestion forces detours and it turns around. See the same wirelength, congestion, metal-layer, routing-pitch and utilization trade-offs that decide whether a block routes clean and closes timing at the datacenter, GPU-block and congested corners.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -326,7 +326,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>EDA Place-and-Route Simulator</h1>
   <p class="lede">
     Model <b>whether a block routes clean and closes timing</b> &mdash; then run it: the simulation executes on
-    the ChipFoundryServices distributed compute pool. Place-and-route turns a netlist into geometry, and two
+    the Chip Foundry Services distributed compute pool. Place-and-route turns a netlist into geometry, and two
     forces fight over the floorplan. <b>Wirelength</b> follows <b>Rent's rule</b>: the average net grows as
     <code>&lang;L&rang; &prop; N<sup>(p&minus;0.5)</sup></code> with the Rent exponent <code>p</code> and the standard-cell pitch, so a
     bigger, more-connected design has longer wires. <b>Routing congestion</b> is the ratio of that

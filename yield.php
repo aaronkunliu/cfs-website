@@ -1,6 +1,6 @@
 <?php
 // Die yield & cost simulator — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs
 // the die geometry, wafer size and defect parameters to /edge/yield (same-origin),
 // NGINX routes it to the compute node, the node steps the die grid to count
 // gross-die-per-wafer, applies four defect-limited yield models (Poisson, Murphy,
@@ -18,7 +18,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>Die Yield &amp; Cost-per-Good-Die Simulator | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/yield">
-<meta name="description" content="Run a wafer die-yield and cost simulation in your browser — computed on the ChipFoundryServices compute pool. Explore gross-die-per-wafer packing, the Poisson / Murphy / negative-binomial / Seeds defect-yield models, good-die-per-wafer, packing efficiency and cost-per-good-die for AI-accelerator dies.">
+<meta name="description" content="Run a wafer die-yield and cost simulation in your browser — computed on the Chip Foundry Services compute pool. Explore gross-die-per-wafer packing, the Poisson / Murphy / negative-binomial / Seeds defect-yield models, good-die-per-wafer, packing efficiency and cost-per-good-die for AI-accelerator dies.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -322,7 +322,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>Die Yield &amp; Cost-per-Good-Die Simulator</h1>
   <p class="lede">
     Set a die size, wafer, and defect environment, then run it — the simulation executes on the
-    ChipFoundryServices distributed compute pool. It steps the die grid to count how many whole dies
+    Chip Foundry Services distributed compute pool. It steps the die grid to count how many whole dies
     pack onto the wafer inside the edge-exclusion ring (gross-die-per-wafer), applies four classic
     defect-limited yield models (Poisson, Murphy, negative-binomial clustering, and Seeds) to find the
     surviving fraction, and reports good-die-per-wafer, packing efficiency and the cost-per-good-die —

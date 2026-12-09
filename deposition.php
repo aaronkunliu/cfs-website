@@ -15,7 +15,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>CVD / ALD Deposition &amp; Step-Coverage Simulator | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/deposition">
-<meta name="description" content="Run a CVD/ALD conformal-deposition (step-coverage) simulation in your browser — computed on the ChipFoundryServices compute pool. Explore conformality, step coverage, breadloafing and keyhole void formation.">
+<meta name="description" content="Run a CVD/ALD conformal-deposition (step-coverage) simulation in your browser — computed on the Chip Foundry Services compute pool. Explore conformality, step coverage, breadloafing and keyhole void formation.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -142,7 +142,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>CVD / ALD Deposition &amp; Step-Coverage Simulator</h1>
   <p class="lede">
     Set a conformal-deposition recipe and run it — the simulation executes on the
-    ChipFoundryServices distributed compute pool and returns the predicted film
+    Chip Foundry Services distributed compute pool and returns the predicted film
     profile inside a trench: step coverage, conformality, breadloafing and keyhole
     void formation. Reduced-order educational model. See also the
     <a href="/simulate">plasma-etch simulator</a> and the

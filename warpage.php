@@ -1,6 +1,6 @@
 <?php
 // 2.5D / CoWoS package thermal + warpage simulator — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs
 // the package power, die footprint, TIM/lid/heatsink thermal stack, ambient and
 // Tj_max, plus the substrate/interposer geometry, CTE pair, stress-free (mold-
 // cure) temperature, stiffener balance factor and coplanarity spec to
@@ -22,7 +22,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>2.5D / CoWoS Package Thermal &amp; Warpage Simulator — Junction Temperature (theta_JA stack), CTE-Mismatch Coplanarity &amp; Sign-off | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/warpage">
-<meta name="description" content="Run a 2.5D / CoWoS advanced-package sign-off simulation in your browser — computed on the ChipFoundryServices compute pool. Build the junction-to-ambient thermal resistance stack theta_JA = R_TIM1 + R_lid + R_TIM2 + R_heatsink (each R = t/kA), get the junction temperature Tj = T_ambient + P*theta_JA and the headroom to Tj_max, and see which layer of the TIM/lid/heatsink stack dominates the heat path. Then compute the Timoshenko bimetallic warpage: the silicon interposer (CTE ~2.6 ppm/degC) bonded to an organic substrate (CTE ~17 ppm/degC) bends like a bimetal on cooling from the mold-cure temperature, giving a coplanarity sagitta that scales with the CTE mismatch, the delta-T and the package span squared. Stiffener rings and balanced mold caps knock the raw warpage down. A high-power AI accelerator ships only if it clears BOTH the Tj_max thermal gate and the JEDEC coplanarity spec. Reduced-order educational model of chiplet / CoWoS package integration.">
+<meta name="description" content="Run a 2.5D / CoWoS advanced-package sign-off simulation in your browser — computed on the Chip Foundry Services compute pool. Build the junction-to-ambient thermal resistance stack theta_JA = R_TIM1 + R_lid + R_TIM2 + R_heatsink (each R = t/kA), get the junction temperature Tj = T_ambient + P*theta_JA and the headroom to Tj_max, and see which layer of the TIM/lid/heatsink stack dominates the heat path. Then compute the Timoshenko bimetallic warpage: the silicon interposer (CTE ~2.6 ppm/degC) bonded to an organic substrate (CTE ~17 ppm/degC) bends like a bimetal on cooling from the mold-cure temperature, giving a coplanarity sagitta that scales with the CTE mismatch, the delta-T and the package span squared. Stiffener rings and balanced mold caps knock the raw warpage down. A high-power AI accelerator ships only if it clears BOTH the Tj_max thermal gate and the JEDEC coplanarity spec. Reduced-order educational model of chiplet / CoWoS package integration.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -178,7 +178,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>2.5D / CoWoS Package Thermal &amp; Warpage Simulator</h1>
   <p class="lede">
     Model <b>whether an advanced package survives sign-off</b> &mdash; then run it: the simulation executes on the
-    ChipFoundryServices distributed compute pool. A high-power AI accelerator is a stack of silicon on an organic
+    Chip Foundry Services distributed compute pool. A high-power AI accelerator is a stack of silicon on an organic
     substrate, and two physical failures gate whether it ships. <b>Thermally</b>, junction heat escapes through a
     series of resistances &mdash; the die-to-lid TIM, the copper lid, the lid-to-heatsink TIM and the heatsink &mdash;
     that add to <code>&theta;_JA</code>, giving <code>Tj = T_ambient + P&middot;&theta;_JA</code>; if <code>Tj</code>

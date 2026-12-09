@@ -13,7 +13,7 @@ declare(strict_types=1);
     <meta name="description" content="CFS Transistor: comprehensive masterclasses & interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Active 3-terminal switching, 1947 point-contact to BJT, CMOS dynamic power CV²f, small-signal models gm/ro, RF cutoff fT, 3D Tri-Gate FinFET width quantization, Gate-All-Around nanosheets, monolithic CFETs, and 75-year roadmap scaling.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/transistor">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="ChipFoundryServices">
+    <meta property="og:site_name" content="Chip Foundry Services">
     <meta property="og:title" content="Transistor | CFS Masterclasses">
     <meta property="og:description" content="From 3-terminal active switches and 1947 point-contact germanium crystals to 3D FinFETs, GAA nanosheets, and monolithic CFETs: the complete 7-level masterclass in transistor engineering.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/transistor.php">
@@ -664,7 +664,7 @@ html,body{overflow-x:clip}
                 <rect x="2" y="2" width="20" height="20" rx="4"></rect>
                 <path d="M6 18h12M6 14h12M6 10h12M6 6h12"></path>
             </svg>
-            <span>ChipFoundryServices</span>
+            <span>Chip Foundry Services</span>
         </a>
     </div>
     <nav class="header-nav">
@@ -1960,7 +1960,7 @@ html,body{overflow-x:clip}
             </div>
         </div>
         <div>
-            <h4 style="color: #fff; margin-bottom: 10px;">ChipFoundryServices</h4>
+            <h4 style="color: #fff; margin-bottom: 10px;">Chip Foundry Services</h4>
             <p style="font-size: 0.85rem; max-width: 300px; line-height: 1.5;">Advanced semiconductor education, transistor device physics engines, and full-stack autonomous EDA intelligence.</p>
         </div>
     </div>

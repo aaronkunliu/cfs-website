@@ -1,6 +1,6 @@
 <?php
 // Clock-tree synthesis (CTS) skew & jitter simulator — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs
 // the clock frequency, sink count, die size, tree depth, buffer delay, wire RC,
 // process variation, supply noise, path mismatch, duty distortion, fanout,
 // timing budget and topology (H-tree vs mesh) to /edge/clocktree (same-origin).
@@ -20,7 +20,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>Clock-Tree Skew &amp; Jitter Simulator — Insertion Delay, OCV Skew, Jitter, Clock Uncertainty &amp; f-max | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/clocktree">
-<meta name="description" content="Run a clock-tree synthesis (CTS) skew &amp; jitter simulation in your browser — computed on the ChipFoundryServices compute pool. Compute the insertion delay from source to sinks, the systematic skew from unbalanced path length and the random skew from on-chip variation (OCV) that accumulates like sqrt(2D) across buffer stages and sqrt(2 ln N) across sinks, the random jitter from supply noise plus the deterministic duty-cycle floor, and the total clock uncertainty (skew + jitter) subtracted from the period. See where the uncertainty wall caps the maximum clock frequency, how a clock mesh trades power for lower systematic skew, and the timing-closure trade-offs behind clock distribution in high-performance CPUs, mobile SoCs and many-core AI accelerators.">
+<meta name="description" content="Run a clock-tree synthesis (CTS) skew &amp; jitter simulation in your browser — computed on the Chip Foundry Services compute pool. Compute the insertion delay from source to sinks, the systematic skew from unbalanced path length and the random skew from on-chip variation (OCV) that accumulates like sqrt(2D) across buffer stages and sqrt(2 ln N) across sinks, the random jitter from supply noise plus the deterministic duty-cycle floor, and the total clock uncertainty (skew + jitter) subtracted from the period. See where the uncertainty wall caps the maximum clock frequency, how a clock mesh trades power for lower systematic skew, and the timing-closure trade-offs behind clock distribution in high-performance CPUs, mobile SoCs and many-core AI accelerators.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -315,7 +315,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>Clock-Tree Skew &amp; Jitter Simulator</h1>
   <p class="lede">
     Model <b>whether a clock can close timing</b> across a whole die &mdash; then run it: the simulation executes on
-    the ChipFoundryServices distributed compute pool. A clock fanned out to millions of flip-flops does not arrive
+    the Chip Foundry Services distributed compute pool. A clock fanned out to millions of flip-flops does not arrive
     everywhere at once. <b>Skew</b> is the spatial spread: a <b>systematic</b> part from unbalanced path length
     <code>(RC the tree failed to match)</code> plus a <b>random</b> part from on-chip variation &mdash; each buffer
     stage delay drifts by <code>&sigma;</code>, so over <code>D</code> stages two paths diverge like

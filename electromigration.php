@@ -2,7 +2,7 @@
 // Electromigration & wire-lifetime simulator (current density J = I/(w·t),
 // Black's-law median time-to-failure, Blech-length immortality, and the
 // inverted Jmax(T) current-density budget) — customer-facing page. Heavy
-// lifting runs on the ChipFoundryServices compute pool: this page POSTs the
+// lifting runs on the Chip Foundry Services compute pool: this page POSTs the
 // line current, the metal geometry (width, thickness, length), the temperature,
 // and the material/reliability parameters (activation energy Ea, Black's
 // exponent n, target lifetime) to /edge/electromigration (same-origin). NGINX
@@ -23,7 +23,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>Electromigration &amp; Wire-Lifetime Simulator — Black's-Law MTTF, Current Density, Blech Immortality &amp; Jmax Budget | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/electromigration">
-<meta name="description" content="Run an electromigration / wire-lifetime simulation in your browser — computed on the ChipFoundryServices compute pool. Compute the current density J = I/(w·t) in a metal interconnect, the Black's-law median time-to-failure MTTF = A·J^(-n)·exp(Ea/kT) anchored to a reference design point, the Blech-length immortality threshold where the back-stress gradient cancels the electron wind once the current-length product J·L drops below a critical value, and the inverted current-density budget Jmax(T) — the largest J that still meets the target lifetime at a given metal temperature. Sweep current density to expose the lifetime knee and temperature to expose the Jmax budget, and see the same width, current, temperature and length trade-offs that decide whether an advanced-node signal line, a power/clock rail or a short via survives ten years of electromigration wear-out.">
+<meta name="description" content="Run an electromigration / wire-lifetime simulation in your browser — computed on the Chip Foundry Services compute pool. Compute the current density J = I/(w·t) in a metal interconnect, the Black's-law median time-to-failure MTTF = A·J^(-n)·exp(Ea/kT) anchored to a reference design point, the Blech-length immortality threshold where the back-stress gradient cancels the electron wind once the current-length product J·L drops below a critical value, and the inverted current-density budget Jmax(T) — the largest J that still meets the target lifetime at a given metal temperature. Sweep current density to expose the lifetime knee and temperature to expose the Jmax budget, and see the same width, current, temperature and length trade-offs that decide whether an advanced-node signal line, a power/clock rail or a short via survives ten years of electromigration wear-out.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -327,7 +327,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>Electromigration &amp; Wire-Lifetime Simulator</h1>
   <p class="lede">
     Model <b>whether a metal interconnect survives its target lifetime</b> under electromigration &mdash; then run
-    it: the simulation executes on the ChipFoundryServices distributed compute pool. Current crowds the metal at a
+    it: the simulation executes on the Chip Foundry Services distributed compute pool. Current crowds the metal at a
     <b>current density</b> <code>J = I / (w&middot;t)</code>; the electron wind sweeps atoms downstream and grows
     voids at the cathode. <b>Black's law</b> gives the median time-to-failure
     <code>MTTF = A&middot;J<sup>&minus;n</sup>&middot;exp(E<sub>a</sub>/kT)</code>, anchored here to a reference design

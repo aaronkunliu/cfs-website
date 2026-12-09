@@ -13,7 +13,7 @@ declare(strict_types=1);
     <meta name="description" content="CFS Lithography: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. The master science and optical engineering of semiconductor lithography: Abbe and Rayleigh diffraction criteria, KrF/ArF excimer lasers, immersion ArFi (NA=1.35), Source-Mask Optimization (SMO), multi-patterning pitch division (SADP/SAQP), Mo/Si Bragg mirror EUV optics, and 0.55 High-NA anamorphic scanners.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/lithography.php">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="ChipFoundryServices">
+    <meta property="og:site_name" content="Chip Foundry Services">
     <meta property="og:title" content="Lithography | CFS Masterclasses">
     <meta property="og:description" content="The master science and optical engineering of semiconductor lithography: Abbe and Rayleigh diffraction criteria, KrF/ArF excimer lasers, immersion ArFi (NA=1.35), Source-Mask Optimization (SMO), multi-patterning pitch division (SADP/SAQP), Mo/Si Bragg mirror EUV optics, and 0.55 High-NA anamorphic scanners.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/lithography.php">
@@ -657,7 +657,7 @@ html,body{overflow-x:clip}
                 <rect x="2" y="2" width="20" height="20" rx="4"></rect>
                 <path d="M6 18h12M6 14h12M6 10h12M6 6h12"></path>
             </svg>
-            <span>ChipFoundryServices</span>
+            <span>Chip Foundry Services</span>
         </a>
     </div>
     <nav class="header-nav">

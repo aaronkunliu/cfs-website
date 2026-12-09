@@ -1,6 +1,6 @@
 <?php
 // KV-cache / attention-memory simulator — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs
 // the model geometry (params, layers, KV heads, head dim), the serving workload
 // (context length, batch, KV & weight precision) and the accelerator memory
 // (HBM capacity, bandwidth) to /edge/kvcache (same-origin), NGINX routes it to
@@ -19,7 +19,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>KV-Cache / Attention-Memory Simulator — HBM Footprint, Capacity Fit &amp; Decode Throughput | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/kvcache">
-<meta name="description" content="Run a Transformer KV-cache / attention-memory simulation in your browser — computed on the ChipFoundryServices compute pool. Model the per-token Key/Value cache cost from layers, KV heads and head dim, the total HBM footprint (weights + cache), whether a batch and context fit in HBM, the capacity headroom (max batch, max context), grouped-query attention savings, KV quantization, and the memory-bound decode throughput that footprint gates — why long-context LLM serving is a memory problem, not a FLOP problem.">
+<meta name="description" content="Run a Transformer KV-cache / attention-memory simulation in your browser — computed on the Chip Foundry Services compute pool. Model the per-token Key/Value cache cost from layers, KV heads and head dim, the total HBM footprint (weights + cache), whether a batch and context fit in HBM, the capacity headroom (max batch, max context), grouped-query attention savings, KV quantization, and the memory-bound decode throughput that footprint gates — why long-context LLM serving is a memory problem, not a FLOP problem.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -324,7 +324,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <p class="lede">
     Model the <b>attention KV cache</b> of a Transformer being served &mdash; the Key/Value tensors an LLM
     caches for every past token so decode never recomputes them &mdash; then run it: the simulation executes on
-    the ChipFoundryServices distributed compute pool. From the model geometry
+    the Chip Foundry Services distributed compute pool. From the model geometry
     (<b>layers &times; KV heads &times; head dim</b>) it computes the <b>per-token cache cost</b>, then the total
     <b>HBM footprint</b> (weights + cache) for your <b>context length</b> and <b>batch</b>, whether it
     <b>fits</b> in HBM or OOMs, the capacity headroom (<b>max batch</b>, <b>max context</b>), and rolls it up to

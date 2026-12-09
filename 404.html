@@ -4,37 +4,83 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page Not Found (404) | Chip Foundry Services</title>
+<meta name="description" content="The requested page could not be found on Chip Foundry Services. Explore our semiconductor simulators, device demos, engineering glossary, and masterclass.">
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/assets/cfs-favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/cfs-icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/cfs-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/cfs-v2.css?v=11">
 <style>
-body{background:#0a0a0a;color:#f2f2f2;font-family:Inter,system-ui,-apple-system,sans-serif;margin:0;min-height:100vh;display:flex;flex-direction:column}
-main{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 20px}
-.box{max-width:760px;width:100%;border:1px solid #2a2a2a;border-top:3px solid #76b900;background:#141414;padding:36px 32px}
-.code{color:#76b900;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
-h1{font-size:32px;margin:0 0 14px;color:#fff;line-height:1.15}
-h1 span{color:#76b900}
-p{color:#bbb;line-height:1.65;margin:0 0 24px;font-size:16px}
-.links{display:flex;flex-wrap:wrap;gap:10px}
-.links a{display:inline-block;padding:10px 16px;text-decoration:none;font-weight:600;font-size:14px;border:1px solid #2a2a2a;color:#f0f0f0}
-.links a.primary{background:#76b900;border-color:#76b900;color:#000}
-.links a:hover{border-color:#76b900}
+body{background:#0a0a0a;color:#f2f2f2;margin:0;min-height:100vh;display:flex;flex-direction:column}
+.err-main{flex:1;display:flex;align-items:center;justify-content:center;padding:56px 24px}
+.err-box{max-width:820px;width:100%;border:1px solid #2a2a2a;border-top:3px solid #76b900;background:#141414;padding:36px 32px}
+.err-code{color:#76b900;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
+.err-box h1{font-size:clamp(28px,4vw,36px);margin:0 0 14px;color:#fff;line-height:1.15}
+.err-box h1 span{color:#76b900}
+.err-box p{color:#bbb;line-height:1.65;margin:0 0 24px;font-size:16px}
+.err-links{display:flex;flex-wrap:wrap;gap:10px}
+.err-links a{display:inline-block;padding:10px 16px;text-decoration:none;font-weight:600;font-size:14px;border:1px solid #2a2a2a;color:#f0f0f0;transition:.15s}
+.err-links a.primary{background:#76b900;border-color:#76b900;color:#000}
+.err-links a.primary:hover{background:#8fd400;border-color:#8fd400}
+.err-links a:hover{border-color:#76b900;color:#fff}
+@media(max-width:600px){.err-main{padding:32px 16px}.err-box{padding:24px 20px}.err-links a{width:100%;text-align:center}}
 </style>
 </head>
 <body>
-<main>
-  <div class="box">
-    <p class="code">Error 404</p>
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>
+    <nav class="nav" id="nav" aria-label="Primary"><a href="/simulators/" data-nav="simulators">Simulators</a><a href="/device-demos/" data-nav="demos">Device Demos</a><a href="/glossary.php" data-nav="glossary">Glossary</a><a href="/directory/" data-nav="directory">Masterclass</a><a href="/blog.php" data-nav="blog">Blog</a><a href="/about/" data-nav="about">About</a><a class="btn btn-g nav-cta-mobile" href="/request-assessment/">Request Assessment</a></nav>
+    <a class="btn btn-g hdr-cta" href="/request-assessment/">Request Assessment</a>
+    <button class="menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+</header>
+<main class="err-main">
+  <div class="err-box">
+    <p class="err-code">Error 404</p>
     <h1>Page <span>not found</span></h1>
-    <p>The page you requested does not exist or has been moved. Explore our semiconductor simulators, engineering glossary, and technical directory below.</p>
-    <div class="links">
+    <p>The page you requested does not exist or has been moved. Explore our interactive semiconductor simulators, device demos, engineering glossary, and masterclass below.</p>
+    <div class="err-links">
       <a class="primary" href="/">Homepage</a>
+      <a href="/simulators/">Live Simulators</a>
+      <a href="/device-demos/">Device Demos</a>
       <a href="/glossary.php">Semiconductor Glossary</a>
-      <a href="/directory/">Course &amp; Tool Directory</a>
+      <a href="/directory/">Masterclass</a>
       <a href="/blog.php">Engineering Blog</a>
     </div>
   </div>
 </main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <div class="about"><a class="brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>
+        <p>Free simulators, demos and lessons for AI chip design and semiconductor engineering.</p></div>
+      <div><h4>Platform</h4><ul>
+        <li><a href="/simulators/">Live simulators</a></li><li><a href="/device-demos/">Device demos</a></li>
+        <li><a href="/#stack">AI chip stack</a></li><li><a href="/directory/">Masterclass</a></li></ul></div>
+      <div><h4>Learn</h4><ul>
+        <li><a href="/glossary.php">Semiconductor glossary</a></li><li><a href="/blog.php">Engineering blog</a></li>
+        </ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li>
+        <li><a href="/request-assessment/">Request an assessment</a></li></ul></div>
+      <div><h4>Privacy &amp; Legal</h4><ul>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><button type="button" class="linkbtn" data-privacy-settings>Privacy &amp; cookie settings</button></li>
+        <li><a href="/privacy/#cookies">Cookie policy</a></li>
+        <li><a href="/privacy/#us-states">Your privacy choices</a></li>
+        <li><a href="/terms/">Terms of Use</a></li></ul></div>
+    </div>
+    <div class="ftr-bot">
+      <div>&copy; 2026 Chip Foundry Services LLC. All rights reserved.</div>
+      <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><button type="button" class="linkbtn" data-privacy-settings>Cookie settings</button><a href="/contact/">Contact</a></nav>
+    </div>
+  </div>
+</footer>
+<script src="/assets/cfs-v2.js?v=4" defer></script>
 </body>
 </html>

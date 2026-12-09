@@ -1,6 +1,6 @@
 <?php
 // Datacenter cooling-loop simulator for AI accelerators — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs the
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs the
 // chip TDP + die size, the cooling mode (air / liquid cold-plate / two-phase),
 // the coolant, the full thermal-interface + lid + cold-plate conduction stack, the
 // flow rate and the pump/fan efficiency + overhead budget to /edge/cooling
@@ -21,7 +21,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>Datacenter Chip Cooling Loop Simulator — Cold Plate, Two-Phase &amp; Air Thermal Resistance Network, Junction Temperature &amp; Pump/Fan Overhead | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/cooling">
-<meta name="description" content="Run a datacenter cooling-loop simulation for an AI accelerator in your browser — computed on the ChipFoundryServices compute pool. As training/inference silicon pushes past 700 W–1 kW per package, the heat path stops being 'chip → heatsink → air' and becomes a thermal resistance network from the junction, through two thermal-interface layers (TIM1, TIM2) and a copper lid, into a liquid cold plate (or a two-phase/immersion microchannel evaporator), and finally out to the facility coolant. This reduced-order model sums the series conduction resistances, the convective film resistance to the coolant, and the caloric resistance (the coolant heats up as it carries the heat away) into theta_JA, computes the junction temperature Tj = coolant_inlet + Q·theta_JA against Tj_max, and reports the pump/fan power as a fraction of TDP. It sweeps coolant flow and chip power to expose the Tj curves and the cooling-overhead trade. A cooling design ships only if it stays under Tj_max AND keeps the parasitic overhead under budget. Reduced-order educational model of liquid cold-plate, two-phase and air cooling for AI chips.">
+<meta name="description" content="Run a datacenter cooling-loop simulation for an AI accelerator in your browser — computed on the Chip Foundry Services compute pool. As training/inference silicon pushes past 700 W–1 kW per package, the heat path stops being 'chip → heatsink → air' and becomes a thermal resistance network from the junction, through two thermal-interface layers (TIM1, TIM2) and a copper lid, into a liquid cold plate (or a two-phase/immersion microchannel evaporator), and finally out to the facility coolant. This reduced-order model sums the series conduction resistances, the convective film resistance to the coolant, and the caloric resistance (the coolant heats up as it carries the heat away) into theta_JA, computes the junction temperature Tj = coolant_inlet + Q·theta_JA against Tj_max, and reports the pump/fan power as a fraction of TDP. It sweeps coolant flow and chip power to expose the Tj curves and the cooling-overhead trade. A cooling design ships only if it stays under Tj_max AND keeps the parasitic overhead under budget. Reduced-order educational model of liquid cold-plate, two-phase and air cooling for AI chips.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -178,7 +178,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>Datacenter Chip Cooling Loop Simulator</h1>
   <p class="lede">
     Model <b>whether an AI accelerator stays cool &mdash; and worth cooling</b>, then run it: the simulation executes
-    on the ChipFoundryServices distributed compute pool. As training silicon pushes past <b>700&nbsp;W&ndash;1&nbsp;kW</b>
+    on the Chip Foundry Services distributed compute pool. As training silicon pushes past <b>700&nbsp;W&ndash;1&nbsp;kW</b>
     per package, the heat path stops being &ldquo;chip&nbsp;&rarr;&nbsp;heatsink&nbsp;&rarr;&nbsp;air&rdquo; and becomes a
     <b>thermal resistance network</b>: from the junction, through two thermal-interface layers (<code>TIM1</code>,
     <code>TIM2</code>) and a copper lid, into a liquid <b>cold plate</b> (or a two-phase / immersion microchannel

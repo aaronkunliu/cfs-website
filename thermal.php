@@ -1,6 +1,6 @@
 <?php
 // Chip thermal + hotspot junction-temperature simulator — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs
 // the die/power/cooling parameters to /edge/thermal (same-origin), NGINX routes
 // it to the compute node, the node solves the self-consistent thermal-resistance
 // stack (temperature-dependent silicon conductivity) plus the hotspot spreading
@@ -18,12 +18,12 @@ header('Content-Type: text/html; charset=utf-8');
 <meta name="description" content="Simulate chip junction temperature, thermal resistance, silicon conductivity, hotspot spreading, cooling limits, and throttling risk online for free.">
 <meta name="keywords" content="chip thermal simulator, junction temperature calculator, semiconductor thermal analysis, chip hotspot simulation, thermal resistance calculator">
 <link rel="canonical" href="https://www.chipfoundryservices.com/thermal">
-<meta property="og:type" content="website"><meta property="og:site_name" content="ChipFoundryServices">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Chip Foundry Services">
 <meta property="og:title" content="Chip Thermal &amp; Junction Temperature Simulator">
 <meta property="og:description" content="Model chip hotspots, junction temperature, thermal resistance, cooling limits, and throttling risk online.">
 <meta property="og:url" content="https://www.chipfoundryservices.com/thermal"><meta property="og:image" content="https://www.chipfoundryservices.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Chip Thermal &amp; Junction Temperature Simulator"><meta name="twitter:description" content="Free online semiconductor thermal and hotspot simulator."><meta name="twitter:image" content="https://www.chipfoundryservices.com/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chip Thermal and Junction Temperature Simulator","url":"https://www.chipfoundryservices.com/thermal","applicationCategory":"EngineeringApplication","operatingSystem":"Web browser","description":"Online chip thermal, hotspot, and junction-temperature simulator.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ChipFoundryServices LLC","url":"https://www.chipfoundryservices.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chip Thermal and Junction Temperature Simulator","url":"https://www.chipfoundryservices.com/thermal","applicationCategory":"EngineeringApplication","operatingSystem":"Web browser","description":"Online chip thermal, hotspot, and junction-temperature simulator.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Chip Foundry Services LLC","url":"https://www.chipfoundryservices.com/"}}</script>
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -327,7 +327,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>Chip Thermal &amp; Hotspot Junction-Temperature Simulator</h1>
   <p class="lede">
     Set a die power, geometry and cooling stack and run it — the simulation executes on the
-    ChipFoundryServices distributed compute pool and solves the self-consistent junction-to-ambient
+    Chip Foundry Services distributed compute pool and solves the self-consistent junction-to-ambient
     thermal-resistance ladder (with temperature-dependent silicon conductivity), then adds a
     hotspot-spreading model to find the peak junction temperature, the thermal margin against
     T<sub>j,max</sub>, and whether the part throttles. Power density, not transistor count, now sets

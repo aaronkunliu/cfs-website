@@ -1,6 +1,6 @@
 <?php
 // Device reliability & aging simulator (BTI + HCI + TDDB) — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs the
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs the
 // bias & environment (supply/stress voltage, threshold, junction temperature,
 // gate-oxide EOT), the workload (switching activity, clock frequency) and the
 // design margins (Vth-shift failure budget, required service life) to
@@ -22,7 +22,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>Device Reliability &amp; Aging Simulator — BTI / HCI / TDDB Wear-Out, Vth-Shift Guardband, Frequency Degradation &amp; Competing-Risk MTTF | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/reliability">
-<meta name="description" content="Run a transistor reliability &amp; aging simulation in your browser — computed on the ChipFoundryServices compute pool. See how a device wears out under bias and temperature along three physical mechanisms: Bias-Temperature Instability (BTI, threshold-voltage creep as a power law in time t^0.16, accelerated by oxide field and Arrhenius temperature), Hot-Carrier Injection (HCI, damage that grows with switching cycles ~sqrt(activity × frequency × time) and fiercely with drain voltage Vds^4), and Time-Dependent Dielectric Breakdown (TDDB, mean-time-to-breakdown falling as a steep power law in oxide field, MTTF ~ Eox^-40). The model accumulates the total Vth shift against the timing guardband, reports the wear-out life when the shift eats the budget, combines it with oxide breakdown as a competing risk to get the MTTF, and shows the voltage/temperature acceleration and frequency degradation — the same Vdd-vs-lifetime and reliability-margin trade-offs that set how long a logic chip meets timing at the datacenter, mobile and automotive corners.">
+<meta name="description" content="Run a transistor reliability &amp; aging simulation in your browser — computed on the Chip Foundry Services compute pool. See how a device wears out under bias and temperature along three physical mechanisms: Bias-Temperature Instability (BTI, threshold-voltage creep as a power law in time t^0.16, accelerated by oxide field and Arrhenius temperature), Hot-Carrier Injection (HCI, damage that grows with switching cycles ~sqrt(activity × frequency × time) and fiercely with drain voltage Vds^4), and Time-Dependent Dielectric Breakdown (TDDB, mean-time-to-breakdown falling as a steep power law in oxide field, MTTF ~ Eox^-40). The model accumulates the total Vth shift against the timing guardband, reports the wear-out life when the shift eats the budget, combines it with oxide breakdown as a competing risk to get the MTTF, and shows the voltage/temperature acceleration and frequency degradation — the same Vdd-vs-lifetime and reliability-margin trade-offs that set how long a logic chip meets timing at the datacenter, mobile and automotive corners.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -326,7 +326,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>Device Reliability &amp; Aging Simulator</h1>
   <p class="lede">
     Model <b>how a transistor wears out</b> under bias and temperature &mdash; then run it: the simulation
-    executes on the ChipFoundryServices distributed compute pool. A device does not fail all at once, it
+    executes on the Chip Foundry Services distributed compute pool. A device does not fail all at once, it
     <b>drifts</b>, along three physical mechanisms. <b>BTI</b> (Bias-Temperature Instability) grows traps at the
     oxide interface so the threshold voltage creeps up as a slow power law in time <code>&Delta;V<sub>th</sub> &prop; t<sup>0.16</sup></code>,
     accelerated by the oxide field <code>(V<sub>ov</sub>/t<sub>ox</sub>)</code> and Arrhenius temperature &mdash; the dominant wear-out on modern

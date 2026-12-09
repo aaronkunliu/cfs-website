@@ -1,6 +1,6 @@
 <?php
 // Chiplet / advanced-packaging simulator — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs
 // the design area (monolith-equivalent mm^2), the number of chiplets, the wafer
 // defect density and clustering, the packaging class (organic MCM / EMIB bridge /
 // silicon interposer / 3D hybrid bond), known-good-die test coverage, per-join
@@ -24,9 +24,9 @@ header('Content-Type: text/html; charset=utf-8');
 <meta name="description" content="Compare monolithic and chiplet yield, known-good-die screening, assembly yield, cost, die-to-die bandwidth, and advanced packaging options online.">
 <meta name="keywords" content="chiplet simulator, advanced packaging simulator, chiplet yield calculator, known good die, die-to-die bandwidth, CoWoS, EMIB, hybrid bonding">
 <link rel="canonical" href="https://www.chipfoundryservices.com/chiplet">
-<meta property="og:type" content="website"><meta property="og:site_name" content="ChipFoundryServices"><meta property="og:title" content="Chiplet &amp; Advanced Packaging Yield Simulator"><meta property="og:description" content="Compare monolithic and chiplet yield, cost, assembly loss, and die-to-die performance."><meta property="og:url" content="https://www.chipfoundryservices.com/chiplet"><meta property="og:image" content="https://www.chipfoundryservices.com/og-image.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Chip Foundry Services"><meta property="og:title" content="Chiplet &amp; Advanced Packaging Yield Simulator"><meta property="og:description" content="Compare monolithic and chiplet yield, cost, assembly loss, and die-to-die performance."><meta property="og:url" content="https://www.chipfoundryservices.com/chiplet"><meta property="og:image" content="https://www.chipfoundryservices.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Chiplet &amp; Advanced Packaging Yield Simulator"><meta name="twitter:description" content="Free online chiplet yield, cost, and packaging trade-off simulator."><meta name="twitter:image" content="https://www.chipfoundryservices.com/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chiplet and Advanced Packaging Yield Simulator","url":"https://www.chipfoundryservices.com/chiplet","applicationCategory":"EngineeringApplication","operatingSystem":"Web browser","description":"Online chiplet yield, cost, assembly, and die-to-die packaging simulator.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ChipFoundryServices LLC","url":"https://www.chipfoundryservices.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chiplet and Advanced Packaging Yield Simulator","url":"https://www.chipfoundryservices.com/chiplet","applicationCategory":"EngineeringApplication","operatingSystem":"Web browser","description":"Online chiplet yield, cost, assembly, and die-to-die packaging simulator.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Chip Foundry Services LLC","url":"https://www.chipfoundryservices.com/"}}</script>
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -330,7 +330,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>Chiplet &amp; Advanced Packaging Simulator</h1>
   <p class="lede">
     Model <b>when splitting a giant monolithic accelerator die into chiplets pays off</b>
-    &mdash; then run it: the simulation executes on the ChipFoundryServices compute pool. Defect-limited
+    &mdash; then run it: the simulation executes on the Chip Foundry Services compute pool. Defect-limited
     yield is <b>super-linear in die area</b> &mdash; random particle defects at density <code>D0</code> kill any
     die they land on, so a reticle-sized SoC (the clustered negative-binomial law
     <code>Y = (1 + A&middot;D0/alpha)<sup>-alpha</sup></code>) can yield below 50%. <b>Disaggregation</b> cuts

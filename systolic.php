@@ -1,6 +1,6 @@
 <?php
 // Systolic-array / AI-accelerator dataflow simulator — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs
 // the array geometry (rows, cols, clock, precision, on-chip SRAM, HBM bandwidth)
 // and the GEMM shape (M, K, N) to /edge/systolic (same-origin), NGINX routes it
 // to the compute node, the node maps the matrix multiply onto the R×C PE grid,
@@ -19,7 +19,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>Systolic-Array / AI-Accelerator Simulator — Roofline, PE Utilization &amp; TOPS/W | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/systolic">
-<meta name="description" content="Run a systolic-array (TPU-MXU / tensor-core / NPU) dataflow simulation in your browser — computed on the ChipFoundryServices compute pool. Map a Transformer GEMM onto an R×C PE array, see the roofline and ridge point, spatial and temporal PE utilization, HBM-vs-compute bottleneck, on-chip SRAM tile fit, latency and TOPS/W for AI chip design.">
+<meta name="description" content="Run a systolic-array (TPU-MXU / tensor-core / NPU) dataflow simulation in your browser — computed on the Chip Foundry Services compute pool. Map a Transformer GEMM onto an R×C PE array, see the roofline and ridge point, spatial and temporal PE utilization, HBM-vs-compute bottleneck, on-chip SRAM tile fit, latency and TOPS/W for AI chip design.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -324,7 +324,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <p class="lede">
     Map a Transformer matrix multiply &mdash; <b>[M&times;K]&middot;[K&times;N]</b> &mdash; onto a fixed
     <b>R&times;C</b> grid of multiply-accumulate PEs (a TPU MXU, a GPU tensor core, an edge NPU), then run it:
-    the simulation executes on the ChipFoundryServices distributed compute pool. It tiles the GEMM onto the
+    the simulation executes on the Chip Foundry Services distributed compute pool. It tiles the GEMM onto the
     array, computes <b>spatial efficiency</b> (edge-tile under-fill) and <b>temporal efficiency</b>
     (systolic fill/drain amortized over the token stream) to get <b>PE utilization</b>, builds the
     <b>roofline</b> &mdash; arithmetic intensity vs attainable TOPS and the memory/compute ridge point &mdash;

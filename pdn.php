@@ -1,7 +1,7 @@
 <?php
 // Power-delivery network (PDN) simulator (static IR-drop + L·di/dt transient
 // droop + PDN impedance) — customer-facing page. Heavy lifting runs on the
-// ChipFoundryServices compute pool: this page POSTs the supply (Vdd, load
+// Chip Foundry Services compute pool: this page POSTs the supply (Vdd, load
 // current), the PDN parasitics (resistance, package inductance, decoupling
 // capacitance), the transient (di/dt switching fraction, transition time) and
 // the voltage-margin budget to /edge/pdn (same-origin). NGINX routes it to the
@@ -21,7 +21,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>Power-Delivery Network (PDN) Simulator — Static IR-Drop, L·di/dt Transient Droop, PDN Impedance &amp; Voltage-Margin Budget | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/pdn">
-<meta name="description" content="Run a power-delivery-network (PDN) / power-integrity simulation in your browser — computed on the ChipFoundryServices compute pool. Compute the static IR-drop (I·R) across the resistive PDN, the L·di/dt transient droop as the package inductance rings against the on-die decoupling capacitance, the anti-resonance peak impedance Z_peak = L/(R·C) and resonant frequency, and judge the total supply droop against the voltage-margin budget and the classic target-impedance criterion Z_target = ΔV/ΔI. Sweep decap to expose the droop-vs-decap knee, and see the PDN-resistance sweet spot where too little R lets the transient ring and too much R piles on IR-drop. See the same current, inductance, decap and di/dt trade-offs that decide whether a datacenter CPU or high-current GPU rail stays inside its voltage margin.">
+<meta name="description" content="Run a power-delivery-network (PDN) / power-integrity simulation in your browser — computed on the Chip Foundry Services compute pool. Compute the static IR-drop (I·R) across the resistive PDN, the L·di/dt transient droop as the package inductance rings against the on-die decoupling capacitance, the anti-resonance peak impedance Z_peak = L/(R·C) and resonant frequency, and judge the total supply droop against the voltage-margin budget and the classic target-impedance criterion Z_target = ΔV/ΔI. Sweep decap to expose the droop-vs-decap knee, and see the PDN-resistance sweet spot where too little R lets the transient ring and too much R piles on IR-drop. See the same current, inductance, decap and di/dt trade-offs that decide whether a datacenter CPU or high-current GPU rail stays inside its voltage margin.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -325,7 +325,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>Power-Delivery Network (PDN) Simulator</h1>
   <p class="lede">
     Model <b>whether a power rail stays inside its voltage margin</b> &mdash; then run it: the simulation
-    executes on the ChipFoundryServices distributed compute pool. Two droops eat the margin. <b>Static
+    executes on the Chip Foundry Services distributed compute pool. Two droops eat the margin. <b>Static
     IR-drop</b> is the resistive loss <code>&Delta;V = I&middot;R</code> across the PDN. The <b>transient
     L&middot;di/dt droop</b> appears when a current step <code>&Delta;I</code> hits the <b>package inductance</b>
     and it rings against the on-die <b>decoupling capacitance</b>; the anti-resonance peak impedance is

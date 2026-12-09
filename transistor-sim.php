@@ -1,6 +1,6 @@
 <?php
 // GAA/FinFET transistor I-V + short-channel electrostatics simulator — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs
 // the device geometry and bias to /edge/transistor (same-origin), NGINX routes
 // it to the compute node, the node solves the electrostatic screening-length
 // model (subthreshold swing, DIBL, Vt roll-off) plus a velocity-saturated
@@ -17,7 +17,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>GAA/FinFET Transistor I-V &amp; Short-Channel Simulator | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/transistor">
-<meta name="description" content="Run a GAA/FinFET transistor I-V simulation in your browser — computed on the ChipFoundryServices compute pool. Explore the electrostatic screening length, subthreshold swing, DIBL, threshold roll-off, the Id-Vgs transfer and Id-Vds output curves, Ion/Ioff, transconductance and the CV/I intrinsic delay.">
+<meta name="description" content="Run a GAA/FinFET transistor I-V simulation in your browser — computed on the Chip Foundry Services compute pool. Explore the electrostatic screening length, subthreshold swing, DIBL, threshold roll-off, the Id-Vgs transfer and Id-Vds output curves, Ion/Ioff, transconductance and the CV/I intrinsic delay.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -321,7 +321,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>GAA/FinFET Transistor I-V &amp; Short-Channel Simulator</h1>
   <p class="lede">
     Set a device geometry (gate length, body thickness, gate oxide EOT, gate architecture) and a bias
-    point, then run it — the simulation executes on the ChipFoundryServices distributed compute pool.
+    point, then run it — the simulation executes on the Chip Foundry Services distributed compute pool.
     It computes the electrostatic screening length &lambda; that decides how tightly the gate controls
     the channel, the short-channel penalties that follow (subthreshold swing, DIBL, threshold roll-off),
     and a velocity-saturated charge-transport model for the full I<sub>d</sub>-V<sub>gs</sub> transfer and

@@ -1,6 +1,6 @@
 <?php
 // Speculative-decoding simulator — customer-facing page.
-// Heavy lifting runs on the ChipFoundryServices compute pool: this page POSTs
+// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs
 // the draft/target model sizes (params in billions), the speculation length
 // (gamma), the per-token acceptance rate (alpha) and the serving hardware (HBM
 // bandwidth, BF16 TOPS, precision, batch) to /edge/specdec (same-origin), NGINX
@@ -21,7 +21,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>Speculative Decoding Simulator — Draft/Target Throughput, Acceptance Rate &amp; Expected Tokens per Step, Verify Roofline &amp; Optimal Gamma | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/specdec">
-<meta name="description" content="Run a speculative-decoding simulation in your browser — computed on the ChipFoundryServices compute pool. See why a small draft model plus a big target model decodes LLM tokens several times faster: autoregressive decoding is memory-bound (one full weight read per token), so a cheap draft guesses the next gamma tokens and the target VERIFIES all gamma+1 in a single still-memory-bound pass. With per-token acceptance alpha the expected tokens confirmed per step is E[tokens]=(1-alpha^(gamma+1))/(1-alpha), saturating at 1/(1-alpha). Three forces set the payoff: acceptance rate, draft cost ratio, and the verify memory-vs-compute crossover that caps useful gamma. Get expected tokens per step, the draft/verify latency split, the net speedup over plain decoding, the optimal speculation length, and the operating regime — the throughput trade-offs behind vLLM, Medusa, EAGLE and assisted-generation serving of GPT-, Llama- and Mixtral-class models.">
+<meta name="description" content="Run a speculative-decoding simulation in your browser — computed on the Chip Foundry Services compute pool. See why a small draft model plus a big target model decodes LLM tokens several times faster: autoregressive decoding is memory-bound (one full weight read per token), so a cheap draft guesses the next gamma tokens and the target VERIFIES all gamma+1 in a single still-memory-bound pass. With per-token acceptance alpha the expected tokens confirmed per step is E[tokens]=(1-alpha^(gamma+1))/(1-alpha), saturating at 1/(1-alpha). Three forces set the payoff: acceptance rate, draft cost ratio, and the verify memory-vs-compute crossover that caps useful gamma. Get expected tokens per step, the draft/verify latency split, the net speedup over plain decoding, the optimal speculation length, and the operating regime — the throughput trade-offs behind vLLM, Medusa, EAGLE and assisted-generation serving of GPT-, Llama- and Mixtral-class models.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -325,7 +325,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <h1>Speculative Decoding Simulator</h1>
   <p class="lede">
     Model <b>why a small draft model plus a big target model decodes LLM tokens several times faster</b>
-    &mdash; then run it: the simulation executes on the ChipFoundryServices compute pool. Plain
+    &mdash; then run it: the simulation executes on the Chip Foundry Services compute pool. Plain
     autoregressive decoding is <b>memory-bound</b> &mdash; emitting one token streams every weight of the big
     <b>target</b> model from HBM while the matmul barely touches the compute units. <b>Speculative decoding</b>
     lets a cheap <b>draft</b> model guess the next <code>gamma</code> tokens, then the target <b>verifies</b>

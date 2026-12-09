@@ -15,7 +15,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>Transformer-Chip Inference Simulator | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/infer">
-<meta name="description" content="Model transformer LLM inference on an AI accelerator — decode throughput, latency, TTFT, the roofline memory-vs-compute bottleneck, KV-cache footprint and the throughput-vs-batch serving curve. Computed on the ChipFoundryServices compute pool.">
+<meta name="description" content="Model transformer LLM inference on an AI accelerator — decode throughput, latency, TTFT, the roofline memory-vs-compute bottleneck, KV-cache footprint and the throughput-vs-batch serving curve. Computed on the Chip Foundry Services compute pool.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --mem:#e8873a; --cmp:#2f6fb3; }
   *{ box-sizing:border-box; }
@@ -142,7 +142,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
     performance: decode throughput and latency, time-to-first-token, the roofline
     memory-vs-compute bottleneck, KV-cache footprint, and the throughput-vs-batch
     curve whose knee is the memory&rarr;compute transition. Runs on the
-    ChipFoundryServices distributed compute pool. Reduced-order educational model.
+    Chip Foundry Services distributed compute pool. Reduced-order educational model.
     See also the <a href="/simulate">etch</a> and <a href="/deposition">deposition</a>
     simulators and the <a href="/edge/">compute-pool status</a>.
   </p>
