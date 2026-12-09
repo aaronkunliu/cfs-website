@@ -61,7 +61,7 @@ declare(strict_types=1);
         /* Hero */
         .hero {
             background: radial-gradient(circle at 50% 20%, rgba(118,185,0, 0.15) 0%, rgba(0,0,0, 0) 70%);
-            padding: 60px 24px 40px;
+            padding: 36px 24px 28px;
             text-align: center;
             border-bottom: 1px solid #2a2a2a;
         }
@@ -92,7 +92,7 @@ declare(strict_types=1);
             -webkit-text-fill-color: transparent;
         }
         .hero p {
-            max-width: 840px;
+            max-width: 1192px;
             margin: 0 auto 24px;
             font-size: 1.1rem;
             color: #a3a3a3;
@@ -127,7 +127,7 @@ declare(strict_types=1);
 
         /* Level Bar */
         .level-bar-wrap {
-            position: sticky; top: 57px; z-index: 990;
+            position: sticky; top: 64px; z-index: 990;
             background: #0b0b0b;
             border-bottom: 1px solid #2a2a2a;
             padding: 10px 24px;
@@ -138,7 +138,7 @@ declare(strict_types=1);
             display: flex;
             gap: 8px;
             overflow-x: auto;
-            max-width: 1200px;
+            max-width: 1240px;
             width: 100%;
             scrollbar-width: none;
         }
@@ -217,7 +217,7 @@ declare(strict_types=1);
         .level-subtitle {
             font-size: 1rem;
             color: #a3a3a3;
-            max-width: 780px;
+            max-width: none;
             margin-top: 6px;
         }
 
@@ -618,7 +618,7 @@ declare(strict_types=1);
 .cfs2-cta:hover{background:#8fd400}
 .cfs2-menu{display:none;margin-left:auto;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
 .cfs2-menu svg{width:26px;height:26px;margin:auto;display:block}
-.cfs2-ftr{background:#1a1a1a;color:#cfcfcf;padding:56px 0 0;font-size:14.5px;margin-top:48px}
+.cfs2-ftr{background:#1a1a1a;color:#cfcfcf;padding:40px 0 0;font-size:14.5px;margin-top:32px}
 .cfs2-top{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:32px;padding-bottom:44px}
 .cfs2-ftr h4{color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:4px 0 16px}
 .cfs2-ftr ul{list-style:none;margin:0;padding:0}.cfs2-ftr li{margin:0 0 10px}
@@ -1758,7 +1758,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 
 <!-- Footer -->
 <footer class="footer">
-    <div style="max-width: 1200px; margin: 0 auto 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px;">
+    <div style="max-width: 1240px; margin: 0 auto 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px;">
         <div>
             <h4 style="color: #fff; margin-bottom: 10px;">Transistor Pillars</h4>
             <div style="display: flex; flex-direction: column; gap: 6px; font-size: 0.83rem;">

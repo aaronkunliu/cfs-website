@@ -17,7 +17,7 @@ function cfs_head_common(bool $withAds = true): string {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/cfs-v2.css?v=9">
+<link rel="stylesheet" href="/assets/cfs-v2.css?v=10">
 CFSHTML;
     if ($withAds) {
         $base = '<meta name="google-adsense-account" content="ca-pub-9945226907839992">' . "\n" . $base

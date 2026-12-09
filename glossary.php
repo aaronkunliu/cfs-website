@@ -219,7 +219,7 @@ function render_term_page(array $row, string $slug, mysqli $conn): void {
     <?= cfs_head_common(!$isNonIndexable) ?>
     <style>
 .term-hero h1{text-transform:none}
-.g-search{display:flex;max-width:640px;margin-top:24px;background:#141414;border:2px solid #333;transition:border-color .15s}
+.g-search{display:flex;max-width:none;width:100%;margin-top:18px;background:#141414;border:2px solid #333;transition:border-color .15s}
 .g-search:focus-within{border-color:var(--g)}
 .g-search input{flex:1;min-width:0;border:0;outline:0;padding:0 16px;height:52px;font:500 16px var(--f);color:#f0f0f0;background:#141414}
 .g-search input::placeholder{color:#8a8a8a}
@@ -643,39 +643,40 @@ function render_index_page(mysqli $conn): void {
     <link rel="canonical" href="<?= htmlspecialchars($canonUrl, ENT_QUOTES, 'UTF-8') ?>">
     <?= cfs_head_common(!$isOutOfRange) ?>
     <style>
-.g-search{display:flex;max-width:640px;margin-top:24px;background:#141414;border:2px solid #333;transition:border-color .15s}
+.g-search{display:flex;max-width:none;width:100%;margin-top:18px;background:#141414;border:2px solid #333;transition:border-color .15s}
 .g-search:focus-within{border-color:var(--g)}
 .g-search input{flex:1;min-width:0;border:0;outline:0;padding:0 16px;height:52px;font:500 16px var(--f);color:#f0f0f0;background:#141414}
 .g-search input::placeholder{color:#8a8a8a}
 .g-search button{border:0;background:var(--g);color:#000;width:54px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background .15s}
 .g-search button:hover{background:var(--g2)}
 .g-search button svg{width:18px;height:18px;display:block}
-.gtabs{display:flex;gap:0;margin-top:26px;border-bottom:1px solid #2a2a2a;overflow-x:auto}
-.gtabs a{color:#cfcfcf;text-decoration:none;padding:11px 18px;font-weight:600;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
+.gtabs{display:flex;gap:0;margin-top:18px;border-bottom:1px solid #2a2a2a;overflow-x:auto}
+.gtabs a{color:#cfcfcf;text-decoration:none;padding:10px 18px;font-weight:600;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
 .gtabs a:hover{color:var(--g)}
 .gtabs a.active{color:#fff;border-bottom-color:var(--g)}
-.letters{display:flex;flex-wrap:wrap;gap:6px;margin:26px 0 8px}
+.letters{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 8px}
 .letters a{min-width:38px;text-align:center;padding:8px 0;border:1px solid var(--l2);text-decoration:none;font-weight:600;font-size:14px;color:#d6d6d6;background:#141414}
 .letters a:hover{border-color:var(--g);color:#fff}
 .letters a.active{background:var(--g);color:#000;border-color:var(--g)}
-.gstats{color:var(--t3);font-size:14px;margin:14px 0 22px}
-.entries{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.entry{border:1px solid var(--l2);padding:20px 22px;background:#141414;transition:border-color .15s}
+.gstats{color:var(--t3);font-size:14px;margin:10px 0 16px}
+.entries{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.entry{border:1px solid var(--l2);padding:16px 18px;background:#141414;transition:border-color .15s}
 .entry:hover{border-color:var(--g)}
-.entry h3{font-size:18px;margin:0 0 4px;text-transform:capitalize}
+.entry h3{font-size:17px;margin:0 0 4px;text-transform:none}
 .entry h3 a{text-decoration:none;color:#fff}
 .entry h3 a:hover{color:var(--g)}
-.entry .kw{color:var(--t3);font-size:13px;margin:0 0 8px}
-.entry p{margin:0;font-size:15px;line-height:1.6;color:#bbb}
-.pagination{display:flex;gap:6px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+.entry .kw{color:var(--t3);font-size:13px;margin:0 0 6px}
+.entry p{margin:0;font-size:14.5px;line-height:1.55;color:#bbb}
+.pagination{display:flex;gap:6px;justify-content:center;margin-top:24px;flex-wrap:wrap}
 .page-link{padding:9px 14px;border:1px solid var(--l2);text-decoration:none;color:#d6d6d6;background:#141414;font-weight:600;font-size:14px}
 .page-link:hover{border-color:var(--g);color:#fff}
 .page-link.active{background:var(--g);border-color:var(--g);color:#000}
-.page-jump{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;color:var(--t3);font-size:14px}
+.page-jump{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;color:var(--t3);font-size:14px}
 .page-jump input{width:6rem;height:40px;border:1px solid var(--l2);background:#141414;color:#f2f2f2;padding:0 10px;font:500 15px var(--f)}
 .page-jump button{height:40px}
 body{background:#0a0a0a;color:#d6d6d6}
-@media (max-width:760px){.entries{grid-template-columns:1fr}}
+@media (max-width:1024px){.entries{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){.entries{grid-template-columns:1fr}}
 </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTermSet","name":"Chip Foundry Services Technical Glossary","url":"https://www.chipfoundryservices.com/glossary.php"}</script>
     <script type="application/ld+json"><?= $indexBreadcrumb ?></script>
@@ -866,7 +867,7 @@ function render_404(mysqli $conn, ?string $term = null): void {
     <?= cfs_robots('noindex, follow') ?>
     <?= cfs_head_common(false) ?>
     <style>
-.g-search{display:flex;max-width:640px;margin-top:24px;background:#141414;border:2px solid #333;transition:border-color .15s}
+.g-search{display:flex;max-width:none;width:100%;margin-top:18px;background:#141414;border:2px solid #333;transition:border-color .15s}
 .g-search:focus-within{border-color:var(--g)}
 .g-search input{flex:1;min-width:0;border:0;outline:0;padding:0 16px;height:52px;font:500 16px var(--f);color:#f0f0f0;background:#141414}
 .g-search input::placeholder{color:#8a8a8a}

@@ -18,7 +18,7 @@
   --bg:#0a0a0a; --surface:#141414; --surface-2:#1a1a1a; --line:#242424; --line-2:#2f3742;
   --text:#ececec; --muted:#9ca3af; --dim:#6b7280;
   --brand:#8fd400; --brand-dim:#76b900; --sky:#38bdf8;
-  --radius:12px; --gut:16px; --maxw:1080px;
+  --radius:12px; --gut:24px; --maxw:1240px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -43,11 +43,11 @@ a:hover{text-decoration:underline}
 @media(max-width:640px){.nav-links a.hide-sm{display:none}}
 
 /* hero */
-.hero{padding:64px 0 48px;border-bottom:1px solid var(--line)}
+.hero{padding:40px 0 32px;border-bottom:1px solid var(--line)}
 .eyebrow{display:inline-block;font-size:.74rem;text-transform:uppercase;letter-spacing:.09em;color:var(--brand);
-  background:rgba(143,212,0,.10);border:1px solid rgba(143,212,0,.28);padding:.28rem .68rem;border-radius:999px;font-weight:600;margin-bottom:1.15rem}
-h1{font-size:clamp(1.85rem,5vw,2.9rem);line-height:1.15;letter-spacing:-.025em;font-weight:700;margin-bottom:1rem;max-width:20ch}
-.lede{font-size:clamp(1rem,2.4vw,1.16rem);color:var(--muted);max-width:60ch;margin-bottom:1.9rem}
+  background:rgba(143,212,0,.10);border:1px solid rgba(143,212,0,.28);padding:.28rem .68rem;border-radius:999px;font-weight:600;margin-bottom:1rem}
+h1{font-size:clamp(1.85rem,4.5vw,2.75rem);line-height:1.15;letter-spacing:-.025em;font-weight:700;margin-bottom:.85rem;max-width:none}
+.lede{font-size:clamp(1rem,2.2vw,1.14rem);color:var(--muted);max-width:none;margin-bottom:1.5rem}
 .lede strong{color:var(--text);font-weight:600}
 .actions{display:flex;flex-wrap:wrap;gap:.7rem}
 .btn{display:inline-block;padding:.72rem 1.3rem;border-radius:9px;font-size:.94rem;font-weight:600;border:1px solid transparent;cursor:pointer;transition:.15s}
@@ -66,9 +66,9 @@ h1{font-size:clamp(1.85rem,5vw,2.9rem);line-height:1.15;letter-spacing:-.025em;f
 .stat span{font-size:.79rem;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
 
 /* sections */
-section{padding:56px 0;border-bottom:1px solid var(--line)}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
 h2{font-size:clamp(1.3rem,3.2vw,1.72rem);letter-spacing:-.02em;font-weight:700;margin-bottom:.6rem}
-.sub{color:var(--muted);max-width:62ch;margin-bottom:2rem}
+.sub{color:var(--muted);max-width:none;margin-bottom:1.5rem}
 
 /* demo */
 .demo{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--radius);overflow:hidden}

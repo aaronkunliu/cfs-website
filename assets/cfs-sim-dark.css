@@ -13,7 +13,7 @@ body{
 }
 .wrap{
   max-width:1240px!important;
-  padding:32px 24px 64px!important;
+  padding:24px 24px 48px!important;
 }
 h1{
   font-size:clamp(26px,3.2vw,36px)!important;
@@ -25,7 +25,8 @@ h1{
 .lede{
   color:#cfcfcf!important;
   font-size:15px!important;
-  max-width:860px;
+  max-width:none!important;
+  margin:0 0 18px!important;
 }
 .lede a{color:#76b900!important}
 .card{
@@ -100,6 +101,7 @@ td{border-bottom-color:#242424!important;color:#f0f0f0!important}
 .kb-fl{color:#76b900!important}
 .api{color:#a3a3a3!important}
 .api code,.api pre{background:#111!important;border:1px solid #2a2a2a;color:#e6e6e6!important}
+.cfs2-ftr{margin-top:32px!important;padding-top:40px!important}
 @media (max-width:600px){
-  .wrap{padding:24px 16px 48px!important}
+  .wrap{padding:20px 16px 40px!important}
 }

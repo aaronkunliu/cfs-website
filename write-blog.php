@@ -14,9 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/cfs-v2.css?v=9">
+<link rel="stylesheet" href="/assets/cfs-v2.css?v=10">
 <style>
-.write-form{max-width:720px;margin:0}
+.write-form{max-width:none;width:100%;margin:0}
 .write-form label{display:block;font-weight:600;margin:22px 0 8px;font-size:14px;color:#ddd}
 .write-form label:first-of-type{margin-top:0}
 .write-form input[type=text],.write-form select,.write-form textarea{width:100%;background:#141414;border:1px solid var(--l2);color:#f0f0f0;padding:12px 14px;font-size:15px;font-family:inherit;border-radius:4px}

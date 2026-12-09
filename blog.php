@@ -80,11 +80,11 @@ try {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/cfs-v2.css?v=9">
+<link rel="stylesheet" href="/assets/cfs-v2.css?v=10">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
 <style>
-.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.post{display:flex;flex-direction:column;border:1px solid var(--l2);padding:26px;text-decoration:none;color:#f0f0f0;background:#141414;position:relative}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.post{display:flex;flex-direction:column;border:1px solid var(--l2);padding:20px 22px;text-decoration:none;color:#f0f0f0;background:#141414;position:relative}
 .post:hover{border-color:var(--g)}
 .post:hover h2{color:var(--g2)}
 .post .post-meta{color:#9a9a9a;margin:0 0 12px}
