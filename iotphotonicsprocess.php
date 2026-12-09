@@ -17,9 +17,9 @@ declare(strict_types=1);
     <meta property="og:title" content="Photonics & Optical Devices | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on process fabrication of silicon photonics and integrated optical IoT components: deep ultraviolet (DUV) lithography for $450\,\text{nm}$ silicon wire waveguides, reactive ion etching with sub-nanometer sidewall roughness ($< 1\,\text{nm}$ RMS) to minimize Rayleigh scattering, selective epitaxial growth of germanium on silicon for near-infrared photodetectors, chemical-mechanical polishing (CMP) for grating couplers, and integrated titanium/TiN resistive micro-heaters for thermo-optic phase tuning.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotphotonicsprocess.php">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(typeof renderMath==='function')renderMath();"></script>
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <script src="/assets/katex/katex.min.js"></script>
+    <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -2049,12 +2049,13 @@ function updateLab_iotphotonicsprocess_7() {
 // Initial setup on load
 document.addEventListener('DOMContentLoaded', function() {
     renderMath();
+    window.addEventListener('load', renderMath);
     var mathRetries = 0;
     var mathInterval = setInterval(function() {
         mathRetries++;
-        if (typeof katex !== 'undefined' || mathRetries > 10) {
+        if (typeof katex !== 'undefined' || mathRetries > 40) {
             renderMath();
-            if (typeof katex !== 'undefined' || mathRetries > 10) {
+            if (typeof katex !== 'undefined' || mathRetries > 40) {
                 clearInterval(mathInterval);
             }
         }

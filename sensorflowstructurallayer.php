@@ -17,9 +17,9 @@ declare(strict_types=1);
     <meta property="og:title" content="MEMS Structural Polysilicon Deposition | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in thick structural polysilicon deposition: LPCVD silane pyrolysis, thick epi-poly deposition (2–25 µm), in-situ phosphorus/boron doping, crystallization annealing (900°C–1050°C), residual film stress control, stress gradient minimization, and structural CMP.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowstructurallayer.php">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(typeof renderMath==='function')renderMath();"></script>
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <script src="/assets/katex/katex.min.js"></script>
+    <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -2161,12 +2161,13 @@ function runLab_sensorflowstructurallayer_7() {
 // Initial setup on load
 document.addEventListener('DOMContentLoaded', function() {
     renderMath();
+    window.addEventListener('load', renderMath);
     var mathRetries = 0;
     var mathInterval = setInterval(function() {
         mathRetries++;
-        if (typeof katex !== 'undefined' || mathRetries > 10) {
+        if (typeof katex !== 'undefined' || mathRetries > 40) {
             renderMath();
-            if (typeof katex !== 'undefined' || mathRetries > 10) {
+            if (typeof katex !== 'undefined' || mathRetries > 40) {
                 clearInterval(mathInterval);
             }
         }

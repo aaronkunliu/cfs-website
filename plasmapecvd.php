@@ -17,9 +17,9 @@ declare(strict_types=1);
     <meta property="og:title" content="Plasma-Enhanced Deposition | CFS Masterclasses">
     <meta property="og:description" content="Plasma-enhanced chemical vapor deposition (PECVD) leverages high-energy electrons to dissociate precursor gases, depositing high-quality dielectric, semiconductor, and hardmask films at low substrate temperatures (200 to 400 °C) compatible with sub-2nm BEOL thermal budgets.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmapecvd.php">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(typeof renderMath==='function')renderMath();"></script>
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <script src="/assets/katex/katex.min.js"></script>
+    <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -2069,12 +2069,13 @@ function updateLab_plasmapecvd_7() {
 // Initial setup on load
 document.addEventListener('DOMContentLoaded', function() {
     renderMath();
+    window.addEventListener('load', renderMath);
     var mathRetries = 0;
     var mathInterval = setInterval(function() {
         mathRetries++;
-        if (typeof katex !== 'undefined' || mathRetries > 10) {
+        if (typeof katex !== 'undefined' || mathRetries > 40) {
             renderMath();
-            if (typeof katex !== 'undefined' || mathRetries > 10) {
+            if (typeof katex !== 'undefined' || mathRetries > 40) {
                 clearInterval(mathInterval);
             }
         }

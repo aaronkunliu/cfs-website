@@ -17,9 +17,9 @@ declare(strict_types=1);
     <meta property="og:title" content="Backside Multilayer Solderable Metal | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in multilayer backside drain metallization: in-situ sputter pre-clean, Ti/NiV/Ag or Ti/Ni/Au electron-beam and sputtering deposition, intermetallic barrier stability, low-temperature alloying (250°C–350°C), die-attach solder wettability, and adhesion tape testing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerflowbacksidemetallization.php">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(typeof renderMath==='function')renderMath();"></script>
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <script src="/assets/katex/katex.min.js"></script>
+    <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -2161,12 +2161,13 @@ function runLab_powerflowbacksidemetallization_7() {
 // Initial setup on load
 document.addEventListener('DOMContentLoaded', function() {
     renderMath();
+    window.addEventListener('load', renderMath);
     var mathRetries = 0;
     var mathInterval = setInterval(function() {
         mathRetries++;
-        if (typeof katex !== 'undefined' || mathRetries > 10) {
+        if (typeof katex !== 'undefined' || mathRetries > 40) {
             renderMath();
-            if (typeof katex !== 'undefined' || mathRetries > 10) {
+            if (typeof katex !== 'undefined' || mathRetries > 40) {
                 clearInterval(mathInterval);
             }
         }

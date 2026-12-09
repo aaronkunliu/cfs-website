@@ -17,9 +17,9 @@ declare(strict_types=1);
     <meta property="og:title" content="Advanced RF & Photonic Starting Substrates | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring engineered substrates for communications: trap-rich RF-SOI with buried polysilicon, Silicon Photonics SOI (220nm top Si / 2-3um BOX), GaN-on-Si(111) buffer stacks, and semi-insulating SiC.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowspecializedsubstrates.php">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(typeof renderMath==='function')renderMath();"></script>
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <script src="/assets/katex/katex.min.js"></script>
+    <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -2168,12 +2168,13 @@ function runLab_commflowspecializedsubstrates_7() {
 // Initial setup on load
 document.addEventListener('DOMContentLoaded', function() {
     renderMath();
+    window.addEventListener('load', renderMath);
     var mathRetries = 0;
     var mathInterval = setInterval(function() {
         mathRetries++;
-        if (typeof katex !== 'undefined' || mathRetries > 10) {
+        if (typeof katex !== 'undefined' || mathRetries > 40) {
             renderMath();
-            if (typeof katex !== 'undefined' || mathRetries > 10) {
+            if (typeof katex !== 'undefined' || mathRetries > 40) {
                 clearInterval(mathInterval);
             }
         }

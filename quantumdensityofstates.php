@@ -17,9 +17,9 @@ declare(strict_types=1);
     <meta property="og:title" content="Density of States | CFS Masterclasses">
     <meta property="og:description" content="The density of states $g(E)$ quantifies the number of available quantum states per unit energy range. Its energy dependence changes dramatically with spatial dimensionality: $g_{\text{3D}} \propto \sqrt{E}$, $g_{\text{2D}} = \text{const}$ (steps), $g_{\text{1D}} \propto 1/\sqrt{E}$ (spikes), and $g_{\text{0D}} = \sum \delta(E - E_n)$.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumdensityofstates.php">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(typeof renderMath==='function')renderMath();"></script>
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <script src="/assets/katex/katex.min.js"></script>
+    <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -2069,12 +2069,13 @@ function updateLab_quantumdensityofstates_7() {
 // Initial setup on load
 document.addEventListener('DOMContentLoaded', function() {
     renderMath();
+    window.addEventListener('load', renderMath);
     var mathRetries = 0;
     var mathInterval = setInterval(function() {
         mathRetries++;
-        if (typeof katex !== 'undefined' || mathRetries > 10) {
+        if (typeof katex !== 'undefined' || mathRetries > 40) {
             renderMath();
-            if (typeof katex !== 'undefined' || mathRetries > 10) {
+            if (typeof katex !== 'undefined' || mathRetries > 40) {
                 clearInterval(mathInterval);
             }
         }

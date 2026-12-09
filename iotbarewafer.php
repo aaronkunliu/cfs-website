@@ -17,9 +17,9 @@ declare(strict_types=1);
     <meta property="og:title" content="Bare Wafer & Wafer Preparation | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on bare wafer manufacturing and engineered substrate preparation for IoT, RF, and mixed-signal fabrication: high-resistivity float-zone and CZ p-type silicon substrates ($> 1\,\text{k}\Omega\cdot\text{cm}$), trap-rich polysilicon layer RF-SOI wafers, ultra-thin silicon body on buried oxide (UTBB FD-SOI), nanotopography, surface micro-roughness ($R_a < 0.1\,\text{nm}$), and thermal oxygen precipitation gettering.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotbarewafer.php">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(typeof renderMath==='function')renderMath();"></script>
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <script src="/assets/katex/katex.min.js"></script>
+    <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -2049,12 +2049,13 @@ function updateLab_iotbarewafer_7() {
 // Initial setup on load
 document.addEventListener('DOMContentLoaded', function() {
     renderMath();
+    window.addEventListener('load', renderMath);
     var mathRetries = 0;
     var mathInterval = setInterval(function() {
         mathRetries++;
-        if (typeof katex !== 'undefined' || mathRetries > 10) {
+        if (typeof katex !== 'undefined' || mathRetries > 40) {
             renderMath();
-            if (typeof katex !== 'undefined' || mathRetries > 10) {
+            if (typeof katex !== 'undefined' || mathRetries > 40) {
                 clearInterval(mathInterval);
             }
         }

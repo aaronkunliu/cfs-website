@@ -17,13 +17,14 @@ declare(strict_types=1);
     <meta property="og:title" content="From Sands to Silicon | CFS Masterclasses">
     <meta property="og:description" content="The raw physical journey from quartz sand to 300mm electronic-grade monocrystalline wafers: CZ crystal pulling, diamond wire sawing, CMP planarization, and Voronkov defect dynamics.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sandstosilicon.php">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(typeof renderMath==='function')    renderMath();
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <script src="/assets/katex/katex.min.js"></script>
+    <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')    renderMath();
+    window.addEventListener('load', renderMath);
     var mathRetries = 0;
     var mathInterval = setInterval(function() {
         mathRetries++;
-        if (typeof katex !== 'undefined' || mathRetries > 10) {
+        if (typeof katex !== 'undefined' || mathRetries > 40) {
             renderMath();
             clearInterval(mathInterval);
         }

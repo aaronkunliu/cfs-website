@@ -17,13 +17,14 @@ declare(strict_types=1);
     <meta property="og:title" content="Semiconductor Infrastructure | CFS Masterclasses">
     <meta property="og:description" content="Interactive masterclasses covering semiconductor fab facilities and hyperscale AI datacenter infrastructure from Level 1 to Level 7 and gigawatt campus engineering.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/infrastructure.php">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(typeof renderMath==='function')    renderMath();
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <script src="/assets/katex/katex.min.js"></script>
+    <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')    renderMath();
+    window.addEventListener('load', renderMath);
     var mathRetries = 0;
     var mathInterval = setInterval(function() {
         mathRetries++;
-        if (typeof katex !== 'undefined' || mathRetries > 10) {
+        if (typeof katex !== 'undefined' || mathRetries > 40) {
             if (typeof renderMath === 'function') renderMath();
             clearInterval(mathInterval);
         }

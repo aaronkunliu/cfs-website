@@ -17,9 +17,9 @@ declare(strict_types=1);
     <meta property="og:title" content="Process-Kit Applications | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive engineering masterclass on semiconductor Process-Kit Applications in 3D NAND: single-crystal silicon and silicon carbide (SiC) focus rings, edge edge-ring erosion dynamics, dual-zone electrostatic chucks (ESC), ceramic gas distribution showerheads, plasma chamber consumable degradation, and wafer edge yield optimization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandprocesskits.php">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(typeof renderMath==='function')renderMath();"></script>
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <script src="/assets/katex/katex.min.js"></script>
+    <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -2049,12 +2049,13 @@ function updateLab_nandprocesskits_7() {
 // Initial setup on load
 document.addEventListener('DOMContentLoaded', function() {
     renderMath();
+    window.addEventListener('load', renderMath);
     var mathRetries = 0;
     var mathInterval = setInterval(function() {
         mathRetries++;
-        if (typeof katex !== 'undefined' || mathRetries > 10) {
+        if (typeof katex !== 'undefined' || mathRetries > 40) {
             renderMath();
-            if (typeof katex !== 'undefined' || mathRetries > 10) {
+            if (typeof katex !== 'undefined' || mathRetries > 40) {
                 clearInterval(mathInterval);
             }
         }

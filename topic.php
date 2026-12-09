@@ -285,9 +285,9 @@ if ($isOfftopicTopic) {
 <meta name="twitter:image"      content="https://www.chipfoundryservices.com/og-image.png">
 <link rel="canonical" href="<?=$canonical?>">
 <link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+<link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
 <style>
 :root{--bg:#0d0d0d;--bg2:#111;--bg3:#1a1a2e;--bd:#2a2a2a;--tx:#d1d5db;--tx2:#9ca3af;--hd:#ececec;--gr:#76b900;--gr2:#0e8c6b;--cb:#161625;--ac:#60a5fa}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}

@@ -17,9 +17,9 @@ declare(strict_types=1);
     <meta property="og:title" content="Well, Isolation & Doping Implantation | CFS Masterclasses">
     <meta property="og:description" content="The physics and process integration of ion implantation for low-power, analog, and BCD smart IoT chips: high-energy multi-MeV deep N-well (DNW) formation for analog-to-digital substrate crosstalk isolation, triple-well architectures, high-voltage drift doping for DMOS, retrograde wells for latch-up suppression, halo and punchthrough implants, and low-energy cryogenic implants for ultra-shallow junctions (USJ).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotimplants.php">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(typeof renderMath==='function')renderMath();"></script>
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=1">
+    <script src="/assets/katex/katex.min.js"></script>
+    <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -2049,12 +2049,13 @@ function updateLab_iotimplants_7() {
 // Initial setup on load
 document.addEventListener('DOMContentLoaded', function() {
     renderMath();
+    window.addEventListener('load', renderMath);
     var mathRetries = 0;
     var mathInterval = setInterval(function() {
         mathRetries++;
-        if (typeof katex !== 'undefined' || mathRetries > 10) {
+        if (typeof katex !== 'undefined' || mathRetries > 40) {
             renderMath();
-            if (typeof katex !== 'undefined' || mathRetries > 10) {
+            if (typeof katex !== 'undefined' || mathRetries > 40) {
                 clearInterval(mathInterval);
             }
         }
