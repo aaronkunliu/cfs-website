@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/cfs-v2.css?v=10">
+<link rel="stylesheet" href="/assets/cfs-v2.css?v=11">
 <style>
 .write-form{max-width:none;width:100%;margin:0}
 .write-form label{display:block;font-weight:600;margin:22px 0 8px;font-size:14px;color:#ddd}
@@ -24,7 +24,8 @@
 .write-form textarea{resize:vertical;line-height:1.6}
 .write-form .hint{color:#8a8a8a;font-size:13px;margin-top:6px}
 .write-form .hp-field{position:absolute;left:-9999px;opacity:0}
-.write-form .actions{margin-top:30px;display:flex;gap:12px;align-items:center}
+.write-form .actions{margin-top:24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media (max-width:600px){.write-form .actions .btn{width:100%}}
 .write-form .char-count{color:#8a8a8a;font-size:13px}
 .flash{padding:14px 18px;border-radius:4px;margin-bottom:24px;font-size:15px}
 .flash.err{background:#2a1414;border:1px solid #5a2424;color:#ff9b9b}

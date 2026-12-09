@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/cfs-v2.css?v=10">
+<link rel="stylesheet" href="/assets/cfs-v2.css?v=11">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
 <style>
 .dir-search{display:flex;max-width:none;width:100%;margin-top:18px;border:2px solid #333;background:#141414}
@@ -31,10 +31,12 @@
 .dir-count{color:var(--t3);font-size:14px;margin-top:10px}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .jump a{color:#e6e6e6;border:1px solid #444;padding:6px 12px;font-size:13.5px;text-decoration:none}.jump a:hover{border-color:var(--g);color:var(--g)}
-.dgroup{padding:28px 0 8px}
+.dgroup{padding:20px 0 6px}
+.dgroup:first-of-type{padding-top:4px}
 .dgroup h2{font-size:26px;letter-spacing:-.02em;margin:0 0 14px;font-weight:800;padding-top:10px;border-top:3px solid var(--g);display:inline-block}
-.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;align-items:start}
-.dcat{border:1px solid var(--l2);padding:18px 20px;background:#141414}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px;align-items:start}
+.dcat{border:1px solid var(--l2);padding:18px 20px;background:#141414;min-width:0}
+@media (max-width:600px){.dgrid{grid-template-columns:1fr;gap:12px}.dcat{padding:14px 16px}.dir-search input{height:46px;font-size:15px}.jump{gap:6px}.jump a{padding:5px 10px;font-size:12.5px}}
 .dcat h3{font-size:16px;margin:0 0 10px;display:flex;justify-content:space-between;gap:10px;color:#fff}
 .dcat h3 span{font-size:12px;font-weight:700;background:rgba(118,185,0,.15);color:var(--g2);padding:2px 8px;align-self:flex-start}
 .dcat ul{list-style:none;margin:0;padding:0;max-height:330px;overflow:auto}

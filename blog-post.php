@@ -56,7 +56,7 @@ $canonical   = 'https://www.chipfoundryservices.com/blog-post.php?slug=' . rawur
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/cfs-v2.css?v=10">
+<link rel="stylesheet" href="/assets/cfs-v2.css?v=11">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
 <?php if ($post): ?>
 <script type="application/ld+json"><?= json_encode([

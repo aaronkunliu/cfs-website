@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/cfs-v2.css?v=10">
+<link rel="stylesheet" href="/assets/cfs-v2.css?v=11">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Chip Foundry Services LLC", "url": "https://www.chipfoundryservices.com/", "logo": "https://www.chipfoundryservices.com/static/cfs-logo.png", "email": "support@chipfoundryservices.com"}</script>
 <style>
@@ -74,7 +74,7 @@
 .stat span{color:var(--t3);font-size:14px}
 .sec{padding:52px 0}.sec.alt{background:var(--l1)}.sec.dark{background:#000;color:#fff}
 .sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
-.sec-h > div{flex:1;min-width:280px}
+.sec-h > div{flex:1;min-width:0}
 .sec-h h2{font-size:clamp(26px,3.2vw,38px);line-height:1.1;letter-spacing:-.025em;font-weight:800;margin:8px 0 8px}
 .sec-h p{margin:0;color:var(--d2);max-width:none;font-size:16.5px}
 .dark .sec-h p{color:var(--t2)}
@@ -118,7 +118,7 @@
 .lang:hover{border-color:var(--g)}.lang h3{margin:0 0 8px;font-size:22px}.lang p{color:var(--d2);margin:0 0 18px}
 .band{background:var(--g);color:#000}
 .band .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:36px;padding-bottom:36px}
-.band .wrap > div:first-child{flex:1;min-width:280px}
+.band .wrap > div:first-child{flex:1;min-width:0}
 .band h2{font-size:clamp(22px,2.8vw,32px);margin:0 0 6px;letter-spacing:-.02em;font-weight:800}
 .band p{margin:0;font-size:16.5px;max-width:none}
 .band .btn-o{border-color:#000;color:#000}.band .btn-o:hover{background:#000;color:#fff}
@@ -130,10 +130,15 @@
  .sec{padding:40px 0}
 }
 @media (max-width:600px){
- .lede{font-size:16.5px}.ask input{height:50px}.ask button span{display:none}.ask button{padding:0 16px}
- .grid,.stack,.demos{grid-template-columns:1fr}.demo{margin-right:0}
- .ctas .btn{flex:1 1 100%;justify-content:center}.stat b{font-size:28px}
- .answer{padding:18px 16px 14px;margin-top:22px}
+ .hero .wrap{padding-top:26px;padding-bottom:30px;gap:18px}
+ .lede{font-size:15.5px;margin-bottom:16px}.ask input{height:46px;font-size:15px}.ask button span{display:none}.ask button{padding:0 14px;flex-shrink:0}
+ .chips{gap:6px;margin:10px 0 18px}.chip{padding:6px 10px;font-size:12.5px}
+ .grid,.stack,.demos{grid-template-columns:1fr}.demo{margin-right:0;padding:14px 2px}
+ .stk,.trk,.cur{padding:18px 16px}
+ .sec{padding:32px 0}.sec-h{margin-bottom:18px}
+ .band .wrap{padding-top:28px;padding-bottom:28px}
+ .ctas .btn{flex:1 1 100%;justify-content:center}.stat{padding:14px 10px}.stat b{font-size:26px}
+ .answer{padding:16px 14px 12px;margin-top:18px}
  .grid.collapsed .sim:nth-child(n+7){display:none}.grid.collapsed + .showall{display:flex}
 }
 </style>

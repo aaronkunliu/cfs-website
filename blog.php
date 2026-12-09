@@ -80,7 +80,7 @@ try {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/cfs-v2.css?v=10">
+<link rel="stylesheet" href="/assets/cfs-v2.css?v=11">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
 <style>
 .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -91,7 +91,7 @@ try {
 .post h2{font-size:22px;line-height:1.25;margin:0 0 10px;letter-spacing:-.01em;border:0;padding:0;display:block}
 .post p{color:#bbb;margin:0 0 18px;font-size:15px}
 .post .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--g)}
-@media (max-width:900px){.posts{grid-template-columns:1fr}}
+@media (max-width:900px){.posts{grid-template-columns:1fr;gap:14px}.post{padding:18px}}
 </style>
 </head>
 <body class="">

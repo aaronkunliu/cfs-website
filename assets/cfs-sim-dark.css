@@ -6,11 +6,15 @@
   --line:#2a2a2a;
   --bg:#0a0a0a;
 }
+html{overflow-x:clip}
 body{
   background:#0a0a0a!important;
   color:#f2f2f2!important;
   font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif!important;
+  overflow-x:clip;
+  max-width:100%;
 }
+.grid > *{min-width:0!important}
 .wrap{
   max-width:1240px!important;
   padding:24px 24px 48px!important;
@@ -35,6 +39,8 @@ h1{
   border-radius:6px!important;
   box-shadow:none!important;
   color:#f2f2f2!important;
+  min-width:0!important;
+  overflow-x:hidden;
 }
 label{color:#e6e6e6!important}
 .val{color:#76b900!important}
@@ -103,5 +109,14 @@ td{border-bottom-color:#242424!important;color:#f0f0f0!important}
 .api code,.api pre{background:#111!important;border:1px solid #2a2a2a;color:#e6e6e6!important}
 .cfs2-ftr{margin-top:32px!important;padding-top:40px!important}
 @media (max-width:600px){
-  .wrap{padding:20px 16px 40px!important}
+  .wrap{padding:16px 14px 36px!important}
+  .card{padding:14px!important}
+  .two{grid-template-columns:1fr!important}
+  .viz{padding:6px!important}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  .presets{gap:6px}
+  .preset{padding:6px 9px;font-size:12px}
+}
+@media (max-width:420px){
+  .cfs2-top{grid-template-columns:1fr!important}
 }

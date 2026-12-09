@@ -282,9 +282,10 @@ function render_term_page(array $row, string $slug, mysqli $conn): void {
 .definition .math-inline{display:inline-block;vertical-align:middle;padding:0 .2rem}
 .katex-display{margin:.5em 0!important;overflow-x:auto;overflow-y:hidden}
 .katex{font-size:1.05em}
-.tool-cta{display:flex;align-items:center;gap:20px;border:1px solid var(--l2);border-left:6px solid var(--g);padding:22px 24px;margin:36px 0 0;background:#fff;flex-wrap:wrap}
+.tool-cta{display:flex;align-items:center;gap:20px;border:1px solid var(--l2);border-left:6px solid var(--g);padding:20px 22px;margin:28px 0 0;background:#fff;flex-wrap:wrap}
 .tool-cta .ic{font-size:2rem;line-height:1}
-.tool-cta .tx{flex:1;min-width:220px}
+.tool-cta .tx{flex:1;min-width:0}
+@media (max-width:600px){.tool-cta{padding:16px;gap:12px}.tool-cta .btn{width:100%}.g-search input{height:46px;font-size:15px}}
 .tool-cta .badge{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#000;background:var(--g);padding:3px 8px;display:inline-block;margin-bottom:8px}
 .tool-cta h2{font-size:19px;margin:0 0 4px;border:0;padding:0;display:block}
 .tool-cta p{margin:0;font-size:15px;color:#555}
@@ -650,17 +651,19 @@ function render_index_page(mysqli $conn): void {
 .g-search button{border:0;background:var(--g);color:#000;width:54px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background .15s}
 .g-search button:hover{background:var(--g2)}
 .g-search button svg{width:18px;height:18px;display:block}
-.gtabs{display:flex;gap:0;margin-top:18px;border-bottom:1px solid #2a2a2a;overflow-x:auto}
+.g-index-hero .wrap{padding-bottom:0}
+.g-index-main{padding-top:16px}
+.gtabs{display:flex;gap:0;margin-top:14px;border-bottom:1px solid #2a2a2a;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .gtabs a{color:#cfcfcf;text-decoration:none;padding:10px 18px;font-weight:600;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
 .gtabs a:hover{color:var(--g)}
 .gtabs a.active{color:#fff;border-bottom-color:var(--g)}
-.letters{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 8px}
+.letters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .letters a{min-width:38px;text-align:center;padding:8px 0;border:1px solid var(--l2);text-decoration:none;font-weight:600;font-size:14px;color:#d6d6d6;background:#141414}
 .letters a:hover{border-color:var(--g);color:#fff}
 .letters a.active{background:var(--g);color:#000;border-color:var(--g)}
-.gstats{color:var(--t3);font-size:14px;margin:10px 0 16px}
+.gstats{color:var(--t3);font-size:14px;margin:10px 0 14px}
 .entries{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.entry{border:1px solid var(--l2);padding:16px 18px;background:#141414;transition:border-color .15s}
+.entry{border:1px solid var(--l2);padding:16px 18px;background:#141414;transition:border-color .15s;min-width:0;overflow-wrap:break-word}
 .entry:hover{border-color:var(--g)}
 .entry h3{font-size:17px;margin:0 0 4px;text-transform:none}
 .entry h3 a{text-decoration:none;color:#fff}
@@ -671,19 +674,28 @@ function render_index_page(mysqli $conn): void {
 .page-link{padding:9px 14px;border:1px solid var(--l2);text-decoration:none;color:#d6d6d6;background:#141414;font-weight:600;font-size:14px}
 .page-link:hover{border-color:var(--g);color:#fff}
 .page-link.active{background:var(--g);border-color:var(--g);color:#000}
-.page-jump{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;color:var(--t3);font-size:14px}
+.page-jump{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;color:var(--t3);font-size:14px;flex-wrap:wrap}
 .page-jump input{width:6rem;height:40px;border:1px solid var(--l2);background:#141414;color:#f2f2f2;padding:0 10px;font:500 15px var(--f)}
 .page-jump button{height:40px}
 body{background:#0a0a0a;color:#d6d6d6}
 @media (max-width:1024px){.entries{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:680px){.entries{grid-template-columns:1fr}}
+@media (max-width:680px){
+ .entries{grid-template-columns:1fr;gap:12px}
+ .entry{padding:14px 16px}
+ .g-search input{height:46px;font-size:15px}
+ .gtabs a{padding:9px 12px;font-size:14px}
+ .letters{gap:4px}
+ .letters a{min-width:31px;padding:6px 4px;font-size:13px}
+ .pagination{gap:4px}
+ .page-link{padding:7px 10px;font-size:13px}
+}
 </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"DefinedTermSet","name":"Chip Foundry Services Technical Glossary","url":"https://www.chipfoundryservices.com/glossary.php"}</script>
     <script type="application/ld+json"><?= $indexBreadcrumb ?></script>
 </head>
 <body>
 <?= cfs_header('glossary') ?>
-<section class="page-hero"><div class="wrap">
+<section class="page-hero g-index-hero"><div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="<?= CFS_HOME ?>">Home</a><span aria-hidden="true">/</span><span>Glossary</span></nav>
     <div class="eyebrow">Technical Knowledge Base</div>
     <h1>Semiconductor &amp; <span>AI Glossary</span></h1>
@@ -699,7 +711,7 @@ body{background:#0a0a0a;color:#d6d6d6}
         <a href="<?= htmlspecialchars(CFS_G, ENT_QUOTES, 'UTF-8') ?>?domain=ai" class="<?= $domain === 'ai' ? 'active' : '' ?>">Generative AI</a>
     </nav>
 </div></section>
-<main class="wrap doc">
+<main class="wrap doc g-index-main">
     <nav class="letters" aria-label="Browse by letter">
         <?php foreach (range('A', 'Z') as $l): ?>
             <a href="<?= $q(['letter' => $l, 'page' => null]) ?>" class="<?= $letter === $l ? 'active' : '' ?>"><?= $l ?></a>

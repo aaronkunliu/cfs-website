@@ -298,7 +298,7 @@ nav{background:var(--bg2);border-bottom:1px solid var(--bd);padding:12px 24px;di
 .nav-links a{color:var(--tx2);text-decoration:none;font-size:14px;transition:color .2s}
 .nav-links a:hover{color:var(--hd)}
 .layout{display:grid;grid-template-columns:230px 1fr;max-width:1240px;margin:0 auto;padding:28px 24px;gap:32px}
-@media(max-width:860px){.layout{grid-template-columns:1fr}.toc{display:none}}
+@media(max-width:860px){.layout{grid-template-columns:1fr;padding:18px 16px;gap:20px}.toc{display:none}}
 .toc{position:sticky;top:68px;height:fit-content;max-height:calc(100vh - 90px);overflow-y:auto}
 .toc h4{color:var(--tx2);font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;font-weight:600}
 .toc a{display:block;color:var(--tx2);text-decoration:none;font-size:13px;padding:4px 0 4px 12px;border-left:2px solid var(--bd);transition:all .15s;line-height:1.35}

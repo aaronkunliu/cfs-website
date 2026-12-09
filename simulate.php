@@ -124,7 +124,7 @@ header('Content-Type: text/html; charset=utf-8');
 ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:600px){.cfs2-ad{padding:0 16px}.cfs2-in{padding:0 16px}.cfs2-brand{font-size:15.5px}.cfs2-brand img{width:30px;height:30px}.cfs2-top{grid-template-columns:1fr 1fr}}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/cfs-sim-dark.css?v=2">
+<link rel="stylesheet" href="/assets/cfs-sim-dark.css?v=3">
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
