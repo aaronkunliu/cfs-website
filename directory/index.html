@@ -24,10 +24,13 @@
 <link rel="stylesheet" href="/assets/cfs-v2.css?v=11">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
 <style>
-.dir-search{display:flex;max-width:none;width:100%;margin-top:18px;border:2px solid #333;background:#141414}
+.dir-search{display:flex;max-width:none;width:100%;margin-top:18px;border:2px solid #333;background:#141414;transition:border-color .15s}
 .dir-search:focus-within{border-color:var(--g)}
 .dir-search input{flex:1;min-width:0;border:0;outline:0;height:52px;padding:0 16px;font:500 16px var(--f);color:#f0f0f0;background:#141414}
-.dir-search button{border:0;background:var(--g);color:#000;font:700 15px var(--f);padding:0 22px;cursor:pointer}
+.dir-search input::placeholder{color:#8a8a8a}
+.dir-search button{border:0;background:var(--g);color:#000;width:54px;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background .15s}
+.dir-search button:hover{background:var(--g2)}
+.dir-search button svg{width:18px;height:18px;display:block}
 .dir-count{color:var(--t3);font-size:14px;margin-top:10px}
 .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .jump a{color:#e6e6e6;border:1px solid #444;padding:6px 12px;font-size:13.5px;text-decoration:none}.jump a:hover{border-color:var(--g);color:var(--g)}
@@ -61,7 +64,7 @@
   <div class="eyebrow">Structured Curriculum &amp; Interactive Tools</div>
   <h1>Semiconductor <span>Masterclass</span></h1>
   <p class="sub">Semiconductor Industry Applications Masterclass for Researchers and Professionals.</p>
-  <label class="dir-search"><span class="sr">Filter the directory</span><input id="dirQ" type="search" placeholder="Filter 1,391 courses &amp; tools…" autocomplete="off"></label>
+  <form class="dir-search" id="dirForm" role="search"><label class="sr" for="dirQ">Filter the directory</label><input id="dirQ" type="search" placeholder="Filter 1,391 courses &amp; tools…" autocomplete="off"><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button></form>
   <div class="dir-count" id="dirCount">1,391 courses &amp; tools</div><div class="dir-cert-promo" style="margin:14px 0;padding:12px 18px;background:#141414;border:1px solid #2a2a2a;border-left:4px solid var(--g);max-width:none;width:100%;text-align:left;font-size:0.95rem;"><strong>Every masterclass includes a free Level 1–7 certificate.</strong> Want it officially verified &amp; signed? <a href="https://buy.stripe.com/5kQeVd6tM6yd1hq8DN97G00" target="_blank" rel="noopener" style="color:#8fd400;font-weight:700;text-decoration:none;">Get Verified &amp; Signed — $100 &rarr;</a></div>
   <nav class="jump" aria-label="Jump to section"><a href="#core-platform">Core platform</a><a href="#process-applications">Process applications</a><a href="#wafer-manufacturing-flows">Wafer-manufacturing flows</a><a href="#ai-topics">AI topics</a><a href="#math-science">Math &amp; science</a></nav>
 </div></section>
@@ -70,11 +73,13 @@
 <p class="dempty" id="dirEmpty">No matches. Try a shorter search term, or <a href="/glossary.php">search the glossary</a>.</p>
 </main>
 <script>
-(function(){var q=document.getElementById('dirQ'),cnt=document.getElementById('dirCount'),empty=document.getElementById('dirEmpty'),total=1391;
- q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),shown=0;
+(function(){var f=document.getElementById('dirForm'),q=document.getElementById('dirQ'),cnt=document.getElementById('dirCount'),empty=document.getElementById('dirEmpty'),total=1391;
+ function filter(){var v=q.value.trim().toLowerCase(),shown=0;
   document.querySelectorAll('[data-cat]').forEach(function(c){var n=0;c.querySelectorAll('li').forEach(function(li){var m=!v||li.textContent.toLowerCase().indexOf(v)>-1;li.hidden=!m;if(m)n++;});c.hidden=n===0;shown+=n;});
   document.querySelectorAll('[data-group]').forEach(function(g){g.hidden=!g.querySelector('[data-cat]:not([hidden])');});
-  cnt.textContent=v?(shown+' of '+total+' courses & tools match'):(total+' courses & tools');empty.style.display=shown?'none':'block';});
+  cnt.textContent=v?(shown+' of '+total+' courses & tools match'):(total+' courses & tools');empty.style.display=shown?'none':'block';}
+ q.addEventListener('input',filter);
+ if(f)f.addEventListener('submit',function(e){e.preventDefault();filter();q.focus();});
 })();
 </script>
 <footer class="ftr">
