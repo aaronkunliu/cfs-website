@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -737,7 +738,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 1.2</div>
                 <h3>Computational Algorithms & Implementation in R for Path Analysis & Direct vs. Indirect Causal Effects</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how path analysis & direct vs. indirect causal effects is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during path analysis & direct vs. indirect causal effects.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -872,7 +873,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 2.2</div>
                 <h3>Computational Algorithms & Implementation in R for Confirmatory Factor Analysis (CFA) Measurement Models</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how confirmatory factor analysis (cfa) measurement models is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during confirmatory factor analysis (cfa) measurement models.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -982,7 +983,7 @@ html,body{overflow-x:clip}
     <div class="level-header">
         <div>
             <div class="level-meta-badge">Academic Level 3</div>
-            <div class="level-title">Full Structural Equation Modeling in `lavaan` (Tier 3)</div>
+            <div class="level-title">Full Structural Equation Modeling in <code>lavaan</code> (Tier 3)</div>
             <div class="level-subtitle">Combining measurement models and structural regression paths in unified covariance structures.</div>
         </div>
     </div>
@@ -991,11 +992,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.1</div>
-                <h3>Mathematical Foundations of Full Structural Equation Modeling in `lavaan`</h3>
-                <p>At Academic Level 3, Structural Equation Modeling in R establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing full structural equation modeling in `lavaan`. In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
+                <h3>Mathematical Foundations of Full Structural Equation Modeling in <code>lavaan</code></h3>
+                <p>At Academic Level 3, Structural Equation Modeling in R establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing full structural equation modeling in <code>lavaan</code>. In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
                 <p>Statistical theory in Structural equation modeling with lavaan, latent factor measurement, path diagrams, and multivariate causal mediation demands rigorous verification of regularity conditions, parameter identifiability, and convergence in probability. Without exact mathematical formulation at Level 3, analytical procedures risk severe model misspecification, inflated false discovery rates, or catastrophic estimation divergence in high-dimensional observational spaces.</p>
                 <ul>
-                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing full structural equation modeling in `lavaan` and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
+                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing full structural equation modeling in <code>lavaan</code> and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1005,11 +1006,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.2</div>
-                <h3>Computational Algorithms & Implementation in R for Full Structural Equation Modeling in `lavaan`</h3>
-                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how full structural equation modeling in `lavaan` is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <h3>Computational Algorithms & Implementation in R for Full Structural Equation Modeling in <code>lavaan</code></h3>
+                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how full structural equation modeling in <code>lavaan</code> is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
-                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during full structural equation modeling in `lavaan`.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
+                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during full structural equation modeling in <code>lavaan</code>.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1019,8 +1020,8 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.3</div>
-                <h3>Semiconductor Foundry Analytics & Industrial Applications of Full Structural Equation Modeling in `lavaan`</h3>
-                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing full structural equation modeling in `lavaan` delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
+                <h3>Semiconductor Foundry Analytics & Industrial Applications of Full Structural Equation Modeling in <code>lavaan</code></h3>
+                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing full structural equation modeling in <code>lavaan</code> delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
                 <p>From wafer start planning to post-burn-in reliability screening, applying Structural equation modeling with lavaan, latent factor measurement, path diagrams, and multivariate causal mediation guarantees 99.999% operational precision, automated anomaly detection, and rapid yield ramp-up. By embedding these statistical frameworks within ChipFoundryServices OS, foundry partners gain verifiable analytical pipelines that safeguard capital investments and accelerate time-to-market.</p>
                 <ul>
                     <li><strong>Foundry Yield & Metrology:</strong> Translating Level 3 statistical insights into wafer-level defect reduction and Cpk enhancements.</li><li><strong>Enterprise Production Protocols:</strong> Automated reproducible reporting, audit trails, and real-time fab decision support.</li>
@@ -1074,21 +1075,21 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 3 Conceptual & Practical Statistical Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-rstructuralequationmodeling_l3_q1">
-            <div class="quiz-q-text">In Structural Equation Modeling in R (Tier 3: Full Structural Equation Modeling in `lavaan`), which statement accurately defines the theoretical foundation and mathematical invariant governing combining measurement models and structural regression paths in unified covariance structures?</div>
+            <div class="quiz-q-text">In Structural Equation Modeling in R (Tier 3: Full Structural Equation Modeling in <code>lavaan</code>), which statement accurately defines the theoretical foundation and mathematical invariant governing combining measurement models and structural regression paths in unified covariance structures?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rstructuralequationmodeling_l3_q1', 0)">A) It conditions parameter distributions on observed evidence or temporal state transitions, modeling latent dynamics, hazard rates, or posterior densities for combining measurement models and structural regression paths in unified covariance structures.</button>                <button class="quiz-option" onclick="checkQuiz('rstructuralequationmodeling_l3_q1', 1)">B) It assumes time-series observations are strictly independent and identically distributed across all temporal intervals.</button>                <button class="quiz-option" onclick="checkQuiz('rstructuralequationmodeling_l3_q1', 2)">C) It forces all Bayesian prior probabilities to be Dirac delta functions, completely rejecting any update from empirical data.</button>                <button class="quiz-option" onclick="checkQuiz('rstructuralequationmodeling_l3_q1', 3)">D) It assumes component failure hazard rates are constant negative values, implying components regenerate over time.</button>
             </div>
             <div class="quiz-explanation" id="exp-rstructuralequationmodeling_l3_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rstructuralequationmodeling_l3_q2">
-            <div class="quiz-q-text">Regarding Full Structural Equation Modeling in `lavaan` (Tier 3), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\mathbf{\eta} = \mathbf{\alpha} + \mathbf{B} \mathbf{\eta} + \mathbf{\Gamma} \mathbf{\xi} + \mathbf{\zeta}$ in the context of combining measurement models and structural regression paths in unified covariance structures?</div>
+            <div class="quiz-q-text">Regarding Full Structural Equation Modeling in <code>lavaan</code> (Tier 3), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\mathbf{\eta} = \mathbf{\alpha} + \mathbf{B} \mathbf{\eta} + \mathbf{\Gamma} \mathbf{\xi} + \mathbf{\zeta}$ in the context of combining measurement models and structural regression paths in unified covariance structures?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rstructuralequationmodeling_l3_q2', 0)">A) The system replaces all terms in $\mathbf{\eta} = \mathbf{\alpha} + \mathbf{B} \mathbf{\eta} + \mathbf{\Gamma} \mathbf{\xi} + \mathbf{\zeta}$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rstructuralequationmodeling_l3_q2', 1)">B) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rstructuralequationmodeling_l3_q2', 2)">C) The algorithm evaluates $\mathbf{\eta} = \mathbf{\alpha} + \mathbf{B} \mathbf{\eta} + \mathbf{\Gamma} \mathbf{\xi} + \mathbf{\zeta}$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during combining measurement models and structural regression paths in unified covariance structures.</button>                <button class="quiz-option" onclick="checkQuiz('rstructuralequationmodeling_l3_q2', 3)">D) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>
             </div>
             <div class="quiz-explanation" id="exp-rstructuralequationmodeling_l3_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rstructuralequationmodeling_l3_q3">
-            <div class="quiz-q-text">When deploying Full Structural Equation Modeling in `lavaan` within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for combining measurement models and structural regression paths in unified covariance structures?</div>
+            <div class="quiz-q-text">When deploying Full Structural Equation Modeling in <code>lavaan</code> within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for combining measurement models and structural regression paths in unified covariance structures?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rstructuralequationmodeling_l3_q3', 0)">A) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rstructuralequationmodeling_l3_q3', 1)">B) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for combining measurement models and structural regression paths in unified covariance structures.</button>                <button class="quiz-option" onclick="checkQuiz('rstructuralequationmodeling_l3_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rstructuralequationmodeling_l3_q3', 3)">D) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>
             </div>
@@ -1103,7 +1104,7 @@ html,body{overflow-x:clip}
     <div class="cert-card">
         <div class="cert-info">
             <h4>Level 3 Completed: Structural Equation Modeling in R Level 3 Certificate of Mastery</h4>
-            <p>Conferred by Chip Foundry Services for demonstrated excellence in full structural equation modeling in `lavaan` and verified computational statistical simulation performance.</p>
+            <p>Conferred by Chip Foundry Services for demonstrated excellence in full structural equation modeling in <code>lavaan</code> and verified computational statistical simulation performance.</p>
         </div>
         <div class="cert-form">
             <input type="text" class="cert-input" id="cfsrsem3_name" placeholder="Enter your full name">
@@ -1142,7 +1143,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 4.2</div>
                 <h3>Computational Algorithms & Implementation in R for Goodness-of-Fit Assessment & Index Thresholds</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how goodness-of-fit assessment & index thresholds is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during goodness-of-fit assessment & index thresholds.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -1277,7 +1278,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 5.2</div>
                 <h3>Computational Algorithms & Implementation in R for Mediation & Moderation Statistical Analysis</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how mediation & moderation statistical analysis is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during mediation & moderation statistical analysis.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -1412,7 +1413,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 6.2</div>
                 <h3>Computational Algorithms & Implementation in R for Multigroup Invariance & Longitudinal Invariance</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how multigroup invariance & longitudinal invariance is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during multigroup invariance & longitudinal invariance.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -1547,7 +1548,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 7.2</div>
                 <h3>Computational Algorithms & Implementation in R for Latent Growth Curve Modeling & Dynamic Trajectories</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how latent growth curve modeling & dynamic trajectories is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during latent growth curve modeling & dynamic trajectories.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -1859,7 +1860,7 @@ var quizAnswers = {
     },
     "rstructuralequationmodeling_l3_q1": {
         "correct": 0,
-        "exp": "In Full Structural Equation Modeling in `lavaan`, Bayesian and time-dependent modeling integrate prior knowledge, state-space transitions, and hazard functions to characterize combining measurement models and structural regression paths in unified covariance structures."
+        "exp": "In Full Structural Equation Modeling in lavaan, Bayesian and time-dependent modeling integrate prior knowledge, state-space transitions, and hazard functions to characterize combining measurement models and structural regression paths in unified covariance structures."
     },
     "rstructuralequationmodeling_l3_q2": {
         "correct": 2,

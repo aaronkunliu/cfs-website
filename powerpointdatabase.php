@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -713,7 +714,7 @@ html,body{overflow-x:clip}
         <div>
             <div class="level-meta-badge">Academic Level 1</div>
             <div class="level-title">The Office OpenXML Presentation Format (.pptx) (Tier 1)</div>
-            <div class="level-subtitle">Package architecture, `ppt/presentation.xml`, slide parts (`ppt/slides/slide1.xml`), and slide masters.</div>
+            <div class="level-subtitle">Package architecture, <code>ppt/presentation.xml</code>, slide parts (<code>ppt/slides/slide1.xml</code>), and slide masters.</div>
         </div>
     </div>
 
@@ -848,7 +849,7 @@ html,body{overflow-x:clip}
         <div>
             <div class="level-meta-badge">Academic Level 2</div>
             <div class="level-title">Slide Tree Hierarchy: Layouts, Shapes & Text Frames (Tier 2)</div>
-            <div class="level-subtitle">Visual tree structure: slide &rarr; shape tree (`p:spTree`) &rarr; shape (`p:sp`) &rarr; text body (`p:txBody`).</div>
+            <div class="level-subtitle">Visual tree structure: slide &rarr; shape tree (<code>p:spTree</code>) &rarr; shape (<code>p:sp</code>) &rarr; text body (<code>p:txBody</code>).</div>
         </div>
     </div>
 
@@ -983,7 +984,7 @@ html,body{overflow-x:clip}
         <div>
             <div class="level-meta-badge">Academic Level 3</div>
             <div class="level-title">Table & Chart XML Extraction (Tier 3)</div>
-            <div class="level-subtitle">Extracting raw numerical data from embedded charts (`c:chartSpace`) and tables (`a:tbl`) inside slides.</div>
+            <div class="level-subtitle">Extracting raw numerical data from embedded charts (<code>c:chartSpace</code>) and tables (<code>a:tbl</code>) inside slides.</div>
         </div>
     </div>
 
@@ -1118,7 +1119,7 @@ html,body{overflow-x:clip}
         <div>
             <div class="level-meta-badge">Academic Level 4 • Undergraduate B.S. Core</div>
             <div class="level-title">Speaker Notes & Hidden Metadata Extraction (Tier 4)</div>
-            <div class="level-subtitle">Extracting speaker notes (`ppt/notesSlides/`), slide comments, and presenter script text.</div>
+            <div class="level-subtitle">Extracting speaker notes (<code>ppt/notesSlides/</code>), slide comments, and presenter script text.</div>
         </div>
     </div>
 

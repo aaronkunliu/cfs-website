@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -750,10 +751,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 1.3</div>
                 <h3>File Permissions & Access Control Bits</h3>
-                <p>Every file and directory in a filesystem is protected by a nine-bit permission mask divided into three distinct classes: Owner (User), Group, and Others (World). For each class, three basic operations are governed: Read (`r` = 4), Write (`w` = 2), and Execute (`x` = 1).</p>
-                <p>Permissions are expressed in octal notation (e.g., `chmod 755 script.sh` grants full rwx to the owner, and read/execute to group and others). On directories, the Execute bit (`x`) has special meaning: it grants search permission, allowing the user to enter the folder and traverse its subpaths.</p>
+                <p>Every file and directory in a filesystem is protected by a nine-bit permission mask divided into three distinct classes: Owner (User), Group, and Others (World). For each class, three basic operations are governed: Read (<code>r</code> = 4), Write (<code>w</code> = 2), and Execute (<code>x</code> = 1).</p>
+                <p>Permissions are expressed in octal notation (e.g., <code>chmod 755 script.sh</code> grants full rwx to the owner, and read/execute to group and others). On directories, the Execute bit (<code>x</code>) has special meaning: it grants search permission, allowing the user to enter the folder and traverse its subpaths.</p>
                 <ul>
-                    <li><strong>Permission Triplet:</strong> Binary octal representation: $755_8 = 111\_101\_101_2$ (`rwxr-xr-x`).</li><li><strong>Search Permission:</strong> Without execute (`x`) permission on a directory, files inside cannot be accessed even if the files themselves are readable.</li>
+                    <li><strong>Permission Triplet:</strong> Binary octal representation: $755_8 = 111\_101\_101_2$ (<code>rwxr-xr-x</code>).</li><li><strong>Search Permission:</strong> Without execute (<code>x</code>) permission on a directory, files inside cannot be accessed even if the files themselves are readable.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -811,14 +812,14 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-securityaccesscontrol_l1_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-securityaccesscontrol_l1_q2">
-            <div class="quiz-q-text">What octal permission value grants the file owner read/write/execute (`rwx`), and grants group and others read-only (`r--`)?</div>
+            <div class="quiz-q-text">What octal permission value grants the file owner read/write/execute (<code>rwx</code>), and grants group and others read-only (<code>r--</code>)?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('securityaccesscontrol_l1_q2', 0)">A) 744 (rwxr--r--)</button>                <button class="quiz-option" onclick="checkQuiz('securityaccesscontrol_l1_q2', 1)">B) 777</button>                <button class="quiz-option" onclick="checkQuiz('securityaccesscontrol_l1_q2', 2)">C) 644</button>                <button class="quiz-option" onclick="checkQuiz('securityaccesscontrol_l1_q2', 3)">D) 500</button>
             </div>
             <div class="quiz-explanation" id="exp-securityaccesscontrol_l1_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-securityaccesscontrol_l1_q3">
-            <div class="quiz-q-text">What does the execute permission bit (`x`) signify when applied to a directory in a UNIX filesystem?</div>
+            <div class="quiz-q-text">What does the execute permission bit (<code>x</code>) signify when applied to a directory in a UNIX filesystem?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('securityaccesscontrol_l1_q3', 0)">A) It grants traverse/search permission, allowing processes to enter the directory and resolve subpaths</button>                <button class="quiz-option" onclick="checkQuiz('securityaccesscontrol_l1_q3', 1)">B) It runs all files in the directory as background scripts</button>                <button class="quiz-option" onclick="checkQuiz('securityaccesscontrol_l1_q3', 2)">C) It deletes the directory when the user logs out</button>                <button class="quiz-option" onclick="checkQuiz('securityaccesscontrol_l1_q3', 3)">D) It encrypts the folder contents with AES</button>
             </div>
@@ -857,8 +858,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 2.1</div>
                 <h3>Discretionary Access Control (DAC) & Privilege Escalation</h3>
-                <p>Standard UNIX permissions implement Discretionary Access Control (DAC). In DAC, the individual owner of an object has complete discretion over who can access it. If Alice owns `report.doc`, Alice can run `chmod 777` to make it publicly readable and writable by anyone.</p>
-                <p>The fatal weakness of DAC is vulnerability to Trojan horses and privilege escalation. If an administrator executes a downloaded utility that contains malicious code, that code executes with full administrative authority, modifying system files and exfiltrating data. The setuid bit (`chmod +s`) creates further attack surfaces if setuid root binaries contain bugs.</p>
+                <p>Standard UNIX permissions implement Discretionary Access Control (DAC). In DAC, the individual owner of an object has complete discretion over who can access it. If Alice owns <code>report.doc</code>, Alice can run <code>chmod 777</code> to make it publicly readable and writable by anyone.</p>
+                <p>The fatal weakness of DAC is vulnerability to Trojan horses and privilege escalation. If an administrator executes a downloaded utility that contains malicious code, that code executes with full administrative authority, modifying system files and exfiltrating data. The setuid bit (<code>chmod +s</code>) creates further attack surfaces if setuid root binaries contain bugs.</p>
                 <ul>
                     <li><strong>Discretionary Weakness:</strong> Object owners can inadvertently or maliciously grant access to untrusted third parties.</li><li><strong>Setuid Risk:</strong> Programs running with elevated Effective UID (EUID=0) can be hijacked via environment variables or buffer overflows.</li>
                 </ul>
@@ -886,9 +887,9 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 2.3</div>
                 <h3>SELinux & AppArmor: Type Enforcement in Practice</h3>
                 <p>Linux provides production MAC via the Linux Security Modules (LSM) framework, powering SELinux (developed by the NSA and Red Hat) and AppArmor (Canonical/SUSE).</p>
-                <p>SELinux implements Type Enforcement (TE). Every process runs in a specific security Domain (e.g., `httpd_t`), and every file is assigned a Type (e.g., `httpd_sys_content_t`). Even if an attacker gains root inside the Apache web server, the SELinux kernel policy strictly forbids `httpd_t` from accessing `/etc/shadow` or `/home`, confining the attacker to their sandbox.</p>
+                <p>SELinux implements Type Enforcement (TE). Every process runs in a specific security Domain (e.g., <code>httpd_t</code>), and every file is assigned a Type (e.g., <code>httpd_sys_content_t</code>). Even if an attacker gains root inside the Apache web server, the SELinux kernel policy strictly forbids <code>httpd_t</code> from accessing <code>/etc/shadow</code> or <code>/home</code>, confining the attacker to their sandbox.</p>
                 <ul>
-                    <li><strong>Security Context:</strong> Structured labels: `system_u:system_r:httpd_t:s0` (user:role:type:mls_level).</li><li><strong>Default Deny:</strong> Any operation not explicitly permitted by a loaded policy rule is blocked and audited in `/var/log/audit/audit.log`.</li>
+                    <li><strong>Security Context:</strong> Structured labels: <code>system_u:system_r:httpd_t:s0</code> (user:role:type:mls_level).</li><li><strong>Default Deny:</strong> Any operation not explicitly permitted by a loaded policy rule is blocked and audited in <code>/var/log/audit/audit.log</code>.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -955,7 +956,7 @@ html,body{overflow-x:clip}
         <div class="quiz-q-wrap" id="q-securityaccesscontrol_l2_q3">
             <div class="quiz-q-text">How does SELinux Type Enforcement protect a Linux server if a web server daemon (running as root) is hijacked by a remote exploit?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('securityaccesscontrol_l2_q3', 0)">A) The web server process runs in domain 'httpd_t'; the kernel policy prevents 'httpd_t' from reading `/etc/shadow` or executing shells even with root UID</button>                <button class="quiz-option" onclick="checkQuiz('securityaccesscontrol_l2_q3', 1)">B) It turns off the web server computer immediately</button>                <button class="quiz-option" onclick="checkQuiz('securityaccesscontrol_l2_q3', 2)">C) It automatically emails the police</button>                <button class="quiz-option" onclick="checkQuiz('securityaccesscontrol_l2_q3', 3)">D) It reboots the server into safe mode</button>
+                <button class="quiz-option" onclick="checkQuiz('securityaccesscontrol_l2_q3', 0)">A) The web server process runs in domain 'httpd_t'; the kernel policy prevents 'httpd_t' from reading <code>/etc/shadow</code> or executing shells even with root UID</button>                <button class="quiz-option" onclick="checkQuiz('securityaccesscontrol_l2_q3', 1)">B) It turns off the web server computer immediately</button>                <button class="quiz-option" onclick="checkQuiz('securityaccesscontrol_l2_q3', 2)">C) It automatically emails the police</button>                <button class="quiz-option" onclick="checkQuiz('securityaccesscontrol_l2_q3', 3)">D) It reboots the server into safe mode</button>
             </div>
             <div class="quiz-explanation" id="exp-securityaccesscontrol_l2_q3"></div>
         </div>
@@ -1006,10 +1007,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 3.2</div>
                 <h3>Address Space Layout Randomization (ASLR)</h3>
-                <p>When NX prevented attackers from executing injected shellcode, hackers developed Return-Oriented Programming (ROP): stitching together existing snippets of legitimate machine instructions ('gadgets' ending in `ret`) located in loaded C libraries (like `libc`).</p>
+                <p>When NX prevented attackers from executing injected shellcode, hackers developed Return-Oriented Programming (ROP): stitching together existing snippets of legitimate machine instructions ('gadgets' ending in <code>ret</code>) located in loaded C libraries (like <code>libc</code>).</p>
                 <p>Operating systems counter ROP attacks using Address Space Layout Randomization (ASLR). On every program execution, the kernel randomizes the base virtual addresses of the stack, heap, memory-mapped shared libraries, and the executable code itself (Position Independent Executables / PIE). An attacker guessing an address hits unmapped space and crashes with a SIGSEGV.</p>
                 <ul>
-                    <li><strong>Entropy Bits:</strong> 64-bit systems provide 28 to 36 bits of ASLR entropy, requiring billions of attempts to guess correctly.</li><li><strong>PIE Binaries:</strong> Compiling programs with `-fPIE` enables the binary text segment itself to be loaded at random base addresses.</li>
+                    <li><strong>Entropy Bits:</strong> 64-bit systems provide 28 to 36 bits of ASLR entropy, requiring billions of attempts to guess correctly.</li><li><strong>PIE Binaries:</strong> Compiling programs with <code>-fPIE</code> enables the binary text segment itself to be loaded at random base addresses.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1127,10 +1128,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 4.1</div>
                 <h3>Splitting Root: POSIX Capabilities</h3>
-                <p>Historically, UNIX security was binary: a process either had UID 0 (all-powerful root) or normal user privileges. If a network daemon like `ntpd` needed only to bind to privileged port 123, it had to run as full root, exposing the entire system if compromised.</p>
-                <p>Linux POSIX Capabilities divide all-powerful root authority into roughly 40 distinct, fine-grained privileges. A program can be granted `CAP_NET_BIND_SERVICE` (allowing binding to ports &lt;1024) without granting `CAP_SYS_ADMIN`, `CAP_CHOWN`, or the ability to load kernel modules.</p>
+                <p>Historically, UNIX security was binary: a process either had UID 0 (all-powerful root) or normal user privileges. If a network daemon like <code>ntpd</code> needed only to bind to privileged port 123, it had to run as full root, exposing the entire system if compromised.</p>
+                <p>Linux POSIX Capabilities divide all-powerful root authority into roughly 40 distinct, fine-grained privileges. A program can be granted <code>CAP_NET_BIND_SERVICE</code> (allowing binding to ports &lt;1024) without granting <code>CAP_SYS_ADMIN</code>, <code>CAP_CHOWN</code>, or the ability to load kernel modules.</p>
                 <ul>
-                    <li><strong>Capability Sets:</strong> Permitted, Effective, Inheritable, Bounding, and Ambient sets attached to each task.</li><li><strong>Dropping Privileges:</strong> Daemons initialize hardware, drop all unneeded capabilities permanently via `cap_set_proc()`, and continue execution safely.</li>
+                    <li><strong>Capability Sets:</strong> Permitted, Effective, Inheritable, Bounding, and Ambient sets attached to each task.</li><li><strong>Dropping Privileges:</strong> Daemons initialize hardware, drop all unneeded capabilities permanently via <code>cap_set_proc()</code>, and continue execution safely.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1141,10 +1142,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 4.2</div>
                 <h3>Seccomp-BPF System Call Filtering</h3>
-                <p>The Linux kernel exposes over 450 distinct system calls. Even if an application is restricted by file permissions, access to complex system calls (like `ptrace`, `bpf`, or `io_uring`) exposes massive kernel attack surface if vulnerabilities exist in those subsystems.</p>
-                <p>Secure Computing Mode with Berkeley Packet Filter (Seccomp-BPF) allows a process to define an in-kernel filter program. When the process invokes any system call, the kernel runs the BPF bytecode program, which evaluates syscall numbers and arguments, immediately returning `SECCOMP_RET_ALLOW`, `SECCOMP_RET_ERRNO`, or terminating the process with `SIGSYS`.</p>
+                <p>The Linux kernel exposes over 450 distinct system calls. Even if an application is restricted by file permissions, access to complex system calls (like <code>ptrace</code>, <code>bpf</code>, or <code>io_uring</code>) exposes massive kernel attack surface if vulnerabilities exist in those subsystems.</p>
+                <p>Secure Computing Mode with Berkeley Packet Filter (Seccomp-BPF) allows a process to define an in-kernel filter program. When the process invokes any system call, the kernel runs the BPF bytecode program, which evaluates syscall numbers and arguments, immediately returning <code>SECCOMP_RET_ALLOW</code>, <code>SECCOMP_RET_ERRNO</code>, or terminating the process with <code>SIGSYS</code>.</p>
                 <ul>
-                    <li><strong>Web Browser Sandboxing:</strong> Google Chrome renderers use seccomp-bpf to block all syscalls except `read`, `write`, `exit`, and IPC pipes.</li><li><strong>One-Way Trapdoor:</strong> Once enabled with `PR_SET_NO_NEW_PRIVS`, seccomp filters cannot be disabled or weakened by child processes.</li>
+                    <li><strong>Web Browser Sandboxing:</strong> Google Chrome renderers use seccomp-bpf to block all syscalls except <code>read</code>, <code>write</code>, <code>exit</code>, and IPC pipes.</li><li><strong>One-Way Trapdoor:</strong> Once enabled with <code>PR_SET_NO_NEW_PRIVS</code>, seccomp filters cannot be disabled or weakened by child processes.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1156,7 +1157,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 4.3</div>
                 <h3>Landlock: Unprivileged Sandboxing</h3>
                 <p>Historically, configuring mandatory access controls or sandboxes required root administrative privileges. In 2021, the Linux kernel merged Landlock, an unprivileged access control system.</p>
-                <p>Using Landlock, any ordinary user application (a document viewer, music player, or compression tool) can restrict its own access to the filesystem. The application defines a ruleset (e.g., allow read access only to `/home/user/music`) and enforces it via `landlock_restrict_self()`. Even if exploited, the process cannot access other files.</p>
+                <p>Using Landlock, any ordinary user application (a document viewer, music player, or compression tool) can restrict its own access to the filesystem. The application defines a ruleset (e.g., allow read access only to <code>/home/user/music</code>) and enforces it via <code>landlock_restrict_self()</code>. Even if exploited, the process cannot access other files.</p>
                 <ul>
                     <li><strong>Unprivileged Enactment:</strong> Software authors can sandbox their applications directly without requiring system administrator intervention.</li><li><strong>Stackable Rulesets:</strong> Multiple Landlock layers combine monotonically; each layer can only restrict rights, never expand them.</li>
                 </ul>
@@ -1276,10 +1277,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 5.2</div>
                 <h3>UEFI Secure Boot & The Chain of Trust</h3>
-                <p>UEFI Secure Boot establishes an unbroken chain of cryptographic signature verifications from motherboard power-on to user space. The motherboard SPI flash holds the Platform Key (PK) and Key Exchange Keys (KEK), which authenticate the Authorized Signature Database (`db`) and Forbidden Signature Database (`dbx`).</p>
-                <p>When the system boots, the UEFI firmware checks the cryptographic signature of the bootloader (e.g., `shim.efi` signed by Microsoft CA). The bootloader verifies the kernel binary signature. The kernel verifies kernel module signatures. If any stage fails verification or matches a blacklisted hash in `dbx`, execution halts immediately.</p>
+                <p>UEFI Secure Boot establishes an unbroken chain of cryptographic signature verifications from motherboard power-on to user space. The motherboard SPI flash holds the Platform Key (PK) and Key Exchange Keys (KEK), which authenticate the Authorized Signature Database (<code>db</code>) and Forbidden Signature Database (<code>dbx</code>).</p>
+                <p>When the system boots, the UEFI firmware checks the cryptographic signature of the bootloader (e.g., <code>shim.efi</code> signed by Microsoft CA). The bootloader verifies the kernel binary signature. The kernel verifies kernel module signatures. If any stage fails verification or matches a blacklisted hash in <code>dbx</code>, execution halts immediately.</p>
                 <ul>
-                    <li><strong>Chain of Verification:</strong> Silicon ROM &rarr; UEFI Firmware &rarr; Shim Bootloader &rarr; GRUB &rarr; Kernel &rarr; Driver Modules.</li><li><strong>Revocation Database (`dbx`):</strong> Globally synchronized blacklist of compromised bootloaders and revoked signing certificates.</li>
+                    <li><strong>Chain of Verification:</strong> Silicon ROM &rarr; UEFI Firmware &rarr; Shim Bootloader &rarr; GRUB &rarr; Kernel &rarr; Driver Modules.</li><li><strong>Revocation Database (<code>dbx</code>):</strong> Globally synchronized blacklist of compromised bootloaders and revoked signing certificates.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1291,7 +1292,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 5.3</div>
                 <h3>dm-crypt, LUKS & Full Disk Encryption</h3>
                 <p>If a laptop is stolen, physical possession allows attackers to mount the SSD in another machine and read raw sectors directly, bypassing all operating system login passwords. Full Disk Encryption (FDE) protects data at rest.</p>
-                <p>Linux implements FDE via the `dm-crypt` Device Mapper target and the Linux Unified Key Setup (LUKS) standard. `dm-crypt` sits between the block layer and physical storage, encrypting and decrypting 4KB sectors transparently using hardware AES-NI instructions in XTS mode (AES-XTS-256).</p>
+                <p>Linux implements FDE via the <code>dm-crypt</code> Device Mapper target and the Linux Unified Key Setup (LUKS) standard. <code>dm-crypt</code> sits between the block layer and physical storage, encrypting and decrypting 4KB sectors transparently using hardware AES-NI instructions in XTS mode (AES-XTS-256).</p>
                 <ul>
                     <li><strong>AES-XTS Mode:</strong> IEEE 1619 standard preventing ciphertext manipulation across sector offsets.</li><li><strong>TPM Auto-Unseal:</strong> LUKS disk encryption keys sealed to TPM PCR registers, booting automatically only on authorized hardware.</li>
                 </ul>
@@ -1426,7 +1427,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 6.3</div>
                 <h3>Microarchitectural Side-Channel Mitigations</h3>
                 <p>While hardware enclaves encrypt physical bus memory, they share the physical CPU silicon execution core with untrusted host software: L1/L2 caches, Branch Target Buffers (BTBs), and execution pipelines. This creates vulnerabilities to microarchitectural side-channel attacks.</p>
-                <p>Techniques like Prime+Probe, Flush+Reload, and Branch Target Injection monitor cache line eviction timings to infer secret cryptographic keys without directly reading enclave memory. Modern operating systems and enclave runtimes deploy hardware cache partitioning, speculative load barriers (`lfence`), and constant-time algorithmic libraries.</p>
+                <p>Techniques like Prime+Probe, Flush+Reload, and Branch Target Injection monitor cache line eviction timings to infer secret cryptographic keys without directly reading enclave memory. Modern operating systems and enclave runtimes deploy hardware cache partitioning, speculative load barriers (<code>lfence</code>), and constant-time algorithmic libraries.</p>
                 <ul>
                     <li><strong>Cache Eviction Timing:</strong> Measuring cache access cycles (4 cycles vs 120 cycles) to deduce victim memory access patterns.</li><li><strong>Hardware Enclave Mitigations:</strong> Core pinning, hyper-threading disabling, and cache allocation technology (CAT) page isolation.</li>
                 </ul>
@@ -1839,11 +1840,11 @@ var quizAnswers = {
     },
     "securityaccesscontrol_l1_q2": {
         "correct": 0,
-        "exp": "Owner `rwx` = 4+2+1 = 7; Group `r--` = 4; Others `r--` = 4; resulting in octal mode 744."
+        "exp": "Owner rwx = 4+2+1 = 7; Group r-- = 4; Others r-- = 4; resulting in octal mode 744."
     },
     "securityaccesscontrol_l1_q3": {
         "correct": 0,
-        "exp": "On directories, the execute bit (`x`) allows path traversal (`cd`) and access to metadata of files inside the directory."
+        "exp": "On directories, the execute bit (x) allows path traversal (cd) and access to metadata of files inside the directory."
     },
     "securityaccesscontrol_l2_q1": {
         "correct": 0,
@@ -1855,7 +1856,7 @@ var quizAnswers = {
     },
     "securityaccesscontrol_l2_q3": {
         "correct": 0,
-        "exp": "SELinux confines domains: even with UID 0 (root), a compromised daemon in `httpd_t` cannot access types forbidden by policy (e.g., `shadow_t`)."
+        "exp": "SELinux confines domains: even with UID 0 (root), a compromised daemon in httpd_t cannot access types forbidden by policy (e.g., shadow_t)."
     },
     "securityaccesscontrol_l3_q1": {
         "correct": 0,
@@ -1871,7 +1872,7 @@ var quizAnswers = {
     },
     "securityaccesscontrol_l4_q1": {
         "correct": 0,
-        "exp": "Capabilities split root authority into ~40 discrete rights (like `CAP_NET_BIND_SERVICE`), adhering to the principle of least privilege."
+        "exp": "Capabilities split root authority into ~40 discrete rights (like CAP_NET_BIND_SERVICE), adhering to the principle of least privilege."
     },
     "securityaccesscontrol_l4_q2": {
         "correct": 0,
@@ -1887,7 +1888,7 @@ var quizAnswers = {
     },
     "securityaccesscontrol_l5_q2": {
         "correct": 0,
-        "exp": "The `dbx` database stores revoked certificates and malicious binary hashes; any binary matching `dbx` is immediately blocked from execution."
+        "exp": "The dbx database stores revoked certificates and malicious binary hashes; any binary matching dbx is immediately blocked from execution."
     },
     "securityaccesscontrol_l5_q3": {
         "correct": 0,

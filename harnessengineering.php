@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -858,7 +859,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 2.1</div>
                 <h3>Test Fixtures & Setup/Teardown</h3>
                 <p>Tests must be completely independent: test B should never fail just because test A left garbage behind in a database. Test fixtures create clean, reproducible starting states.</p>
-                <p>In frameworks like pytest, `setup()` runs before each test to initialize fresh objects or temporary directories, and `teardown()` runs afterward to clean up files and close connections.</p>
+                <p>In frameworks like pytest, <code>setup()</code> runs before each test to initialize fresh objects or temporary directories, and <code>teardown()</code> runs afterward to clean up files and close connections.</p>
                 <ul>
                     <li><strong>Test Isolation:</strong> Guaranteeing no state leaks between sequential test runs.</li><li><strong>Hermetic Tests:</strong> Self-contained tests that produce identical results anywhere.</li>
                 </ul>
@@ -872,7 +873,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 2.2</div>
                 <h3>Code Coverage Metrics</h3>
                 <p>How do you know if your test suite is thorough? Code Coverage tools measure which lines and branches of your program were executed during testing.</p>
-                <p>Line Coverage measures the percentage of code statements executed. Branch Coverage is more rigorous: it ensures that every `if/else` decision path has been traversed in both True and False directions.</p>
+                <p>Line Coverage measures the percentage of code statements executed. Branch Coverage is more rigorous: it ensures that every <code>if/else</code> decision path has been traversed in both True and False directions.</p>
                 <ul>
                     <li><strong>Line Coverage:</strong> $\text{Coverage} = \frac{\text{Lines Executed}}{\text{Total Executable Lines}} \times 100\%$.</li><li><strong>Branch Coverage:</strong> Verifying both branches of every conditional decision.</li>
                 </ul>
@@ -886,9 +887,9 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 2.3</div>
                 <h3>Mocking External Services</h3>
                 <p>If your program sends a payment to a bank or calls an expensive cloud API, you cannot execute real financial transactions during automated testing! Mocking replaces real external services with simulated clones.</p>
-                <p>A Mock Object mimics the real service's interface, returning pre-programmed responses (e.g. `mock_payment_api.return_value = {'status': 'SUCCESS'}`) and verifying that your code called the service with the right parameters.</p>
+                <p>A Mock Object mimics the real service's interface, returning pre-programmed responses (e.g. <code>mock_payment_api.return_value = {'status': 'SUCCESS'}</code>) and verifying that your code called the service with the right parameters.</p>
                 <ul>
-                    <li><strong>Mocking / Stubs:</strong> Simulated objects imitating real dependencies without external side effects.</li><li><strong>Call Verification:</strong> Checking `mock.assert_called_once_with(amount=100)`.</li>
+                    <li><strong>Mocking / Stubs:</strong> Simulated objects imitating real dependencies without external side effects.</li><li><strong>Call Verification:</strong> Checking <code>mock.assert_called_once_with(amount=100)</code>.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -953,7 +954,7 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-harnessengineering_l2_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-harnessengineering_l2_q3">
-            <div class="quiz-q-text">What is the purpose of the `teardown()` function in a test fixture?</div>
+            <div class="quiz-q-text">What is the purpose of the <code>teardown()</code> function in a test fixture?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('harnessengineering_l2_q3', 0)">A) Cleans up created resources (temporary files, open sockets, database entries) to ensure subsequent tests run in a clean state</button>                <button class="quiz-option" onclick="checkQuiz('harnessengineering_l2_q3', 1)">B) Deletes the source code of the project</button>                <button class="quiz-option" onclick="checkQuiz('harnessengineering_l2_q3', 2)">C) Turns off the power to the server</button>                <button class="quiz-option" onclick="checkQuiz('harnessengineering_l2_q3', 3)">D) Prints the test results onto paper</button>
             </div>
@@ -1293,7 +1294,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 5.3</div>
                 <h3>Network Emulation & Byzantine Fault Injection</h3>
-                <p>Network fault harnesses (e.g. Linux `tc-netem`, Chaos Mesh) sit between distributed nodes, programmatically injecting packet loss (1–20%), random packet reordering, latency jitter, and bandwidth choking.</p>
+                <p>Network fault harnesses (e.g. Linux <code>tc-netem</code>, Chaos Mesh) sit between distributed nodes, programmatically injecting packet loss (1–20%), random packet reordering, latency jitter, and bandwidth choking.</p>
                 <p>Byzantine fault injectors deliberately corrupt packet checksums and alter consensus votes to test whether Raft/Paxos clusters can survive malicious or corrupted nodes without state split-brain.</p>
                 <ul>
                     <li><strong>Netem Latency Injection:</strong> Emulating cross-oceanic 150 ms delays with Gaussian jitter.</li><li><strong>Split-Brain Defense:</strong> Verifying that minority partitions cannot commit unauthorized transactions.</li>
@@ -1822,7 +1823,7 @@ var quizAnswers = {
     },
     "harnessengineering_l1_q2": {
         "correct": 0,
-        "exp": "Assertions check boolean truth conditions (e.g. `assert output == 42`); failing an assertion halts the test with an error."
+        "exp": "Assertions check boolean truth conditions (e.g. assert output == 42); failing an assertion halts the test with an error."
     },
     "harnessengineering_l1_q3": {
         "correct": 0,

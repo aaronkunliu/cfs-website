@@ -135,7 +135,7 @@ header('Content-Type: text/html; charset=utf-8');
 ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:600px){.cfs2-ad{padding:0 16px}.cfs2-in{padding:0 16px}.cfs2-brand{font-size:15.5px}.cfs2-brand img{width:30px;height:30px}.cfs2-top{grid-template-columns:1fr 1fr}}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/cfs-sim-dark.css?v=3">
+<link rel="stylesheet" href="/assets/cfs-sim-dark.css?v=4"><script src="/assets/cfs-md.js?v=1"></script>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -381,70 +381,10 @@ function showMetrics(r){
 // placeholders first, HTML-escape only the prose, then splice the math back in
 // (with its <>& escaped so it can't inject tags but keeping the TeX delimiters).
 function mdToHtml(s){
-  // KB stores newlines as real or JSON-escaped sequences; normalise first.
-  s = String(s).replace(/\\r\\n|\\r|\\n/g, "\n").replace(/\\t/g, "  ").replace(/\r\n?/g, "\n");
-  const esc = v => String(v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-  const diagrams = [];
-  const keep = h => { const i = diagrams.length; diagrams.push(h); return "\n\n\u0000D" + i + "\u0000\n\n"; };
-  // ```flowchart {json}``` -> simple escaped boxes
-  s = s.replace(/```flowchart[ \t]*\n([\s\S]*?)```/gi, (_, code) => {
-    let spec; try { spec = JSON.parse(code.trim()); } catch(e) { return keep('<pre class="kb-pre">' + esc(code.trim()) + '</pre>'); }
-    const node = it => '<div class="kb-fn kb-t-' + String(it.tone||'neutral').replace(/[^a-z]/gi,'').toLowerCase() + '"><b>' + esc(it.title||'') + '</b>' + (it.sub ? '<span>' + esc(it.sub) + '</span>' : '') + '</div>';
-    let out = '<figure class="kb-flow">';
-    for (const r of (spec && spec.rows) || []) {
-      if (r.type === 'arrow') { out += '<div class="kb-fa">&darr;</div>'; continue; }
-      const items = (r.items || []).map(node).join('');
-      if (r.type === 'group') out += '<div class="kb-fg"><div class="kb-fgh"><b>' + esc(r.title||'') + '</b>' + (r.note ? '<span>' + esc(r.note) + '</span>' : '') + '</div><div class="kb-fr">' + items + '</div>' + (r.loop ? '<div class="kb-fl">&#8635; ' + esc(r.loop) + '</div>' : '') + '</div>';
-      else out += '<div class="kb-fr">' + items + '</div>';
-    }
-    return keep(out + '</figure>');
-  });
-  // ```svg``` or bare <svg> -> sanitised, isolated <img> (KB markup is never inserted into the page)
-  s = s.replace(/```(?:svg|xml|html)?\s*(<svg\b[\s\S]*?<\/svg>)\s*```|(<svg\b[\s\S]*?<\/svg>)/gi, (_, fenced, bare) => {
-    const doc = new DOMParser().parseFromString(fenced || bare, "image/svg+xml");
-    const svg = doc.documentElement;
-    if(svg.localName !== "svg" || doc.querySelector("parsererror")) return "";
-    svg.querySelectorAll("script, foreignObject, iframe, object, embed, style, image, use, a, animate, animateTransform, set").forEach(el => el.remove());
-    for(const el of [svg, ...svg.querySelectorAll("*")]){
-      for(const attr of [...el.attributes]){
-        if(/^on/i.test(attr.name) || /href$/i.test(attr.name) || /url\s*\(/i.test(attr.value) || attr.name === "style") el.removeAttribute(attr.name);
-      }
-    }
-    svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-    const title = svg.querySelector("title, text");
-    const src = encodeURIComponent(new XMLSerializer().serializeToString(svg)).replace(/'/g,"%27");
-    return keep('<figure class="kb-diagram"><img src="data:image/svg+xml;charset=utf-8,' + src + '" alt="' + esc(title ? title.textContent : "Diagram") + '" loading="eager"></figure>');
-  });
-  const math = [];
-  const SENT = "\u0000M";
-  const patterns = [/\$\$[\s\S]+?\$\$/g, /\\\[[\s\S]+?\\\]/g, /\\\([\s\S]+?\\\)/g, /\$[^\$\n]+?\$/g];
-  for(const re of patterns){
-    s = s.replace(re, m => { const i = math.length; math.push(m); return SENT + i + "\u0000"; });
+  if (typeof window.cfsMdToHtml === 'function') {
+    return window.cfsMdToHtml(s, typeof renderFlowchart === 'function' ? renderFlowchart : null);
   }
-  s = s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-  const blocks = s.split(/\n\n+/).map(b=>{
-    b = b.trim(); if(!b) return "";
-    if(/^\u0000D\d+\u0000$/.test(b)) return b;
-    const _tl = b.split(/\n/).map(l=>l.trim()).filter(l=>l);
-    if(_tl.length>=2 && _tl.every(l=>l.startsWith("|")) && /-/.test(_tl[1]) && /^\|?[\s:|-]+\|?$/.test(_tl[1])){
-      const _bold = c => c.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
-      const _cells = l => l.replace(/^\|/,"").replace(/\|$/,"").split("|").map(c=>_bold(c.trim()));
-      const _head = _cells(_tl[0]).map(c=>`<th>${c}</th>`).join("");
-      const _rows = _tl.slice(2).map(l=>"<tr>"+_cells(l).map(c=>`<td>${c}</td>`).join("")+"</tr>").join("");
-      return `<div class="kb-tablewrap"><table class="kb-table"><thead><tr>${_head}</tr></thead><tbody>${_rows}</tbody></table></div>`;
-    }
-    b = b.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
-    if(/^-\s/m.test(b) && b.split(/\n/).every(l=>/^-\s/.test(l.trim())||l.trim()==="")){
-      const items = b.split(/\n/).filter(l=>l.trim()).map(l=>`<li>${l.replace(/^-\s*/,"")}</li>`).join("");
-      return `<ul>${items}</ul>`;
-    }
-    if(/^---+$/.test(b)) return "<hr>";
-    return `<p>${b.replace(/\n/g,"<br>")}</p>`;
-  });
-  let html = blocks.join("");
-  html = html.replace(/\u0000M(\d+)\u0000/g, (_, i) => math[+i].replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"));
-  html = html.replace(/\u0000D(\d+)\u0000/g, (_, i) => diagrams[+i]);
-  return html;
+  return String(s || '');
 }
 function typesetKB(){
   const el = $("kbBody");

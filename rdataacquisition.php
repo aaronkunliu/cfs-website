@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -712,8 +713,8 @@ html,body{overflow-x:clip}
     <div class="level-header">
         <div>
             <div class="level-meta-badge">Academic Level 1</div>
-            <div class="level-title">Delimited Flat File Ingestion (`readr`) (Tier 1)</div>
-            <div class="level-subtitle">Fast C++ parsing (`read_csv`, `read_tsv`), chunked reading, column type guessing, and locale specifications.</div>
+            <div class="level-title">Delimited Flat File Ingestion (<code>readr</code>) (Tier 1)</div>
+            <div class="level-subtitle">Fast C++ parsing (<code>read_csv</code>, <code>read_tsv</code>), chunked reading, column type guessing, and locale specifications.</div>
         </div>
     </div>
 
@@ -721,11 +722,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 1.1</div>
-                <h3>Mathematical Foundations of Delimited Flat File Ingestion (`readr`)</h3>
-                <p>At Academic Level 1, Data Acquisition establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing delimited flat file ingestion (`readr`). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
+                <h3>Mathematical Foundations of Delimited Flat File Ingestion (<code>readr</code>)</h3>
+                <p>At Academic Level 1, Data Acquisition establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing delimited flat file ingestion (<code>readr</code>). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
                 <p>Statistical theory in Data acquisition, high-speed file parsing, database queries via DBI, REST APIs, and sensor streams demands rigorous verification of regularity conditions, parameter identifiability, and convergence in probability. Without exact mathematical formulation at Level 1, analytical procedures risk severe model misspecification, inflated false discovery rates, or catastrophic estimation divergence in high-dimensional observational spaces.</p>
                 <ul>
-                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing delimited flat file ingestion (`readr`) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
+                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing delimited flat file ingestion (<code>readr</code>) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -735,11 +736,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 1.2</div>
-                <h3>Computational Algorithms & Implementation in R for Delimited Flat File Ingestion (`readr`)</h3>
-                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how delimited flat file ingestion (`readr`) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <h3>Computational Algorithms & Implementation in R for Delimited Flat File Ingestion (<code>readr</code>)</h3>
+                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how delimited flat file ingestion (<code>readr</code>) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
-                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during delimited flat file ingestion (`readr`).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
+                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during delimited flat file ingestion (<code>readr</code>).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -749,8 +750,8 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 1.3</div>
-                <h3>Semiconductor Foundry Analytics & Industrial Applications of Delimited Flat File Ingestion (`readr`)</h3>
-                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing delimited flat file ingestion (`readr`) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
+                <h3>Semiconductor Foundry Analytics & Industrial Applications of Delimited Flat File Ingestion (<code>readr</code>)</h3>
+                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing delimited flat file ingestion (<code>readr</code>) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
                 <p>From wafer start planning to post-burn-in reliability screening, applying Data acquisition, high-speed file parsing, database queries via DBI, REST APIs, and sensor streams guarantees 99.999% operational precision, automated anomaly detection, and rapid yield ramp-up. By embedding these statistical frameworks within ChipFoundryServices OS, foundry partners gain verifiable analytical pipelines that safeguard capital investments and accelerate time-to-market.</p>
                 <ul>
                     <li><strong>Foundry Yield & Metrology:</strong> Translating Level 1 statistical insights into wafer-level defect reduction and Cpk enhancements.</li><li><strong>Enterprise Production Protocols:</strong> Automated reproducible reporting, audit trails, and real-time fab decision support.</li>
@@ -804,23 +805,23 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 1 Conceptual & Practical Statistical Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-rdataacquisition_l1_q1">
-            <div class="quiz-q-text">In Data Acquisition (Tier 1: Delimited Flat File Ingestion (`readr`)), which statement accurately defines the theoretical foundation and mathematical invariant governing fast c++ parsing (`read_csv`, `read_tsv`), chunked reading, column type guessing, and locale specifications?</div>
+            <div class="quiz-q-text">In Data Acquisition (Tier 1: Delimited Flat File Ingestion (<code>readr</code>)), which statement accurately defines the theoretical foundation and mathematical invariant governing fast c++ parsing (<code>read_csv</code>, <code>read_tsv</code>), chunked reading, column type guessing, and locale specifications?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q1', 0)">A) It treats all numeric variables as unindexed raw character strings parsed sequentially at runtime without floating-point representation.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q1', 1)">B) It permits uncontrolled global pointer arithmetic, allowing arbitrary memory mutation across thread boundaries without garbage collection.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q1', 2)">C) It establishes strict semantic type immutability, copy-on-modify memory semantics, and functional closure scoping to guarantee deterministic data pipelines for fast c++ parsing (`read_csv`, `read_tsv`), chunked reading, column type guessing, and locale specifications.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q1', 3)">D) It eliminates environment closures, forcing all function arguments to be evaluated as global static singletons.</button>
+                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q1', 0)">A) It treats all numeric variables as unindexed raw character strings parsed sequentially at runtime without floating-point representation.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q1', 1)">B) It permits uncontrolled global pointer arithmetic, allowing arbitrary memory mutation across thread boundaries without garbage collection.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q1', 2)">C) It establishes strict semantic type immutability, copy-on-modify memory semantics, and functional closure scoping to guarantee deterministic data pipelines for fast c++ parsing (<code>read_csv</code>, <code>read_tsv</code>), chunked reading, column type guessing, and locale specifications.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q1', 3)">D) It eliminates environment closures, forcing all function arguments to be evaluated as global static singletons.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdataacquisition_l1_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rdataacquisition_l1_q2">
-            <div class="quiz-q-text">Regarding Delimited Flat File Ingestion (`readr`) (Tier 1), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{Throughput}_{\text{readr}} \ge 250\,\text{MB/s}, \quad \text{MemoryMappedIO} = \text{True}$ in the context of fast c++ parsing (`read_csv`, `read_tsv`), chunked reading, column type guessing, and locale specifications?</div>
+            <div class="quiz-q-text">Regarding Delimited Flat File Ingestion (<code>readr</code>) (Tier 1), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{Throughput}_{\text{readr}} \ge 250\,\text{MB/s}, \quad \text{MemoryMappedIO} = \text{True}$ in the context of fast c++ parsing (<code>read_csv</code>, <code>read_tsv</code>), chunked reading, column type guessing, and locale specifications?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q2', 0)">A) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q2', 1)">B) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q2', 2)">C) The system replaces all terms in $\text{Throughput}_{\text{readr}} \ge 250\,\text{MB/s}, \quad \text{MemoryMappedIO} = \text{True}$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q2', 3)">D) The algorithm evaluates $\text{Throughput}_{\text{readr}} \ge 250\,\text{MB/s}, \quad \text{MemoryMappedIO} = \text{True}$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during fast c++ parsing (`read_csv`, `read_tsv`), chunked reading, column type guessing, and locale specifications.</button>
+                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q2', 0)">A) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q2', 1)">B) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q2', 2)">C) The system replaces all terms in $\text{Throughput}_{\text{readr}} \ge 250\,\text{MB/s}, \quad \text{MemoryMappedIO} = \text{True}$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q2', 3)">D) The algorithm evaluates $\text{Throughput}_{\text{readr}} \ge 250\,\text{MB/s}, \quad \text{MemoryMappedIO} = \text{True}$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during fast c++ parsing (<code>read_csv</code>, <code>read_tsv</code>), chunked reading, column type guessing, and locale specifications.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdataacquisition_l1_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rdataacquisition_l1_q3">
-            <div class="quiz-q-text">When deploying Delimited Flat File Ingestion (`readr`) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for fast c++ parsing (`read_csv`, `read_tsv`), chunked reading, column type guessing, and locale specifications?</div>
+            <div class="quiz-q-text">When deploying Delimited Flat File Ingestion (<code>readr</code>) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for fast c++ parsing (<code>read_csv</code>, <code>read_tsv</code>), chunked reading, column type guessing, and locale specifications?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q3', 0)">A) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q3', 1)">B) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for fast c++ parsing (`read_csv`, `read_tsv`), chunked reading, column type guessing, and locale specifications.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q3', 3)">D) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>
+                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q3', 0)">A) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q3', 1)">B) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for fast c++ parsing (<code>read_csv</code>, <code>read_tsv</code>), chunked reading, column type guessing, and locale specifications.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l1_q3', 3)">D) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdataacquisition_l1_q3"></div>
         </div>
@@ -833,7 +834,7 @@ html,body{overflow-x:clip}
     <div class="cert-card">
         <div class="cert-info">
             <h4>Level 1 Completed: Data Acquisition Level 1 Certificate of Mastery</h4>
-            <p>Conferred by Chip Foundry Services for demonstrated excellence in delimited flat file ingestion (`readr`) and verified computational statistical simulation performance.</p>
+            <p>Conferred by Chip Foundry Services for demonstrated excellence in delimited flat file ingestion (<code>readr</code>) and verified computational statistical simulation performance.</p>
         </div>
         <div class="cert-form">
             <input type="text" class="cert-input" id="cfsrdataacqu1_name" placeholder="Enter your full name">
@@ -847,7 +848,7 @@ html,body{overflow-x:clip}
     <div class="level-header">
         <div>
             <div class="level-meta-badge">Academic Level 2</div>
-            <div class="level-title">Spreadsheet Ingestion (`readxl` & `openxlsx`) (Tier 2)</div>
+            <div class="level-title">Spreadsheet Ingestion (<code>readxl</code> & <code>openxlsx</code>) (Tier 2)</div>
             <div class="level-subtitle">Extracting worksheet geometry, merged cells, formulas vs cached values, and date parsing.</div>
         </div>
     </div>
@@ -856,11 +857,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 2.1</div>
-                <h3>Mathematical Foundations of Spreadsheet Ingestion (`readxl` & `openxlsx`)</h3>
-                <p>At Academic Level 2, Data Acquisition establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing spreadsheet ingestion (`readxl` & `openxlsx`). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
+                <h3>Mathematical Foundations of Spreadsheet Ingestion (<code>readxl</code> & <code>openxlsx</code>)</h3>
+                <p>At Academic Level 2, Data Acquisition establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing spreadsheet ingestion (<code>readxl</code> & <code>openxlsx</code>). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
                 <p>Statistical theory in Data acquisition, high-speed file parsing, database queries via DBI, REST APIs, and sensor streams demands rigorous verification of regularity conditions, parameter identifiability, and convergence in probability. Without exact mathematical formulation at Level 2, analytical procedures risk severe model misspecification, inflated false discovery rates, or catastrophic estimation divergence in high-dimensional observational spaces.</p>
                 <ul>
-                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing spreadsheet ingestion (`readxl` & `openxlsx`) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
+                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing spreadsheet ingestion (<code>readxl</code> & <code>openxlsx</code>) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -870,11 +871,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 2.2</div>
-                <h3>Computational Algorithms & Implementation in R for Spreadsheet Ingestion (`readxl` & `openxlsx`)</h3>
-                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how spreadsheet ingestion (`readxl` & `openxlsx`) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <h3>Computational Algorithms & Implementation in R for Spreadsheet Ingestion (<code>readxl</code> & <code>openxlsx</code>)</h3>
+                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how spreadsheet ingestion (<code>readxl</code> & <code>openxlsx</code>) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
-                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during spreadsheet ingestion (`readxl` & `openxlsx`).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
+                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during spreadsheet ingestion (<code>readxl</code> & <code>openxlsx</code>).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -884,8 +885,8 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 2.3</div>
-                <h3>Semiconductor Foundry Analytics & Industrial Applications of Spreadsheet Ingestion (`readxl` & `openxlsx`)</h3>
-                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing spreadsheet ingestion (`readxl` & `openxlsx`) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
+                <h3>Semiconductor Foundry Analytics & Industrial Applications of Spreadsheet Ingestion (<code>readxl</code> & <code>openxlsx</code>)</h3>
+                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing spreadsheet ingestion (<code>readxl</code> & <code>openxlsx</code>) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
                 <p>From wafer start planning to post-burn-in reliability screening, applying Data acquisition, high-speed file parsing, database queries via DBI, REST APIs, and sensor streams guarantees 99.999% operational precision, automated anomaly detection, and rapid yield ramp-up. By embedding these statistical frameworks within ChipFoundryServices OS, foundry partners gain verifiable analytical pipelines that safeguard capital investments and accelerate time-to-market.</p>
                 <ul>
                     <li><strong>Foundry Yield & Metrology:</strong> Translating Level 2 statistical insights into wafer-level defect reduction and Cpk enhancements.</li><li><strong>Enterprise Production Protocols:</strong> Automated reproducible reporting, audit trails, and real-time fab decision support.</li>
@@ -939,21 +940,21 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 2 Conceptual & Practical Statistical Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-rdataacquisition_l2_q1">
-            <div class="quiz-q-text">In Data Acquisition (Tier 2: Spreadsheet Ingestion (`readxl` & `openxlsx`)), which statement accurately defines the theoretical foundation and mathematical invariant governing extracting worksheet geometry, merged cells, formulas vs cached values, and date parsing?</div>
+            <div class="quiz-q-text">In Data Acquisition (Tier 2: Spreadsheet Ingestion (<code>readxl</code> & <code>openxlsx</code>)), which statement accurately defines the theoretical foundation and mathematical invariant governing extracting worksheet geometry, merged cells, formulas vs cached values, and date parsing?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l2_q1', 0)">A) It establishes strict semantic type immutability, copy-on-modify memory semantics, and functional closure scoping to guarantee deterministic data pipelines for extracting worksheet geometry, merged cells, formulas vs cached values, and date parsing.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l2_q1', 1)">B) It permits uncontrolled global pointer arithmetic, allowing arbitrary memory mutation across thread boundaries without garbage collection.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l2_q1', 2)">C) It treats all numeric variables as unindexed raw character strings parsed sequentially at runtime without floating-point representation.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l2_q1', 3)">D) It eliminates environment closures, forcing all function arguments to be evaluated as global static singletons.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdataacquisition_l2_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rdataacquisition_l2_q2">
-            <div class="quiz-q-text">Regarding Spreadsheet Ingestion (`readxl` & `openxlsx`) (Tier 2), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{SheetData} = \operatorname{ParseCells}(\text{Worksheet}_{\text{XML}}, \text{Range} = \text{A1:Z5000})$ in the context of extracting worksheet geometry, merged cells, formulas vs cached values, and date parsing?</div>
+            <div class="quiz-q-text">Regarding Spreadsheet Ingestion (<code>readxl</code> & <code>openxlsx</code>) (Tier 2), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{SheetData} = \operatorname{ParseCells}(\text{Worksheet}_{\text{XML}}, \text{Range} = \text{A1:Z5000})$ in the context of extracting worksheet geometry, merged cells, formulas vs cached values, and date parsing?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l2_q2', 0)">A) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l2_q2', 1)">B) The algorithm evaluates $\text{SheetData} = \operatorname{ParseCells}(\text{Worksheet}_{\text{XML}}, \text{Range} = \text{A1:Z5000})$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during extracting worksheet geometry, merged cells, formulas vs cached values, and date parsing.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l2_q2', 2)">C) The system replaces all terms in $\text{SheetData} = \operatorname{ParseCells}(\text{Worksheet}_{\text{XML}}, \text{Range} = \text{A1:Z5000})$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l2_q2', 3)">D) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdataacquisition_l2_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rdataacquisition_l2_q3">
-            <div class="quiz-q-text">When deploying Spreadsheet Ingestion (`readxl` & `openxlsx`) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for extracting worksheet geometry, merged cells, formulas vs cached values, and date parsing?</div>
+            <div class="quiz-q-text">When deploying Spreadsheet Ingestion (<code>readxl</code> & <code>openxlsx</code>) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for extracting worksheet geometry, merged cells, formulas vs cached values, and date parsing?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l2_q3', 0)">A) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l2_q3', 1)">B) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for extracting worksheet geometry, merged cells, formulas vs cached values, and date parsing.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l2_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l2_q3', 3)">D) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>
             </div>
@@ -968,7 +969,7 @@ html,body{overflow-x:clip}
     <div class="cert-card">
         <div class="cert-info">
             <h4>Level 2 Completed: Data Acquisition Level 2 Certificate of Mastery</h4>
-            <p>Conferred by Chip Foundry Services for demonstrated excellence in spreadsheet ingestion (`readxl` & `openxlsx`) and verified computational statistical simulation performance.</p>
+            <p>Conferred by Chip Foundry Services for demonstrated excellence in spreadsheet ingestion (<code>readxl</code> & <code>openxlsx</code>) and verified computational statistical simulation performance.</p>
         </div>
         <div class="cert-form">
             <input type="text" class="cert-input" id="cfsrdataacqu2_name" placeholder="Enter your full name">
@@ -982,8 +983,8 @@ html,body{overflow-x:clip}
     <div class="level-header">
         <div>
             <div class="level-meta-badge">Academic Level 3</div>
-            <div class="level-title">Statistical Binary Formats (`haven`) (Tier 3)</div>
-            <div class="level-subtitle">Streaming SAS (`.sas7bdat`), SPSS (`.sav`), and Stata (`.dta`) files with value labels and missing value codes.</div>
+            <div class="level-title">Statistical Binary Formats (<code>haven</code>) (Tier 3)</div>
+            <div class="level-subtitle">Streaming SAS (<code>.sas7bdat</code>), SPSS (<code>.sav</code>), and Stata (<code>.dta</code>) files with value labels and missing value codes.</div>
         </div>
     </div>
 
@@ -991,11 +992,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.1</div>
-                <h3>Mathematical Foundations of Statistical Binary Formats (`haven`)</h3>
-                <p>At Academic Level 3, Data Acquisition establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing statistical binary formats (`haven`). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
+                <h3>Mathematical Foundations of Statistical Binary Formats (<code>haven</code>)</h3>
+                <p>At Academic Level 3, Data Acquisition establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing statistical binary formats (<code>haven</code>). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
                 <p>Statistical theory in Data acquisition, high-speed file parsing, database queries via DBI, REST APIs, and sensor streams demands rigorous verification of regularity conditions, parameter identifiability, and convergence in probability. Without exact mathematical formulation at Level 3, analytical procedures risk severe model misspecification, inflated false discovery rates, or catastrophic estimation divergence in high-dimensional observational spaces.</p>
                 <ul>
-                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing statistical binary formats (`haven`) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
+                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing statistical binary formats (<code>haven</code>) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1005,11 +1006,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.2</div>
-                <h3>Computational Algorithms & Implementation in R for Statistical Binary Formats (`haven`)</h3>
-                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how statistical binary formats (`haven`) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <h3>Computational Algorithms & Implementation in R for Statistical Binary Formats (<code>haven</code>)</h3>
+                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how statistical binary formats (<code>haven</code>) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
-                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during statistical binary formats (`haven`).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
+                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during statistical binary formats (<code>haven</code>).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1019,8 +1020,8 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.3</div>
-                <h3>Semiconductor Foundry Analytics & Industrial Applications of Statistical Binary Formats (`haven`)</h3>
-                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing statistical binary formats (`haven`) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
+                <h3>Semiconductor Foundry Analytics & Industrial Applications of Statistical Binary Formats (<code>haven</code>)</h3>
+                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing statistical binary formats (<code>haven</code>) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
                 <p>From wafer start planning to post-burn-in reliability screening, applying Data acquisition, high-speed file parsing, database queries via DBI, REST APIs, and sensor streams guarantees 99.999% operational precision, automated anomaly detection, and rapid yield ramp-up. By embedding these statistical frameworks within ChipFoundryServices OS, foundry partners gain verifiable analytical pipelines that safeguard capital investments and accelerate time-to-market.</p>
                 <ul>
                     <li><strong>Foundry Yield & Metrology:</strong> Translating Level 3 statistical insights into wafer-level defect reduction and Cpk enhancements.</li><li><strong>Enterprise Production Protocols:</strong> Automated reproducible reporting, audit trails, and real-time fab decision support.</li>
@@ -1074,23 +1075,23 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 3 Conceptual & Practical Statistical Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-rdataacquisition_l3_q1">
-            <div class="quiz-q-text">In Data Acquisition (Tier 3: Statistical Binary Formats (`haven`)), which statement accurately defines the theoretical foundation and mathematical invariant governing streaming sas (`.sas7bdat`), spss (`.sav`), and stata (`.dta`) files with value labels and missing value codes?</div>
+            <div class="quiz-q-text">In Data Acquisition (Tier 3: Statistical Binary Formats (<code>haven</code>)), which statement accurately defines the theoretical foundation and mathematical invariant governing streaming sas (<code>.sas7bdat</code>), spss (<code>.sav</code>), and stata (<code>.dta</code>) files with value labels and missing value codes?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q1', 0)">A) It establishes strict semantic type immutability, copy-on-modify memory semantics, and functional closure scoping to guarantee deterministic data pipelines for streaming sas (`.sas7bdat`), spss (`.sav`), and stata (`.dta`) files with value labels and missing value codes.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q1', 1)">B) It permits uncontrolled global pointer arithmetic, allowing arbitrary memory mutation across thread boundaries without garbage collection.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q1', 2)">C) It treats all numeric variables as unindexed raw character strings parsed sequentially at runtime without floating-point representation.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q1', 3)">D) It eliminates environment closures, forcing all function arguments to be evaluated as global static singletons.</button>
+                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q1', 0)">A) It establishes strict semantic type immutability, copy-on-modify memory semantics, and functional closure scoping to guarantee deterministic data pipelines for streaming sas (<code>.sas7bdat</code>), spss (<code>.sav</code>), and stata (<code>.dta</code>) files with value labels and missing value codes.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q1', 1)">B) It permits uncontrolled global pointer arithmetic, allowing arbitrary memory mutation across thread boundaries without garbage collection.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q1', 2)">C) It treats all numeric variables as unindexed raw character strings parsed sequentially at runtime without floating-point representation.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q1', 3)">D) It eliminates environment closures, forcing all function arguments to be evaluated as global static singletons.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdataacquisition_l3_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rdataacquisition_l3_q2">
-            <div class="quiz-q-text">Regarding Statistical Binary Formats (`haven`) (Tier 3), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{LabelledVector} = \mathbf{x} \oplus \operatorname{Attr}(\text{label}, \text{labels}_{\text{map}})$ in the context of streaming sas (`.sas7bdat`), spss (`.sav`), and stata (`.dta`) files with value labels and missing value codes?</div>
+            <div class="quiz-q-text">Regarding Statistical Binary Formats (<code>haven</code>) (Tier 3), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{LabelledVector} = \mathbf{x} \oplus \operatorname{Attr}(\text{label}, \text{labels}_{\text{map}})$ in the context of streaming sas (<code>.sas7bdat</code>), spss (<code>.sav</code>), and stata (<code>.dta</code>) files with value labels and missing value codes?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q2', 0)">A) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q2', 1)">B) The algorithm evaluates $\text{LabelledVector} = \mathbf{x} \oplus \operatorname{Attr}(\text{label}, \text{labels}_{\text{map}})$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during streaming sas (`.sas7bdat`), spss (`.sav`), and stata (`.dta`) files with value labels and missing value codes.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q2', 2)">C) The system replaces all terms in $\text{LabelledVector} = \mathbf{x} \oplus \operatorname{Attr}(\text{label}, \text{labels}_{\text{map}})$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q2', 3)">D) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>
+                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q2', 0)">A) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q2', 1)">B) The algorithm evaluates $\text{LabelledVector} = \mathbf{x} \oplus \operatorname{Attr}(\text{label}, \text{labels}_{\text{map}})$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during streaming sas (<code>.sas7bdat</code>), spss (<code>.sav</code>), and stata (<code>.dta</code>) files with value labels and missing value codes.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q2', 2)">C) The system replaces all terms in $\text{LabelledVector} = \mathbf{x} \oplus \operatorname{Attr}(\text{label}, \text{labels}_{\text{map}})$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q2', 3)">D) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdataacquisition_l3_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rdataacquisition_l3_q3">
-            <div class="quiz-q-text">When deploying Statistical Binary Formats (`haven`) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for streaming sas (`.sas7bdat`), spss (`.sav`), and stata (`.dta`) files with value labels and missing value codes?</div>
+            <div class="quiz-q-text">When deploying Statistical Binary Formats (<code>haven</code>) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for streaming sas (<code>.sas7bdat</code>), spss (<code>.sav</code>), and stata (<code>.dta</code>) files with value labels and missing value codes?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q3', 0)">A) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q3', 1)">B) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q3', 3)">D) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for streaming sas (`.sas7bdat`), spss (`.sav`), and stata (`.dta`) files with value labels and missing value codes.</button>
+                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q3', 0)">A) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q3', 1)">B) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l3_q3', 3)">D) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for streaming sas (<code>.sas7bdat</code>), spss (<code>.sav</code>), and stata (<code>.dta</code>) files with value labels and missing value codes.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdataacquisition_l3_q3"></div>
         </div>
@@ -1103,7 +1104,7 @@ html,body{overflow-x:clip}
     <div class="cert-card">
         <div class="cert-info">
             <h4>Level 3 Completed: Data Acquisition Level 3 Certificate of Mastery</h4>
-            <p>Conferred by Chip Foundry Services for demonstrated excellence in statistical binary formats (`haven`) and verified computational statistical simulation performance.</p>
+            <p>Conferred by Chip Foundry Services for demonstrated excellence in statistical binary formats (<code>haven</code>) and verified computational statistical simulation performance.</p>
         </div>
         <div class="cert-form">
             <input type="text" class="cert-input" id="cfsrdataacqu3_name" placeholder="Enter your full name">
@@ -1117,7 +1118,7 @@ html,body{overflow-x:clip}
     <div class="level-header">
         <div>
             <div class="level-meta-badge">Academic Level 4 • Undergraduate B.S. Core</div>
-            <div class="level-title">Semi-Structured Data (`jsonlite` & `xml2`) (Tier 4)</div>
+            <div class="level-title">Semi-Structured Data (<code>jsonlite</code> & <code>xml2</code>) (Tier 4)</div>
             <div class="level-subtitle">Hierarchical JSON document parsing, simplification to data frames, XPath queries on XML trees.</div>
         </div>
     </div>
@@ -1126,11 +1127,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 4.1</div>
-                <h3>Mathematical Foundations of Semi-Structured Data (`jsonlite` & `xml2`)</h3>
-                <p>At Academic Level 4, Data Acquisition establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing semi-structured data (`jsonlite` & `xml2`). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
+                <h3>Mathematical Foundations of Semi-Structured Data (<code>jsonlite</code> & <code>xml2</code>)</h3>
+                <p>At Academic Level 4, Data Acquisition establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing semi-structured data (<code>jsonlite</code> & <code>xml2</code>). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
                 <p>Statistical theory in Data acquisition, high-speed file parsing, database queries via DBI, REST APIs, and sensor streams demands rigorous verification of regularity conditions, parameter identifiability, and convergence in probability. Without exact mathematical formulation at Level 4, analytical procedures risk severe model misspecification, inflated false discovery rates, or catastrophic estimation divergence in high-dimensional observational spaces.</p>
                 <ul>
-                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing semi-structured data (`jsonlite` & `xml2`) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
+                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing semi-structured data (<code>jsonlite</code> & <code>xml2</code>) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1140,11 +1141,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 4.2</div>
-                <h3>Computational Algorithms & Implementation in R for Semi-Structured Data (`jsonlite` & `xml2`)</h3>
-                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how semi-structured data (`jsonlite` & `xml2`) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <h3>Computational Algorithms & Implementation in R for Semi-Structured Data (<code>jsonlite</code> & <code>xml2</code>)</h3>
+                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how semi-structured data (<code>jsonlite</code> & <code>xml2</code>) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
-                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during semi-structured data (`jsonlite` & `xml2`).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
+                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during semi-structured data (<code>jsonlite</code> & <code>xml2</code>).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1154,8 +1155,8 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 4.3</div>
-                <h3>Semiconductor Foundry Analytics & Industrial Applications of Semi-Structured Data (`jsonlite` & `xml2`)</h3>
-                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing semi-structured data (`jsonlite` & `xml2`) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
+                <h3>Semiconductor Foundry Analytics & Industrial Applications of Semi-Structured Data (<code>jsonlite</code> & <code>xml2</code>)</h3>
+                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing semi-structured data (<code>jsonlite</code> & <code>xml2</code>) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
                 <p>From wafer start planning to post-burn-in reliability screening, applying Data acquisition, high-speed file parsing, database queries via DBI, REST APIs, and sensor streams guarantees 99.999% operational precision, automated anomaly detection, and rapid yield ramp-up. By embedding these statistical frameworks within ChipFoundryServices OS, foundry partners gain verifiable analytical pipelines that safeguard capital investments and accelerate time-to-market.</p>
                 <ul>
                     <li><strong>Foundry Yield & Metrology:</strong> Translating Level 4 statistical insights into wafer-level defect reduction and Cpk enhancements.</li><li><strong>Enterprise Production Protocols:</strong> Automated reproducible reporting, audit trails, and real-time fab decision support.</li>
@@ -1209,21 +1210,21 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 4 Conceptual & Practical Statistical Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-rdataacquisition_l4_q1">
-            <div class="quiz-q-text">In Data Acquisition (Tier 4: Semi-Structured Data (`jsonlite` & `xml2`)), which statement accurately defines the theoretical foundation and mathematical invariant governing hierarchical json document parsing, simplification to data frames, xpath queries on xml trees?</div>
+            <div class="quiz-q-text">In Data Acquisition (Tier 4: Semi-Structured Data (<code>jsonlite</code> & <code>xml2</code>)), which statement accurately defines the theoretical foundation and mathematical invariant governing hierarchical json document parsing, simplification to data frames, xpath queries on xml trees?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l4_q1', 0)">A) It permits uncontrolled global pointer arithmetic, allowing arbitrary memory mutation across thread boundaries without garbage collection.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l4_q1', 1)">B) It establishes strict semantic type immutability, copy-on-modify memory semantics, and functional closure scoping to guarantee deterministic data pipelines for hierarchical json document parsing, simplification to data frames, xpath queries on xml trees.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l4_q1', 2)">C) It treats all numeric variables as unindexed raw character strings parsed sequentially at runtime without floating-point representation.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l4_q1', 3)">D) It eliminates environment closures, forcing all function arguments to be evaluated as global static singletons.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdataacquisition_l4_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rdataacquisition_l4_q2">
-            <div class="quiz-q-text">Regarding Semi-Structured Data (`jsonlite` & `xml2`) (Tier 4), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{Table} = \operatorname{fromJSON}(\text{JSONString}, \text{simplifyDataFrame} = \text{TRUE})$ in the context of hierarchical json document parsing, simplification to data frames, xpath queries on xml trees?</div>
+            <div class="quiz-q-text">Regarding Semi-Structured Data (<code>jsonlite</code> & <code>xml2</code>) (Tier 4), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{Table} = \operatorname{fromJSON}(\text{JSONString}, \text{simplifyDataFrame} = \text{TRUE})$ in the context of hierarchical json document parsing, simplification to data frames, xpath queries on xml trees?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l4_q2', 0)">A) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l4_q2', 1)">B) The algorithm evaluates $\text{Table} = \operatorname{fromJSON}(\text{JSONString}, \text{simplifyDataFrame} = \text{TRUE})$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during hierarchical json document parsing, simplification to data frames, xpath queries on xml trees.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l4_q2', 2)">C) The system replaces all terms in $\text{Table} = \operatorname{fromJSON}(\text{JSONString}, \text{simplifyDataFrame} = \text{TRUE})$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l4_q2', 3)">D) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdataacquisition_l4_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rdataacquisition_l4_q3">
-            <div class="quiz-q-text">When deploying Semi-Structured Data (`jsonlite` & `xml2`) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for hierarchical json document parsing, simplification to data frames, xpath queries on xml trees?</div>
+            <div class="quiz-q-text">When deploying Semi-Structured Data (<code>jsonlite</code> & <code>xml2</code>) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for hierarchical json document parsing, simplification to data frames, xpath queries on xml trees?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l4_q3', 0)">A) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l4_q3', 1)">B) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l4_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l4_q3', 3)">D) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for hierarchical json document parsing, simplification to data frames, xpath queries on xml trees.</button>
             </div>
@@ -1238,7 +1239,7 @@ html,body{overflow-x:clip}
     <div class="cert-card">
         <div class="cert-info">
             <h4>Level 4 Completed: Data Acquisition Level 4 Certificate of Mastery</h4>
-            <p>Conferred by Chip Foundry Services for demonstrated excellence in semi-structured data (`jsonlite` & `xml2`) and verified computational statistical simulation performance.</p>
+            <p>Conferred by Chip Foundry Services for demonstrated excellence in semi-structured data (<code>jsonlite</code> & <code>xml2</code>) and verified computational statistical simulation performance.</p>
         </div>
         <div class="cert-form">
             <input type="text" class="cert-input" id="cfsrdataacqu4_name" placeholder="Enter your full name">
@@ -1252,7 +1253,7 @@ html,body{overflow-x:clip}
     <div class="level-header">
         <div>
             <div class="level-meta-badge">Academic Level 5 • Master's M.S. Advanced Systems</div>
-            <div class="level-title">RESTful Web APIs (`httr2`) (Tier 5)</div>
+            <div class="level-title">RESTful Web APIs (<code>httr2</code>) (Tier 5)</div>
             <div class="level-subtitle">HTTP/2 requests, OAuth2 token renewal, exponential backoff, rate limiting, and structured response parsing.</div>
         </div>
     </div>
@@ -1261,11 +1262,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.1</div>
-                <h3>Mathematical Foundations of RESTful Web APIs (`httr2`)</h3>
-                <p>At Academic Level 5, Data Acquisition establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing restful web apis (`httr2`). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
+                <h3>Mathematical Foundations of RESTful Web APIs (<code>httr2</code>)</h3>
+                <p>At Academic Level 5, Data Acquisition establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing restful web apis (<code>httr2</code>). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
                 <p>Statistical theory in Data acquisition, high-speed file parsing, database queries via DBI, REST APIs, and sensor streams demands rigorous verification of regularity conditions, parameter identifiability, and convergence in probability. Without exact mathematical formulation at Level 5, analytical procedures risk severe model misspecification, inflated false discovery rates, or catastrophic estimation divergence in high-dimensional observational spaces.</p>
                 <ul>
-                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing restful web apis (`httr2`) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
+                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing restful web apis (<code>httr2</code>) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1275,11 +1276,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.2</div>
-                <h3>Computational Algorithms & Implementation in R for RESTful Web APIs (`httr2`)</h3>
-                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how restful web apis (`httr2`) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <h3>Computational Algorithms & Implementation in R for RESTful Web APIs (<code>httr2</code>)</h3>
+                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how restful web apis (<code>httr2</code>) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
-                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during restful web apis (`httr2`).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
+                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during restful web apis (<code>httr2</code>).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1289,8 +1290,8 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.3</div>
-                <h3>Semiconductor Foundry Analytics & Industrial Applications of RESTful Web APIs (`httr2`)</h3>
-                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing restful web apis (`httr2`) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
+                <h3>Semiconductor Foundry Analytics & Industrial Applications of RESTful Web APIs (<code>httr2</code>)</h3>
+                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing restful web apis (<code>httr2</code>) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
                 <p>From wafer start planning to post-burn-in reliability screening, applying Data acquisition, high-speed file parsing, database queries via DBI, REST APIs, and sensor streams guarantees 99.999% operational precision, automated anomaly detection, and rapid yield ramp-up. By embedding these statistical frameworks within ChipFoundryServices OS, foundry partners gain verifiable analytical pipelines that safeguard capital investments and accelerate time-to-market.</p>
                 <ul>
                     <li><strong>Foundry Yield & Metrology:</strong> Translating Level 5 statistical insights into wafer-level defect reduction and Cpk enhancements.</li><li><strong>Enterprise Production Protocols:</strong> Automated reproducible reporting, audit trails, and real-time fab decision support.</li>
@@ -1344,21 +1345,21 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 5 Conceptual & Practical Statistical Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-rdataacquisition_l5_q1">
-            <div class="quiz-q-text">In Data Acquisition (Tier 5: RESTful Web APIs (`httr2`)), which statement accurately defines the theoretical foundation and mathematical invariant governing http/2 requests, oauth2 token renewal, exponential backoff, rate limiting, and structured response parsing?</div>
+            <div class="quiz-q-text">In Data Acquisition (Tier 5: RESTful Web APIs (<code>httr2</code>)), which statement accurately defines the theoretical foundation and mathematical invariant governing http/2 requests, oauth2 token renewal, exponential backoff, rate limiting, and structured response parsing?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l5_q1', 0)">A) It establishes strict semantic type immutability, copy-on-modify memory semantics, and functional closure scoping to guarantee deterministic data pipelines for http/2 requests, oauth2 token renewal, exponential backoff, rate limiting, and structured response parsing.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l5_q1', 1)">B) It permits uncontrolled global pointer arithmetic, allowing arbitrary memory mutation across thread boundaries without garbage collection.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l5_q1', 2)">C) It treats all numeric variables as unindexed raw character strings parsed sequentially at runtime without floating-point representation.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l5_q1', 3)">D) It eliminates environment closures, forcing all function arguments to be evaluated as global static singletons.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdataacquisition_l5_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rdataacquisition_l5_q2">
-            <div class="quiz-q-text">Regarding RESTful Web APIs (`httr2`) (Tier 5), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{Response} = \operatorname{req\_perform}(\operatorname{request}(\text{URL}) \mid \operatorname{req\_retry}(\text{max\_tries}=5))$ in the context of http/2 requests, oauth2 token renewal, exponential backoff, rate limiting, and structured response parsing?</div>
+            <div class="quiz-q-text">Regarding RESTful Web APIs (<code>httr2</code>) (Tier 5), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{Response} = \operatorname{req\_perform}(\operatorname{request}(\text{URL}) \mid \operatorname{req\_retry}(\text{max\_tries}=5))$ in the context of http/2 requests, oauth2 token renewal, exponential backoff, rate limiting, and structured response parsing?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l5_q2', 0)">A) The system replaces all terms in $\text{Response} = \operatorname{req\_perform}(\operatorname{request}(\text{URL}) \mid \operatorname{req\_retry}(\text{max\_tries}=5))$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l5_q2', 1)">B) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l5_q2', 2)">C) The algorithm evaluates $\text{Response} = \operatorname{req\_perform}(\operatorname{request}(\text{URL}) \mid \operatorname{req\_retry}(\text{max\_tries}=5))$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during http/2 requests, oauth2 token renewal, exponential backoff, rate limiting, and structured response parsing.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l5_q2', 3)">D) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdataacquisition_l5_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rdataacquisition_l5_q3">
-            <div class="quiz-q-text">When deploying RESTful Web APIs (`httr2`) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for http/2 requests, oauth2 token renewal, exponential backoff, rate limiting, and structured response parsing?</div>
+            <div class="quiz-q-text">When deploying RESTful Web APIs (<code>httr2</code>) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for http/2 requests, oauth2 token renewal, exponential backoff, rate limiting, and structured response parsing?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l5_q3', 0)">A) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for http/2 requests, oauth2 token renewal, exponential backoff, rate limiting, and structured response parsing.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l5_q3', 1)">B) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l5_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l5_q3', 3)">D) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>
             </div>
@@ -1373,7 +1374,7 @@ html,body{overflow-x:clip}
     <div class="cert-card">
         <div class="cert-info">
             <h4>Level 5 Completed: Data Acquisition Level 5 Certificate of Mastery</h4>
-            <p>Conferred by Chip Foundry Services for demonstrated excellence in restful web apis (`httr2`) and verified computational statistical simulation performance.</p>
+            <p>Conferred by Chip Foundry Services for demonstrated excellence in restful web apis (<code>httr2</code>) and verified computational statistical simulation performance.</p>
         </div>
         <div class="cert-form">
             <input type="text" class="cert-input" id="cfsrdataacqu5_name" placeholder="Enter your full name">
@@ -1387,7 +1388,7 @@ html,body{overflow-x:clip}
     <div class="level-header">
         <div>
             <div class="level-meta-badge">Academic Level 6 • Doctoral / Ph.D. Research</div>
-            <div class="level-title">Relational Database Connectivity (`DBI` & `odbc`) (Tier 6)</div>
+            <div class="level-title">Relational Database Connectivity (<code>DBI</code> & <code>odbc</code>) (Tier 6)</div>
             <div class="level-subtitle">Database connection pools, parameterized SQL queries, ODBC drivers, and streaming result sets.</div>
         </div>
     </div>
@@ -1396,11 +1397,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 6.1</div>
-                <h3>Mathematical Foundations of Relational Database Connectivity (`DBI` & `odbc`)</h3>
-                <p>At Academic Level 6, Data Acquisition establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing relational database connectivity (`dbi` & `odbc`). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
+                <h3>Mathematical Foundations of Relational Database Connectivity (<code>DBI</code> & <code>odbc</code>)</h3>
+                <p>At Academic Level 6, Data Acquisition establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing relational database connectivity (<code>dbi</code> & <code>odbc</code>). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
                 <p>Statistical theory in Data acquisition, high-speed file parsing, database queries via DBI, REST APIs, and sensor streams demands rigorous verification of regularity conditions, parameter identifiability, and convergence in probability. Without exact mathematical formulation at Level 6, analytical procedures risk severe model misspecification, inflated false discovery rates, or catastrophic estimation divergence in high-dimensional observational spaces.</p>
                 <ul>
-                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing relational database connectivity (`dbi` & `odbc`) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
+                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing relational database connectivity (<code>dbi</code> & <code>odbc</code>) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1410,11 +1411,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 6.2</div>
-                <h3>Computational Algorithms & Implementation in R for Relational Database Connectivity (`DBI` & `odbc`)</h3>
-                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how relational database connectivity (`dbi` & `odbc`) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <h3>Computational Algorithms & Implementation in R for Relational Database Connectivity (<code>DBI</code> & <code>odbc</code>)</h3>
+                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how relational database connectivity (<code>dbi</code> & <code>odbc</code>) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
-                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during relational database connectivity (`dbi` & `odbc`).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
+                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during relational database connectivity (<code>dbi</code> & <code>odbc</code>).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1424,8 +1425,8 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 6.3</div>
-                <h3>Semiconductor Foundry Analytics & Industrial Applications of Relational Database Connectivity (`DBI` & `odbc`)</h3>
-                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing relational database connectivity (`dbi` & `odbc`) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
+                <h3>Semiconductor Foundry Analytics & Industrial Applications of Relational Database Connectivity (<code>DBI</code> & <code>odbc</code>)</h3>
+                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing relational database connectivity (<code>dbi</code> & <code>odbc</code>) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
                 <p>From wafer start planning to post-burn-in reliability screening, applying Data acquisition, high-speed file parsing, database queries via DBI, REST APIs, and sensor streams guarantees 99.999% operational precision, automated anomaly detection, and rapid yield ramp-up. By embedding these statistical frameworks within ChipFoundryServices OS, foundry partners gain verifiable analytical pipelines that safeguard capital investments and accelerate time-to-market.</p>
                 <ul>
                     <li><strong>Foundry Yield & Metrology:</strong> Translating Level 6 statistical insights into wafer-level defect reduction and Cpk enhancements.</li><li><strong>Enterprise Production Protocols:</strong> Automated reproducible reporting, audit trails, and real-time fab decision support.</li>
@@ -1479,21 +1480,21 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 6 Conceptual & Practical Statistical Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-rdataacquisition_l6_q1">
-            <div class="quiz-q-text">In Data Acquisition (Tier 6: Relational Database Connectivity (`DBI` & `odbc`)), which statement accurately defines the theoretical foundation and mathematical invariant governing database connection pools, parameterized sql queries, odbc drivers, and streaming result sets?</div>
+            <div class="quiz-q-text">In Data Acquisition (Tier 6: Relational Database Connectivity (<code>DBI</code> & <code>odbc</code>)), which statement accurately defines the theoretical foundation and mathematical invariant governing database connection pools, parameterized sql queries, odbc drivers, and streaming result sets?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l6_q1', 0)">A) It eliminates environment closures, forcing all function arguments to be evaluated as global static singletons.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l6_q1', 1)">B) It permits uncontrolled global pointer arithmetic, allowing arbitrary memory mutation across thread boundaries without garbage collection.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l6_q1', 2)">C) It treats all numeric variables as unindexed raw character strings parsed sequentially at runtime without floating-point representation.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l6_q1', 3)">D) It establishes strict semantic type immutability, copy-on-modify memory semantics, and functional closure scoping to guarantee deterministic data pipelines for database connection pools, parameterized sql queries, odbc drivers, and streaming result sets.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdataacquisition_l6_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rdataacquisition_l6_q2">
-            <div class="quiz-q-text">Regarding Relational Database Connectivity (`DBI` & `odbc`) (Tier 6), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{ResultSet} = \operatorname{dbGetQuery}(\text{conn}, \text{SQL}, \text{params} = \mathbf{\theta})$ in the context of database connection pools, parameterized sql queries, odbc drivers, and streaming result sets?</div>
+            <div class="quiz-q-text">Regarding Relational Database Connectivity (<code>DBI</code> & <code>odbc</code>) (Tier 6), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{ResultSet} = \operatorname{dbGetQuery}(\text{conn}, \text{SQL}, \text{params} = \mathbf{\theta})$ in the context of database connection pools, parameterized sql queries, odbc drivers, and streaming result sets?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l6_q2', 0)">A) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l6_q2', 1)">B) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l6_q2', 2)">C) The system replaces all terms in $\text{ResultSet} = \operatorname{dbGetQuery}(\text{conn}, \text{SQL}, \text{params} = \mathbf{\theta})$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l6_q2', 3)">D) The algorithm evaluates $\text{ResultSet} = \operatorname{dbGetQuery}(\text{conn}, \text{SQL}, \text{params} = \mathbf{\theta})$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during database connection pools, parameterized sql queries, odbc drivers, and streaming result sets.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdataacquisition_l6_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rdataacquisition_l6_q3">
-            <div class="quiz-q-text">When deploying Relational Database Connectivity (`DBI` & `odbc`) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for database connection pools, parameterized sql queries, odbc drivers, and streaming result sets?</div>
+            <div class="quiz-q-text">When deploying Relational Database Connectivity (<code>DBI</code> & <code>odbc</code>) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for database connection pools, parameterized sql queries, odbc drivers, and streaming result sets?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l6_q3', 0)">A) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l6_q3', 1)">B) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for database connection pools, parameterized sql queries, odbc drivers, and streaming result sets.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l6_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rdataacquisition_l6_q3', 3)">D) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>
             </div>
@@ -1508,7 +1509,7 @@ html,body{overflow-x:clip}
     <div class="cert-card">
         <div class="cert-info">
             <h4>Level 6 Completed: Data Acquisition Level 6 Certificate of Mastery</h4>
-            <p>Conferred by Chip Foundry Services for demonstrated excellence in relational database connectivity (`dbi` & `odbc`) and verified computational statistical simulation performance.</p>
+            <p>Conferred by Chip Foundry Services for demonstrated excellence in relational database connectivity (<code>dbi</code> & <code>odbc</code>) and verified computational statistical simulation performance.</p>
         </div>
         <div class="cert-form">
             <input type="text" class="cert-input" id="cfsrdataacqu6_name" placeholder="Enter your full name">
@@ -1547,7 +1548,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 7.2</div>
                 <h3>Computational Algorithms & Implementation in R for Real-Time Sensor & Manufacturing Feeds</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how real-time sensor & manufacturing feeds is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during real-time sensor & manufacturing feeds.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -1835,19 +1836,19 @@ function switchLevel(lvl) {
 var quizAnswers = {
     "rdataacquisition_l1_q1": {
         "correct": 2,
-        "exp": "In Delimited Flat File Ingestion (`readr`), R language semantics enforce lexical scoping, first-class environments, and copy-on-modify mechanics to ensure data integrity during fast c++ parsing (`read_csv`, `read_tsv`), chunked reading, column type guessing, and locale specifications."
+        "exp": "In Delimited Flat File Ingestion (readr), R language semantics enforce lexical scoping, first-class environments, and copy-on-modify mechanics to ensure data integrity during fast c++ parsing (read_csv, read_tsv), chunked reading, column type guessing, and locale specifications."
     },
     "rdataacquisition_l1_q2": {
         "correct": 3,
-        "exp": "In Data Acquisition, $\\text{Throughput}_{\\text{readr}} \\ge 250\\,\\text{MB/s}, \\quad \\text{MemoryMappedIO} = \\text{True}$ models the formal statistical mechanics and quantitative boundaries governing fast c++ parsing (`read_csv`, `read_tsv`), chunked reading, column type guessing, and locale specifications, ensuring rigorous parameter estimation."
+        "exp": "In Data Acquisition, $\\text{Throughput}_{\\text{readr}} \\ge 250\\,\\text{MB/s}, \\quad \\text{MemoryMappedIO} = \\text{True}$ models the formal statistical mechanics and quantitative boundaries governing fast c++ parsing (read_csv, read_tsv), chunked reading, column type guessing, and locale specifications, ensuring rigorous parameter estimation."
     },
     "rdataacquisition_l1_q3": {
         "correct": 1,
-        "exp": "In semiconductor manufacturing and foundry services, operational success requires rigorous data validation, spatial awareness, and reproducible modeling when analyzing fast c++ parsing (`read_csv`, `read_tsv`), chunked reading, column type guessing, and locale specifications."
+        "exp": "In semiconductor manufacturing and foundry services, operational success requires rigorous data validation, spatial awareness, and reproducible modeling when analyzing fast c++ parsing (read_csv, read_tsv), chunked reading, column type guessing, and locale specifications."
     },
     "rdataacquisition_l2_q1": {
         "correct": 0,
-        "exp": "In Spreadsheet Ingestion (`readxl` & `openxlsx`), R language semantics enforce lexical scoping, first-class environments, and copy-on-modify mechanics to ensure data integrity during extracting worksheet geometry, merged cells, formulas vs cached values, and date parsing."
+        "exp": "In Spreadsheet Ingestion (readxl & openxlsx), R language semantics enforce lexical scoping, first-class environments, and copy-on-modify mechanics to ensure data integrity during extracting worksheet geometry, merged cells, formulas vs cached values, and date parsing."
     },
     "rdataacquisition_l2_q2": {
         "correct": 1,
@@ -1859,19 +1860,19 @@ var quizAnswers = {
     },
     "rdataacquisition_l3_q1": {
         "correct": 0,
-        "exp": "In Statistical Binary Formats (`haven`), R language semantics enforce lexical scoping, first-class environments, and copy-on-modify mechanics to ensure data integrity during streaming sas (`.sas7bdat`), spss (`.sav`), and stata (`.dta`) files with value labels and missing value codes."
+        "exp": "In Statistical Binary Formats (haven), R language semantics enforce lexical scoping, first-class environments, and copy-on-modify mechanics to ensure data integrity during streaming sas (.sas7bdat), spss (.sav), and stata (.dta) files with value labels and missing value codes."
     },
     "rdataacquisition_l3_q2": {
         "correct": 1,
-        "exp": "In Data Acquisition, $\\text{LabelledVector} = \\mathbf{x} \\oplus \\operatorname{Attr}(\\text{label}, \\text{labels}_{\\text{map}})$ models the formal statistical mechanics and quantitative boundaries governing streaming sas (`.sas7bdat`), spss (`.sav`), and stata (`.dta`) files with value labels and missing value codes, ensuring rigorous parameter estimation."
+        "exp": "In Data Acquisition, $\\text{LabelledVector} = \\mathbf{x} \\oplus \\operatorname{Attr}(\\text{label}, \\text{labels}_{\\text{map}})$ models the formal statistical mechanics and quantitative boundaries governing streaming sas (.sas7bdat), spss (.sav), and stata (.dta) files with value labels and missing value codes, ensuring rigorous parameter estimation."
     },
     "rdataacquisition_l3_q3": {
         "correct": 3,
-        "exp": "In semiconductor manufacturing and foundry services, operational success requires rigorous data validation, spatial awareness, and reproducible modeling when analyzing streaming sas (`.sas7bdat`), spss (`.sav`), and stata (`.dta`) files with value labels and missing value codes."
+        "exp": "In semiconductor manufacturing and foundry services, operational success requires rigorous data validation, spatial awareness, and reproducible modeling when analyzing streaming sas (.sas7bdat), spss (.sav), and stata (.dta) files with value labels and missing value codes."
     },
     "rdataacquisition_l4_q1": {
         "correct": 1,
-        "exp": "In Semi-Structured Data (`jsonlite` & `xml2`), R language semantics enforce lexical scoping, first-class environments, and copy-on-modify mechanics to ensure data integrity during hierarchical json document parsing, simplification to data frames, xpath queries on xml trees."
+        "exp": "In Semi-Structured Data (jsonlite & xml2), R language semantics enforce lexical scoping, first-class environments, and copy-on-modify mechanics to ensure data integrity during hierarchical json document parsing, simplification to data frames, xpath queries on xml trees."
     },
     "rdataacquisition_l4_q2": {
         "correct": 1,
@@ -1883,7 +1884,7 @@ var quizAnswers = {
     },
     "rdataacquisition_l5_q1": {
         "correct": 0,
-        "exp": "In RESTful Web APIs (`httr2`), R language semantics enforce lexical scoping, first-class environments, and copy-on-modify mechanics to ensure data integrity during http/2 requests, oauth2 token renewal, exponential backoff, rate limiting, and structured response parsing."
+        "exp": "In RESTful Web APIs (httr2), R language semantics enforce lexical scoping, first-class environments, and copy-on-modify mechanics to ensure data integrity during http/2 requests, oauth2 token renewal, exponential backoff, rate limiting, and structured response parsing."
     },
     "rdataacquisition_l5_q2": {
         "correct": 2,
@@ -1895,7 +1896,7 @@ var quizAnswers = {
     },
     "rdataacquisition_l6_q1": {
         "correct": 3,
-        "exp": "In Relational Database Connectivity (`DBI` & `odbc`), R language semantics enforce lexical scoping, first-class environments, and copy-on-modify mechanics to ensure data integrity during database connection pools, parameterized sql queries, odbc drivers, and streaming result sets."
+        "exp": "In Relational Database Connectivity (DBI & odbc), R language semantics enforce lexical scoping, first-class environments, and copy-on-modify mechanics to ensure data integrity during database connection pools, parameterized sql queries, odbc drivers, and streaming result sets."
     },
     "rdataacquisition_l6_q2": {
         "correct": 3,

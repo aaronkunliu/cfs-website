@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -1128,9 +1129,9 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 4.1</div>
                 <h3>Semantic Triples & RDF Data Models</h3>
                 <p>Traditional databases store data in rigid tabular schemas that fracture when relationships become complex. The Resource Description Framework (RDF) represents all human and machine knowledge as atomic Subject-Predicate-Object statements called Triples.</p>
-                <p>For example: `(TimCook, CEO_Of, Apple)` or `(Apple, Headquartered_In, Cupertino)`. Every entity and relation is identified by a globally unique Uniform Resource Identifier (URI), creating an interconnected Web of Linked Open Data.</p>
+                <p>For example: <code>(TimCook, CEO_Of, Apple)</code> or <code>(Apple, Headquartered_In, Cupertino)</code>. Every entity and relation is identified by a globally unique Uniform Resource Identifier (URI), creating an interconnected Web of Linked Open Data.</p>
                 <ul>
-                    <li><strong>Semantic Triple:</strong> Fundamental knowledge atom composed of $\langle \text{Subject}, \text{Predicate}, \text{Object} \rangle$.</li><li><strong>URI (Uniform Resource Identifier):</strong> Unique global address disambiguating entities (e.g. `http://dbpedia.org/resource/Apple_Inc.`).</li>
+                    <li><strong>Semantic Triple:</strong> Fundamental knowledge atom composed of $\langle \text{Subject}, \text{Predicate}, \text{Object} \rangle$.</li><li><strong>URI (Uniform Resource Identifier):</strong> Unique global address disambiguating entities (e.g. <code>http://dbpedia.org/resource/Apple_Inc.</code>).</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1142,7 +1143,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 4.2</div>
                 <h3>SPARQL Query Language & Graph Patterns</h3>
                 <p>SPARQL (SPARQL Protocol and RDF Query Language) is the SQL of Knowledge Graphs. Instead of joining relational tables, SPARQL matches graph patterns containing variable placeholders.</p>
-                <p>A query like: `SELECT ?person WHERE { ?person :worksFor :Apple . ?person :livesIn :California }` executes subgraph isomorphism matching across millions of semantic triples in milliseconds.</p>
+                <p>A query like: <code>SELECT ?person WHERE { ?person :worksFor :Apple . ?person :livesIn :California }</code> executes subgraph isomorphism matching across millions of semantic triples in milliseconds.</p>
                 <ul>
                     <li><strong>Basic Graph Pattern (BGP):</strong> Set of triple patterns with shared variables to bind during graph matching.</li><li><strong>Graph Federation:</strong> Querying multiple external knowledge endpoints (Wikidata, DBpedia) simultaneously in one query.</li>
                 </ul>
@@ -1155,10 +1156,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 4.3</div>
                 <h3>Labeled Property Graphs (LPG) & Neo4j</h3>
-                <p>While RDF is strictly standardized for academic ontology reasoning, industrial engineering favors Labeled Property Graphs (LPG, e.g. Neo4j). In an LPG, nodes have labels (e.g. `:Person`, `:Company`) and internal key-value property maps (`name: 'Alice', age: 30`).</p>
-                <p>Relationships also carry labels and rich properties (`[:TRANSACTED {amount: $500, date: '2026-09-14'}]`). Neo4j's Cypher query language provides intuitive ASCII-art pattern matching: `MATCH (u:User)-[r:TRANSFERRED]-&gt;(m:Merchant) RETURN u, r`.</p>
+                <p>While RDF is strictly standardized for academic ontology reasoning, industrial engineering favors Labeled Property Graphs (LPG, e.g. Neo4j). In an LPG, nodes have labels (e.g. <code>:Person</code>, <code>:Company</code>) and internal key-value property maps (<code>name: 'Alice', age: 30</code>).</p>
+                <p>Relationships also carry labels and rich properties (<code>[:TRANSACTED {amount: $500, date: '2026-09-14'}]</code>). Neo4j's Cypher query language provides intuitive ASCII-art pattern matching: <code>MATCH (u:User)-[r:TRANSFERRED]-&gt;(m:Merchant) RETURN u, r</code>.</p>
                 <ul>
-                    <li><strong>Labeled Property Graph:</strong> Nodes and edges both carry arbitrary key-value attribute maps.</li><li><strong>Cypher Language:</strong> Declarative graph pattern matching syntax (`(node)-[:REL]-&gt;(node)`).</li>
+                    <li><strong>Labeled Property Graph:</strong> Nodes and edges both carry arbitrary key-value attribute maps.</li><li><strong>Cypher Language:</strong> Declarative graph pattern matching syntax (<code>(node)-[:REL]-&gt;(node)</code>).</li>
                 </ul>
             </div>
             <div class="formula-box">

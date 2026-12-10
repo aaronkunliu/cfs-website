@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -858,7 +859,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 2.1</div>
                 <h3>The TeleTYpewriter (TTY) & PTY Subsystems</h3>
                 <p>In the 1960s, before video displays existed, programmers interacted with computers through electromechanical printers with built-in keyboards called TeleTYpewriters (TTYs). The computer sent ASCII characters over serial lines, and the teletype mechanically typed them onto paper rolls.</p>
-                <p>Modern graphical terminal emulators (GNOME Terminal, iTerm2, Alacritty) emulate this heritage via Pseudo-Terminal (PTY) pairs. A PTY consists of a master descriptor (`/dev/ptmx`) held by the terminal emulator and a slave descriptor (`/dev/pts/X`) attached to the shell, providing line buffering, backspace handling, and control characters (`Ctrl+C` sending `SIGINT`).</p>
+                <p>Modern graphical terminal emulators (GNOME Terminal, iTerm2, Alacritty) emulate this heritage via Pseudo-Terminal (PTY) pairs. A PTY consists of a master descriptor (<code>/dev/ptmx</code>) held by the terminal emulator and a slave descriptor (<code>/dev/pts/X</code>) attached to the shell, providing line buffering, backspace handling, and control characters (<code>Ctrl+C</code> sending <code>SIGINT</code>).</p>
                 <ul>
                     <li><strong>Line Discipline:</strong> Kernel subsystem parsing raw keycodes, handling canonical editing (backspace), and translating control characters.</li><li><strong>PTY Master/Slave:</strong> Bidirectional software IPC simulating a hardware serial line inside modern desktop environments.</li>
                 </ul>
@@ -871,10 +872,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 2.2</div>
                 <h3>Standard Streams & Inter-Process Pipelines</h3>
-                <p>Ken Thompson and Dennis Ritchie established a revolutionary design philosophy in Unix: 'Write programs that do one thing well, and write programs to work together'. Operating systems achieve this through Standard Streams attached to every process: Standard Input (`stdin`, file descriptor 0), Standard Output (`stdout`, fd 1), and Standard Error (`stderr`, fd 2).</p>
-                <p>The Pipeline operator (`|`) connects the `stdout` of one process directly to the `stdin` of another process using a kernel-managed circular memory buffer (a Pipe). Programs execute concurrently: as Producer writes data into the pipe, Consumer reads it, enabling powerful stream data transformations with zero temporary disk files.</p>
+                <p>Ken Thompson and Dennis Ritchie established a revolutionary design philosophy in Unix: 'Write programs that do one thing well, and write programs to work together'. Operating systems achieve this through Standard Streams attached to every process: Standard Input (<code>stdin</code>, file descriptor 0), Standard Output (<code>stdout</code>, fd 1), and Standard Error (<code>stderr</code>, fd 2).</p>
+                <p>The Pipeline operator (<code>|</code>) connects the <code>stdout</code> of one process directly to the <code>stdin</code> of another process using a kernel-managed circular memory buffer (a Pipe). Programs execute concurrently: as Producer writes data into the pipe, Consumer reads it, enabling powerful stream data transformations with zero temporary disk files.</p>
                 <ul>
-                    <li><strong>Standard Descriptors:</strong> fd 0 (`stdin`), fd 1 (`stdout`), fd 2 (`stderr`), automatically inherited during `fork()`.</li><li><strong>Kernel Pipe Buffer:</strong> 64KB circular ring buffer in kernel memory with automatic backpressure when full.</li>
+                    <li><strong>Standard Descriptors:</strong> fd 0 (<code>stdin</code>), fd 1 (<code>stdout</code>), fd 2 (<code>stderr</code>), automatically inherited during <code>fork()</code>.</li><li><strong>Kernel Pipe Buffer:</strong> 64KB circular ring buffer in kernel memory with automatic backpressure when full.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -885,10 +886,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 2.3</div>
                 <h3>Inside the Command-Line Shell</h3>
-                <p>The shell (Bash, Zsh, Fish) is a user-space command interpreter that acts as the primary interface between the user and the operating system. When a user types a command, the shell reads the input string, parses arguments, expands environment variables (`$HOME`), and checks for built-in commands (`cd`, `export`, `alias`).</p>
-                <p>For external binaries, the shell resolves the executable path using the `$PATH` variable, invokes `fork()` to spawn a child process, calls `dup2()` to wire up any requested file redirections (`&gt;` or `&lt;`), and executes `execve()`. The parent shell calls `waitpid()` to monitor execution and capture the child's exit status code.</p>
+                <p>The shell (Bash, Zsh, Fish) is a user-space command interpreter that acts as the primary interface between the user and the operating system. When a user types a command, the shell reads the input string, parses arguments, expands environment variables (<code>$HOME</code>), and checks for built-in commands (<code>cd</code>, <code>export</code>, <code>alias</code>).</p>
+                <p>For external binaries, the shell resolves the executable path using the <code>$PATH</code> variable, invokes <code>fork()</code> to spawn a child process, calls <code>dup2()</code> to wire up any requested file redirections (<code>&gt;</code> or <code>&lt;</code>), and executes <code>execve()</code>. The parent shell calls <code>waitpid()</code> to monitor execution and capture the child's exit status code.</p>
                 <ul>
-                    <li><strong>Fork-Exec-Wait Loop:</strong> Read Command &rarr; Parse &rarr; `fork()` &rarr; Configure Redirection &rarr; `execve()` &rarr; `waitpid()`.</li><li><strong>Exit Status Code:</strong> Integer returned by programs: 0 indicates clean success; non-zero indicates specific error states.</li>
+                    <li><strong>Fork-Exec-Wait Loop:</strong> Read Command &rarr; Parse &rarr; <code>fork()</code> &rarr; Configure Redirection &rarr; <code>execve()</code> &rarr; <code>waitpid()</code>.</li><li><strong>Exit Status Code:</strong> Integer returned by programs: 0 indicates clean success; non-zero indicates specific error states.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -946,14 +947,14 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-userinterfaces_l2_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-userinterfaces_l2_q2">
-            <div class="quiz-q-text">Which numerical file descriptor is assigned to Standard Error (`stderr`) in UNIX-like operating systems?</div>
+            <div class="quiz-q-text">Which numerical file descriptor is assigned to Standard Error (<code>stderr</code>) in UNIX-like operating systems?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('userinterfaces_l2_q2', 0)">A) File Descriptor 2</button>                <button class="quiz-option" onclick="checkQuiz('userinterfaces_l2_q2', 1)">B) File Descriptor 0</button>                <button class="quiz-option" onclick="checkQuiz('userinterfaces_l2_q2', 2)">C) File Descriptor 1</button>                <button class="quiz-option" onclick="checkQuiz('userinterfaces_l2_q2', 3)">D) File Descriptor 99</button>
             </div>
             <div class="quiz-explanation" id="exp-userinterfaces_l2_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-userinterfaces_l2_q3">
-            <div class="quiz-q-text">How does the Unix pipeline operator (`cmd1 | cmd2`) transfer data between two processes?</div>
+            <div class="quiz-q-text">How does the Unix pipeline operator (<code>cmd1 | cmd2</code>) transfer data between two processes?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('userinterfaces_l2_q3', 0)">A) Through an in-kernel circular memory buffer, connecting the stdout of cmd1 directly to the stdin of cmd2 without temporary disk files</button>                <button class="quiz-option" onclick="checkQuiz('userinterfaces_l2_q3', 1)">B) By saving data into a temporary text file on the desktop</button>                <button class="quiz-option" onclick="checkQuiz('userinterfaces_l2_q3', 2)">C) By sending data over the public internet to a remote server</button>                <button class="quiz-option" onclick="checkQuiz('userinterfaces_l2_q3', 3)">D) By converting data into an MP4 video</button>
             </div>
@@ -1154,11 +1155,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 4.3</div>
-                <h3>Shared Memory Buffers (`wl_shm`) & DMA-BUF</h3>
+                <h3>Shared Memory Buffers (<code>wl_shm</code>) & DMA-BUF</h3>
                 <p>How do Wayland applications transfer multi-megabyte window buffers to the compositor sixty times per second without choking on IPC copying? The answer lies in zero-copy shared memory protocols.</p>
-                <p>For software-rendered applications, Wayland uses `wl_shm`: the client creates an anonymous shared memory file (`memfd_create`), maps it, draws into it, and passes a file descriptor to the compositor. For hardware-accelerated GPU applications, Linux uses DMA-BUF: passing direct kernel handles to physical GPU video memory, achieving 100% zero-copy compositing.</p>
+                <p>For software-rendered applications, Wayland uses <code>wl_shm</code>: the client creates an anonymous shared memory file (<code>memfd_create</code>), maps it, draws into it, and passes a file descriptor to the compositor. For hardware-accelerated GPU applications, Linux uses DMA-BUF: passing direct kernel handles to physical GPU video memory, achieving 100% zero-copy compositing.</p>
                 <ul>
-                    <li><strong>wl_shm Architecture:</strong> POSIX shared memory (`memfd_create`) enabling zero-copy software pixel sharing.</li><li><strong>DMA-BUF Subsystem:</strong> Linux kernel mechanism sharing GPU video memory allocations across processes via file descriptors.</li>
+                    <li><strong>wl_shm Architecture:</strong> POSIX shared memory (<code>memfd_create</code>) enabling zero-copy software pixel sharing.</li><li><strong>DMA-BUF Subsystem:</strong> Linux kernel mechanism sharing GPU video memory allocations across processes via file descriptors.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1263,7 +1264,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 5.1</div>
                 <h3>Direct Rendering Manager (DRM) & Kernel Mode Setting (KMS)</h3>
                 <p>In early Linux desktop history, configuring video resolutions and managing GPU acceleration was handled by monolithic user-space X11 drivers running as root. If the X server crashed, it left the GPU in an unreadable video mode, causing hard system freezes.</p>
-                <p>Modern operating systems manage graphics hardware through the in-kernel Direct Rendering Manager (DRM) subsystem. A critical component is Kernel Mode Setting (KMS): the kernel takes full responsibility for programming display controllers, establishing video timings, and managing connectors (HDMI, DisplayPort) via `/dev/dri/card0`.</p>
+                <p>Modern operating systems manage graphics hardware through the in-kernel Direct Rendering Manager (DRM) subsystem. A critical component is Kernel Mode Setting (KMS): the kernel takes full responsibility for programming display controllers, establishing video timings, and managing connectors (HDMI, DisplayPort) via <code>/dev/dri/card0</code>.</p>
                 <ul>
                     <li><strong>Kernel Mode Setting (KMS):</strong> Fast, flicker-free boot transitions from bootloader splash screens to graphical desktops.</li><li><strong>Atomic KMS API:</strong> Validating and committing multi-plane display configurations in a single atomic hardware transaction.</li>
                 </ul>
@@ -1289,9 +1290,9 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.3</div>
-                <h3>The `libinput` Input Event Processing Pipeline</h3>
+                <h3>The <code>libinput</code> Input Event Processing Pipeline</h3>
                 <p>Processing human input is far more complex than reading raw USB bytes. Touchpads, touchscreens, trackpoints, and optical mice have distinct physical dimensions, resolutions, and noise characteristics.</p>
-                <p>Modern Linux desktops handle all input through `libinput`. `libinput` reads raw kernel events from `/dev/input/event*` (the `evdev` subsystem), filters hardware sensor jitter, applies non-linear cursor acceleration curves, implements palm rejection on laptop touchpads, and detects multi-finger pinch-to-zoom gestures.</p>
+                <p>Modern Linux desktops handle all input through <code>libinput</code>. <code>libinput</code> reads raw kernel events from <code>/dev/input/event*</code> (the <code>evdev</code> subsystem), filters hardware sensor jitter, applies non-linear cursor acceleration curves, implements palm rejection on laptop touchpads, and detects multi-finger pinch-to-zoom gestures.</p>
                 <ul>
                     <li><strong>Palm Rejection:</strong> Analyzing touch contact surface area and pressure to ignore inadvertent thumb or palm rests while typing.</li><li><strong>Pointer Acceleration:</strong> Dynamically scaling cursor speed based on physical movement velocity: slow movements provide single-pixel precision; fast movements cross multi-monitor desktops instantly.</li>
                 </ul>
@@ -1851,7 +1852,7 @@ var quizAnswers = {
     },
     "userinterfaces_l2_q2": {
         "correct": 0,
-        "exp": "Standard file descriptors are: 0 for `stdin`, 1 for `stdout`, and 2 for `stderr`."
+        "exp": "Standard file descriptors are: 0 for stdin, 1 for stdout, and 2 for stderr."
     },
     "userinterfaces_l2_q3": {
         "correct": 0,
@@ -1891,7 +1892,7 @@ var quizAnswers = {
     },
     "userinterfaces_l5_q3": {
         "correct": 0,
-        "exp": "`libinput` translates raw hardware event streams into polished UI gestures, implementing non-linear acceleration and palm rejection across devices."
+        "exp": "libinput translates raw hardware event streams into polished UI gestures, implementing non-linear acceleration and palm rejection across devices."
     },
     "userinterfaces_l6_q1": {
         "correct": 0,

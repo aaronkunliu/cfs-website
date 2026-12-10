@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -737,7 +738,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 1.2</div>
                 <h3>Computational Algorithms & Implementation in R for Literate Programming Principles & Donald Knuth's Vision</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how literate programming principles & donald knuth's vision is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during literate programming principles & donald knuth's vision.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -872,7 +873,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 2.2</div>
                 <h3>Computational Algorithms & Implementation in R for Dynamic Publishing with Quarto & R Markdown</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how dynamic publishing with quarto & r markdown is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during dynamic publishing with quarto & r markdown.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -982,8 +983,8 @@ html,body{overflow-x:clip}
     <div class="level-header">
         <div>
             <div class="level-meta-badge">Academic Level 3</div>
-            <div class="level-title">Deterministic Environment Management with `renv` (Tier 3)</div>
-            <div class="level-subtitle">Package lockfiles (`renv.lock`), isolated library caches, and immutable package hashes.</div>
+            <div class="level-title">Deterministic Environment Management with <code>renv</code> (Tier 3)</div>
+            <div class="level-subtitle">Package lockfiles (<code>renv.lock</code>), isolated library caches, and immutable package hashes.</div>
         </div>
     </div>
 
@@ -991,11 +992,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.1</div>
-                <h3>Mathematical Foundations of Deterministic Environment Management with `renv`</h3>
-                <p>At Academic Level 3, Reproducible Research in R establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing deterministic environment management with `renv`. In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
+                <h3>Mathematical Foundations of Deterministic Environment Management with <code>renv</code></h3>
+                <p>At Academic Level 3, Reproducible Research in R establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing deterministic environment management with <code>renv</code>. In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
                 <p>Statistical theory in Literate statistical programming, Quarto publishing, dependency locking with renv, target pipelines, and computational reproducibility demands rigorous verification of regularity conditions, parameter identifiability, and convergence in probability. Without exact mathematical formulation at Level 3, analytical procedures risk severe model misspecification, inflated false discovery rates, or catastrophic estimation divergence in high-dimensional observational spaces.</p>
                 <ul>
-                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing deterministic environment management with `renv` and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
+                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing deterministic environment management with <code>renv</code> and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1005,11 +1006,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.2</div>
-                <h3>Computational Algorithms & Implementation in R for Deterministic Environment Management with `renv`</h3>
-                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how deterministic environment management with `renv` is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <h3>Computational Algorithms & Implementation in R for Deterministic Environment Management with <code>renv</code></h3>
+                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how deterministic environment management with <code>renv</code> is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
-                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during deterministic environment management with `renv`.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
+                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during deterministic environment management with <code>renv</code>.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1019,8 +1020,8 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.3</div>
-                <h3>Semiconductor Foundry Analytics & Industrial Applications of Deterministic Environment Management with `renv`</h3>
-                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing deterministic environment management with `renv` delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
+                <h3>Semiconductor Foundry Analytics & Industrial Applications of Deterministic Environment Management with <code>renv</code></h3>
+                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing deterministic environment management with <code>renv</code> delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
                 <p>From wafer start planning to post-burn-in reliability screening, applying Literate statistical programming, Quarto publishing, dependency locking with renv, target pipelines, and computational reproducibility guarantees 99.999% operational precision, automated anomaly detection, and rapid yield ramp-up. By embedding these statistical frameworks within ChipFoundryServices OS, foundry partners gain verifiable analytical pipelines that safeguard capital investments and accelerate time-to-market.</p>
                 <ul>
                     <li><strong>Foundry Yield & Metrology:</strong> Translating Level 3 statistical insights into wafer-level defect reduction and Cpk enhancements.</li><li><strong>Enterprise Production Protocols:</strong> Automated reproducible reporting, audit trails, and real-time fab decision support.</li>
@@ -1074,23 +1075,23 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 3 Conceptual & Practical Statistical Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-rreproducibleresearch_l3_q1">
-            <div class="quiz-q-text">In Reproducible Research in R (Tier 3: Deterministic Environment Management with `renv`), which statement accurately defines the theoretical foundation and mathematical invariant governing package lockfiles (`renv.lock`), isolated library caches, and immutable package hashes?</div>
+            <div class="quiz-q-text">In Reproducible Research in R (Tier 3: Deterministic Environment Management with <code>renv</code>), which statement accurately defines the theoretical foundation and mathematical invariant governing package lockfiles (<code>renv.lock</code>), isolated library caches, and immutable package hashes?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q1', 0)">A) It disables random number generator seeding and package version tracking, ensuring statistical simulations cannot be reproduced.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q1', 1)">B) It loads entire multi-terabyte fab database tables directly into single-threaded RAM without indexing or SQL pushdown.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q1', 2)">C) It unifies high-throughput computing, reproducible execution pipelines, and database query pushdown to support automated decision-making for package lockfiles (`renv.lock`), isolated library caches, and immutable package hashes.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q1', 3)">D) It replaces automated pipeline dependency graphs with manual ad-hoc interactive script executions.</button>
+                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q1', 0)">A) It disables random number generator seeding and package version tracking, ensuring statistical simulations cannot be reproduced.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q1', 1)">B) It loads entire multi-terabyte fab database tables directly into single-threaded RAM without indexing or SQL pushdown.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q1', 2)">C) It unifies high-throughput computing, reproducible execution pipelines, and database query pushdown to support automated decision-making for package lockfiles (<code>renv.lock</code>), isolated library caches, and immutable package hashes.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q1', 3)">D) It replaces automated pipeline dependency graphs with manual ad-hoc interactive script executions.</button>
             </div>
             <div class="quiz-explanation" id="exp-rreproducibleresearch_l3_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rreproducibleresearch_l3_q2">
-            <div class="quiz-q-text">Regarding Deterministic Environment Management with `renv` (Tier 3), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\operatorname{renv::snapshot}() \implies \text{Hash}_{\text{env}} = \mathcal{H}(\{\text{Pkg}_i, \text{Version}_i, \text{Repo}_i\})$ in the context of package lockfiles (`renv.lock`), isolated library caches, and immutable package hashes?</div>
+            <div class="quiz-q-text">Regarding Deterministic Environment Management with <code>renv</code> (Tier 3), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\operatorname{renv::snapshot}() \implies \text{Hash}_{\text{env}} = \mathcal{H}(\{\text{Pkg}_i, \text{Version}_i, \text{Repo}_i\})$ in the context of package lockfiles (<code>renv.lock</code>), isolated library caches, and immutable package hashes?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q2', 0)">A) The system replaces all terms in $\operatorname{renv::snapshot}() \implies \text{Hash}_{\text{env}} = \mathcal{H}(\{\text{Pkg}_i, \text{Version}_i, \text{Repo}_i\})$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q2', 1)">B) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q2', 2)">C) The algorithm evaluates $\operatorname{renv::snapshot}() \implies \text{Hash}_{\text{env}} = \mathcal{H}(\{\text{Pkg}_i, \text{Version}_i, \text{Repo}_i\})$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during package lockfiles (`renv.lock`), isolated library caches, and immutable package hashes.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q2', 3)">D) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>
+                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q2', 0)">A) The system replaces all terms in $\operatorname{renv::snapshot}() \implies \text{Hash}_{\text{env}} = \mathcal{H}(\{\text{Pkg}_i, \text{Version}_i, \text{Repo}_i\})$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q2', 1)">B) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q2', 2)">C) The algorithm evaluates $\operatorname{renv::snapshot}() \implies \text{Hash}_{\text{env}} = \mathcal{H}(\{\text{Pkg}_i, \text{Version}_i, \text{Repo}_i\})$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during package lockfiles (<code>renv.lock</code>), isolated library caches, and immutable package hashes.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q2', 3)">D) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>
             </div>
             <div class="quiz-explanation" id="exp-rreproducibleresearch_l3_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rreproducibleresearch_l3_q3">
-            <div class="quiz-q-text">When deploying Deterministic Environment Management with `renv` within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for package lockfiles (`renv.lock`), isolated library caches, and immutable package hashes?</div>
+            <div class="quiz-q-text">When deploying Deterministic Environment Management with <code>renv</code> within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for package lockfiles (<code>renv.lock</code>), isolated library caches, and immutable package hashes?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q3', 0)">A) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q3', 1)">B) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q3', 3)">D) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for package lockfiles (`renv.lock`), isolated library caches, and immutable package hashes.</button>
+                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q3', 0)">A) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q3', 1)">B) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l3_q3', 3)">D) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for package lockfiles (<code>renv.lock</code>), isolated library caches, and immutable package hashes.</button>
             </div>
             <div class="quiz-explanation" id="exp-rreproducibleresearch_l3_q3"></div>
         </div>
@@ -1103,7 +1104,7 @@ html,body{overflow-x:clip}
     <div class="cert-card">
         <div class="cert-info">
             <h4>Level 3 Completed: Reproducible Research in R Level 3 Certificate of Mastery</h4>
-            <p>Conferred by Chip Foundry Services for demonstrated excellence in deterministic environment management with `renv` and verified computational statistical simulation performance.</p>
+            <p>Conferred by Chip Foundry Services for demonstrated excellence in deterministic environment management with <code>renv</code> and verified computational statistical simulation performance.</p>
         </div>
         <div class="cert-form">
             <input type="text" class="cert-input" id="cfsrreproduc3_name" placeholder="Enter your full name">
@@ -1117,7 +1118,7 @@ html,body{overflow-x:clip}
     <div class="level-header">
         <div>
             <div class="level-meta-badge">Academic Level 4 • Undergraduate B.S. Core</div>
-            <div class="level-title">Workflow Automation with Make-like DAGs (`targets`) (Tier 4)</div>
+            <div class="level-title">Workflow Automation with Make-like DAGs (<code>targets</code>) (Tier 4)</div>
             <div class="level-subtitle">Skip-clean pipelines, cryptographic hash tracking, and automated cache invalidation.</div>
         </div>
     </div>
@@ -1126,11 +1127,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 4.1</div>
-                <h3>Mathematical Foundations of Workflow Automation with Make-like DAGs (`targets`)</h3>
-                <p>At Academic Level 4, Reproducible Research in R establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing workflow automation with make-like dags (`targets`). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
+                <h3>Mathematical Foundations of Workflow Automation with Make-like DAGs (<code>targets</code>)</h3>
+                <p>At Academic Level 4, Reproducible Research in R establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing workflow automation with make-like dags (<code>targets</code>). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
                 <p>Statistical theory in Literate statistical programming, Quarto publishing, dependency locking with renv, target pipelines, and computational reproducibility demands rigorous verification of regularity conditions, parameter identifiability, and convergence in probability. Without exact mathematical formulation at Level 4, analytical procedures risk severe model misspecification, inflated false discovery rates, or catastrophic estimation divergence in high-dimensional observational spaces.</p>
                 <ul>
-                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing workflow automation with make-like dags (`targets`) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
+                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing workflow automation with make-like dags (<code>targets</code>) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1140,11 +1141,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 4.2</div>
-                <h3>Computational Algorithms & Implementation in R for Workflow Automation with Make-like DAGs (`targets`)</h3>
-                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how workflow automation with make-like dags (`targets`) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <h3>Computational Algorithms & Implementation in R for Workflow Automation with Make-like DAGs (<code>targets</code>)</h3>
+                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how workflow automation with make-like dags (<code>targets</code>) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
-                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during workflow automation with make-like dags (`targets`).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
+                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during workflow automation with make-like dags (<code>targets</code>).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1154,8 +1155,8 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 4.3</div>
-                <h3>Semiconductor Foundry Analytics & Industrial Applications of Workflow Automation with Make-like DAGs (`targets`)</h3>
-                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing workflow automation with make-like dags (`targets`) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
+                <h3>Semiconductor Foundry Analytics & Industrial Applications of Workflow Automation with Make-like DAGs (<code>targets</code>)</h3>
+                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing workflow automation with make-like dags (<code>targets</code>) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
                 <p>From wafer start planning to post-burn-in reliability screening, applying Literate statistical programming, Quarto publishing, dependency locking with renv, target pipelines, and computational reproducibility guarantees 99.999% operational precision, automated anomaly detection, and rapid yield ramp-up. By embedding these statistical frameworks within ChipFoundryServices OS, foundry partners gain verifiable analytical pipelines that safeguard capital investments and accelerate time-to-market.</p>
                 <ul>
                     <li><strong>Foundry Yield & Metrology:</strong> Translating Level 4 statistical insights into wafer-level defect reduction and Cpk enhancements.</li><li><strong>Enterprise Production Protocols:</strong> Automated reproducible reporting, audit trails, and real-time fab decision support.</li>
@@ -1209,21 +1210,21 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 4 Conceptual & Practical Statistical Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-rreproducibleresearch_l4_q1">
-            <div class="quiz-q-text">In Reproducible Research in R (Tier 4: Workflow Automation with Make-like DAGs (`targets`)), which statement accurately defines the theoretical foundation and mathematical invariant governing skip-clean pipelines, cryptographic hash tracking, and automated cache invalidation?</div>
+            <div class="quiz-q-text">In Reproducible Research in R (Tier 4: Workflow Automation with Make-like DAGs (<code>targets</code>)), which statement accurately defines the theoretical foundation and mathematical invariant governing skip-clean pipelines, cryptographic hash tracking, and automated cache invalidation?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l4_q1', 0)">A) It unifies high-throughput computing, reproducible execution pipelines, and database query pushdown to support automated decision-making for skip-clean pipelines, cryptographic hash tracking, and automated cache invalidation.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l4_q1', 1)">B) It loads entire multi-terabyte fab database tables directly into single-threaded RAM without indexing or SQL pushdown.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l4_q1', 2)">C) It disables random number generator seeding and package version tracking, ensuring statistical simulations cannot be reproduced.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l4_q1', 3)">D) It replaces automated pipeline dependency graphs with manual ad-hoc interactive script executions.</button>
             </div>
             <div class="quiz-explanation" id="exp-rreproducibleresearch_l4_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rreproducibleresearch_l4_q2">
-            <div class="quiz-q-text">Regarding Workflow Automation with Make-like DAGs (`targets`) (Tier 4), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{TargetState}(T) = \mathbf{1}\left( \mathcal{H}(\text{Code}_T) == \mathcal{H}_{\text{cache}} \land \forall D \in \operatorname{Deps}(T), \ \text{TargetState}(D) == \text{Cached} \right)$ in the context of skip-clean pipelines, cryptographic hash tracking, and automated cache invalidation?</div>
+            <div class="quiz-q-text">Regarding Workflow Automation with Make-like DAGs (<code>targets</code>) (Tier 4), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{TargetState}(T) = \mathbf{1}\left( \mathcal{H}(\text{Code}_T) == \mathcal{H}_{\text{cache}} \land \forall D \in \operatorname{Deps}(T), \ \text{TargetState}(D) == \text{Cached} \right)$ in the context of skip-clean pipelines, cryptographic hash tracking, and automated cache invalidation?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l4_q2', 0)">A) The algorithm evaluates $\text{TargetState}(T) = \mathbf{1}\left( \mathcal{H}(\text{Code}_T) == \mathcal{H}_{\text{cache}} \land \forall D \in \operatorname{Deps}(T), \ \text{TargetState}(D) == \text{Cached} \right)$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during skip-clean pipelines, cryptographic hash tracking, and automated cache invalidation.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l4_q2', 1)">B) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l4_q2', 2)">C) The system replaces all terms in $\text{TargetState}(T) = \mathbf{1}\left( \mathcal{H}(\text{Code}_T) == \mathcal{H}_{\text{cache}} \land \forall D \in \operatorname{Deps}(T), \ \text{TargetState}(D) == \text{Cached} \right)$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l4_q2', 3)">D) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>
             </div>
             <div class="quiz-explanation" id="exp-rreproducibleresearch_l4_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rreproducibleresearch_l4_q3">
-            <div class="quiz-q-text">When deploying Workflow Automation with Make-like DAGs (`targets`) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for skip-clean pipelines, cryptographic hash tracking, and automated cache invalidation?</div>
+            <div class="quiz-q-text">When deploying Workflow Automation with Make-like DAGs (<code>targets</code>) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for skip-clean pipelines, cryptographic hash tracking, and automated cache invalidation?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l4_q3', 0)">A) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l4_q3', 1)">B) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l4_q3', 2)">C) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for skip-clean pipelines, cryptographic hash tracking, and automated cache invalidation.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l4_q3', 3)">D) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>
             </div>
@@ -1238,7 +1239,7 @@ html,body{overflow-x:clip}
     <div class="cert-card">
         <div class="cert-info">
             <h4>Level 4 Completed: Reproducible Research in R Level 4 Certificate of Mastery</h4>
-            <p>Conferred by Chip Foundry Services for demonstrated excellence in workflow automation with make-like dags (`targets`) and verified computational statistical simulation performance.</p>
+            <p>Conferred by Chip Foundry Services for demonstrated excellence in workflow automation with make-like dags (<code>targets</code>) and verified computational statistical simulation performance.</p>
         </div>
         <div class="cert-form">
             <input type="text" class="cert-input" id="cfsrreproduc4_name" placeholder="Enter your full name">
@@ -1277,7 +1278,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 5.2</div>
                 <h3>Computational Algorithms & Implementation in R for Containerization of R Environments with Docker</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how containerization of r environments with docker is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during containerization of r environments with docker.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -1388,7 +1389,7 @@ html,body{overflow-x:clip}
         <div>
             <div class="level-meta-badge">Academic Level 6 • Doctoral / Ph.D. Research</div>
             <div class="level-title">Version Control Integration & Continuous Validation (Tier 6)</div>
-            <div class="level-subtitle">Automated GitHub Actions testing pipelines, style checking (`lintr`, `styler`), and coverage.</div>
+            <div class="level-subtitle">Automated GitHub Actions testing pipelines, style checking (<code>lintr</code>, <code>styler</code>), and coverage.</div>
         </div>
     </div>
 
@@ -1412,7 +1413,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 6.2</div>
                 <h3>Computational Algorithms & Implementation in R for Version Control Integration & Continuous Validation</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how version control integration & continuous validation is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during version control integration & continuous validation.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -1479,23 +1480,23 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 6 Conceptual & Practical Statistical Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-rreproducibleresearch_l6_q1">
-            <div class="quiz-q-text">In Reproducible Research in R (Tier 6: Version Control Integration & Continuous Validation), which statement accurately defines the theoretical foundation and mathematical invariant governing automated github actions testing pipelines, style checking (`lintr`, `styler`), and coverage?</div>
+            <div class="quiz-q-text">In Reproducible Research in R (Tier 6: Version Control Integration & Continuous Validation), which statement accurately defines the theoretical foundation and mathematical invariant governing automated github actions testing pipelines, style checking (<code>lintr</code>, <code>styler</code>), and coverage?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q1', 0)">A) It loads entire multi-terabyte fab database tables directly into single-threaded RAM without indexing or SQL pushdown.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q1', 1)">B) It unifies high-throughput computing, reproducible execution pipelines, and database query pushdown to support automated decision-making for automated github actions testing pipelines, style checking (`lintr`, `styler`), and coverage.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q1', 2)">C) It disables random number generator seeding and package version tracking, ensuring statistical simulations cannot be reproduced.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q1', 3)">D) It replaces automated pipeline dependency graphs with manual ad-hoc interactive script executions.</button>
+                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q1', 0)">A) It loads entire multi-terabyte fab database tables directly into single-threaded RAM without indexing or SQL pushdown.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q1', 1)">B) It unifies high-throughput computing, reproducible execution pipelines, and database query pushdown to support automated decision-making for automated github actions testing pipelines, style checking (<code>lintr</code>, <code>styler</code>), and coverage.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q1', 2)">C) It disables random number generator seeding and package version tracking, ensuring statistical simulations cannot be reproduced.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q1', 3)">D) It replaces automated pipeline dependency graphs with manual ad-hoc interactive script executions.</button>
             </div>
             <div class="quiz-explanation" id="exp-rreproducibleresearch_l6_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rreproducibleresearch_l6_q2">
-            <div class="quiz-q-text">Regarding Version Control Integration & Continuous Validation (Tier 6), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{CI\_Status} = \bigwedge_{j=1}^M \left( \text{TestJob}_j == \text{Success} \right) \land (\text{Coverage} \ge 90\%)$ in the context of automated github actions testing pipelines, style checking (`lintr`, `styler`), and coverage?</div>
+            <div class="quiz-q-text">Regarding Version Control Integration & Continuous Validation (Tier 6), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{CI\_Status} = \bigwedge_{j=1}^M \left( \text{TestJob}_j == \text{Success} \right) \land (\text{Coverage} \ge 90\%)$ in the context of automated github actions testing pipelines, style checking (<code>lintr</code>, <code>styler</code>), and coverage?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q2', 0)">A) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q2', 1)">B) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q2', 2)">C) The system replaces all terms in $\text{CI\_Status} = \bigwedge_{j=1}^M \left( \text{TestJob}_j == \text{Success} \right) \land (\text{Coverage} \ge 90\%)$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q2', 3)">D) The algorithm evaluates $\text{CI\_Status} = \bigwedge_{j=1}^M \left( \text{TestJob}_j == \text{Success} \right) \land (\text{Coverage} \ge 90\%)$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during automated github actions testing pipelines, style checking (`lintr`, `styler`), and coverage.</button>
+                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q2', 0)">A) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q2', 1)">B) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q2', 2)">C) The system replaces all terms in $\text{CI\_Status} = \bigwedge_{j=1}^M \left( \text{TestJob}_j == \text{Success} \right) \land (\text{Coverage} \ge 90\%)$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q2', 3)">D) The algorithm evaluates $\text{CI\_Status} = \bigwedge_{j=1}^M \left( \text{TestJob}_j == \text{Success} \right) \land (\text{Coverage} \ge 90\%)$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during automated github actions testing pipelines, style checking (<code>lintr</code>, <code>styler</code>), and coverage.</button>
             </div>
             <div class="quiz-explanation" id="exp-rreproducibleresearch_l6_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rreproducibleresearch_l6_q3">
-            <div class="quiz-q-text">When deploying Version Control Integration & Continuous Validation within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for automated github actions testing pipelines, style checking (`lintr`, `styler`), and coverage?</div>
+            <div class="quiz-q-text">When deploying Version Control Integration & Continuous Validation within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for automated github actions testing pipelines, style checking (<code>lintr</code>, <code>styler</code>), and coverage?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q3', 0)">A) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for automated github actions testing pipelines, style checking (`lintr`, `styler`), and coverage.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q3', 1)">B) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q3', 3)">D) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>
+                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q3', 0)">A) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for automated github actions testing pipelines, style checking (<code>lintr</code>, <code>styler</code>), and coverage.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q3', 1)">B) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rreproducibleresearch_l6_q3', 3)">D) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>
             </div>
             <div class="quiz-explanation" id="exp-rreproducibleresearch_l6_q3"></div>
         </div>
@@ -1547,7 +1548,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 7.2</div>
                 <h3>Computational Algorithms & Implementation in R for Regulatory Compliance & 21 CFR Part 11 Audit Trails</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how regulatory compliance & 21 cfr part 11 audit trails is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during regulatory compliance & 21 cfr part 11 audit trails.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -1859,19 +1860,19 @@ var quizAnswers = {
     },
     "rreproducibleresearch_l3_q1": {
         "correct": 2,
-        "exp": "In Deterministic Environment Management with `renv`, production computational infrastructure couples reproducible workflows (renv, targets) with parallel computation to optimize package lockfiles (`renv.lock`), isolated library caches, and immutable package hashes."
+        "exp": "In Deterministic Environment Management with renv, production computational infrastructure couples reproducible workflows (renv, targets) with parallel computation to optimize package lockfiles (renv.lock), isolated library caches, and immutable package hashes."
     },
     "rreproducibleresearch_l3_q2": {
         "correct": 2,
-        "exp": "In Reproducible Research in R, $\\operatorname{renv::snapshot}() \\implies \\text{Hash}_{\\text{env}} = \\mathcal{H}(\\{\\text{Pkg}_i, \\text{Version}_i, \\text{Repo}_i\\})$ models the formal statistical mechanics and quantitative boundaries governing package lockfiles (`renv.lock`), isolated library caches, and immutable package hashes, ensuring rigorous parameter estimation."
+        "exp": "In Reproducible Research in R, $\\operatorname{renv::snapshot}() \\implies \\text{Hash}_{\\text{env}} = \\mathcal{H}(\\{\\text{Pkg}_i, \\text{Version}_i, \\text{Repo}_i\\})$ models the formal statistical mechanics and quantitative boundaries governing package lockfiles (renv.lock), isolated library caches, and immutable package hashes, ensuring rigorous parameter estimation."
     },
     "rreproducibleresearch_l3_q3": {
         "correct": 3,
-        "exp": "In semiconductor manufacturing and foundry services, operational success requires rigorous data validation, spatial awareness, and reproducible modeling when analyzing package lockfiles (`renv.lock`), isolated library caches, and immutable package hashes."
+        "exp": "In semiconductor manufacturing and foundry services, operational success requires rigorous data validation, spatial awareness, and reproducible modeling when analyzing package lockfiles (renv.lock), isolated library caches, and immutable package hashes."
     },
     "rreproducibleresearch_l4_q1": {
         "correct": 0,
-        "exp": "In Workflow Automation with Make-like DAGs (`targets`), production computational infrastructure couples reproducible workflows (renv, targets) with parallel computation to optimize skip-clean pipelines, cryptographic hash tracking, and automated cache invalidation."
+        "exp": "In Workflow Automation with Make-like DAGs (targets), production computational infrastructure couples reproducible workflows (renv, targets) with parallel computation to optimize skip-clean pipelines, cryptographic hash tracking, and automated cache invalidation."
     },
     "rreproducibleresearch_l4_q2": {
         "correct": 0,
@@ -1895,15 +1896,15 @@ var quizAnswers = {
     },
     "rreproducibleresearch_l6_q1": {
         "correct": 1,
-        "exp": "In Version Control Integration & Continuous Validation, production computational infrastructure couples reproducible workflows (renv, targets) with parallel computation to optimize automated github actions testing pipelines, style checking (`lintr`, `styler`), and coverage."
+        "exp": "In Version Control Integration & Continuous Validation, production computational infrastructure couples reproducible workflows (renv, targets) with parallel computation to optimize automated github actions testing pipelines, style checking (lintr, styler), and coverage."
     },
     "rreproducibleresearch_l6_q2": {
         "correct": 3,
-        "exp": "In Reproducible Research in R, $\\text{CI\\_Status} = \\bigwedge_{j=1}^M \\left( \\text{TestJob}_j == \\text{Success} \\right) \\land (\\text{Coverage} \\ge 90\\%)$ models the formal statistical mechanics and quantitative boundaries governing automated github actions testing pipelines, style checking (`lintr`, `styler`), and coverage, ensuring rigorous parameter estimation."
+        "exp": "In Reproducible Research in R, $\\text{CI\\_Status} = \\bigwedge_{j=1}^M \\left( \\text{TestJob}_j == \\text{Success} \\right) \\land (\\text{Coverage} \\ge 90\\%)$ models the formal statistical mechanics and quantitative boundaries governing automated github actions testing pipelines, style checking (lintr, styler), and coverage, ensuring rigorous parameter estimation."
     },
     "rreproducibleresearch_l6_q3": {
         "correct": 0,
-        "exp": "In semiconductor manufacturing and foundry services, operational success requires rigorous data validation, spatial awareness, and reproducible modeling when analyzing automated github actions testing pipelines, style checking (`lintr`, `styler`), and coverage."
+        "exp": "In semiconductor manufacturing and foundry services, operational success requires rigorous data validation, spatial awareness, and reproducible modeling when analyzing automated github actions testing pipelines, style checking (lintr, styler), and coverage."
     },
     "rreproducibleresearch_l7_q1": {
         "correct": 2,

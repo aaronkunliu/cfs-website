@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -736,10 +737,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 1.2</div>
                 <h3>Memory-Mapped I/O (MMIO) vs Port-Mapped I/O (PMIO)</h3>
-                <p>Processors communicate with device controllers through two distinct hardware paradigms: Port-Mapped I/O (PMIO) and Memory-Mapped I/O (MMIO). In legacy x86 systems, PMIO used a separate 16-bit I/O address space accessed only via dedicated assembly instructions: `IN` and `OUT`.</p>
-                <p>Modern computing architectures universally prefer Memory-Mapped I/O (MMIO). The controller registers are mapped directly into the physical address space of the CPU. A driver communicates with a 100-gigabit network card or GPU simply by reading and writing standard memory pointers (`*reg = 0x1`), leveraging all standard CPU load/store instructions.</p>
+                <p>Processors communicate with device controllers through two distinct hardware paradigms: Port-Mapped I/O (PMIO) and Memory-Mapped I/O (MMIO). In legacy x86 systems, PMIO used a separate 16-bit I/O address space accessed only via dedicated assembly instructions: <code>IN</code> and <code>OUT</code>.</p>
+                <p>Modern computing architectures universally prefer Memory-Mapped I/O (MMIO). The controller registers are mapped directly into the physical address space of the CPU. A driver communicates with a 100-gigabit network card or GPU simply by reading and writing standard memory pointers (<code>*reg = 0x1</code>), leveraging all standard CPU load/store instructions.</p>
                 <ul>
-                    <li><strong>Port-Mapped I/O (PMIO):</strong> Separate 64KB I/O address space requiring special privileged CPU instructions (`IN`, `OUT`).</li><li><strong>Memory-Mapped I/O (MMIO):</strong> Peripheral control registers mapped into standard address space, accessed via pointer dereferences.</li>
+                    <li><strong>Port-Mapped I/O (PMIO):</strong> Separate 64KB I/O address space requiring special privileged CPU instructions (<code>IN</code>, <code>OUT</code>).</li><li><strong>Memory-Mapped I/O (MMIO):</strong> Peripheral control registers mapped into standard address space, accessed via pointer dereferences.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -857,7 +858,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 2.1</div>
                 <h3>The Busy-Waiting Polling Bottleneck</h3>
-                <p>The simplest method for a CPU to communicate with a device is Polling (busy-waiting). The operating system executes a tight loop continuously reading the controller's Status Register: `while ((status &amp; READY) == 0);`. If a network packet arrives or a key is pressed, the loop detects the ready bit and processes the data.</p>
+                <p>The simplest method for a CPU to communicate with a device is Polling (busy-waiting). The operating system executes a tight loop continuously reading the controller's Status Register: <code>while ((status &amp; READY) == 0);</code>. If a network packet arrives or a key is pressed, the loop detects the ready bit and processes the data.</p>
                 <p>The fatal flaw of polling is extreme CPU waste. If a human types 5 keys per second, the processor executes hundreds of millions of fruitless reads in the idle gaps, consuming 100% of a core's execution time, burning power, generating heat, and starving other applications.</p>
                 <ul>
                     <li><strong>Polling Overhead:</strong> 99.999% of CPU cycles wasted checking unchanged hardware status flags.</li><li><strong>When Polling Wins:</strong> Polling is optimal only when the device is known to respond in sub-microsecond time frames (e.g., DPDK high-speed networking).</li>
@@ -886,7 +887,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 2.3</div>
                 <h3>Message Signaled Interrupts (MSI & MSI-X)</h3>
                 <p>Legacy PCI architectures routed interrupts through four shared physical pins (INTA#, INTB#, INTC#, INTD#). As servers added dozens of high-speed multi-port expansion cards, sharing four physical lines created severe interrupt storms, where the CPU had to query every device on a shared line to find which one fired.</p>
-                <p>PCI Express introduced Message Signaled Interrupts (MSI) and MSI-X, eliminating physical interrupt pins entirely. When an MSI-X device needs to interrupt the CPU, it simply performs an in-band DMA memory write to a special architectural address (`0xFEE00000` on x86). MSI-X supports up to 2,048 independent interrupt vectors per device, targeting specific CPU cores.</p>
+                <p>PCI Express introduced Message Signaled Interrupts (MSI) and MSI-X, eliminating physical interrupt pins entirely. When an MSI-X device needs to interrupt the CPU, it simply performs an in-band DMA memory write to a special architectural address (<code>0xFEE00000</code> on x86). MSI-X supports up to 2,048 independent interrupt vectors per device, targeting specific CPU cores.</p>
                 <ul>
                     <li><strong>Pinless Interrupts:</strong> Interrupts delivered as ordinary memory write packets over high-speed PCIe serial lanes.</li><li><strong>Per-Core Vector Steering:</strong> High-speed network cards route specific RX/TX packet queues directly to dedicated CPU cores, avoiding cross-core locking.</li>
                 </ul>
@@ -1023,7 +1024,7 @@ html,body{overflow-x:clip}
                 <p>When a peripheral writes data directly to RAM via DMA, it bypasses the CPU's on-die L1/L2/L3 caches. If the CPU recently cached that memory address, the cache now contains stale data. Conversely, if the CPU wrote data that still sits dirty in cache, the DMA controller reads stale data from RAM.</p>
                 <p>On hardware with cache-coherent interconnects (like x86 PCIe Root Complexes with bus snooping), the hardware automatically invalidates or flushes matching cache lines during DMA transfers. On non-coherent architectures (like many ARM microcontrollers), the kernel driver must explicitly execute cache invalidation and memory barrier instructions before and after every DMA transfer.</p>
                 <ul>
-                    <li><strong>Hardware Bus Snooping:</strong> Root Complex monitoring PCIe DMA transactions and updating CPU cache tags automatically.</li><li><strong>Explicit Cache Maintenance:</strong> `dma_sync_single_for_cpu()` and `dma_sync_single_for_device()` flushing dirty cache lines.</li>
+                    <li><strong>Hardware Bus Snooping:</strong> Root Complex monitoring PCIe DMA transactions and updating CPU cache tags automatically.</li><li><strong>Explicit Cache Maintenance:</strong> <code>dma_sync_single_for_cpu()</code> and <code>dma_sync_single_for_device()</code> flushing dirty cache lines.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1130,7 +1131,7 @@ html,body{overflow-x:clip}
                 <p>A device driver is a kernel software module that translates generic operating system abstractions (read, write, open, close) into device-specific hardware register manipulations. In Linux, device drivers are categorized primarily as Character Devices, Block Devices, or Network Interfaces.</p>
                 <p>Character devices (serial ports, sensor transducers, sound cards) stream unbuffered sequential bytes directly to applications. Block devices (SSDs, hard drives) transfer fixed-size blocks mediated by the kernel page cache. Drivers register major numbers (identifying driver type) and minor numbers (identifying specific physical hardware instances).</p>
                 <ul>
-                    <li><strong>Character Devices (`cdev`):</strong> Direct byte-stream access represented in `/dev` filesystem nodes via `mknod`.</li><li><strong>Operations Table:</strong> `struct file_operations` mapping VFS open, read, write, and ioctl functions to driver C routines.</li>
+                    <li><strong>Character Devices (<code>cdev</code>):</strong> Direct byte-stream access represented in <code>/dev</code> filesystem nodes via <code>mknod</code>.</li><li><strong>Operations Table:</strong> <code>struct file_operations</code> mapping VFS open, read, write, and ioctl functions to driver C routines.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1156,7 +1157,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 4.3</div>
                 <h3>Threaded Interrupt Handlers & Latency Bounds</h3>
                 <p>In traditional Linux, softirqs run in an arbitrary interrupt context, stealing time from whatever user process was running when the interrupt triggered. This makes strict real-time deadline guarantees impossible.</p>
-                <p>The PREEMPT_RT patch and modern Linux introduced Threaded Interrupt Handlers (`request_threaded_irq()`). The bottom half executes inside a dedicated real-time kernel thread (`ksoftirqd` or `irq/XX`). This allows the operating system scheduler to assign standard real-time priorities (SCHED_FIFO) to interrupt processing, preventing high-bandwidth network floods from starving critical control tasks.</p>
+                <p>The PREEMPT_RT patch and modern Linux introduced Threaded Interrupt Handlers (<code>request_threaded_irq()</code>). The bottom half executes inside a dedicated real-time kernel thread (<code>ksoftirqd</code> or <code>irq/XX</code>). This allows the operating system scheduler to assign standard real-time priorities (SCHED_FIFO) to interrupt processing, preventing high-bandwidth network floods from starving critical control tasks.</p>
                 <ul>
                     <li><strong>ksoftirqd Daemons:</strong> Per-core kernel threads executing deferred bottom-half work under scheduler control.</li><li><strong>Priority Inversion Prevention:</strong> Critical real-time control threads can be given higher scheduling priority than non-urgent network drivers.</li>
                 </ul>
@@ -1425,7 +1426,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 6.3</div>
                 <h3>Kernel Bypass Drivers (DPDK & SPDK)</h3>
-                <p>Even with multi-core CPUs and gigabit links, standard Linux network stacks struggle to process 100-gigabit links (transmitting 148 million packets per second). The kernel overhead of handling 148 million interrupts, allocating `sk_buff` structs, and context switching overwhelms the CPU.</p>
+                <p>Even with multi-core CPUs and gigabit links, standard Linux network stacks struggle to process 100-gigabit links (transmitting 148 million packets per second). The kernel overhead of handling 148 million interrupts, allocating <code>sk_buff</code> structs, and context switching overwhelms the CPU.</p>
                 <p>Kernel Bypass frameworks—such as DPDK (Data Plane Development Kit) for networking and SPDK (Storage Performance Development Kit) for NVMe—completely eliminate the kernel from the data path. User-space applications map device MMIO registers directly into their process memory via VFIO and run high-speed lockless polling loops.</p>
                 <ul>
                     <li><strong>Poll Mode Drivers (PMD):</strong> Continuously polling hardware descriptor rings in user space, achieving sub-microsecond packet latency.</li><li><strong>Zero-Copy Data Plane:</strong> Application processes packet payloads directly in DMA ring buffers without kernel context switches.</li>
@@ -1835,7 +1836,7 @@ function switchLevel(lvl) {
 var quizAnswers = {
     "iodevicemanagement_l1_q1": {
         "correct": 0,
-        "exp": "MMIO maps hardware device registers directly into physical address space, allowing ordinary pointer dereferences (`*ptr`) to control hardware."
+        "exp": "MMIO maps hardware device registers directly into physical address space, allowing ordinary pointer dereferences (*ptr) to control hardware."
     },
     "iodevicemanagement_l1_q2": {
         "correct": 0,

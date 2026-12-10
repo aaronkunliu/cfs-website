@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -735,9 +736,9 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 1.2</div>
-                <h3>Input, Output, and the `std::` Namespace</h3>
-                <p>Instead of old `printf` format strings, C++ introduces stream operators: `std::cout &lt;&lt; "Hello!" &lt;&lt; std::endl;`. The chevron arrows `&lt;&lt;` look like data flowing right into the screen!</p>
-                <p>The `std::` prefix means Standard Library. Namespaces are like last names for code, preventing functions from getting mixed up with identically named functions written by other programmers.</p>
+                <h3>Input, Output, and the <code>std::</code> Namespace</h3>
+                <p>Instead of old <code>printf</code> format strings, C++ introduces stream operators: <code>std::cout &lt;&lt; "Hello!" &lt;&lt; std::endl;</code>. The chevron arrows <code>&lt;&lt;</code> look like data flowing right into the screen!</p>
+                <p>The <code>std::</code> prefix means Standard Library. Namespaces are like last names for code, preventing functions from getting mixed up with identically named functions written by other programmers.</p>
                 <ul>
                     <li><strong>std::cout:</strong> Character output stream sending data to the console.</li><li><strong>Namespace:</strong> A declarative region providing scope to identifiers inside it.</li>
                 </ul>
@@ -750,10 +751,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 1.3</div>
                 <h3>References vs Pointers</h3>
-                <p>In C, you had to use pointers with tricky `*` and `&amp;` symbols to modify variables. C++ introduces 'References' (`int&amp; ref = x;`), which are clean, safe nicknames for an existing variable.</p>
+                <p>In C, you had to use pointers with tricky <code>*</code> and <code>&amp;</code> symbols to modify variables. C++ introduces 'References' (<code>int&amp; ref = x;</code>), which are clean, safe nicknames for an existing variable.</p>
                 <p>Once bound to a variable, a reference can never be NULL and can never be changed to point to something else. Passing by reference gives you the speed of pointers without the danger!</p>
                 <ul>
-                    <li><strong>Reference (`&amp;`):</strong> An immutable alias to an existing object with zero syntactic indirection.</li><li><strong>Safety:</strong> References cannot be null and do not require dereferencing operators.</li>
+                    <li><strong>Reference (<code>&amp;</code>):</strong> An immutable alias to an existing object with zero syntactic indirection.</li><li><strong>Safety:</strong> References cannot be null and do not require dereferencing operators.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -766,7 +767,7 @@ html,body{overflow-x:clip}
         <div class="lab-header">
             <div class="lab-tag">⚡ Interactive Laboratory L1</div>
             <div class="lab-title">Pass-By-Value vs Pass-By-Reference Simulator</div>
-            <div class="lab-subtitle">Compare memory copy overhead and call stack latency when passing large data structures by value versus by `const` reference.</div>
+            <div class="lab-subtitle">Compare memory copy overhead and call stack latency when passing large data structures by value versus by <code>const</code> reference.</div>
         </div>
         <div class="lab-content">
             <div class="controls-grid">
@@ -848,7 +849,7 @@ html,body{overflow-x:clip}
         <div>
             <div class="level-meta-badge">Academic Level 2</div>
             <div class="level-title">Classes, Encapsulation & Member Functions</div>
-            <div class="level-subtitle">Build object-oriented software with constructors, destructors, encapsulation (`public`/`private`), and method overloading.</div>
+            <div class="level-subtitle">Build object-oriented software with constructors, destructors, encapsulation (<code>public</code>/<code>private</code>), and method overloading.</div>
         </div>
     </div>
 
@@ -858,7 +859,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 2.1</div>
                 <h3>Classes and Encapsulation</h3>
                 <p>A class is a blueprint for creating objects. In C++, a class bundles state (member variables) together with behavior (member functions/methods).</p>
-                <p>Encapsulation protects data: members marked `private:` can only be accessed by the class's own methods, preventing external code from accidentally corrupting internal invariants.</p>
+                <p>Encapsulation protects data: members marked <code>private:</code> can only be accessed by the class's own methods, preventing external code from accidentally corrupting internal invariants.</p>
                 <ul>
                     <li><strong>private:</strong> Internal members hidden from outside code.</li><li><strong>public:</strong> Interface methods callable by any part of the program.</li>
                 </ul>
@@ -871,7 +872,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 2.2</div>
                 <h3>Constructors and Member Initializer Lists</h3>
-                <p>When an object is born, its Constructor is called automatically to initialize variables. C++ provides Member Initializer Lists (`: member(val)`), which initialize fields directly rather than default-constructing and assigning them.</p>
+                <p>When an object is born, its Constructor is called automatically to initialize variables. C++ provides Member Initializer Lists (<code>: member(val)</code>), which initialize fields directly rather than default-constructing and assigning them.</p>
                 <p>You can provide multiple constructors with different argument lists (Constructor Overloading), letting users create objects in multiple convenient ways.</p>
                 <ul>
                     <li><strong>Constructor:</strong> Special member function with identical name to the class.</li><li><strong>Initializer List:</strong> Initializing members directly before the constructor body executes.</li>
@@ -884,11 +885,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 2.3</div>
-                <h3>The Destructor (`~Class`)</h3>
-                <p>When an object goes out of scope (like reaching the closing brace `}` of a function), its Destructor (`~ClassName()`) runs automatically. This is C++'s secret weapon for automatic cleanup!</p>
+                <h3>The Destructor (<code>~Class</code>)</h3>
+                <p>When an object goes out of scope (like reaching the closing brace <code>}</code> of a function), its Destructor (<code>~ClassName()</code>) runs automatically. This is C++'s secret weapon for automatic cleanup!</p>
                 <p>In the destructor, the object closes open files, releases hardware locks, and frees heap memory—guaranteeing no leaks happen even if errors occur.</p>
                 <ul>
-                    <li><strong>Destructor (`~`):</strong> Invoked automatically when an object's lifetime ends.</li><li><strong>Deterministic Destruction:</strong> Object cleanup happens immediately, not at some unpredictable garbage collector time.</li>
+                    <li><strong>Destructor (<code>~</code>):</strong> Invoked automatically when an object's lifetime ends.</li><li><strong>Deterministic Destruction:</strong> Object cleanup happens immediately, not at some unpredictable garbage collector time.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -939,7 +940,7 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 2 Conceptual Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-cppprogramming_l2_q1">
-            <div class="quiz-q-text">When does an object's destructor (`~ClassName()`) execute in C++?</div>
+            <div class="quiz-q-text">When does an object's destructor (<code>~ClassName()</code>) execute in C++?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('cppprogramming_l2_q1', 0)">A) Automatically and deterministically when the object goes out of scope or is deleted</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l2_q1', 1)">B) Only when the operating system shuts down</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l2_q1', 2)">C) When a background garbage collector runs minutes later</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l2_q1', 3)">D) Only if the programmer manually calls it by name</button>
             </div>
@@ -982,8 +983,8 @@ html,body{overflow-x:clip}
     <div class="level-header">
         <div>
             <div class="level-meta-badge">Academic Level 3</div>
-            <div class="level-title">RAII and Smart Pointers (`unique_ptr`, `shared_ptr`)</div>
-            <div class="level-subtitle">Eliminate manual `delete` and memory leaks forever using Resource Acquisition Is Initialization and smart pointers.</div>
+            <div class="level-title">RAII and Smart Pointers (<code>unique_ptr</code>, <code>shared_ptr</code>)</div>
+            <div class="level-subtitle">Eliminate manual <code>delete</code> and memory leaks forever using Resource Acquisition Is Initialization and smart pointers.</div>
         </div>
     </div>
 
@@ -993,7 +994,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 3.1</div>
                 <h3>The RAII Idiom (Resource Acquisition Is Initialization)</h3>
                 <p>RAII is the most fundamental idiom in all of C++ programming. It states: acquire a resource in an object's constructor, and release it in its destructor.</p>
-                <p>Whether acquiring heap memory, opening files (`std::ifstream`), acquiring thread locks (`std::lock_guard`), or opening network sockets—RAII guarantees the resource is released the exact instant the object goes out of scope, even if an exception is thrown!</p>
+                <p>Whether acquiring heap memory, opening files (<code>std::ifstream</code>), acquiring thread locks (<code>std::lock_guard</code>), or opening network sockets—RAII guarantees the resource is released the exact instant the object goes out of scope, even if an exception is thrown!</p>
                 <ul>
                     <li><strong>RAII:</strong> Tying resource lifecycles directly to local object lifetimes on the stack.</li><li><strong>Exception Safety:</strong> Guarantees clean unwinding and zero resource leaks during stack unwinding.</li>
                 </ul>
@@ -1005,9 +1006,9 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.2</div>
-                <h3>Exclusive Ownership with `std::unique_ptr`</h3>
-                <p>In modern C++, you almost never write `delete`. For resources with a single clear owner, we use `std::unique_ptr&lt;T&gt;`. It owns the heap object exclusively and deletes it automatically when the pointer goes out of scope.</p>
-                <p>A `unique_ptr` cannot be copied (which would cause a double-free), but it can be transferred using move semantics: `auto p2 = std::move(p1);`. Best practice: allocate with `std::make_unique&lt;T&gt;()`.</p>
+                <h3>Exclusive Ownership with <code>std::unique_ptr</code></h3>
+                <p>In modern C++, you almost never write <code>delete</code>. For resources with a single clear owner, we use <code>std::unique_ptr&lt;T&gt;</code>. It owns the heap object exclusively and deletes it automatically when the pointer goes out of scope.</p>
+                <p>A <code>unique_ptr</code> cannot be copied (which would cause a double-free), but it can be transferred using move semantics: <code>auto p2 = std::move(p1);</code>. Best practice: allocate with <code>std::make_unique&lt;T&gt;()</code>.</p>
                 <ul>
                     <li><strong>std::unique_ptr:</strong> Zero-overhead smart pointer with sole ownership of a resource.</li><li><strong>std::make_unique:</strong> Exception-safe helper factory allocating heap memory.</li>
                 </ul>
@@ -1019,9 +1020,9 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.3</div>
-                <h3>Shared Ownership with `std::shared_ptr` and `weak_ptr`</h3>
-                <p>When multiple components must share ownership of an object, `std::shared_ptr` maintains an atomic reference count. Every time a copy is made, the count increments; when a shared pointer is destroyed, the count decrements.</p>
-                <p>When the count reaches zero, the managed object is destroyed. To prevent circular reference memory leaks (where two objects point to each other and never reach zero), we break cycles using `std::weak_ptr`.</p>
+                <h3>Shared Ownership with <code>std::shared_ptr</code> and <code>weak_ptr</code></h3>
+                <p>When multiple components must share ownership of an object, <code>std::shared_ptr</code> maintains an atomic reference count. Every time a copy is made, the count increments; when a shared pointer is destroyed, the count decrements.</p>
+                <p>When the count reaches zero, the managed object is destroyed. To prevent circular reference memory leaks (where two objects point to each other and never reach zero), we break cycles using <code>std::weak_ptr</code>.</p>
                 <ul>
                     <li><strong>Reference Counting:</strong> Atomic counter tracking active shared_ptr instances.</li><li><strong>std::weak_ptr:</strong> Non-owning observer that does not increment the reference count.</li>
                 </ul>
@@ -1036,7 +1037,7 @@ html,body{overflow-x:clip}
         <div class="lab-header">
             <div class="lab-tag">⚡ Interactive Laboratory L3</div>
             <div class="lab-title">Smart Pointer Reference Count & Lifetime Lab</div>
-            <div class="lab-subtitle">Simulate creating, copying, and destroying `std::shared_ptr` and `std::weak_ptr` instances to monitor atomic reference count transitions.</div>
+            <div class="lab-subtitle">Simulate creating, copying, and destroying <code>std::shared_ptr</code> and <code>std::weak_ptr</code> instances to monitor atomic reference count transitions.</div>
         </div>
         <div class="lab-content">
             <div class="controls-grid">
@@ -1074,14 +1075,14 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 3 Conceptual Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-cppprogramming_l3_q1">
-            <div class="quiz-q-text">What is the memory size overhead of `std::unique_ptr&lt;T&gt;` compared to a raw pointer `T*`?</div>
+            <div class="quiz-q-text">What is the memory size overhead of <code>std::unique_ptr&lt;T&gt;</code> compared to a raw pointer <code>T*</code>?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('cppprogramming_l3_q1', 0)">A) Zero overhead; it compiles down to the exact same size as a raw pointer</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l3_q1', 1)">B) 8 extra bytes for tracking</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l3_q1', 2)">C) 64 bytes for a control block</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l3_q1', 3)">D) It is 5 times larger</button>
             </div>
             <div class="quiz-explanation" id="exp-cppprogramming_l3_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-cppprogramming_l3_q2">
-            <div class="quiz-q-text">Why is `std::weak_ptr` used alongside `std::shared_ptr`?</div>
+            <div class="quiz-q-text">Why is <code>std::weak_ptr</code> used alongside <code>std::shared_ptr</code>?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('cppprogramming_l3_q2', 0)">A) To observe shared objects without incrementing the reference count, preventing cyclic dependency memory leaks</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l3_q2', 1)">B) To make pointers run faster on mobile phones</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l3_q2', 2)">C) To make private variables public</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l3_q2', 3)">D) Because shared_ptr is deprecated</button>
             </div>
@@ -1118,7 +1119,7 @@ html,body{overflow-x:clip}
         <div>
             <div class="level-meta-badge">Academic Level 4 • Undergraduate</div>
             <div class="level-title">Move Semantics, Rvalues, and Perfect Forwarding</div>
-            <div class="level-subtitle">Master rvalue references (`&&`), `std::move`, move constructors, the Rule of Five, and `std::forward`.</div>
+            <div class="level-subtitle">Master rvalue references (<code>&&</code>), <code>std::move</code>, move constructors, the Rule of Five, and <code>std::forward</code>.</div>
         </div>
     </div>
 
@@ -1126,11 +1127,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 4.1</div>
-                <h3>Lvalues, Rvalues, and Rvalue References (`&amp;&amp;`)</h3>
-                <p>In C++, an 'lvalue' is an object that has an identifiable identity and memory address (you can take `&amp;x`). An 'rvalue' is a temporary value that is about to expire (like the result of `x + y` or a temporary string).</p>
-                <p>C++11 introduced rvalue references (`T&amp;&amp;`). An rvalue reference binds exclusively to expiring temporaries, allowing us to steal their internal resources rather than performing slow deep copies!</p>
+                <h3>Lvalues, Rvalues, and Rvalue References (<code>&amp;&amp;</code>)</h3>
+                <p>In C++, an 'lvalue' is an object that has an identifiable identity and memory address (you can take <code>&amp;x</code>). An 'rvalue' is a temporary value that is about to expire (like the result of <code>x + y</code> or a temporary string).</p>
+                <p>C++11 introduced rvalue references (<code>T&amp;&amp;</code>). An rvalue reference binds exclusively to expiring temporaries, allowing us to steal their internal resources rather than performing slow deep copies!</p>
                 <ul>
-                    <li><strong>lvalue:</strong> Named memory location with persistent identity.</li><li><strong>rvalue:</strong> Temporary, expiring expression with no persistent name.</li><li><strong>Rvalue Reference (`&amp;&amp;`):</strong> Type binding that enables destructive resource stealing.</li>
+                    <li><strong>lvalue:</strong> Named memory location with persistent identity.</li><li><strong>rvalue:</strong> Temporary, expiring expression with no persistent name.</li><li><strong>Rvalue Reference (<code>&amp;&amp;</code>):</strong> Type binding that enables destructive resource stealing.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1140,11 +1141,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 4.2</div>
-                <h3>Move Constructors and `std::move`</h3>
-                <p>Consider a `std::vector` containing 10,000,000 integers. Copying it requires allocating 40 MB of RAM and copying every number. Moving it simply copies three internal pointers (begin, end, capacity) and sets the source pointers to NULL!</p>
-                <p>`std::move(x)` does not move anything by itself; it is an unconditional static cast that converts an lvalue into an rvalue, giving the compiler permission to invoke the Move Constructor.</p>
+                <h3>Move Constructors and <code>std::move</code></h3>
+                <p>Consider a <code>std::vector</code> containing 10,000,000 integers. Copying it requires allocating 40 MB of RAM and copying every number. Moving it simply copies three internal pointers (begin, end, capacity) and sets the source pointers to NULL!</p>
+                <p><code>std::move(x)</code> does not move anything by itself; it is an unconditional static cast that converts an lvalue into an rvalue, giving the compiler permission to invoke the Move Constructor.</p>
                 <ul>
-                    <li><strong>Move Constructor:</strong> `Vector(Vector&amp;&amp; other) noexcept;` stealing buffer pointers in nanoseconds.</li><li><strong>std::move:</strong> Unconditional cast `static_cast&lt;T&amp;&amp;&gt;(var)` enabling move dispatch.</li>
+                    <li><strong>Move Constructor:</strong> <code>Vector(Vector&amp;&amp; other) noexcept;</code> stealing buffer pointers in nanoseconds.</li><li><strong>std::move:</strong> Unconditional cast <code>static_cast&lt;T&amp;&amp;&gt;(var)</code> enabling move dispatch.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1154,9 +1155,9 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 4.3</div>
-                <h3>The Rule of 5 and Perfect Forwarding (`std::forward`)</h3>
+                <h3>The Rule of 5 and Perfect Forwarding (<code>std::forward</code>)</h3>
                 <p>If your class manages a raw resource, you must define or default the 'Rule of Five': Destructor, Copy Constructor, Copy Assignment, Move Constructor, and Move Assignment.</p>
-                <p>In template metaprogramming, universal (forwarding) references `T&amp;&amp;` preserve the value category of arguments. `std::forward&lt;T&gt;(arg)` forwards lvalues as lvalues and rvalues as rvalues without unwanted copies.</p>
+                <p>In template metaprogramming, universal (forwarding) references <code>T&amp;&amp;</code> preserve the value category of arguments. <code>std::forward&lt;T&gt;(arg)</code> forwards lvalues as lvalues and rvalues as rvalues without unwanted copies.</p>
                 <ul>
                     <li><strong>Rule of 5:</strong> Ensuring consistent resource management across copies and moves.</li><li><strong>Perfect Forwarding:</strong> Forwarding arguments with exact lvalue/rvalue category preservation.</li>
                 </ul>
@@ -1209,9 +1210,9 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 4 Conceptual Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-cppprogramming_l4_q1">
-            <div class="quiz-q-text">What does `std::move(x)` actually do at runtime?</div>
+            <div class="quiz-q-text">What does <code>std::move(x)</code> actually do at runtime?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l4_q1', 0)">A) It performs a compile-time static cast of `x` to an rvalue reference (`T&amp;&amp;`), enabling move constructor invocation</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l4_q1', 1)">B) It physically copies the memory blocks to a new address</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l4_q1', 2)">C) It starts a background thread to transfer data</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l4_q1', 3)">D) It deletes `x` from RAM</button>
+                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l4_q1', 0)">A) It performs a compile-time static cast of <code>x</code> to an rvalue reference (<code>T&amp;&amp;</code>), enabling move constructor invocation</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l4_q1', 1)">B) It physically copies the memory blocks to a new address</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l4_q1', 2)">C) It starts a background thread to transfer data</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l4_q1', 3)">D) It deletes <code>x</code> from RAM</button>
             </div>
             <div class="quiz-explanation" id="exp-cppprogramming_l4_q1"></div>
         </div>
@@ -1223,7 +1224,7 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-cppprogramming_l4_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-cppprogramming_l4_q3">
-            <div class="quiz-q-text">What is the purpose of `std::forward&lt;T&gt;(arg)` in template functions?</div>
+            <div class="quiz-q-text">What is the purpose of <code>std::forward&lt;T&gt;(arg)</code> in template functions?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('cppprogramming_l4_q3', 0)">A) To preserve the exact value category (lvalue or rvalue) of an argument when passing it to another function</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l4_q3', 1)">B) To print the variable to stdout</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l4_q3', 2)">C) To advance an iterator forward by one element</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l4_q3', 3)">D) To send a packet over the internet</button>
             </div>
@@ -1253,7 +1254,7 @@ html,body{overflow-x:clip}
         <div>
             <div class="level-meta-badge">Academic Level 5 • Graduate</div>
             <div class="level-title">Template Metaprogramming & Compile-Time Computation</div>
-            <div class="level-subtitle">Harness variadic templates, `constexpr`, `consteval`, SFINAE (`std::enable_if`), and type traits for zero-cost metaprogramming.</div>
+            <div class="level-subtitle">Harness variadic templates, <code>constexpr</code>, <code>consteval</code>, SFINAE (<code>std::enable_if</code>), and type traits for zero-cost metaprogramming.</div>
         </div>
     </div>
 
@@ -1262,10 +1263,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 5.1</div>
                 <h3>Templates and Generic Code Generation</h3>
-                <p>Templates allow writing a single function or class that works with any type: `template&lt;typename T&gt; T max(T a, T b)`. The compiler instantiates a concrete copy for each unique type at compile time.</p>
-                <p>Variadic templates (`template&lt;typename... Args&gt;`) accept an arbitrary number of arguments using parameter packs and fold expressions (e.g. `(args + ...)`), enabling type-safe logging and tuple constructs.</p>
+                <p>Templates allow writing a single function or class that works with any type: <code>template&lt;typename T&gt; T max(T a, T b)</code>. The compiler instantiates a concrete copy for each unique type at compile time.</p>
+                <p>Variadic templates (<code>template&lt;typename... Args&gt;</code>) accept an arbitrary number of arguments using parameter packs and fold expressions (e.g. <code>(args + ...)</code>), enabling type-safe logging and tuple constructs.</p>
                 <ul>
-                    <li><strong>Template Instantiation:</strong> Generating concrete machine code per distinct type argument.</li><li><strong>Fold Expressions (C++17):</strong> Unpacking parameter packs with binary operators: `(args + ...)`.</li>
+                    <li><strong>Template Instantiation:</strong> Generating concrete machine code per distinct type argument.</li><li><strong>Fold Expressions (C++17):</strong> Unpacking parameter packs with binary operators: <code>(args + ...)</code>.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1275,9 +1276,9 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.2</div>
-                <h3>Compile-Time Computation: `constexpr` and `consteval`</h3>
-                <p>Why calculate values when the program runs if you can calculate them during compilation? `constexpr` functions can execute both at compile-time and runtime.</p>
-                <p>C++20 introduced `consteval` (immediate functions), which MUST execute at compile-time. If the argument cannot be computed at compile time, the compiler raises a hard compilation error, guaranteeing zero runtime cost!</p>
+                <h3>Compile-Time Computation: <code>constexpr</code> and <code>consteval</code></h3>
+                <p>Why calculate values when the program runs if you can calculate them during compilation? <code>constexpr</code> functions can execute both at compile-time and runtime.</p>
+                <p>C++20 introduced <code>consteval</code> (immediate functions), which MUST execute at compile-time. If the argument cannot be computed at compile time, the compiler raises a hard compilation error, guaranteeing zero runtime cost!</p>
                 <ul>
                     <li><strong>constexpr:</strong> Function or variable evaluated at compile time if arguments are constant expressions.</li><li><strong>consteval (Immediate):</strong> Enforces strict compile-time evaluation with zero runtime emission.</li>
                 </ul>
@@ -1289,9 +1290,9 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.3</div>
-                <h3>SFINAE and Type Traits (`&lt;type_traits&gt;`)</h3>
+                <h3>SFINAE and Type Traits (<code>&lt;type_traits&gt;</code>)</h3>
                 <p>SFINAE stands for 'Substitution Failure Is Not An Error'. When the compiler inspects overloaded templates, if substituting a template parameter creates an invalid signature, the compiler simply drops that overload without failing.</p>
-                <p>Combined with `std::enable_if` and `&lt;type_traits&gt;` (like `std::is_integral&lt;T&gt;::value`), SFINAE enables conditional compilation of methods tailored exclusively for integer, floating-point, or pointer types.</p>
+                <p>Combined with <code>std::enable_if</code> and <code>&lt;type_traits&gt;</code> (like <code>std::is_integral&lt;T&gt;::value</code>), SFINAE enables conditional compilation of methods tailored exclusively for integer, floating-point, or pointer types.</p>
                 <ul>
                     <li><strong>SFINAE:</strong> Ill-formed template substitutions simply disqualify the candidate overload.</li><li><strong>std::enable_if:</strong> Enabling or disabling function overloads based on compile-time boolean type traits.</li>
                 </ul>
@@ -1306,7 +1307,7 @@ html,body{overflow-x:clip}
         <div class="lab-header">
             <div class="lab-tag">⚡ Interactive Laboratory L5</div>
             <div class="lab-title">Compile-Time vs Runtime Factorial Benchmark</div>
-            <div class="lab-subtitle">Compare compile-time `consteval` execution yielding a single immediate constant in machine code versus recursive runtime execution.</div>
+            <div class="lab-subtitle">Compare compile-time <code>consteval</code> execution yielding a single immediate constant in machine code versus recursive runtime execution.</div>
         </div>
         <div class="lab-content">
             <div class="controls-grid">
@@ -1351,14 +1352,14 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-cppprogramming_l5_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-cppprogramming_l5_q2">
-            <div class="quiz-q-text">What is the key difference between a `constexpr` function and a C++20 `consteval` function?</div>
+            <div class="quiz-q-text">What is the key difference between a <code>constexpr</code> function and a C++20 <code>consteval</code> function?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l5_q2', 0)">A) `consteval` guarantees that the function executes strictly at compile time, whereas `constexpr` can run at runtime if arguments are not constant</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l5_q2', 1)">B) `consteval` functions run on GPUs</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l5_q2', 2)">C) `constexpr` only works on strings</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l5_q2', 3)">D) There is no difference</button>
+                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l5_q2', 0)">A) <code>consteval</code> guarantees that the function executes strictly at compile time, whereas <code>constexpr</code> can run at runtime if arguments are not constant</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l5_q2', 1)">B) <code>consteval</code> functions run on GPUs</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l5_q2', 2)">C) <code>constexpr</code> only works on strings</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l5_q2', 3)">D) There is no difference</button>
             </div>
             <div class="quiz-explanation" id="exp-cppprogramming_l5_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-cppprogramming_l5_q3">
-            <div class="quiz-q-text">What C++17 feature simplifies unpacking parameter packs with binary operators like `(args + ...)`?</div>
+            <div class="quiz-q-text">What C++17 feature simplifies unpacking parameter packs with binary operators like <code>(args + ...)</code>?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('cppprogramming_l5_q3', 0)">A) Fold Expressions</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l5_q3', 1)">B) Lambda expressions</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l5_q3', 2)">C) Destructuring declarations</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l5_q3', 3)">D) Virtual tables</button>
             </div>
@@ -1397,8 +1398,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 6.1</div>
                 <h3>C++20 Concepts: Replacing SFINAE with Clean Constraints</h3>
-                <p>For decades, template errors produced screens of incomprehensible compiler output. C++20 Concepts replaces fragile SFINAE with first-class type constraints using the `concept` and `requires` keywords.</p>
-                <p>We define concepts like `template&lt;typename T&gt; concept Numeric = std::is_arithmetic_v&lt;T&gt;;` and constrain functions: `void calculate(Numeric auto x)`. If an invalid type is passed, the compiler emits a clear 1-line error message!</p>
+                <p>For decades, template errors produced screens of incomprehensible compiler output. C++20 Concepts replaces fragile SFINAE with first-class type constraints using the <code>concept</code> and <code>requires</code> keywords.</p>
+                <p>We define concepts like <code>template&lt;typename T&gt; concept Numeric = std::is_arithmetic_v&lt;T&gt;;</code> and constrain functions: <code>void calculate(Numeric auto x)</code>. If an invalid type is passed, the compiler emits a clear 1-line error message!</p>
                 <ul>
                     <li><strong>Concepts:</strong> Named compile-time predicates constraining template type arguments.</li><li><strong>Requires Clause:</strong> Expressing structural type requirements (methods, return types, operators).</li>
                 </ul>
@@ -1410,11 +1411,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 6.2</div>
-                <h3>Ranges and Pipeable View Adaptors (`std::ranges`)</h3>
-                <p>C++20 Ranges revolutionizes algorithm composition. Instead of passing messy iterator pairs `std::sort(v.begin(), v.end())`, you pass the container directly: `std::ranges::sort(v)`.</p>
-                <p>Even better, range adaptors compose lazily using Unix-style pipes: `v | std::views::filter(is_even) | std::views::transform(square)`. Elements are evaluated on demand with zero intermediate memory allocations!</p>
+                <h3>Ranges and Pipeable View Adaptors (<code>std::ranges</code>)</h3>
+                <p>C++20 Ranges revolutionizes algorithm composition. Instead of passing messy iterator pairs <code>std::sort(v.begin(), v.end())</code>, you pass the container directly: <code>std::ranges::sort(v)</code>.</p>
+                <p>Even better, range adaptors compose lazily using Unix-style pipes: <code>v | std::views::filter(is_even) | std::views::transform(square)</code>. Elements are evaluated on demand with zero intermediate memory allocations!</p>
                 <ul>
-                    <li><strong>Range Views:</strong> Non-owning, lazily evaluated abstractions over iterable data sequences.</li><li><strong>Pipe Syntax (`|`):</strong> Composing data transformation pipelines without temporary vector allocations.</li>
+                    <li><strong>Range Views:</strong> Non-owning, lazily evaluated abstractions over iterable data sequences.</li><li><strong>Pipe Syntax (<code>|</code>):</strong> Composing data transformation pipelines without temporary vector allocations.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1424,9 +1425,9 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 6.3</div>
-                <h3>Stackless Coroutines (`co_await`, `co_yield`, `co_return`)</h3>
+                <h3>Stackless Coroutines (<code>co_await</code>, <code>co_yield</code>, <code>co_return</code>)</h3>
                 <p>Traditional functions run to completion and return. C++20 Coroutines are stackless functions that can suspend execution and resume later, preserving their local state across calls without blocking an OS thread.</p>
-                <p>By implementing a promise type and using `co_yield` (for lazy infinite generators) or `co_await` (for asynchronous non-blocking I/O), developers write high-concurrency event engines that read like sequential synchronous code.</p>
+                <p>By implementing a promise type and using <code>co_yield</code> (for lazy infinite generators) or <code>co_await</code> (for asynchronous non-blocking I/O), developers write high-concurrency event engines that read like sequential synchronous code.</p>
                 <ul>
                     <li><strong>co_yield:</strong> Suspends coroutine and emits a value to the consumer.</li><li><strong>co_await:</strong> Suspends coroutine until an asynchronous event completes.</li><li><strong>Stackless:</strong> Local state stored in a small heap-allocated coroutine frame, not on the OS thread stack.</li>
                 </ul>
@@ -1532,8 +1533,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 7.1</div>
                 <h3>Structure-of-Arrays (SoA) vs Array-of-Structures (AoS)</h3>
-                <p>Traditional OOP favors Array-of-Structures (`std::vector&lt;Particle&gt;`). When looping over particles to update only positions, the CPU wastes memory bandwidth loading velocities, colors, and masses into cache lines.</p>
-                <p>Data-Oriented Design transforms this into Structure-of-Arrays (`struct Particles { vector&lt;float&gt; x, y, z; };`). Contiguous position arrays allow the CPU to stream data at maximum memory bus bandwidth and unlock automatic SIMD vectorization!</p>
+                <p>Traditional OOP favors Array-of-Structures (<code>std::vector&lt;Particle&gt;</code>). When looping over particles to update only positions, the CPU wastes memory bandwidth loading velocities, colors, and masses into cache lines.</p>
+                <p>Data-Oriented Design transforms this into Structure-of-Arrays (<code>struct Particles { vector&lt;float&gt; x, y, z; };</code>). Contiguous position arrays allow the CPU to stream data at maximum memory bus bandwidth and unlock automatic SIMD vectorization!</p>
                 <ul>
                     <li><strong>Data-Oriented Design (DOD):</strong> Arranging data to maximize CPU cache utilization and memory throughput.</li><li><strong>Auto-Vectorization:</strong> Compilers using AVX-512 / NEON registers to process 8–16 floats per cycle.</li>
                 </ul>
@@ -1546,8 +1547,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 7.2</div>
                 <h3>Devirtualization and Curiously Recurring Template Pattern (CRTP)</h3>
-                <p>Traditional runtime polymorphism uses virtual function tables (`vtable`), which add pointer indirection and prevent the compiler from inlining functions. In high-frequency trading and low-latency fab controllers, virtual call overhead is unacceptable.</p>
-                <p>CRTP (`class Derived : public Base&lt;Derived&gt;`) achieves static polymorphism at compile time. The base class invokes derived methods via static casts, allowing full function inlining and devirtualization with zero runtime penalty!</p>
+                <p>Traditional runtime polymorphism uses virtual function tables (<code>vtable</code>), which add pointer indirection and prevent the compiler from inlining functions. In high-frequency trading and low-latency fab controllers, virtual call overhead is unacceptable.</p>
+                <p>CRTP (<code>class Derived : public Base&lt;Derived&gt;</code>) achieves static polymorphism at compile time. The base class invokes derived methods via static casts, allowing full function inlining and devirtualization with zero runtime penalty!</p>
                 <ul>
                     <li><strong>Virtual Dispatch Penalty:</strong> Indirect branch misprediction and missed compiler inlining opportunities.</li><li><strong>CRTP:</strong> Static polymorphism pattern enabling generic base classes with compile-time dispatch.</li>
                 </ul>
@@ -1560,8 +1561,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 7.3</div>
                 <h3>Explicit SIMD Vectorization & std::atomic Memory Fences</h3>
-                <p>Modern x86-64 and ARM processors contain 256-bit and 512-bit vector registers. Using C++23 `&lt;experimental/simd&gt;` or compiler intrinsics (`_mm256_add_ps`), a single CPU instruction adds 8 single-precision floats simultaneously.</p>
-                <p>Combined with fine-grained lock-free `std::atomic` acquire-release fences, ultra-low-latency architectures achieve end-to-end processing latencies under 50 nanoseconds for semiconductor sensor feeds.</p>
+                <p>Modern x86-64 and ARM processors contain 256-bit and 512-bit vector registers. Using C++23 <code>&lt;experimental/simd&gt;</code> or compiler intrinsics (<code>_mm256_add_ps</code>), a single CPU instruction adds 8 single-precision floats simultaneously.</p>
+                <p>Combined with fine-grained lock-free <code>std::atomic</code> acquire-release fences, ultra-low-latency architectures achieve end-to-end processing latencies under 50 nanoseconds for semiconductor sensor feeds.</p>
                 <ul>
                     <li><strong>SIMD (Single Instruction, Multiple Data):</strong> Parallel arithmetic execution across vector lanes.</li><li><strong>Memory Fences:</strong> Fine-grained hardware barriers controlling instruction reordering without locks.</li>
                 </ul>
@@ -1628,7 +1629,7 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-cppprogramming_l7_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-cppprogramming_l7_q3">
-            <div class="quiz-q-text">What does a SIMD instruction (e.g. `_mm256_add_ps`) accomplish in hardware?</div>
+            <div class="quiz-q-text">What does a SIMD instruction (e.g. <code>_mm256_add_ps</code>) accomplish in hardware?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('cppprogramming_l7_q3', 0)">A) Executes an arithmetic operation on multiple data elements simultaneously across wide vector registers in a single clock cycle</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l7_q3', 1)">B) Compresses files into ZIP archives</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l7_q3', 2)">C) Sends packets over Ethernet</button>                <button class="quiz-option" onclick="checkQuiz('cppprogramming_l7_q3', 3)">D) Reboots the processor</button>
             </div>
@@ -1823,7 +1824,7 @@ var quizAnswers = {
     },
     "cppprogramming_l1_q3": {
         "correct": 0,
-        "exp": "`std::cout` is the standard character output stream defined in `<iostream>`."
+        "exp": "std::cout is the standard character output stream defined in `<iostream>`."
     },
     "cppprogramming_l2_q1": {
         "correct": 0,
@@ -1835,15 +1836,15 @@ var quizAnswers = {
     },
     "cppprogramming_l2_q3": {
         "correct": 0,
-        "exp": "Members marked `private` are inaccessible outside the class definition, upholding data encapsulation."
+        "exp": "Members marked private are inaccessible outside the class definition, upholding data encapsulation."
     },
     "cppprogramming_l3_q1": {
         "correct": 0,
-        "exp": "A `std::unique_ptr` with default deleter has zero overhead: `sizeof(unique_ptr<T>) == sizeof(T*)`, delivering pure zero-cost abstraction."
+        "exp": "A std::unique_ptr with default deleter has zero overhead: `sizeof(unique_ptr<T>) == sizeof(T*)`, delivering pure zero-cost abstraction."
     },
     "cppprogramming_l3_q2": {
         "correct": 0,
-        "exp": "Cyclic references between `shared_ptr` instances prevent reference counts from ever reaching zero; `weak_ptr` breaks the cycle without owning the object."
+        "exp": "Cyclic references between shared_ptr instances prevent reference counts from ever reaching zero; weak_ptr breaks the cycle without owning the object."
     },
     "cppprogramming_l3_q3": {
         "correct": 0,
@@ -1851,7 +1852,7 @@ var quizAnswers = {
     },
     "cppprogramming_l4_q1": {
         "correct": 0,
-        "exp": "`std::move` generates zero machine code instructions; it is simply a cast to an rvalue reference enabling the compiler to select move overloads."
+        "exp": "std::move generates zero machine code instructions; it is simply a cast to an rvalue reference enabling the compiler to select move overloads."
     },
     "cppprogramming_l4_q2": {
         "correct": 0,
@@ -1859,7 +1860,7 @@ var quizAnswers = {
     },
     "cppprogramming_l4_q3": {
         "correct": 0,
-        "exp": "Perfect forwarding uses `std::forward` to pass arguments along while retaining whether they were originally lvalues or rvalues."
+        "exp": "Perfect forwarding uses std::forward to pass arguments along while retaining whether they were originally lvalues or rvalues."
     },
     "cppprogramming_l5_q1": {
         "correct": 0,
@@ -1867,11 +1868,11 @@ var quizAnswers = {
     },
     "cppprogramming_l5_q2": {
         "correct": 0,
-        "exp": "A `consteval` (immediate function) MUST produce a compile-time constant expression; calling it with runtime variables triggers a compiler error."
+        "exp": "A consteval (immediate function) MUST produce a compile-time constant expression; calling it with runtime variables triggers a compiler error."
     },
     "cppprogramming_l5_q3": {
         "correct": 0,
-        "exp": "Fold expressions allow direct expansion of parameter packs over binary operators (such as `+`, `*`, `&&`, `,`) with concise syntax."
+        "exp": "Fold expressions allow direct expansion of parameter packs over binary operators (such as +, *, &&, ,) with concise syntax."
     },
     "cppprogramming_l6_q1": {
         "correct": 0,
@@ -1883,7 +1884,7 @@ var quizAnswers = {
     },
     "cppprogramming_l6_q3": {
         "correct": 0,
-        "exp": "`co_yield` suspends the coroutine and returns a value to the consumer, resuming on the next invocation."
+        "exp": "co_yield suspends the coroutine and returns a value to the consumer, resuming on the next invocation."
     },
     "cppprogramming_l7_q1": {
         "correct": 0,

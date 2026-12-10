@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -713,7 +714,7 @@ html,body{overflow-x:clip}
         <div>
             <div class="level-meta-badge">Academic Level 1</div>
             <div class="level-title">The Office OpenXML (.xlsx) Standard (Tier 1)</div>
-            <div class="level-subtitle">ZIP container architecture, `[Content_Types].xml`, workbook relationships, and worksheet XML parts.</div>
+            <div class="level-subtitle">ZIP container architecture, <code>[Content_Types].xml</code>, workbook relationships, and worksheet XML parts.</div>
         </div>
     </div>
 

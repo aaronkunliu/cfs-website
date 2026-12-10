@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -874,7 +875,7 @@ html,body{overflow-x:clip}
                 <p>In classical virtualization theory, a virtual machine monitor relies on Trap-and-Emulate. The guest operating system runs at a lower processor privilege level than normal. When the guest attempts to execute a sensitive instruction (e.g., modifying page tables or disabling interrupts), the CPU triggers a hardware trap into the hypervisor.</p>
                 <p>The hypervisor intercepts the trap, inspects the guest's virtual state, emulates the intended effect on virtual hardware, and returns control to the guest. According to the Popek-Goldberg Virtualization Theorem, a CPU architecture is strictly virtualizable if and only if all sensitive instructions are a subset of privileged instructions ($I_{\text{sensitive}} \subseteq I_{\text{privileged}}$).</p>
                 <ul>
-                    <li><strong>Popek-Goldberg Theorem:</strong> Guarantees virtualization correctness if any instruction that modifies hardware configuration traps in user mode.</li><li><strong>Classic x86 Gap:</strong> Legacy 32-bit x86 had 17 sensitive unprivileged instructions (e.g., `POPF`, `PUSHF`, `SGDT`) that failed silently without trapping.</li>
+                    <li><strong>Popek-Goldberg Theorem:</strong> Guarantees virtualization correctness if any instruction that modifies hardware configuration traps in user mode.</li><li><strong>Classic x86 Gap:</strong> Legacy 32-bit x86 had 17 sensitive unprivileged instructions (e.g., <code>POPF</code>, <code>PUSHF</code>, <code>SGDT</code>) that failed silently without trapping.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -886,7 +887,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 2.3</div>
                 <h3>Hardware-Assisted Virtualization (Intel VT-x & AMD-V)</h3>
                 <p>To eliminate the performance penalty of software binary translation (which VMware invented to work around x86's virtualization flaws), Intel and AMD introduced hardware-assisted virtualization extensions: Intel VT-x (VMX) and AMD-V (SVM).</p>
-                <p>These extensions introduce two operating modes: VMX Root Operation (where the hypervisor runs with full hardware privileges) and VMX Non-Root Operation (where the guest OS runs). The CPU hardware introduces a dedicated in-memory data structure called the Virtual Machine Control Structure (VMCS). CPU transitions between root and non-root modes occur via `VMLAUNCH`/`VMRESUME` (VM-Entry) and hardware traps called VM-Exits.</p>
+                <p>These extensions introduce two operating modes: VMX Root Operation (where the hypervisor runs with full hardware privileges) and VMX Non-Root Operation (where the guest OS runs). The CPU hardware introduces a dedicated in-memory data structure called the Virtual Machine Control Structure (VMCS). CPU transitions between root and non-root modes occur via <code>VMLAUNCH</code>/<code>VMRESUME</code> (VM-Entry) and hardware traps called VM-Exits.</p>
                 <ul>
                     <li><strong>VMCS (Virtual Machine Control Structure):</strong> 4KB hardware-managed page recording guest state, host state, and execution control fields.</li><li><strong>VM-Exit:</strong> Hardware event where the CPU freezes non-root guest execution, saves guest registers to VMCS, and returns to VMX root hypervisor mode.</li>
                 </ul>
@@ -993,9 +994,9 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 3.1</div>
                 <h3>Linux Namespaces Anatomy</h3>
                 <p>Linux Namespaces are the fundamental kernel mechanism underpinning all Linux container technologies (Docker, containerd, Kubernetes, Podman). While processes on a standard system share global views of process IDs, network interfaces, and mounts, namespaces partition these global system resources.</p>
-                <p>A process assigned to a namespace sees only the resources belonging to that namespace. Linux provides 8 distinct namespaces: Mount (`mnt`), Process ID (`pid`), Network (`net`), Inter-Process Communication (`ipc`), Hostname (`uts`), User IDs (`user`), Control Group (`cgroup`), and Time (`time`). Processes join or create namespaces via `clone()`, `unshare()`, and `setns()` syscalls.</p>
+                <p>A process assigned to a namespace sees only the resources belonging to that namespace. Linux provides 8 distinct namespaces: Mount (<code>mnt</code>), Process ID (<code>pid</code>), Network (<code>net</code>), Inter-Process Communication (<code>ipc</code>), Hostname (<code>uts</code>), User IDs (<code>user</code>), Control Group (<code>cgroup</code>), and Time (<code>time</code>). Processes join or create namespaces via <code>clone()</code>, <code>unshare()</code>, and <code>setns()</code> syscalls.</p>
                 <ul>
-                    <li><strong>clone(CLONE_NEW*):</strong> Creates a new child process executing inside specified fresh namespaces.</li><li><strong>setns():</strong> Reassociates an existing thread with a target namespace (used by `docker exec`).</li><li><strong>unshare():</strong> Disassociates parts of the current process's execution context without creating a child.</li>
+                    <li><strong>clone(CLONE_NEW*):</strong> Creates a new child process executing inside specified fresh namespaces.</li><li><strong>setns():</strong> Reassociates an existing thread with a target namespace (used by <code>docker exec</code>).</li><li><strong>unshare():</strong> Disassociates parts of the current process's execution context without creating a child.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1006,8 +1007,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 3.2</div>
                 <h3>Mount & PID Namespaces in Action</h3>
-                <p>The Mount Namespace (`CLONE_NEWNS`) was the very first namespace added to Linux (2.4.19). It isolates the list of mount points seen by processes. Combined with `pivot_root()`, it allows a container to swap its entire root filesystem to an isolated root directory, making host files completely invisible and inaccessible.</p>
-                <p>The PID Namespace (`CLONE_NEWPID`) isolates the process ID space. The first process created inside a new PID namespace becomes PID 1 (init) within that container. PID 1 is responsible for reaping orphaned zombie child processes. Crucially, the process retains its real global PID on the host system, ensuring host monitoring tools can inspect container processes transparently.</p>
+                <p>The Mount Namespace (<code>CLONE_NEWNS</code>) was the very first namespace added to Linux (2.4.19). It isolates the list of mount points seen by processes. Combined with <code>pivot_root()</code>, it allows a container to swap its entire root filesystem to an isolated root directory, making host files completely invisible and inaccessible.</p>
+                <p>The PID Namespace (<code>CLONE_NEWPID</code>) isolates the process ID space. The first process created inside a new PID namespace becomes PID 1 (init) within that container. PID 1 is responsible for reaping orphaned zombie child processes. Crucially, the process retains its real global PID on the host system, ensuring host monitoring tools can inspect container processes transparently.</p>
                 <ul>
                     <li><strong>Two-Tier PID Mapping:</strong> A process has PID 1 inside the container, but PID 14298 in the host's global process table.</li><li><strong>pivot_root():</strong> Atomic syscall that swaps the old host root with the new container root filesystem.</li>
                 </ul>
@@ -1020,10 +1021,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 3.3</div>
                 <h3>Network & User Namespaces</h3>
-                <p>The Network Namespace (`CLONE_NEWNET`) provides an isolated network stack: private network device interfaces, IP routing tables, firewall iptables/nftables rules, and port bindings. To connect a container network namespace to the physical network, the kernel uses a Virtual Ethernet Pair (`veth`).</p>
-                <p>The User Namespace (`CLONE_NEWUSER`) is the crown jewel of container security. It isolates User and Group ID mappings. A process can have root UID 0 inside the container (enabling package installation or administrative operations) while mapping to an unprivileged user (e.g., UID 10001) on the host. Even if the container is compromised, the attacker has zero root privileges on the host.</p>
+                <p>The Network Namespace (<code>CLONE_NEWNET</code>) provides an isolated network stack: private network device interfaces, IP routing tables, firewall iptables/nftables rules, and port bindings. To connect a container network namespace to the physical network, the kernel uses a Virtual Ethernet Pair (<code>veth</code>).</p>
+                <p>The User Namespace (<code>CLONE_NEWUSER</code>) is the crown jewel of container security. It isolates User and Group ID mappings. A process can have root UID 0 inside the container (enabling package installation or administrative operations) while mapping to an unprivileged user (e.g., UID 10001) on the host. Even if the container is compromised, the attacker has zero root privileges on the host.</p>
                 <ul>
-                    <li><strong>veth Pair:</strong> Virtual patch cable; one end sits in the container namespace, the other plugs into host bridge `docker0`.</li><li><strong>Rootless Containers:</strong> User namespaces enable regular unprivileged users to build and run secure containers without `sudo`.</li>
+                    <li><strong>veth Pair:</strong> Virtual patch cable; one end sits in the container namespace, the other plugs into host bridge <code>docker0</code>.</li><li><strong>Rootless Containers:</strong> User namespaces enable regular unprivileged users to build and run secure containers without <code>sudo</code>.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1141,10 +1142,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 4.2</div>
                 <h3>CPU Bandwidth & Memory Limits</h3>
-                <p>CPU resource allocation in cgroups is managed via the Completely Fair Scheduler (CFS) bandwidth control. Rather than relying on simple nice values, cgroups v2 enforces hard limits through `cpu.max = quota period`. If a container has a quota of 200,000 $\mu$s per 100,000 $\mu$s period, it is throttled if it exceeds 2 CPU cores worth of cycles.</p>
-                <p>Memory limits are enforced via `memory.max`. When a container reaches `memory.high`, the kernel proactively throttles allocation speed and aggressively reclaims page caches. If usage breaches `memory.max` and cannot be reclaimed, the kernel invokes the Out-Of-Memory (OOM) Killer, terminating processes inside the container to protect host stability.</p>
+                <p>CPU resource allocation in cgroups is managed via the Completely Fair Scheduler (CFS) bandwidth control. Rather than relying on simple nice values, cgroups v2 enforces hard limits through <code>cpu.max = quota period</code>. If a container has a quota of 200,000 $\mu$s per 100,000 $\mu$s period, it is throttled if it exceeds 2 CPU cores worth of cycles.</p>
+                <p>Memory limits are enforced via <code>memory.max</code>. When a container reaches <code>memory.high</code>, the kernel proactively throttles allocation speed and aggressively reclaims page caches. If usage breaches <code>memory.max</code> and cannot be reclaimed, the kernel invokes the Out-Of-Memory (OOM) Killer, terminating processes inside the container to protect host stability.</p>
                 <ul>
-                    <li><strong>CFS Throttling:</strong> Process threads are suspended by the scheduler until the current quota period refreshes.</li><li><strong>OOM Killer (`oom_kill`):</strong> Kernel sends `SIGKILL` to container tasks when hard memory boundaries are breached.</li>
+                    <li><strong>CFS Throttling:</strong> Process threads are suspended by the scheduler until the current quota period refreshes.</li><li><strong>OOM Killer (<code>oom_kill</code>):</strong> Kernel sends <code>SIGKILL</code> to container tasks when hard memory boundaries are breached.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1156,7 +1157,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 4.3</div>
                 <h3>OverlayFS & Union Filesystem Drivers</h3>
                 <p>Container engines require efficient, instant storage layering. OverlayFS is the high-performance union filesystem built directly into the Linux kernel that powers modern container runtimes.</p>
-                <p>OverlayFS combines four key directories: `lowerdir` (one or more read-only base layers), `upperdir` (the single read-write container layer), `workdir` (internal scratch space for atomic transactions), and `merged` (the unified mount point presented to the container). When a file in the lower layer is deleted, OverlayFS creates a 'whiteout' device node in the upperdir.</p>
+                <p>OverlayFS combines four key directories: <code>lowerdir</code> (one or more read-only base layers), <code>upperdir</code> (the single read-write container layer), <code>workdir</code> (internal scratch space for atomic transactions), and <code>merged</code> (the unified mount point presented to the container). When a file in the lower layer is deleted, OverlayFS creates a 'whiteout' device node in the upperdir.</p>
                 <ul>
                     <li><strong>Zero Copy Read:</strong> Reading files from read-only lower layers bypasses upper layers with native host page cache sharing.</li><li><strong>Whiteout File:</strong> Character device with major/minor 0/0 created in upperdir to mask deleted lowerdir files.</li>
                 </ul>
@@ -1176,7 +1177,7 @@ html,body{overflow-x:clip}
         <div class="lab-content">
             <div class="controls-grid">
                 <div class="control-item">
-                    <div class="ctrl-lbl"><span>CFS CPU Quota (`cpu.max` ms per 100ms)</span><span class="ctrl-val" id="virtualizationcontainers_l4_c1_val">40 ms</span></div>
+                    <div class="ctrl-lbl"><span>CFS CPU Quota (<code>cpu.max</code> ms per 100ms)</span><span class="ctrl-val" id="virtualizationcontainers_l4_c1_val">40 ms</span></div>
                     <input type="range" class="ctrl-slider" id="virtualizationcontainers_l4_c1" min="10" max="100" step="10" value="40" oninput="document.getElementById('virtualizationcontainers_l4_c1_val').innerText = this.value + ' ms'; updateLab_virtualizationcontainers_4();">
                 </div>                <div class="control-item">
                     <div class="ctrl-lbl"><span>Workload Memory Demand Spike</span><span class="ctrl-val" id="virtualizationcontainers_l4_c2_val">768 MB</span></div>
@@ -1216,7 +1217,7 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-virtualizationcontainers_l4_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-virtualizationcontainers_l4_q2">
-            <div class="quiz-q-text">Under Linux CFS cgroup CPU throttling, what happens when a container exhausts its allocated `cpu.max` quota before the period expires?</div>
+            <div class="quiz-q-text">Under Linux CFS cgroup CPU throttling, what happens when a container exhausts its allocated <code>cpu.max</code> quota before the period expires?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('virtualizationcontainers_l4_q2', 0)">A) The kernel scheduler deschedules the container's threads and suspends execution until the start of the next CFS period</button>                <button class="quiz-option" onclick="checkQuiz('virtualizationcontainers_l4_q2', 1)">B) The kernel crashes and displays a kernel panic</button>                <button class="quiz-option" onclick="checkQuiz('virtualizationcontainers_l4_q2', 2)">C) The CPU voltage is increased to twice its normal rating</button>                <button class="quiz-option" onclick="checkQuiz('virtualizationcontainers_l4_q2', 3)">D) The container is permanently deleted from the disk</button>
             </div>
@@ -1277,7 +1278,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 5.2</div>
                 <h3>Para-Virtualization & virtio Architecture</h3>
                 <p>Fully emulating legacy hardware (e.g., an Intel e1000 network card or IDE disk controller) is extraordinarily slow because every register read/write triggers an expensive VM-Exit. Para-virtualization modifies the guest operating system to be aware that it is running inside a virtual machine.</p>
-                <p>The standardized standard for para-virtualized I/O is `virtio`. In virtio, a lightweight frontend driver runs inside the guest kernel, while a backend driver runs in the host hypervisor. Communication occurs via lockless, shared-memory circular ring buffers called Virtqueues (`vring`), reducing VM-Exits by orders of magnitude through batching.</p>
+                <p>The standardized standard for para-virtualized I/O is <code>virtio</code>. In virtio, a lightweight frontend driver runs inside the guest kernel, while a backend driver runs in the host hypervisor. Communication occurs via lockless, shared-memory circular ring buffers called Virtqueues (<code>vring</code>), reducing VM-Exits by orders of magnitude through batching.</p>
                 <ul>
                     <li><strong>Virtqueues:</strong> Shared memory ring buffers with descriptor table, available ring, and used ring for lockless I/O.</li><li><strong>Batching & Polling:</strong> Handling hundreds of network packets per single hypervisor doorbell interrupt.</li>
                 </ul>
@@ -1351,7 +1352,7 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-virtualizationcontainers_l5_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-virtualizationcontainers_l5_q2">
-            <div class="quiz-q-text">How does the para-virtualized `virtio` framework achieve dramatically higher I/O performance than emulated hardware devices?</div>
+            <div class="quiz-q-text">How does the para-virtualized <code>virtio</code> framework achieve dramatically higher I/O performance than emulated hardware devices?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('virtualizationcontainers_l5_q2', 0)">A) By replacing trap-heavy hardware register emulation with shared-memory ring buffers called Virtqueues between guest and host</button>                <button class="quiz-option" onclick="checkQuiz('virtualizationcontainers_l5_q2', 1)">B) By running network cables inside the CPU socket</button>                <button class="quiz-option" onclick="checkQuiz('virtualizationcontainers_l5_q2', 2)">C) By converting all data into analog audio signals</button>                <button class="quiz-option" onclick="checkQuiz('virtualizationcontainers_l5_q2', 3)">D) By deleting all data packets that contain errors</button>
             </div>
@@ -1397,8 +1398,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 6.1</div>
                 <h3>Container Runtimes & The OCI Specification</h3>
-                <p>Container orchestration engines like Kubernetes do not launch containers directly; they interact through standardized abstraction layers defined by the Open Container Initiative (OCI). Runtimes are divided into High-Level Runtimes (containerd, CRI-O) and Low-Level Runtimes (`runc`, `crun`).</p>
-                <p>High-level runtimes pull container images from registries, unpack root filesystems, and configure networking. Low-level runtimes take an OCI `config.json` bundle and execute the Linux syscalls (`clone`, `unshare`, `pivot_root`, `cgroups`) to instantiate the container process. Lightweight implementations like `crun` (written in C) execute in 1.5 milliseconds compared to Go-based `runc`.</p>
+                <p>Container orchestration engines like Kubernetes do not launch containers directly; they interact through standardized abstraction layers defined by the Open Container Initiative (OCI). Runtimes are divided into High-Level Runtimes (containerd, CRI-O) and Low-Level Runtimes (<code>runc</code>, <code>crun</code>).</p>
+                <p>High-level runtimes pull container images from registries, unpack root filesystems, and configure networking. Low-level runtimes take an OCI <code>config.json</code> bundle and execute the Linux syscalls (<code>clone</code>, <code>unshare</code>, <code>pivot_root</code>, <code>cgroups</code>) to instantiate the container process. Lightweight implementations like <code>crun</code> (written in C) execute in 1.5 milliseconds compared to Go-based <code>runc</code>.</p>
                 <ul>
                     <li><strong>OCI Runtime Spec:</strong> Standard JSON specification defining mounts, environment variables, namespaces, and cgroup limits.</li><li><strong>CRI (Container Runtime Interface):</strong> Kubernetes gRPC interface mediating pod lifecycle commands to containerd/CRI-O.</li>
                 </ul>
@@ -1479,7 +1480,7 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 6 Conceptual & Quantitative Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-virtualizationcontainers_l6_q1">
-            <div class="quiz-q-text">What role does an OCI low-level runtime like `runc` or `crun` play in container execution?</div>
+            <div class="quiz-q-text">What role does an OCI low-level runtime like <code>runc</code> or <code>crun</code> play in container execution?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('virtualizationcontainers_l6_q1', 0)">A) It parses the OCI bundle specification and makes the low-level Linux syscalls (clone, unshare, pivot_root) to create the container</button>                <button class="quiz-option" onclick="checkQuiz('virtualizationcontainers_l6_q1', 1)">B) It downloads container images from public websites</button>                <button class="quiz-option" onclick="checkQuiz('virtualizationcontainers_l6_q1', 2)">C) It builds HTML files for web browsers</button>                <button class="quiz-option" onclick="checkQuiz('virtualizationcontainers_l6_q1', 3)">D) It acts as a network router for the datacenter</button>
             </div>
@@ -1859,7 +1860,7 @@ var quizAnswers = {
     },
     "virtualizationcontainers_l3_q1": {
         "correct": 0,
-        "exp": "`clone()` accepts `CLONE_NEW*` flags instructing the kernel to instantiate new namespace instances for the child process."
+        "exp": "clone() accepts CLONE_NEW* flags instructing the kernel to instantiate new namespace instances for the child process."
     },
     "virtualizationcontainers_l3_q2": {
         "correct": 0,
@@ -1867,7 +1868,7 @@ var quizAnswers = {
     },
     "virtualizationcontainers_l3_q3": {
         "correct": 0,
-        "exp": "A `veth` pair creates two connected virtual interfaces: one end is moved into the container network namespace, while the other connects to the host bridge."
+        "exp": "A veth pair creates two connected virtual interfaces: one end is moved into the container network namespace, while the other connects to the host bridge."
     },
     "virtualizationcontainers_l4_q1": {
         "correct": 0,
@@ -1895,7 +1896,7 @@ var quizAnswers = {
     },
     "virtualizationcontainers_l6_q1": {
         "correct": 0,
-        "exp": "Low-level OCI runtimes take an unpacked rootfs and `config.json` specification, configuring namespaces and cgroups to execute the container."
+        "exp": "Low-level OCI runtimes take an unpacked rootfs and config.json specification, configuring namespaces and cgroups to execute the container."
     },
     "virtualizationcontainers_l6_q2": {
         "correct": 0,

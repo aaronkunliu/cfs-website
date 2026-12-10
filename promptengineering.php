@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -888,10 +889,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 2.3</div>
                 <h3>Delimiters and Structural Isolation</h3>
-                <p>To prevent the model from getting confused between instructions, user input, and examples, engineers use distinct Delimiters: triple backticks (```), XML tags (`&lt;context&gt;`, `&lt;query&gt;`), or markdown headings.</p>
+                <p>To prevent the model from getting confused between instructions, user input, and examples, engineers use distinct Delimiters: triple backticks (```), XML tags (<code>&lt;context&gt;</code>, <code>&lt;query&gt;</code>), or markdown headings.</p>
                 <p>XML tags are especially powerful in modern frontier models (Claude, GPT-4), allowing the model to parse nested hierarchical data with near-zero confusion.</p>
                 <ul>
-                    <li><strong>Delimiters:</strong> Visual characters or tags isolating distinct sections of the prompt payload.</li><li><strong>Prompt Injection Defense:</strong> Isolating untrusted user input inside `&lt;user_input&gt;` tags.</li>
+                    <li><strong>Delimiters:</strong> Visual characters or tags isolating distinct sections of the prompt payload.</li><li><strong>Prompt Injection Defense:</strong> Isolating untrusted user input inside <code>&lt;user_input&gt;</code> tags.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -949,7 +950,7 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-promptengineering_l2_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-promptengineering_l2_q2">
-            <div class="quiz-q-text">Why are XML tags like `&lt;context&gt;` and `&lt;instructions&gt;` widely recommended in prompt engineering?</div>
+            <div class="quiz-q-text">Why are XML tags like <code>&lt;context&gt;</code> and <code>&lt;instructions&gt;</code> widely recommended in prompt engineering?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('promptengineering_l2_q2', 0)">A) They clearly demarcate semantic boundaries, preventing the model from confusing instructions with payload data</button>                <button class="quiz-option" onclick="checkQuiz('promptengineering_l2_q2', 1)">B) They make prompts render in bright colors</button>                <button class="quiz-option" onclick="checkQuiz('promptengineering_l2_q2', 2)">C) They convert the prompt into a web browser page</button>                <button class="quiz-option" onclick="checkQuiz('promptengineering_l2_q2', 3)">D) They are required by the Python programming language</button>
             </div>
@@ -1159,7 +1160,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 4.3</div>
                 <h3>Tool Calling & Function Signatures</h3>
                 <p>Tool calling (function calling) transforms LLMs from passive text generators into active agent controllers. Tools are described in prompts with standard JSON schema specifications including function name, description, and parameter signatures.</p>
-                <p>When the model determines external data or action is needed (e.g. `get_weather(city='Tokyo')` or `search_database(query='...')`), it outputs a structured tool invocation object, pauses generation, and waits for the environment return value.</p>
+                <p>When the model determines external data or action is needed (e.g. <code>get_weather(city='Tokyo')</code> or <code>search_database(query='...')</code>), it outputs a structured tool invocation object, pauses generation, and waits for the environment return value.</p>
                 <ul>
                     <li><strong>Tool Declaration:</strong> Providing parameter descriptions and types in the system prompt.</li><li><strong>ReAct Pattern:</strong> Interleaving Thought $\rightarrow$ Action (Tool Call) $\rightarrow$ Observation.</li>
                 </ul>
@@ -1401,9 +1402,9 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 6.1</div>
                 <h3>From Manual Prompting to DSPy Programming</h3>
                 <p>Manual prompt engineering is brittle: change the model from Claude to GPT-4, or modify the dataset, and hand-crafted prompts break. Stanford's DSPy (Demonstrate-Search-Predict) replaces string manipulation with declarative programming.</p>
-                <p>In DSPy, developers define modular Signatures (`input -&gt; output`) and computational pipelines. Teleprompter optimizers then automatically synthesize instructions, select optimal few-shot demonstrations, and tune prefixes to maximize a downstream validation metric.</p>
+                <p>In DSPy, developers define modular Signatures (<code>input -&gt; output</code>) and computational pipelines. Teleprompter optimizers then automatically synthesize instructions, select optimal few-shot demonstrations, and tune prefixes to maximize a downstream validation metric.</p>
                 <ul>
-                    <li><strong>DSPy Signature:</strong> Declarative input/output specification (e.g. `question, context -&gt; answer`).</li><li><strong>Teleprompter:</strong> Optimization algorithm that compiles and optimizes prompts programmatically.</li>
+                    <li><strong>DSPy Signature:</strong> Declarative input/output specification (e.g. <code>question, context -&gt; answer</code>).</li><li><strong>Teleprompter:</strong> Optimization algorithm that compiles and optimizes prompts programmatically.</li>
                 </ul>
             </div>
             <div class="formula-box">

@@ -118,11 +118,31 @@ function md2html(string $md): array {
     $html  = ''; $toc = []; $i = 0; $n = count($lines);
 
     $inline = function(string $s): string {
-        $s = preg_replace('/`([^`]+)`/', '<code>$1</code>', $s);
+        $math = [];
+        $s = preg_replace_callback('/\$\$[\s\S]+?\$\$|\\\\\[[\s\S]+?\\\\\]|\\\\\([\s\S]+?\\\\\)|(?<!\$)\$(?!\$)([^$\n\r]+?)(?<!\$)\$(?!\$)/', function($m) use (&$math) {
+            if (isset($m[1]) && preg_match('/^\s*\d+([.,]\d+)?\s*(k|m|b|million|billion|trillion)?\s*$/i', $m[1])) {
+                return $m[0];
+            }
+            $i = count($math);
+            $math[] = $m[0];
+            return "\x01M{$i}\x01";
+        }, $s);
+        $codes = [];
+        $s = preg_replace_callback('/`([^`\n]+)`/', function($m) use (&$codes) {
+            $i = count($codes);
+            $codes[] = '<code>' . htmlspecialchars($m[1], ENT_QUOTES, 'UTF-8') . '</code>';
+            return "\x01C{$i}\x01";
+        }, $s);
         $s = preg_replace('/\*\*\*(.+?)\*\*\*/', '<strong><em>$1</em></strong>', $s);
         $s = preg_replace('/\*\*(.+?)\*\*/', '<strong>$1</strong>', $s);
-        $s = preg_replace('/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/', '<em>$1</em>', $s);
-        $s = preg_replace('/\[([^\]]+)\]\(([^)]+)\)/', '<a href="$2" target="_blank" rel="noopener">$1</a>', $s);
+        $s = preg_replace('/(^|[\s(\[\{\x{2014}-])\*([^\s*](?:[^*\n]*?[^\s*])?)\*(?=$|[\s.,;:!?\)\]\}\'"])/u', '$1<em>$2</em>', $s);
+        $s = preg_replace('/\[([^\]]+)\]\(((?:https?:\/\/|\/|#)[^)\s]+)\)/', '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>', $s);
+        if (!empty($codes)) {
+            $s = preg_replace_callback('/\x01C(\d+)\x01/', fn($m) => $codes[(int)$m[1]], $s);
+        }
+        if (!empty($math)) {
+            $s = preg_replace_callback('/\x01M(\d+)\x01/', fn($m) => $math[(int)$m[1]], $s);
+        }
         return $s;
     };
     $sid = fn(string $t) => preg_replace('/[^a-z0-9]+/', '-', strtolower(strip_tags($t)));
@@ -130,7 +150,7 @@ function md2html(string $md): array {
     while ($i < $n) {
         $line = $lines[$i];
         if (trim($line) === '')       { $i++; continue; }
-        if (preg_match('/^-{3,}$/', trim($line))) { $html .= '<hr>'; $i++; continue; }
+        if (preg_match('/^(?:-{3,}|\*{3,}|_{3,})$/', preg_replace('/\s+/', '', trim($line)))) { $html .= '<hr>'; $i++; continue; }
 
         // Raw SVG block
         if (str_starts_with(trim($line), '<svg')) {
@@ -192,15 +212,25 @@ function md2html(string $md): array {
             $html .= '</table>'; continue;
         }
 
-        // List
-        if (preg_match('/^(\s*)[-*]\s+(.+)$/', $line)) {
+        // Unordered list
+        if (preg_match('/^(\s*)[-*+]\s+(.+)$/', $line)) {
             $html .= '<ul>';
-            while ($i < $n && preg_match('/^(\s*)[-*]\s+(.+)$/', $lines[$i], $lm)) {
+            while ($i < $n && preg_match('/^(\s*)[-*+]\s+(.+)$/', $lines[$i], $lm)) {
                 $depth = (int)(strlen($lm[1]) / 2);
                 $html .= str_repeat('<ul>', $depth) . '<li>' . $inline(trim($lm[2])) . '</li>' . str_repeat('</ul>', $depth);
                 $i++;
             }
             $html .= '</ul>'; continue;
+        }
+
+        // Ordered list
+        if (preg_match('/^\s*\d+[.)]\s+(.+)$/', $line)) {
+            $html .= '<ol>';
+            while ($i < $n && preg_match('/^\s*\d+[.)]\s+(.+)$/', $lines[$i], $olm)) {
+                $html .= '<li>' . $inline(trim($olm[1])) . '</li>';
+                $i++;
+            }
+            $html .= '</ol>'; continue;
         }
 
         // Blockquote
@@ -215,7 +245,7 @@ function md2html(string $md): array {
         // Paragraph
         $para = '';
         while ($i < $n && trim($lines[$i]) !== '' &&
-               !preg_match('/^(#{1,4}\s|```|>\s|\||\s*[-*]\s|-{3,})/', $lines[$i])) {
+               !preg_match('/^(#{1,4}\s|```|>\s|\||\s*[-*+]\s|\s*\d+[.)]\s|(?:-{3,}|\*{3,}|_{3,})\s*$)/', $lines[$i])) {
             $para .= ($para ? ' ' : '') . trim($lines[$i]); $i++;
         }
         if ($para) $html .= '<p>' . $inline($para) . '</p>';
@@ -238,7 +268,7 @@ $plainText = trim(preg_replace('/\s+/', ' ', preg_replace('/[#*`\[\]_>|]/', '', 
 $metaDescText = seoClip($plainText, 155);
 $metaDesc  = htmlspecialchars($metaDescText, ENT_QUOTES);
 $titleEsc  = htmlspecialchars($title, ENT_QUOTES);
-$seoTitle  = seoClip($title, 38) . ' | ChipFoundryServices';
+$seoTitle  = seoClip($title, 38) . ' | Chip Foundry Services';
 $seoTitleEsc = htmlspecialchars($seoTitle, ENT_QUOTES);
 $keywordList = trim($keywords) ?: ($title . ', semiconductor engineering, chip design knowledge base');
 $kwEsc     = htmlspecialchars($keywordList, ENT_QUOTES);

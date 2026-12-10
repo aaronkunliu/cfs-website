@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -723,7 +724,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 1.1</div>
                 <h3>Files: Preserving Data Permanently</h3>
                 <p>When electric power ceases flowing to system RAM, every single bit stored in dynamic memory capacitors evaporates in fractions of a second. To keep documents, photographs, programs, and operating system kernels safe for years, computers rely on secondary, non-volatile storage.</p>
-                <p>A file is the fundamental abstraction created by the operating system to store arbitrary bytes of information persistently. To the user, a file is a named entity like `document.txt` or `song.mp3`. To the operating system, a file is an ordered sequence of bytes that can be created, read, written, repositioned (seeked), and truncated.</p>
+                <p>A file is the fundamental abstraction created by the operating system to store arbitrary bytes of information persistently. To the user, a file is a named entity like <code>document.txt</code> or <code>song.mp3</code>. To the operating system, a file is an ordered sequence of bytes that can be created, read, written, repositioned (seeked), and truncated.</p>
                 <ul>
                     <li><strong>Non-Volatile Storage:</strong> Media that retains magnetic, electrical, or phase state without requiring continuous electric power.</li><li><strong>Linear Byte Stream:</strong> Modern OSes treat files as linear arrays of bytes without enforcing record structures or schemas.</li>
                 </ul>
@@ -739,7 +740,7 @@ html,body{overflow-x:clip}
                 <p>A storage drive containing billions of individual files would be completely unnavigable without an organizational structure. Operating systems organize files using a directory hierarchy (folders) structured as a directed acyclic graph or tree.</p>
                 <p>A directory is actually a special type of file whose contents consist of a table of directory entries. Each entry pairs a human-readable file or subfolder name with a numerical identifier (such as an inode number on UNIX or an MFT record on Windows NTFS).</p>
                 <ul>
-                    <li><strong>Absolute vs Relative Paths:</strong> Absolute paths originate from the root directory (`/` on Unix, `C:\` on Windows); relative paths evaluate from the Current Working Directory.</li><li><strong>Directory Traversal:</strong> The kernel traverses directories sequentially, checking execution/search (`x`) permissions at every path component.</li>
+                    <li><strong>Absolute vs Relative Paths:</strong> Absolute paths originate from the root directory (<code>/</code> on Unix, <code>C:\</code> on Windows); relative paths evaluate from the Current Working Directory.</li><li><strong>Directory Traversal:</strong> The kernel traverses directories sequentially, checking execution/search (<code>x</code>) permissions at every path component.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -753,7 +754,7 @@ html,body{overflow-x:clip}
                 <p>Storage hardware does not read or write single bytes; it operates on fixed physical allocation units called Sectors or Clusters (typically 4096 bytes / 4KB). If you save a file containing only 10 bytes of text, the filesystem must allocate an entire 4KB cluster.</p>
                 <p>The remaining 4,086 bytes of that cluster cannot be used by any other file; this unused space is called Cluster Slack or Slack Space. Filesystems also record extensive Metadata alongside the file data: exact file size in bytes, ownership user/group IDs, creation timestamps, and access control permissions.</p>
                 <ul>
-                    <li><strong>Cluster Slack Waste:</strong> Thousands of small files can waste gigabytes of drive capacity in unallocated cluster tails.</li><li><strong>File Metadata:</strong> POSIX `stat()` attributes capturing file mode, hard link count, UID, GID, atime, mtime, and ctime.</li>
+                    <li><strong>Cluster Slack Waste:</strong> Thousands of small files can waste gigabytes of drive capacity in unallocated cluster tails.</li><li><strong>File Metadata:</strong> POSIX <code>stat()</code> attributes capturing file mode, hard link count, UID, GID, atime, mtime, and ctime.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -886,7 +887,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 2.3</div>
                 <h3>Flash Translation Layer (FTL), WAF & TRIM</h3>
                 <p>Because NAND flash cannot overwrite an existing page in place without erasing the entire multi-megabyte block, an onboard microprocessor runs the Flash Translation Layer (FTL). The FTL implements an out-of-place write strategy: updates are written to a fresh, pre-erased page, and the old page is marked 'invalid'.</p>
-                <p>When free blocks dwindle, the SSD executes Garbage Collection: copying valid pages out of a mixed block and erasing the block for reuse. This extra writing causes Write Amplification (WAF). The OS issues the `TRIM` command (or `DEALLOCATE` on NVMe) to notify the FTL when files are deleted, allowing the SSD to skip copying dead pages during garbage collection.</p>
+                <p>When free blocks dwindle, the SSD executes Garbage Collection: copying valid pages out of a mixed block and erasing the block for reuse. This extra writing causes Write Amplification (WAF). The OS issues the <code>TRIM</code> command (or <code>DEALLOCATE</code> on NVMe) to notify the FTL when files are deleted, allowing the SSD to skip copying dead pages during garbage collection.</p>
                 <ul>
                     <li><strong>Write Amplification Factor (WAF):</strong> Ratio of bytes written to physical flash vs bytes requested by the host OS: $\text{WAF} = \frac{\text{Flash Writes}}{\text{Host Writes}} \ge 1.0$.</li><li><strong>Wear Leveling:</strong> FTL distributing write cycles evenly across all physical flash blocks to prevent premature oxide breakdown.</li>
                 </ul>
@@ -992,10 +993,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 3.1</div>
                 <h3>The Virtual File System (VFS) Layer</h3>
-                <p>A modern operating system can simultaneously mount dozens of wildly different storage systems: local ext4 on an SSD, NTFS on a USB drive, ISO9660 on an optical disc, and NFS across a network. Applications do not need custom code for each filesystem; they interact uniformly with standard POSIX functions: `open()`, `read()`, `write()`, `close()`.</p>
+                <p>A modern operating system can simultaneously mount dozens of wildly different storage systems: local ext4 on an SSD, NTFS on a USB drive, ISO9660 on an optical disc, and NFS across a network. Applications do not need custom code for each filesystem; they interact uniformly with standard POSIX functions: <code>open()</code>, <code>read()</code>, <code>write()</code>, <code>close()</code>.</p>
                 <p>The Virtual File System (VFS) is an object-oriented kernel abstraction layer. It defines four primary abstract data structures: the Superblock (overall filesystem status), Inode (file metadata), Dentry (directory entry path component), and File (an open file instance with an active seek offset).</p>
                 <ul>
-                    <li><strong>Polymorphism in C:</strong> The VFS defines function pointer tables (`struct file_operations`, `struct inode_operations`) dispatched dynamically by each filesystem.</li><li><strong>Dentry Cache (dcache):</strong> High-speed in-memory hash table caching recent path-to-inode lookups, avoiding costly disk directory traversals.</li>
+                    <li><strong>Polymorphism in C:</strong> The VFS defines function pointer tables (<code>struct file_operations</code>, <code>struct inode_operations</code>) dispatched dynamically by each filesystem.</li><li><strong>Dentry Cache (dcache):</strong> High-speed in-memory hash table caching recent path-to-inode lookups, avoiding costly disk directory traversals.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1007,9 +1008,9 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 3.2</div>
                 <h3>Inodes: The Anatomical Backbone of a File</h3>
                 <p>In UNIX filesystems, a file's name is NOT stored inside the file itself, nor is it stored in the file's primary descriptor. The file is represented entirely by an Index Node, universally abbreviated as an Inode. Every file on a disk partition has exactly one unique inode number.</p>
-                <p>An inode contains all file metadata: file type (regular, directory, symlink), size in bytes, ownership UID/GID, permission bits (`rwxrwxrwx`), timestamps, and pointers to the physical data blocks on disk. Modern filesystems like ext4 replace classic indirect block pointers with Extents, representing contiguous blocks as a `(start_block, length)` tuple.</p>
+                <p>An inode contains all file metadata: file type (regular, directory, symlink), size in bytes, ownership UID/GID, permission bits (<code>rwxrwxrwx</code>), timestamps, and pointers to the physical data blocks on disk. Modern filesystems like ext4 replace classic indirect block pointers with Extents, representing contiguous blocks as a <code>(start_block, length)</code> tuple.</p>
                 <ul>
-                    <li><strong>Extent Trees:</strong> A single ext4 extent can map up to 128MB of contiguous physical disk blocks in a compact 12-byte structure.</li><li><strong>Stat Metadata:</strong> Calling `stat('file.txt')` reads the inode without touching or reading the actual file data blocks.</li>
+                    <li><strong>Extent Trees:</strong> A single ext4 extent can map up to 128MB of contiguous physical disk blocks in a compact 12-byte structure.</li><li><strong>Stat Metadata:</strong> Calling <code>stat('file.txt')</code> reads the inode without touching or reading the actual file data blocks.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1021,7 +1022,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 3.3</div>
                 <h3>Hard Links vs Symbolic Links (Symlinks)</h3>
                 <p>Because filenames are stored in directory tables alongside an inode number, a single physical inode can have multiple directory entries pointing to it across the filesystem. These are called Hard Links.</p>
-                <p>When you create a hard link via `ln target link`, the kernel increments the inode's link count (`i_nlink`). Deleting a file via `rm` simply decrements this counter; physical data blocks are freed only when the link count reaches zero. A Symbolic Link (symlink), by contrast, is a distinct file whose inode contains the text pathname of another file.</p>
+                <p>When you create a hard link via <code>ln target link</code>, the kernel increments the inode's link count (<code>i_nlink</code>). Deleting a file via <code>rm</code> simply decrements this counter; physical data blocks are freed only when the link count reaches zero. A Symbolic Link (symlink), by contrast, is a distinct file whose inode contains the text pathname of another file.</p>
                 <ul>
                     <li><strong>Hard Link Properties:</strong> Must reside on the same physical filesystem partition; cannot link to directories (preventing circular loops).</li><li><strong>Symbolic Link Properties:</strong> Can cross filesystem boundaries and link to directories; breaks if the target file is renamed or deleted (dangling link).</li>
                 </ul>
@@ -1128,7 +1129,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 4.1</div>
                 <h3>The Crash Consistency Problem</h3>
                 <p>Appending data to a file requires updating three distinct disk locations: 1. The data block itself; 2. The inode (to update file size and block pointers); 3. The free block bitmap (to mark the allocated block as in-use).</p>
-                <p>If electric power fails or the kernel panics between step 1 and step 2, the filesystem enters an inconsistent corrupted state: the block bitmap claims the block is allocated, but no inode references it (creating an orphan block leak). In early filesystems, fixing this required running `fsck` (File System Consistency Check), which had to scan every single sector on the drive for hours.</p>
+                <p>If electric power fails or the kernel panics between step 1 and step 2, the filesystem enters an inconsistent corrupted state: the block bitmap claims the block is allocated, but no inode references it (creating an orphan block leak). In early filesystems, fixing this required running <code>fsck</code> (File System Consistency Check), which had to scan every single sector on the drive for hours.</p>
                 <ul>
                     <li><strong>Non-Atomic Multi-Writes:</strong> Disk hardware can only guarantee atomic writes for a single 512B/4KB physical sector at a time.</li><li><strong>fsck Scalability Collapse:</strong> Scanning multi-terabyte drives after an ungraceful reboot took hours to days of server downtime.</li>
                 </ul>
@@ -1144,7 +1145,7 @@ html,body{overflow-x:clip}
                 <p>To solve crash consistency without slow disk scans, modern filesystems like ext4, XFS, and NTFS adopt Write-Ahead Logging (WAL) from database theory. Before modifying the active filesystem structures, the planned changes are written sequentially to a dedicated circular disk log called the Journal.</p>
                 <p>The journaling transaction lifecycle proceeds in five stages: 1. Journal Write (recording pending updates); 2. Journal Commit (writing an atomic commit record); 3. Checkpointing (writing changes to final in-place disk locations); 4. Transaction Release. If a crash occurs, rebooting takes seconds: the kernel reads the journal and replays committed transactions.</p>
                 <ul>
-                    <li><strong>Atomic Commit Record:</strong> Changes are only applied if the commit block was successfully written before power loss.</li><li><strong>ext4 Journaling Modes:</strong> `data=journal` (highest safety, writes both data and metadata to journal), `data=ordered` (default, writes data first, then metadata to journal), `data=writeback` (maximum speed, metadata only).</li>
+                    <li><strong>Atomic Commit Record:</strong> Changes are only applied if the commit block was successfully written before power loss.</li><li><strong>ext4 Journaling Modes:</strong> <code>data=journal</code> (highest safety, writes both data and metadata to journal), <code>data=ordered</code> (default, writes data first, then metadata to journal), <code>data=writeback</code> (maximum speed, metadata only).</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1261,8 +1262,8 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.1</div>
-                <h3>The Block Layer & `struct bio`</h3>
-                <p>Between high-level filesystems and physical device drivers sits the Linux Block Layer. When a filesystem needs to read or write disk blocks, it constructs a `struct bio` (Block I/O). The bio represents an in-flight I/O request containing an array of memory segments (`bio_vec`) and target physical sector addresses.</p>
+                <h3>The Block Layer & <code>struct bio</code></h3>
+                <p>Between high-level filesystems and physical device drivers sits the Linux Block Layer. When a filesystem needs to read or write disk blocks, it constructs a <code>struct bio</code> (Block I/O). The bio represents an in-flight I/O request containing an array of memory segments (<code>bio_vec</code>) and target physical sector addresses.</p>
                 <p>The block layer performs two vital optimizations before sending requests to the hardware: Request Merging (combining adjacent bios into a single large transfer) and Request Sorting (sorting sector addresses to minimize mechanical head movement on HDDs).</p>
                 <ul>
                     <li><strong>Bio Vector Array:</strong> Scatter-gather list of physical memory pages participating in a single DMA storage transfer.</li><li><strong>Generic Block Layer:</strong> Provides unified block queue management, writeback throttling, and I/O statistics accounting.</li>
@@ -1289,9 +1290,9 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.3</div>
-                <h3>NVMe Multi-Queue & Asynchronous `io_uring`</h3>
+                <h3>NVMe Multi-Queue & Asynchronous <code>io_uring</code></h3>
                 <p>Legacy storage protocols like SATA (AHCI) were architected for spinning disks, limited to a single command queue holding at most 32 commands. High-speed Solid State Drives over PCIe saturated AHCI in microseconds.</p>
-                <p>Non-Volatile Memory Express (NVMe) was engineered specifically for PCIe flash. It supports up to 64,000 parallel Submission and Completion Queues, with each queue holding 64,000 commands. Jens Axboe developed `io_uring` in Linux 5.1, providing zero-syscall asynchronous I/O via shared memory ring buffers between user space and the kernel.</p>
+                <p>Non-Volatile Memory Express (NVMe) was engineered specifically for PCIe flash. It supports up to 64,000 parallel Submission and Completion Queues, with each queue holding 64,000 commands. Jens Axboe developed <code>io_uring</code> in Linux 5.1, providing zero-syscall asynchronous I/O via shared memory ring buffers between user space and the kernel.</p>
                 <ul>
                     <li><strong>Per-Core NVMe Queues:</strong> Every CPU core possesses a dedicated submission queue, eliminating inter-core lock contention.</li><li><strong>io_uring Architecture:</strong> Lockless Single-Producer Single-Consumer (SPSC) ring buffers enabling millions of IOPS with zero syscall overhead.</li>
                 </ul>
@@ -1547,9 +1548,9 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 7.2</div>
                 <h3>Direct Access (DAX) & Persistent Memory Programming</h3>
                 <p>Traditional filesystems running on persistent memory would waste massive CPU cycles: the kernel would copy data from PMEM into a DRAM page cache before handing it to applications. Linux introduces Direct Access (DAX), an architecture that maps persistent memory directly into user virtual memory.</p>
-                <p>When an application uses `mmap()` with DAX, virtual addresses point directly to physical persistent memory. However, writes to memory initially sit in volatile CPU L1/L2/L3 caches. To guarantee persistence, the program must explicitly flush the cache line via hardware instructions: `clwb` (Cache Line Write Back) followed by an `sfence` (Store Fence) memory barrier.</p>
+                <p>When an application uses <code>mmap()</code> with DAX, virtual addresses point directly to physical persistent memory. However, writes to memory initially sit in volatile CPU L1/L2/L3 caches. To guarantee persistence, the program must explicitly flush the cache line via hardware instructions: <code>clwb</code> (Cache Line Write Back) followed by an <code>sfence</code> (Store Fence) memory barrier.</p>
                 <ul>
-                    <li><strong>Zero Page Cache Overhead:</strong> Complete elimination of double-buffering; user space reads/writes persistent silicon directly.</li><li><strong>PMDK Library:</strong> Persistent Memory Development Kit providing transactional logging and persistent pointer validation (`p&lt;T&gt;`).</li>
+                    <li><strong>Zero Page Cache Overhead:</strong> Complete elimination of double-buffering; user space reads/writes persistent silicon directly.</li><li><strong>PMDK Library:</strong> Persistent Memory Development Kit providing transactional logging and persistent pointer validation (<code>p&lt;T&gt;</code>).</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1863,7 +1864,7 @@ var quizAnswers = {
     },
     "filestoragesystems_l3_q2": {
         "correct": 0,
-        "exp": "`rm` invokes `unlink()`, decrementing `i_nlink`. The file's data blocks are only freed when the link count reaches zero and all open file handles are closed."
+        "exp": "rm invokes unlink(), decrementing i_nlink. The file's data blocks are only freed when the link count reaches zero and all open file handles are closed."
     },
     "filestoragesystems_l3_q3": {
         "correct": 0,
@@ -1887,7 +1888,7 @@ var quizAnswers = {
     },
     "filestoragesystems_l5_q2": {
         "correct": 0,
-        "exp": "`io_uring` uses circular submission and completion rings in memory shared between user and kernel, submitting and reaping I/O with zero syscalls."
+        "exp": "io_uring uses circular submission and completion rings in memory shared between user and kernel, submitting and reaping I/O with zero syscalls."
     },
     "filestoragesystems_l5_q3": {
         "correct": 0,
@@ -1911,7 +1912,7 @@ var quizAnswers = {
     },
     "filestoragesystems_l7_q2": {
         "correct": 0,
-        "exp": "Writes initially sit in volatile CPU caches; the application must execute `clwb` to flush the cache line to PMEM silicon, followed by `sfence`."
+        "exp": "Writes initially sit in volatile CPU caches; the application must execute clwb to flush the cache line to PMEM silicon, followed by sfence."
     },
     "filestoragesystems_l7_q3": {
         "correct": 0,

@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -750,7 +751,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 1.3</div>
                 <h3>Safe Reboot & Filesystem Journal Replay</h3>
-                <p>When a computer suddenly loses power or crashes during active write operations, filesystem metadata may be left in an inconsistent state. In legacy filesystems (like ext2), the operating system had to execute an exhaustive `fsck` scan across every inode and block on disk during reboot, taking hours on large drives.</p>
+                <p>When a computer suddenly loses power or crashes during active write operations, filesystem metadata may be left in an inconsistent state. In legacy filesystems (like ext2), the operating system had to execute an exhaustive <code>fsck</code> scan across every inode and block on disk during reboot, taking hours on large drives.</p>
                 <p>Modern filesystems (ext4, XFS, NTFS) utilize Write-Ahead Journaling. Before metadata changes are applied to the primary filesystem tree, they are written sequentially to a dedicated circular journal log on disk. Upon reboot after a crash, the kernel simply inspects the journal and replays the small set of pending transactions in seconds.</p>
                 <ul>
                     <li><strong>Write-Ahead Logging:</strong> All metadata changes committed atomically to disk journal before touching filesystem structures.</li><li><strong>Fast Crash Recovery:</strong> Recovery time depends only on journal size ($O(J)$), not filesystem capacity ($O(N)$).</li>
@@ -858,9 +859,9 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 2.1</div>
                 <h3>Hardware Watchdog Timers (WDT)</h3>
                 <p>In mission-critical, embedded, or remote cloud servers, an operating system might experience a complete hard freeze (deadlock, infinite loop with interrupts disabled) where it can neither panic nor recover. A human is not present to press the physical reset button.</p>
-                <p>A Hardware Watchdog Timer (WDT) is a standalone silicon countdown timer connected directly to the CPU's reset pin. The OS kernel runs a watchdog daemon that must periodically 'kick' or 'pet' the watchdog device (`/dev/watchdog` via `ioctl(WDIOC_KEEPALIVE)`). If the OS freezes and fails to pet the timer before it reaches zero, the WDT pulses the hardware reset line, rebooting the physical machine automatically.</p>
+                <p>A Hardware Watchdog Timer (WDT) is a standalone silicon countdown timer connected directly to the CPU's reset pin. The OS kernel runs a watchdog daemon that must periodically 'kick' or 'pet' the watchdog device (<code>/dev/watchdog</code> via <code>ioctl(WDIOC_KEEPALIVE)</code>). If the OS freezes and fails to pet the timer before it reaches zero, the WDT pulses the hardware reset line, rebooting the physical machine automatically.</p>
                 <ul>
-                    <li><strong>Watchdog Petting:</strong> Software regularly writes to `/dev/watchdog` to reload the countdown register.</li><li><strong>Autonomous Recovery:</strong> Guarantees automated hardware reboot even if the kernel is deadlocked in an interrupt spinlock.</li>
+                    <li><strong>Watchdog Petting:</strong> Software regularly writes to <code>/dev/watchdog</code> to reload the countdown register.</li><li><strong>Autonomous Recovery:</strong> Guarantees automated hardware reboot even if the kernel is deadlocked in an interrupt spinlock.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -885,8 +886,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 2.3</div>
                 <h3>Kernel Logging: dmesg, syslog & Serial Consoles</h3>
-                <p>When investigating software faults, logs are the primary diagnostic artifact. The Linux kernel maintains an in-memory circular ring buffer for log messages accessed via `dmesg` or `/dev/kmsg`. User-space daemons (`systemd-journald`, `rsyslog`) read this buffer and persist messages to disk.</p>
-                <p>However, during a catastrophic kernel crash, the disk subsystem or graphics driver may be dead, preventing crash logs from being written to disk or shown on screen. Systems administrators configure Serial Consoles (UART / RS-232) or `netconsole` (broadcasting UDP packets directly from the NIC driver interrupt), ensuring the kernel's dying messages are captured by an external terminal server.</p>
+                <p>When investigating software faults, logs are the primary diagnostic artifact. The Linux kernel maintains an in-memory circular ring buffer for log messages accessed via <code>dmesg</code> or <code>/dev/kmsg</code>. User-space daemons (<code>systemd-journald</code>, <code>rsyslog</code>) read this buffer and persist messages to disk.</p>
+                <p>However, during a catastrophic kernel crash, the disk subsystem or graphics driver may be dead, preventing crash logs from being written to disk or shown on screen. Systems administrators configure Serial Consoles (UART / RS-232) or <code>netconsole</code> (broadcasting UDP packets directly from the NIC driver interrupt), ensuring the kernel's dying messages are captured by an external terminal server.</p>
                 <ul>
                     <li><strong>Kernel Ring Buffer:</strong> Lockless circular buffer preserving early boot messages and runtime diagnostics.</li><li><strong>Serial UART Console:</strong> Dead-simple hardware communication streaming ASCII characters even during total GPU/disk death.</li>
                 </ul>
@@ -995,7 +996,7 @@ html,body{overflow-x:clip}
                 <p>Not all kernel errors are fatal. The Linux kernel distinguishes between an Oops and a Panic based on fault isolation context. An Oops occurs when a kernel thread triggers an unexpected exception (e.g., dereferencing a NULL pointer inside a peripheral device driver).</p>
                 <p>If the Oops occurs in an ordinary process context, the kernel prints diagnostic register dumps, terminates the offending process, releases held locks, and attempts to continue executing other tasks. However, if the fault occurs in an Interrupt Service Routine (ISR) or critical scheduler path where state is irrevocably corrupted, the Oops escalates into a Kernel Panic.</p>
                 <ul>
-                    <li><strong>Kernel Oops:</strong> Non-fatal kernel error; process killed, tainted kernel flag set (`/proc/sys/kernel/tainted`).</li><li><strong>Kernel Panic:</strong> Fatal error; execution halted immediately across all CPU cores.</li>
+                    <li><strong>Kernel Oops:</strong> Non-fatal kernel error; process killed, tainted kernel flag set (<code>/proc/sys/kernel/tainted</code>).</li><li><strong>Kernel Panic:</strong> Fatal error; execution halted immediately across all CPU cores.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1006,8 +1007,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 3.2</div>
                 <h3>kexec & kdump Architecture</h3>
-                <p>When a catastrophic panic occurs on a production cloud server, engineering teams need a full memory dump (`vmcore`) to determine root cause. However, the crashed primary kernel cannot be trusted to write memory to disk safely.</p>
-                <p>`kdump` solves this using `kexec` (kernel execution). At initial boot, the OS reserves a small chunk of physical RAM (e.g., 256MB) for a secondary 'Crash Kernel'. When the primary kernel panics, it immediately executes `kexec` to jump execution straight into the crash kernel without going through BIOS/UEFI POST. The clean crash kernel boots in seconds, copies the primary kernel's entire RAM to disk (`/var/crash/vmcore`), and reboots.</p>
+                <p>When a catastrophic panic occurs on a production cloud server, engineering teams need a full memory dump (<code>vmcore</code>) to determine root cause. However, the crashed primary kernel cannot be trusted to write memory to disk safely.</p>
+                <p><code>kdump</code> solves this using <code>kexec</code> (kernel execution). At initial boot, the OS reserves a small chunk of physical RAM (e.g., 256MB) for a secondary 'Crash Kernel'. When the primary kernel panics, it immediately executes <code>kexec</code> to jump execution straight into the crash kernel without going through BIOS/UEFI POST. The clean crash kernel boots in seconds, copies the primary kernel's entire RAM to disk (<code>/var/crash/vmcore</code>), and reboots.</p>
                 <ul>
                     <li><strong>kexec Fast Boot:</strong> Bypasses hardware initialization; jumps directly into new kernel in memory.</li><li><strong>Crash Kernel Isolation:</strong> Operates entirely in pre-reserved memory, isolated from corrupted primary RAM.</li>
                 </ul>
@@ -1020,8 +1021,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 3.3</div>
                 <h3>Dissecting Crash Dumps with GDB and crash</h3>
-                <p>Once `/var/crash/vmcore` is captured, engineers analyze it using the Red Hat `crash` utility or GDB paired with the unstripped debugging kernel binary (`vmlinux`). The dump contains the entire virtual and physical state of the operating system at the exact microsecond of death.</p>
-                <p>The investigator inspects the Instruction Pointer (RIP) to find the exact line of C code that failed, examines CPU registers (CR2 holds the faulting memory address), inspects the stack backtrace (`bt`), walks active task lists (`ps`), checks for lock contentions and deadlocks, and inspects corrupted struct pointers.</p>
+                <p>Once <code>/var/crash/vmcore</code> is captured, engineers analyze it using the Red Hat <code>crash</code> utility or GDB paired with the unstripped debugging kernel binary (<code>vmlinux</code>). The dump contains the entire virtual and physical state of the operating system at the exact microsecond of death.</p>
+                <p>The investigator inspects the Instruction Pointer (RIP) to find the exact line of C code that failed, examines CPU registers (CR2 holds the faulting memory address), inspects the stack backtrace (<code>bt</code>), walks active task lists (<code>ps</code>), checks for lock contentions and deadlocks, and inspects corrupted struct pointers.</p>
                 <ul>
                     <li><strong>CR2 Register:</strong> On x86-64, contains the exact virtual address whose translation caused a page fault.</li><li><strong>Stack Backtrace (bt):</strong> Reveals the chain of function calls leading directly to the faulting instruction.</li>
                 </ul>
@@ -1081,14 +1082,14 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-reliabilityfaultmanagement_l3_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-reliabilityfaultmanagement_l3_q2">
-            <div class="quiz-q-text">How does `kdump` successfully capture a memory dump during a catastrophic primary kernel panic?</div>
+            <div class="quiz-q-text">How does <code>kdump</code> successfully capture a memory dump during a catastrophic primary kernel panic?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('reliabilityfaultmanagement_l3_q2', 0)">A) It uses `kexec` to boot a clean secondary crash kernel from pre-reserved RAM without executing BIOS POST, copying memory to disk</button>                <button class="quiz-option" onclick="checkQuiz('reliabilityfaultmanagement_l3_q2', 1)">B) It prints the entire memory contents onto paper using a laser printer</button>                <button class="quiz-option" onclick="checkQuiz('reliabilityfaultmanagement_l3_q2', 2)">C) It reads memory using a smartphone camera</button>                <button class="quiz-option" onclick="checkQuiz('reliabilityfaultmanagement_l3_q2', 3)">D) It relies on the primary panicked kernel to continue running normally</button>
+                <button class="quiz-option" onclick="checkQuiz('reliabilityfaultmanagement_l3_q2', 0)">A) It uses <code>kexec</code> to boot a clean secondary crash kernel from pre-reserved RAM without executing BIOS POST, copying memory to disk</button>                <button class="quiz-option" onclick="checkQuiz('reliabilityfaultmanagement_l3_q2', 1)">B) It prints the entire memory contents onto paper using a laser printer</button>                <button class="quiz-option" onclick="checkQuiz('reliabilityfaultmanagement_l3_q2', 2)">C) It reads memory using a smartphone camera</button>                <button class="quiz-option" onclick="checkQuiz('reliabilityfaultmanagement_l3_q2', 3)">D) It relies on the primary panicked kernel to continue running normally</button>
             </div>
             <div class="quiz-explanation" id="exp-reliabilityfaultmanagement_l3_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-reliabilityfaultmanagement_l3_q3">
-            <div class="quiz-q-text">What information does the x86-64 `CR2` control register provide during a page fault crash investigation?</div>
+            <div class="quiz-q-text">What information does the x86-64 <code>CR2</code> control register provide during a page fault crash investigation?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('reliabilityfaultmanagement_l3_q3', 0)">A) The exact linear memory virtual address whose access attempted and caused the page fault</button>                <button class="quiz-option" onclick="checkQuiz('reliabilityfaultmanagement_l3_q3', 1)">B) The clock frequency of the CPU</button>                <button class="quiz-option" onclick="checkQuiz('reliabilityfaultmanagement_l3_q3', 2)">C) The temperature of the graphics card</button>                <button class="quiz-option" onclick="checkQuiz('reliabilityfaultmanagement_l3_q3', 3)">D) The serial number of the hard drive</button>
             </div>
@@ -1263,9 +1264,9 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 5.1</div>
                 <h3>CPU Machine Check Architecture (MCA/MCE)</h3>
                 <p>Modern microprocessors contain internal hardware telemetry units that constantly verify the integrity of internal execution units, L1/L2/L3 caches, translation lookaside buffers, and system interconnect buses. This hardware facility is known as the Machine Check Architecture (MCA).</p>
-                <p>When hardware detects an internal flaw, it logs error telemetry into dedicated Model-Specific Registers (MSRs) and generates a Machine Check Exception (MCE). Errors are categorized as Corrected Errors (CE) or Uncorrected Errors (UCE). Corrected errors are handled in hardware and reported via low-priority interrupts (CMCI); uncorrected errors trigger a fatal `#MC` hardware interrupt.</p>
+                <p>When hardware detects an internal flaw, it logs error telemetry into dedicated Model-Specific Registers (MSRs) and generates a Machine Check Exception (MCE). Errors are categorized as Corrected Errors (CE) or Uncorrected Errors (UCE). Corrected errors are handled in hardware and reported via low-priority interrupts (CMCI); uncorrected errors trigger a fatal <code>#MC</code> hardware interrupt.</p>
                 <ul>
-                    <li><strong>MCA Bank Registers:</strong> `MCi_STATUS`, `MCi_ADDR`, `MCi_MISC` recording error signatures and physical addresses.</li><li><strong>Corrected Machine Check Interrupt (CMCI):</strong> Low-overhead hardware interrupt notifying the OS of corrected events for predictive tracking.</li>
+                    <li><strong>MCA Bank Registers:</strong> <code>MCi_STATUS</code>, <code>MCi_ADDR</code>, <code>MCi_MISC</code> recording error signatures and physical addresses.</li><li><strong>Corrected Machine Check Interrupt (CMCI):</strong> Low-overhead hardware interrupt notifying the OS of corrected events for predictive tracking.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1412,7 +1413,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 6.2</div>
                 <h3>Checkpoint-Restore in Userspace (CRIU)</h3>
                 <p>When a long-running high-performance computing (HPC) or AI training job executes for days, a server hardware failure could wipe out weeks of computation. Checkpoint-Restart allows freezing a running application and saving its exact state to disk.</p>
-                <p>CRIU (Checkpoint/Restore In Userspace) is the industry standard for Linux. CRIU pauses the target process tree, uses `ptrace` to inject parasite shellcode into the processes, and dumps virtual memory mappings, CPU registers, file descriptors, pipes, and TCP socket states to disk. The application can then be restored on another host machine exactly where it left off.</p>
+                <p>CRIU (Checkpoint/Restore In Userspace) is the industry standard for Linux. CRIU pauses the target process tree, uses <code>ptrace</code> to inject parasite shellcode into the processes, and dumps virtual memory mappings, CPU registers, file descriptors, pipes, and TCP socket states to disk. The application can then be restored on another host machine exactly where it left off.</p>
                 <ul>
                     <li><strong>Process Tree Freezing:</strong> Uses Linux freezer cgroup to pause all threads instantaneously.</li><li><strong>TCP Socket Migration:</strong> Dumps TCP sequence numbers and unacknowledged queues, restoring active socket connections.</li>
                 </ul>
@@ -1426,7 +1427,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 6.3</div>
                 <h3>Chaos Engineering & Fault Injection</h3>
                 <p>The only way to guarantee an operating system or cloud cluster can survive real-world faults is to deliberately inject failures under production conditions. This discipline is known as Chaos Engineering (pioneered by Netflix's Chaos Monkey).</p>
-                <p>Chaos engineering tools inject synthetic faults directly into the kernel: randomly terminating processes, injecting CPU spikes, adding artificial packet loss and network latency (`tc netem`), simulating disk read corruptions, and simulating clock drift. By observing whether self-healing mechanisms handle these disruptions autonomously, engineers verify system resilience empirically.</p>
+                <p>Chaos engineering tools inject synthetic faults directly into the kernel: randomly terminating processes, injecting CPU spikes, adding artificial packet loss and network latency (<code>tc netem</code>), simulating disk read corruptions, and simulating clock drift. By observing whether self-healing mechanisms handle these disruptions autonomously, engineers verify system resilience empirically.</p>
                 <ul>
                     <li><strong>Hypothesis Testing:</strong> Verifying steady-state system behavior remains within SLA boundaries despite active chaos injection.</li><li><strong>Blast Radius Minimization:</strong> Running controlled experiments on a small percentage of traffic before widespread deployment.</li>
                 </ul>
@@ -1546,8 +1547,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 7.2</div>
                 <h3>In-Kernel eBPF Hot-Patching & Live Kernel Patching</h3>
-                <p>Applying security updates and kernel bug fixes traditionally required scheduled downtime and server reboots. Live Kernel Patching (such as Linux `kpatch` and `kGraft`) allows patching live kernel functions in memory without restarting the OS.</p>
-                <p>Using the kernel's `ftrace` subsystem, incoming function calls to a buggy function are redirected to a patched replacement function via a single atomic jump instruction. Autonomous self-healing systems take this further: upon detecting an active exploit or buffer overflow pattern, autonomous eBPF probes dynamically generate and attach safety guardrails to kernel functions in microseconds.</p>
+                <p>Applying security updates and kernel bug fixes traditionally required scheduled downtime and server reboots. Live Kernel Patching (such as Linux <code>kpatch</code> and <code>kGraft</code>) allows patching live kernel functions in memory without restarting the OS.</p>
+                <p>Using the kernel's <code>ftrace</code> subsystem, incoming function calls to a buggy function are redirected to a patched replacement function via a single atomic jump instruction. Autonomous self-healing systems take this further: upon detecting an active exploit or buffer overflow pattern, autonomous eBPF probes dynamically generate and attach safety guardrails to kernel functions in microseconds.</p>
                 <ul>
                     <li><strong>ftrace Function Redirection:</strong> Atomic replacement of function prologue instructions to reroute calls to patched code.</li><li><strong>Zero Downtime Patching:</strong> Deploying critical zero-day vulnerability fixes across millions of live cloud servers instantly.</li>
                 </ul>
@@ -1863,11 +1864,11 @@ var quizAnswers = {
     },
     "reliabilityfaultmanagement_l3_q2": {
         "correct": 0,
-        "exp": "`kdump` uses `kexec` to jump straight into an isolated secondary crash kernel residing in reserved RAM, bypassing corrupted state."
+        "exp": "kdump uses kexec to jump straight into an isolated secondary crash kernel residing in reserved RAM, bypassing corrupted state."
     },
     "reliabilityfaultmanagement_l3_q3": {
         "correct": 0,
-        "exp": "When a page fault occurs on x86, the hardware loads the faulting linear address into register `CR2`."
+        "exp": "When a page fault occurs on x86, the hardware loads the faulting linear address into register CR2."
     },
     "reliabilityfaultmanagement_l4_q1": {
         "correct": 0,
@@ -1899,7 +1900,7 @@ var quizAnswers = {
     },
     "reliabilityfaultmanagement_l6_q2": {
         "correct": 0,
-        "exp": "CRIU freezes processes, injects parasite code via `ptrace`, and dumps process memory, registers, file descriptors, and TCP sockets to disk."
+        "exp": "CRIU freezes processes, injects parasite code via ptrace, and dumps process memory, registers, file descriptors, and TCP sockets to disk."
     },
     "reliabilityfaultmanagement_l6_q3": {
         "correct": 0,
@@ -1907,7 +1908,7 @@ var quizAnswers = {
     },
     "reliabilityfaultmanagement_l7_q1": {
         "correct": 0,
-        "exp": "Live patching replaces the entry prologue of the vulnerable function with a jump to the new function in memory using `ftrace` hooks."
+        "exp": "Live patching replaces the entry prologue of the vulnerable function with a jump to the new function in memory using ftrace hooks."
     },
     "reliabilityfaultmanagement_l7_q2": {
         "correct": 0,

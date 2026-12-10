@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -737,7 +738,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 1.2</div>
                 <h3>Computational Algorithms & Implementation in R for The Scientific Analytical Lifecycle</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how the scientific analytical lifecycle is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during the scientific analytical lifecycle.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -872,7 +873,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 2.2</div>
                 <h3>Computational Algorithms & Implementation in R for Data Ingestion & Integrity Auditing</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how data ingestion & integrity auditing is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during data ingestion & integrity auditing.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -1007,7 +1008,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 3.2</div>
                 <h3>Computational Algorithms & Implementation in R for Data Cleaning & Tidy Transformation</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how data cleaning & tidy transformation is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during data cleaning & tidy transformation.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -1142,7 +1143,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 4.2</div>
                 <h3>Computational Algorithms & Implementation in R for Exploratory Hypothesis Generation</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how exploratory hypothesis generation is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during exploratory hypothesis generation.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -1277,7 +1278,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 5.2</div>
                 <h3>Computational Algorithms & Implementation in R for Statistical Modeling & Parameter Tuning</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how statistical modeling & parameter tuning is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during statistical modeling & parameter tuning.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -1412,7 +1413,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 6.2</div>
                 <h3>Computational Algorithms & Implementation in R for Model Validation & Diagnostic Checking</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how model validation & diagnostic checking is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during model validation & diagnostic checking.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -1547,7 +1548,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 7.2</div>
                 <h3>Computational Algorithms & Implementation in R for Executive Reporting & Decision Making</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how executive reporting & decision making is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during executive reporting & decision making.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>

@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -1155,8 +1156,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 4.3</div>
                 <h3>OPC Unified Architecture (OPC-UA)</h3>
-                <p>Modbus and fieldbuses only transmit raw numbers without meaning: register 40001 is just the integer `1250`. Does that mean 12.50 Volts, 125.0 RPM, or an error code?</p>
-                <p>OPC-UA (Open Platform Communications Unified Architecture) provides semantic object models. A sensor exposes a rich object node containing value (`12.50`), engineering units (`bar`), timestamp, calibration limits, and cryptographic certificate authentication.</p>
+                <p>Modbus and fieldbuses only transmit raw numbers without meaning: register 40001 is just the integer <code>1250</code>. Does that mean 12.50 Volts, 125.0 RPM, or an error code?</p>
+                <p>OPC-UA (Open Platform Communications Unified Architecture) provides semantic object models. A sensor exposes a rich object node containing value (<code>12.50</code>), engineering units (<code>bar</code>), timestamp, calibration limits, and cryptographic certificate authentication.</p>
                 <ul>
                     <li><strong>Semantic Information Model:</strong> Self-describing data nodes with units and metadata.</li><li><strong>Cross-Platform Security:</strong> Built-in TLS encryption and X.509 certificate authentication.</li>
                 </ul>

@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -722,10 +723,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 1.1</div>
                 <h3>From Double-Click to Execution</h3>
-                <p>When you click an application icon or type its name in a terminal, the operating system springs into action. The shell or desktop manager locates the binary file on the SSD, reads its header bytes to verify it is an executable program, and issues the `execve()` system call.</p>
-                <p>The kernel allocates a brand-new virtual address space, sets up user-space stack and heap segments, loads the program's machine code into memory, configures environment variables, and points the CPU's instruction pointer (RIP) to the program's initial entry point (`_start`).</p>
+                <p>When you click an application icon or type its name in a terminal, the operating system springs into action. The shell or desktop manager locates the binary file on the SSD, reads its header bytes to verify it is an executable program, and issues the <code>execve()</code> system call.</p>
+                <p>The kernel allocates a brand-new virtual address space, sets up user-space stack and heap segments, loads the program's machine code into memory, configures environment variables, and points the CPU's instruction pointer (RIP) to the program's initial entry point (<code>_start</code>).</p>
                 <ul>
-                    <li><strong>Executable Loader:</strong> Kernel subsystem responsible for parsing file headers and mapping code segments into virtual memory.</li><li><strong>Entry Point (`_start`):</strong> The low-level assembly bootstrap routine that initializes the C runtime before invoking `main()`.</li>
+                    <li><strong>Executable Loader:</strong> Kernel subsystem responsible for parsing file headers and mapping code segments into virtual memory.</li><li><strong>Entry Point (<code>_start</code>):</strong> The low-level assembly bootstrap routine that initializes the C runtime before invoking <code>main()</code>.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -736,7 +737,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 1.2</div>
                 <h3>API vs ABI: Code vs Silicon Interfaces</h3>
-                <p>Programmers write software against Application Programming Interfaces (APIs). An API is a human-readable source code contract: function names, parameter types, and header files (e.g., `printf(const char *format, ...)`). If code compiles cleanly, it adheres to the API.</p>
+                <p>Programmers write software against Application Programming Interfaces (APIs). An API is a human-readable source code contract: function names, parameter types, and header files (e.g., <code>printf(const char *format, ...)</code>). If code compiles cleanly, it adheres to the API.</p>
                 <p>An Application Binary Interface (ABI) is the compiled machine-code contract between program modules at the silicon level. The ABI defines exact CPU register assignments for function arguments (e.g., System V AMD64 ABI passes first six arguments in RDI, RSI, RDX, RCX, R8, R9), stack alignment rules (16-byte alignment), data structure memory padding, and syscall numbers.</p>
                 <ul>
                     <li><strong>API (Source Level):</strong> C/C++ function declarations and header files defining software interfaces.</li><li><strong>ABI (Binary Level):</strong> Hardware calling conventions, register usage, memory layout, and object file formats.</li>
@@ -751,7 +752,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 1.3</div>
                 <h3>Static vs Dynamic Software Libraries</h3>
                 <p>No programmer writes code from scratch; applications link against pre-built software libraries providing math functions, image decoding, cryptography, and windowing. Operating systems support two linking models: Static Linking and Dynamic Linking.</p>
-                <p>In Static Linking (`.a` / `.lib`), the linker copies all library machine code directly into the application executable, creating a self-contained but bloated binary. In Dynamic Linking (`.so` / `.dll`), the executable contains only references; the operating system loads a single shared copy of the library into physical RAM, sharing it across hundreds of running applications.</p>
+                <p>In Static Linking (<code>.a</code> / <code>.lib</code>), the linker copies all library machine code directly into the application executable, creating a self-contained but bloated binary. In Dynamic Linking (<code>.so</code> / <code>.dll</code>), the executable contains only references; the operating system loads a single shared copy of the library into physical RAM, sharing it across hundreds of running applications.</p>
                 <ul>
                     <li><strong>Static Linking:</strong> Self-contained executable with zero runtime dependencies, at the cost of duplicate disk and RAM usage.</li><li><strong>Dynamic Linking:</strong> Shared physical memory pages across multiple processes, enabling security patches without recompiling applications.</li>
                 </ul>
@@ -811,14 +812,14 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-applicationruntimesupport_l1_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-applicationruntimesupport_l1_q2">
-            <div class="quiz-q-text">What is the primary memory advantage of dynamically linked shared libraries (`.so` / `.dll`) over statically linked libraries?</div>
+            <div class="quiz-q-text">What is the primary memory advantage of dynamically linked shared libraries (<code>.so</code> / <code>.dll</code>) over statically linked libraries?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('applicationruntimesupport_l1_q2', 0)">A) The operating system maps a single physical copy of the library's code pages in RAM and shares it across all running processes</button>                <button class="quiz-option" onclick="checkQuiz('applicationruntimesupport_l1_q2', 1)">B) Dynamically linked libraries run twice as fast as static libraries</button>                <button class="quiz-option" onclick="checkQuiz('applicationruntimesupport_l1_q2', 2)">C) Dynamic libraries do not require electricity to run</button>                <button class="quiz-option" onclick="checkQuiz('applicationruntimesupport_l1_q2', 3)">D) Dynamic libraries prevent programs from crashing</button>
             </div>
             <div class="quiz-explanation" id="exp-applicationruntimesupport_l1_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-applicationruntimesupport_l1_q3">
-            <div class="quiz-q-text">What function does the assembly entry point `_start` perform before calling `main()`?</div>
+            <div class="quiz-q-text">What function does the assembly entry point <code>_start</code> perform before calling <code>main()</code>?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('applicationruntimesupport_l1_q3', 0)">A) It initializes the C runtime environment, sets up thread-local storage, constructs global variables, and configures argc/argv arguments</button>                <button class="quiz-option" onclick="checkQuiz('applicationruntimesupport_l1_q3', 1)">B) It displays an advertisement on the screen</button>                <button class="quiz-option" onclick="checkQuiz('applicationruntimesupport_l1_q3', 2)">C) It formats the hard drive partition</button>                <button class="quiz-option" onclick="checkQuiz('applicationruntimesupport_l1_q3', 3)">D) It terminates the operating system</button>
             </div>
@@ -857,10 +858,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 2.1</div>
                 <h3>The Syscall Gateway & Calling Conventions</h3>
-                <p>User-space applications cannot execute privileged hardware instructions; any interaction with files, sockets, processes, or memory must pass through a System Call. To keep programming practical, developers do not write raw assembly `SYSCALL` instructions; they invoke wrapper functions provided by the standard C library.</p>
-                <p>When an application calls `write(fd, buf, len)`, the library wrapper moves the syscall number (`__NR_write = 1` on x86-64) into register RAX, moves arguments into RDI, RSI, and RDX, and executes `SYSCALL`. The CPU traps into Ring 0. If the operation fails, the kernel returns a negative error code (e.g., `-EACCES`), and the C library translates it into the global `errno` variable.</p>
+                <p>User-space applications cannot execute privileged hardware instructions; any interaction with files, sockets, processes, or memory must pass through a System Call. To keep programming practical, developers do not write raw assembly <code>SYSCALL</code> instructions; they invoke wrapper functions provided by the standard C library.</p>
+                <p>When an application calls <code>write(fd, buf, len)</code>, the library wrapper moves the syscall number (<code>__NR_write = 1</code> on x86-64) into register RAX, moves arguments into RDI, RSI, and RDX, and executes <code>SYSCALL</code>. The CPU traps into Ring 0. If the operation fails, the kernel returns a negative error code (e.g., <code>-EACCES</code>), and the C library translates it into the global <code>errno</code> variable.</p>
                 <ul>
-                    <li><strong>Syscall Wrapper:</strong> Thin assembly/C stub converting high-level function calls into machine registers and hardware trap instructions.</li><li><strong>Errno Reporting:</strong> Kernel negative return codes decoded into standardized POSIX thread-local `errno` error numbers.</li>
+                    <li><strong>Syscall Wrapper:</strong> Thin assembly/C stub converting high-level function calls into machine registers and hardware trap instructions.</li><li><strong>Errno Reporting:</strong> Kernel negative return codes decoded into standardized POSIX thread-local <code>errno</code> error numbers.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -870,9 +871,9 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 2.2</div>
-                <h3>Standard C Libraries: `glibc` vs `musl`</h3>
-                <p>The C runtime library is the cornerstone of system software. On mainstream Linux distributions, the GNU C Library (`glibc`) provides a massive, feature-rich POSIX implementation supporting internationalization, dynamic linking, thread management, and backward compatibility spanning decades.</p>
-                <p>In cloud microservices, containers (Alpine Linux), and embedded devices, `glibc`'s large footprint (over 30MB) is undesirable. Lightweight alternatives like `musl libc` implement strict POSIX standards with clean, auditable source code in under 1MB, enabling micro-containers with lightning-fast startup times.</p>
+                <h3>Standard C Libraries: <code>glibc</code> vs <code>musl</code></h3>
+                <p>The C runtime library is the cornerstone of system software. On mainstream Linux distributions, the GNU C Library (<code>glibc</code>) provides a massive, feature-rich POSIX implementation supporting internationalization, dynamic linking, thread management, and backward compatibility spanning decades.</p>
+                <p>In cloud microservices, containers (Alpine Linux), and embedded devices, <code>glibc</code>'s large footprint (over 30MB) is undesirable. Lightweight alternatives like <code>musl libc</code> implement strict POSIX standards with clean, auditable source code in under 1MB, enabling micro-containers with lightning-fast startup times.</p>
                 <ul>
                     <li><strong>GNU C Library (glibc):</strong> Comprehensive, highly optimized for multicore servers; complex symbol versioning.</li><li><strong>musl libc:</strong> Lightweight, clean, highly predictable static linking; preferred for minimal Docker container images.</li>
                 </ul>
@@ -884,11 +885,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 2.3</div>
-                <h3>User-Space vs Kernel Buffering (`stdio`)</h3>
-                <p>Every system call incurs a performance penalty of 30 to 100 clock cycles for privilege switching and pipeline flushes. If a program called the `write()` system call for every single character printed in a loop (`for (i=0; i&lt;10000; i++) write(1, &amp;c, 1);`), it would execute 10,000 system calls, taking milliseconds of CPU time.</p>
-                <p>The standard I/O library (`stdio.h`) implements User-Space Buffering. Functions like `printf()` and `fwrite()` append characters into a local 4KB or 8KB memory buffer in user space. The actual `write()` system call is issued only when the buffer fills, a newline is encountered (line-buffered terminals), or `fflush()` is explicitly called.</p>
+                <h3>User-Space vs Kernel Buffering (<code>stdio</code>)</h3>
+                <p>Every system call incurs a performance penalty of 30 to 100 clock cycles for privilege switching and pipeline flushes. If a program called the <code>write()</code> system call for every single character printed in a loop (<code>for (i=0; i&lt;10000; i++) write(1, &amp;c, 1);</code>), it would execute 10,000 system calls, taking milliseconds of CPU time.</p>
+                <p>The standard I/O library (<code>stdio.h</code>) implements User-Space Buffering. Functions like <code>printf()</code> and <code>fwrite()</code> append characters into a local 4KB or 8KB memory buffer in user space. The actual <code>write()</code> system call is issued only when the buffer fills, a newline is encountered (line-buffered terminals), or <code>fflush()</code> is explicitly called.</p>
                 <ul>
-                    <li><strong>Unbuffered I/O (`read`/`write`):</strong> Direct kernel system calls; immediate delivery, high CPU overhead on small chunks.</li><li><strong>Buffered I/O (`fread`/`fwrite`/`printf`):</strong> User-space buffering; aggregates thousands of tiny writes into single system calls.</li>
+                    <li><strong>Unbuffered I/O (<code>read</code>/<code>write</code>):</strong> Direct kernel system calls; immediate delivery, high CPU overhead on small chunks.</li><li><strong>Buffered I/O (<code>fread</code>/<code>fwrite</code>/<code>printf</code>):</strong> User-space buffering; aggregates thousands of tiny writes into single system calls.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -992,10 +993,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 3.1</div>
                 <h3>The Executable and Linkable Format (ELF)</h3>
-                <p>Every compiled program on Linux, BSD, and Solaris is structured according to the Executable and Linkable Format (ELF). An ELF file begins with a 64-byte Header containing the magic byte sequence `0x7F 'E' 'L' 'F'`, the target architecture (x86-64, ARM64, RISC-V), and the entry point address.</p>
-                <p>An ELF binary is divided into distinct Sections: `.text` holds machine code instructions (marked Read-Only/Executable); `.rodata` holds string constants; `.data` holds initialized global variables; and `.bss` represents uninitialized globals. The `.bss` section consumes zero bytes on disk; it records only a size, and the kernel allocates zeroed memory pages upon loading.</p>
+                <p>Every compiled program on Linux, BSD, and Solaris is structured according to the Executable and Linkable Format (ELF). An ELF file begins with a 64-byte Header containing the magic byte sequence <code>0x7F 'E' 'L' 'F'</code>, the target architecture (x86-64, ARM64, RISC-V), and the entry point address.</p>
+                <p>An ELF binary is divided into distinct Sections: <code>.text</code> holds machine code instructions (marked Read-Only/Executable); <code>.rodata</code> holds string constants; <code>.data</code> holds initialized global variables; and <code>.bss</code> represents uninitialized globals. The <code>.bss</code> section consumes zero bytes on disk; it records only a size, and the kernel allocates zeroed memory pages upon loading.</p>
                 <ul>
-                    <li><strong>ELF Magic Bytes:</strong> `7F 45 4C 46` identifying valid ELF binary objects across UNIX platforms.</li><li><strong>BSS Section:</strong> 'Block Started by Symbol' allocating zeroed variables at runtime without bloating binary file size.</li>
+                    <li><strong>ELF Magic Bytes:</strong> <code>7F 45 4C 46</code> identifying valid ELF binary objects across UNIX platforms.</li><li><strong>BSS Section:</strong> 'Block Started by Symbol' allocating zeroed variables at runtime without bloating binary file size.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1005,9 +1006,9 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.2</div>
-                <h3>The Dynamic Linker: `ld.so`</h3>
-                <p>When the kernel launches a dynamically linked ELF binary, it does not jump directly to the program's code. Instead, it inspects the ELF `.interp` section, which specifies the path to the Dynamic Linker (e.g., `/lib64/ld-linux-x86-64.so.2`).</p>
-                <p>The dynamic linker is a user-space program that executes before the application starts. It parses the ELF `.dynamic` section, identifies all dependent shared libraries (`DT_NEEDED` entries like `libc.so.6` or `libssl.so`), searches library paths (`LD_LIBRARY_PATH`, `/etc/ld.so.cache`), memory-maps them into the process address space, and resolves symbol dependencies.</p>
+                <h3>The Dynamic Linker: <code>ld.so</code></h3>
+                <p>When the kernel launches a dynamically linked ELF binary, it does not jump directly to the program's code. Instead, it inspects the ELF <code>.interp</code> section, which specifies the path to the Dynamic Linker (e.g., <code>/lib64/ld-linux-x86-64.so.2</code>).</p>
+                <p>The dynamic linker is a user-space program that executes before the application starts. It parses the ELF <code>.dynamic</code> section, identifies all dependent shared libraries (<code>DT_NEEDED</code> entries like <code>libc.so.6</code> or <code>libssl.so</code>), searches library paths (<code>LD_LIBRARY_PATH</code>, <code>/etc/ld.so.cache</code>), memory-maps them into the process address space, and resolves symbol dependencies.</p>
                 <ul>
                     <li><strong>Dynamic Dependency Graph:</strong> Recursively loading shared libraries and resolving external symbols in topological order.</li><li><strong>Relocation Engine:</strong> Modifying memory pointers within the application to bind references to loaded library addresses.</li>
                 </ul>
@@ -1020,8 +1021,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 3.3</div>
                 <h3>Position Independent Code (PIC) & The GOT/PLT</h3>
-                <p>To share read-only code pages (`.text`) across hundreds of processes, library code must execute identically regardless of which virtual address it is loaded at. Compilers achieve this by emitting Position Independent Code (PIC) using relative addressing (`[RIP + offset]`).</p>
-                <p>Calls to external functions (like `malloc()` or `printf()`) are decoupled using two tables: The Procedure Linkage Table (PLT) in executable code and the Global Offset Table (GOT) in writable data. Modern linkers use Lazy Binding: on the first call, the PLT jumps into the dynamic linker to resolve the function's address and updates the GOT; all subsequent calls jump directly to the resolved address with zero linker overhead.</p>
+                <p>To share read-only code pages (<code>.text</code>) across hundreds of processes, library code must execute identically regardless of which virtual address it is loaded at. Compilers achieve this by emitting Position Independent Code (PIC) using relative addressing (<code>[RIP + offset]</code>).</p>
+                <p>Calls to external functions (like <code>malloc()</code> or <code>printf()</code>) are decoupled using two tables: The Procedure Linkage Table (PLT) in executable code and the Global Offset Table (GOT) in writable data. Modern linkers use Lazy Binding: on the first call, the PLT jumps into the dynamic linker to resolve the function's address and updates the GOT; all subsequent calls jump directly to the resolved address with zero linker overhead.</p>
                 <ul>
                     <li><strong>Global Offset Table (GOT):</strong> Array of resolved memory pointers located in writable data space.</li><li><strong>Procedure Linkage Table (PLT):</strong> Executable stubs executing indirect jumps through the GOT with lazy resolution.</li>
                 </ul>
@@ -1074,14 +1075,14 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 3 Conceptual & Quantitative Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-applicationruntimesupport_l3_q1">
-            <div class="quiz-q-text">Why does the uninitialized data section (`.bss`) consume zero bytes of storage space inside an ELF binary file on disk?</div>
+            <div class="quiz-q-text">Why does the uninitialized data section (<code>.bss</code>) consume zero bytes of storage space inside an ELF binary file on disk?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('applicationruntimesupport_l3_q1', 0)">A) The .bss section records only the total byte size required; the kernel allocates zero-filled memory pages dynamically when loading the program</button>                <button class="quiz-option" onclick="checkQuiz('applicationruntimesupport_l3_q1', 1)">B) The .bss section is stored on the internet</button>                <button class="quiz-option" onclick="checkQuiz('applicationruntimesupport_l3_q1', 2)">C) Uninitialized variables do not exist until the program terminates</button>                <button class="quiz-option" onclick="checkQuiz('applicationruntimesupport_l3_q1', 3)">D) The .bss section is compressed with ZIP</button>
             </div>
             <div class="quiz-explanation" id="exp-applicationruntimesupport_l3_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-applicationruntimesupport_l3_q2">
-            <div class="quiz-q-text">What is the role of the Dynamic Linker (`ld.so`) when launching a program?</div>
+            <div class="quiz-q-text">What is the role of the Dynamic Linker (<code>ld.so</code>) when launching a program?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('applicationruntimesupport_l3_q2', 0)">A) It reads the program's shared library dependencies, maps them into virtual memory, and binds symbol references at runtime before jumping to main</button>                <button class="quiz-option" onclick="checkQuiz('applicationruntimesupport_l3_q2', 1)">B) It compiles the source code from scratch every time you run it</button>                <button class="quiz-option" onclick="checkQuiz('applicationruntimesupport_l3_q2', 2)">C) It checks the computer's battery percentage</button>                <button class="quiz-option" onclick="checkQuiz('applicationruntimesupport_l3_q2', 3)">D) It turns off the computer's cooling fan</button>
             </div>
@@ -1126,11 +1127,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 4.1</div>
-                <h3>User-Space Heap Allocation: `malloc()` & `free()`</h3>
-                <p>Applications frequently allocate and release variable-sized memory blocks using `malloc()` and `free()`. Because system calls are slow, the memory allocator does not ask the kernel for every 32-byte allocation; it requests large contiguous memory regions and manages them in user space.</p>
-                <p>Historically, the allocator expanded the process heap break pointer using the `brk()` or `sbrk()` system call. For allocations larger than 128KB, modern allocators use `mmap()` to create independent anonymous memory mappings. When freed, `mmap` blocks can be returned to the OS immediately, avoiding memory fragmentation.</p>
+                <h3>User-Space Heap Allocation: <code>malloc()</code> & <code>free()</code></h3>
+                <p>Applications frequently allocate and release variable-sized memory blocks using <code>malloc()</code> and <code>free()</code>. Because system calls are slow, the memory allocator does not ask the kernel for every 32-byte allocation; it requests large contiguous memory regions and manages them in user space.</p>
+                <p>Historically, the allocator expanded the process heap break pointer using the <code>brk()</code> or <code>sbrk()</code> system call. For allocations larger than 128KB, modern allocators use <code>mmap()</code> to create independent anonymous memory mappings. When freed, <code>mmap</code> blocks can be returned to the OS immediately, avoiding memory fragmentation.</p>
                 <ul>
-                    <li><strong>brk() / sbrk():</strong> Incrementing the contiguous heap boundary pointer for small dynamic allocations.</li><li><strong>Anonymous mmap():</strong> Direct page-aligned memory mappings for large objects, returned directly to the kernel on `free()`.</li>
+                    <li><strong>brk() / sbrk():</strong> Incrementing the contiguous heap boundary pointer for small dynamic allocations.</li><li><strong>Anonymous mmap():</strong> Direct page-aligned memory mappings for large objects, returned directly to the kernel on <code>free()</code>.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1140,9 +1141,9 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 4.2</div>
-                <h3>Multithreaded Scalability: `jemalloc` & `tcmalloc`</h3>
-                <p>In early single-threaded C allocators (like classic Doug Lea `dlmalloc`), a single global heap was protected by a single global lock. When 64 threads in a web server simultaneously call `malloc()`, they contend fiercely for the lock, stalling multi-core throughput.</p>
-                <p>Modern allocators (Jason Evans' `jemalloc` and Google's `tcmalloc`) eliminate lock contention by establishing Thread-Local Arenas. Memory is partitioned into size classes (small, large, huge). Each thread possesses a private thread cache (tcache); allocations and frees complete in lock-free user space in under 10 nanoseconds.</p>
+                <h3>Multithreaded Scalability: <code>jemalloc</code> & <code>tcmalloc</code></h3>
+                <p>In early single-threaded C allocators (like classic Doug Lea <code>dlmalloc</code>), a single global heap was protected by a single global lock. When 64 threads in a web server simultaneously call <code>malloc()</code>, they contend fiercely for the lock, stalling multi-core throughput.</p>
+                <p>Modern allocators (Jason Evans' <code>jemalloc</code> and Google's <code>tcmalloc</code>) eliminate lock contention by establishing Thread-Local Arenas. Memory is partitioned into size classes (small, large, huge). Each thread possesses a private thread cache (tcache); allocations and frees complete in lock-free user space in under 10 nanoseconds.</p>
                 <ul>
                     <li><strong>Thread Arenas:</strong> Dividing physical heap space across multiple per-core arenas to eliminate lock contention.</li><li><strong>Size Classes:</strong> Segregating allocations into quantum-spaced bins (16B, 32B, 64B...) to completely eliminate external fragmentation.</li>
                 </ul>
@@ -1155,10 +1156,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 4.3</div>
                 <h3>Thread-Local Storage (TLS)</h3>
-                <p>Global variables are shared across all threads of a process. However, multi-threaded algorithms often require variables that are globally accessible across functions but unique to each individual thread (e.g., thread state, random number seeds, `errno`).</p>
-                <p>Thread-Local Storage (TLS) is an operating system and compiler primitive declared via `__thread` or `thread_local`. On x86-64, the operating system dedicates processor segment register `FS` (via `FS_BASE` Model-Specific Register) to point to the active thread's Thread Control Block (TCB). Accessing a TLS variable compiles down to a single assembly offset: `MOV RAX, FS:[offset]`.</p>
+                <p>Global variables are shared across all threads of a process. However, multi-threaded algorithms often require variables that are globally accessible across functions but unique to each individual thread (e.g., thread state, random number seeds, <code>errno</code>).</p>
+                <p>Thread-Local Storage (TLS) is an operating system and compiler primitive declared via <code>__thread</code> or <code>thread_local</code>. On x86-64, the operating system dedicates processor segment register <code>FS</code> (via <code>FS_BASE</code> Model-Specific Register) to point to the active thread's Thread Control Block (TCB). Accessing a TLS variable compiles down to a single assembly offset: <code>MOV RAX, FS:[offset]</code>.</p>
                 <ul>
-                    <li><strong>FS_BASE Segment Register:</strong> Dedicated 64-bit hardware pointer anchoring thread-private data structures.</li><li><strong>Static vs Dynamic TLS:</strong> Pre-allocated TLS blocks within executable images vs dynamic TLS blocks allocated on `dlopen()`.</li>
+                    <li><strong>FS_BASE Segment Register:</strong> Dedicated 64-bit hardware pointer anchoring thread-private data structures.</li><li><strong>Static vs Dynamic TLS:</strong> Pre-allocated TLS blocks within executable images vs dynamic TLS blocks allocated on <code>dlopen()</code>.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1262,10 +1263,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 5.1</div>
                 <h3>Operating System Signals</h3>
-                <p>Signals are the oldest form of inter-process communication in Unix, acting as software interrupts delivered asynchronously by the kernel to user-space processes. Signals notify processes of hardware traps (`SIGSEGV` segmentation fault, `SIGFPE` divide-by-zero), terminal events (`SIGINT` Ctrl+C), or OS notifications (`SIGCHLD`, `SIGTERM`).</p>
-                <p>Processes configure signal behavior using `sigaction()`, specifying a custom signal handler function, ignoring the signal (`SIG_IGN`), or adopting the default action (`SIG_DFL`). Two signals can never be caught, blocked, or ignored: `SIGKILL` (immediate process termination) and `SIGSTOP` (immediate execution freeze).</p>
+                <p>Signals are the oldest form of inter-process communication in Unix, acting as software interrupts delivered asynchronously by the kernel to user-space processes. Signals notify processes of hardware traps (<code>SIGSEGV</code> segmentation fault, <code>SIGFPE</code> divide-by-zero), terminal events (<code>SIGINT</code> Ctrl+C), or OS notifications (<code>SIGCHLD</code>, <code>SIGTERM</code>).</p>
+                <p>Processes configure signal behavior using <code>sigaction()</code>, specifying a custom signal handler function, ignoring the signal (<code>SIG_IGN</code>), or adopting the default action (<code>SIG_DFL</code>). Two signals can never be caught, blocked, or ignored: <code>SIGKILL</code> (immediate process termination) and <code>SIGSTOP</code> (immediate execution freeze).</p>
                 <ul>
-                    <li><strong>Asynchronous Delivery:</strong> The kernel interrupts the program's normal execution flow at an arbitrary instruction boundary.</li><li><strong>Uncatchable Signals:</strong> `SIGKILL` (9) and `SIGSTOP` (19) guarantee administrative control over rogue processes.</li>
+                    <li><strong>Asynchronous Delivery:</strong> The kernel interrupts the program's normal execution flow at an arbitrary instruction boundary.</li><li><strong>Uncatchable Signals:</strong> <code>SIGKILL</code> (9) and <code>SIGSTOP</code> (19) guarantee administrative control over rogue processes.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1275,11 +1276,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.2</div>
-                <h3>Signal Frames & Alternate Stacks (`sigaltstack`)</h3>
+                <h3>Signal Frames & Alternate Stacks (<code>sigaltstack</code>)</h3>
                 <p>When the kernel delivers a signal to a process, it pushes a Signal Frame onto the user thread's current stack. The signal frame saves the interrupted instruction pointer (RIP), register states, and signal masks, and rewrites the user stack pointer to execute the signal handler.</p>
-                <p>What happens if a program experiences a Stack Overflow (e.g., infinite recursion)? The stack hits the unmapped guard page, triggering a `SIGSEGV`. If the kernel tries to push the signal frame onto the exhausted stack, another fault occurs, instantly killing the process without running the handler. To catch stack overflows, programs register an Alternate Signal Stack via `sigaltstack()`.</p>
+                <p>What happens if a program experiences a Stack Overflow (e.g., infinite recursion)? The stack hits the unmapped guard page, triggering a <code>SIGSEGV</code>. If the kernel tries to push the signal frame onto the exhausted stack, another fault occurs, instantly killing the process without running the handler. To catch stack overflows, programs register an Alternate Signal Stack via <code>sigaltstack()</code>.</p>
                 <ul>
-                    <li><strong>Signal Trampoline (`sigreturn`):</strong> Restores original processor registers and resumes execution seamlessly after handler completion.</li><li><strong>sigaltstack():</strong> Pre-allocated independent memory buffer dedicated exclusively to executing emergency signal handlers.</li>
+                    <li><strong>Signal Trampoline (<code>sigreturn</code>):</strong> Restores original processor registers and resumes execution seamlessly after handler completion.</li><li><strong>sigaltstack():</strong> Pre-allocated independent memory buffer dedicated exclusively to executing emergency signal handlers.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1290,8 +1291,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 5.3</div>
                 <h3>C++ Exception Handling & DWARF Stack Unwinding</h3>
-                <p>When a C++ program throws an exception (`throw std::runtime_error()`), the runtime must unwind the call stack: walking backward through active stack frames, destroying local objects in reverse order of construction, until a matching `catch` block is found.</p>
-                <p>Modern compilers implement Zero-Cost Exception Handling using DWARF `.eh_frame` tables. During normal execution without exceptions, zero overhead is incurred (no setjmp/longjmp checkpoints). When an exception is thrown, the runtime unwinder parses the `.eh_frame` section—which describes the exact stack layout of every function—to systematically unwind the stack.</p>
+                <p>When a C++ program throws an exception (<code>throw std::runtime_error()</code>), the runtime must unwind the call stack: walking backward through active stack frames, destroying local objects in reverse order of construction, until a matching <code>catch</code> block is found.</p>
+                <p>Modern compilers implement Zero-Cost Exception Handling using DWARF <code>.eh_frame</code> tables. During normal execution without exceptions, zero overhead is incurred (no setjmp/longjmp checkpoints). When an exception is thrown, the runtime unwinder parses the <code>.eh_frame</code> section—which describes the exact stack layout of every function—to systematically unwind the stack.</p>
                 <ul>
                     <li><strong>Zero Runtime Cost:</strong> Zero execution instructions spent establishing try-blocks during non-exceptional code execution.</li><li><strong>DWARF .eh_frame Table:</strong> Bytecode description mapping every code address to its corresponding stack frame size and saved registers.</li>
                 </ul>
@@ -1397,8 +1398,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 6.1</div>
                 <h3>Shared Library Versioning: SONAME & Symbols</h3>
-                <p>When an operating system updates a shared library (e.g., `libssl.so`), it must not break existing applications compiled against older versions. UNIX systems resolve this through the SONAME mechanism.</p>
-                <p>A library has a real name (`libfoo.so.1.2.3`), a linker name (`libfoo.so`), and a SONAME (`libfoo.so.1`). The SONAME major version increments only when backwards-incompatible ABI changes occur (e.g., altering function parameters or struct sizes). Linux `glibc` takes this further using Symbol Versioning: a single `.so` file can export multiple versions of the same function (`memcpy@@GLIBC_2.14` and `memcpy@GLIBC_2.2.5`), ensuring legacy binaries execute seamlessly.</p>
+                <p>When an operating system updates a shared library (e.g., <code>libssl.so</code>), it must not break existing applications compiled against older versions. UNIX systems resolve this through the SONAME mechanism.</p>
+                <p>A library has a real name (<code>libfoo.so.1.2.3</code>), a linker name (<code>libfoo.so</code>), and a SONAME (<code>libfoo.so.1</code>). The SONAME major version increments only when backwards-incompatible ABI changes occur (e.g., altering function parameters or struct sizes). Linux <code>glibc</code> takes this further using Symbol Versioning: a single <code>.so</code> file can export multiple versions of the same function (<code>memcpy@@GLIBC_2.14</code> and <code>memcpy@GLIBC_2.2.5</code>), ensuring legacy binaries execute seamlessly.</p>
                 <ul>
                     <li><strong>SONAME Contract:</strong> Guarantees that any library sharing the major SONAME version preserves backwards binary compatibility.</li><li><strong>Symbol Versioning:</strong> Embedding version strings directly into ELF symbol tables to bind programs to compatible implementations.</li>
                 </ul>
@@ -1411,8 +1412,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 6.2</div>
                 <h3>Package Management & SAT Dependency Solvers</h3>
-                <p>An operating system contains tens of thousands of software packages with intricate web-like interdependencies. Package managers (Debian `apt`/`dpkg`, Red Hat `rpm`/`dnf`, Arch `pacman`) automate package installation, verification, and upgrades.</p>
-                <p>Resolving package dependencies is mathematically equivalent to the Boolean Satisfiability Problem (SAT), an NP-complete problem. Modern package managers (like `dnf` with `libsolv`) compile repository package metadata into propositional logic formulas and execute high-speed CDCL (Conflict-Driven Clause Learning) SAT solvers to find optimal conflict-free upgrade paths in milliseconds.</p>
+                <p>An operating system contains tens of thousands of software packages with intricate web-like interdependencies. Package managers (Debian <code>apt</code>/<code>dpkg</code>, Red Hat <code>rpm</code>/<code>dnf</code>, Arch <code>pacman</code>) automate package installation, verification, and upgrades.</p>
+                <p>Resolving package dependencies is mathematically equivalent to the Boolean Satisfiability Problem (SAT), an NP-complete problem. Modern package managers (like <code>dnf</code> with <code>libsolv</code>) compile repository package metadata into propositional logic formulas and execute high-speed CDCL (Conflict-Driven Clause Learning) SAT solvers to find optimal conflict-free upgrade paths in milliseconds.</p>
                 <ul>
                     <li><strong>Cryptographic Verification:</strong> Verifying package digital signatures (GPG) and SHA-256 checksums before unpacking.</li><li><strong>Transactional Integrity:</strong> Ensuring packages are installed atomically; if a power failure occurs mid-install, the database rolls back cleanly.</li>
                 </ul>
@@ -1426,7 +1427,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 6.3</div>
                 <h3>Sandboxed Application Runtimes (Flatpak & Containers)</h3>
                 <p>Traditional Linux distributions suffer from distribution fragmentation: a binary compiled for Ubuntu 24.04 fails to run on RHEL 9 due to mismatched glibc or library versions. Containerized desktop packaging (Flatpak, Snap, AppImage) decouples applications from the host operating system.</p>
-                <p>Flatpak packages the application together with a standardized Runtime (e.g., GNOME Runtime 46). The application executes inside an isolated sandbox created via Linux namespaces, cgroups, and `bubblewrap`. Secure communication with host display servers and audio devices occurs through controlled D-Bus Portals.</p>
+                <p>Flatpak packages the application together with a standardized Runtime (e.g., GNOME Runtime 46). The application executes inside an isolated sandbox created via Linux namespaces, cgroups, and <code>bubblewrap</code>. Secure communication with host display servers and audio devices occurs through controlled D-Bus Portals.</p>
                 <ul>
                     <li><strong>OSTree Technology:</strong> Content-addressed storage for operating system trees, enabling deduplication and atomic rollbacks.</li><li><strong>XDG Desktop Portals:</strong> User-consent prompt bridges granting sandboxed apps access to files, cameras, and printers.</li>
                 </ul>
@@ -1479,7 +1480,7 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 6 Conceptual & Quantitative Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-applicationruntimesupport_l6_q1">
-            <div class="quiz-q-text">What is the primary function of a shared library SONAME (e.g., `libssl.so.3`) in UNIX systems?</div>
+            <div class="quiz-q-text">What is the primary function of a shared library SONAME (e.g., <code>libssl.so.3</code>) in UNIX systems?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('applicationruntimesupport_l6_q1', 0)">A) It specifies the binary-compatible API/ABI interface version; applications link against the SONAME to avoid loading incompatible future versions</button>                <button class="quiz-option" onclick="checkQuiz('applicationruntimesupport_l6_q1', 1)">B) It is the sound file played when the library loads</button>                <button class="quiz-option" onclick="checkQuiz('applicationruntimesupport_l6_q1', 2)">C) It encrypts the library on disk</button>                <button class="quiz-option" onclick="checkQuiz('applicationruntimesupport_l6_q1', 3)">D) It restricts the library to run only on Apple computers</button>
             </div>
@@ -1547,9 +1548,9 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 7.2</div>
                 <h3>WebAssembly System Interface (WASI)</h3>
                 <p>WebAssembly (Wasm) originated as a high-speed, sandboxed bytecode format for web browsers. The WebAssembly System Interface (WASI) extends Wasm beyond the browser into a universal, secure, language-agnostic operating system application runtime.</p>
-                <p>WASI is fundamentally Capability-Based. A WASI binary cannot access the filesystem, open network sockets, or read clock times by default. When the host OS launches a WASI module, it explicitly passes capabilities (e.g., grant read access only to directory `/data`). WASI compiles to native machine code ahead-of-time (AOT) or JIT, running at near-native speed with sub-millisecond cold starts.</p>
+                <p>WASI is fundamentally Capability-Based. A WASI binary cannot access the filesystem, open network sockets, or read clock times by default. When the host OS launches a WASI module, it explicitly passes capabilities (e.g., grant read access only to directory <code>/data</code>). WASI compiles to native machine code ahead-of-time (AOT) or JIT, running at near-native speed with sub-millisecond cold starts.</p>
                 <ul>
-                    <li><strong>Capability Security:</strong> Zero ambient authority; modules can only invoke operating system capabilities explicitly granted at launch.</li><li><strong>Architectural Portability:</strong> A single `.wasm` binary executes identically on x86-64, ARM64, and RISC-V with mathematical memory safety.</li>
+                    <li><strong>Capability Security:</strong> Zero ambient authority; modules can only invoke operating system capabilities explicitly granted at launch.</li><li><strong>Architectural Portability:</strong> A single <code>.wasm</code> binary executes identically on x86-64, ARM64, and RISC-V with mathematical memory safety.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1843,7 +1844,7 @@ var quizAnswers = {
     },
     "applicationruntimesupport_l1_q3": {
         "correct": 0,
-        "exp": "`_start` is the actual entry point provided by the C runtime library (crt0.o) that bootstraps the process environment before invoking `main()`."
+        "exp": "_start is the actual entry point provided by the C runtime library (crt0.o) that bootstraps the process environment before invoking main()."
     },
     "applicationruntimesupport_l2_q1": {
         "correct": 0,
@@ -1851,7 +1852,7 @@ var quizAnswers = {
     },
     "applicationruntimesupport_l2_q2": {
         "correct": 0,
-        "exp": "The kernel returns negative error numbers; C library wrappers negate the value, store it in `errno`, and return -1 to the application."
+        "exp": "The kernel returns negative error numbers; C library wrappers negate the value, store it in errno, and return -1 to the application."
     },
     "applicationruntimesupport_l2_q3": {
         "correct": 0,
@@ -1859,11 +1860,11 @@ var quizAnswers = {
     },
     "applicationruntimesupport_l3_q1": {
         "correct": 0,
-        "exp": "`.bss` variables have no initial values; recording their byte size in the header allows the OS to allocate zeroed memory without wasting disk space."
+        "exp": ".bss variables have no initial values; recording their byte size in the header allows the OS to allocate zeroed memory without wasting disk space."
     },
     "applicationruntimesupport_l3_q2": {
         "correct": 0,
-        "exp": "`ld.so` is the user-space bootstrap loader that locates, loads, and relocates shared dynamic libraries required by an ELF executable."
+        "exp": "ld.so is the user-space bootstrap loader that locates, loads, and relocates shared dynamic libraries required by an ELF executable."
     },
     "applicationruntimesupport_l3_q3": {
         "correct": 0,
@@ -1875,23 +1876,23 @@ var quizAnswers = {
     },
     "applicationruntimesupport_l4_q2": {
         "correct": 0,
-        "exp": "The OS sets the `FS_BASE` register to the active thread's TLS block; accessing TLS compiles down to `MOV RAX, FS:[offset]`."
+        "exp": "The OS sets the FS_BASE register to the active thread's TLS block; accessing TLS compiles down to MOV RAX, FS:[offset]."
     },
     "applicationruntimesupport_l4_q3": {
         "correct": 0,
-        "exp": "Allocations >128KB use `mmap()` to create independent mappings that can be cleanly unmapped and returned to the OS when freed."
+        "exp": "Allocations >128KB use mmap() to create independent mappings that can be cleanly unmapped and returned to the OS when freed."
     },
     "applicationruntimesupport_l5_q1": {
         "correct": 0,
-        "exp": "`SIGKILL` (immediate process termination) and `SIGSTOP` (immediate pause) bypass user handlers to guarantee administrative control."
+        "exp": "SIGKILL (immediate process termination) and SIGSTOP (immediate pause) bypass user handlers to guarantee administrative control."
     },
     "applicationruntimesupport_l5_q2": {
         "correct": 0,
-        "exp": "When a stack overflow occurs, the primary stack is exhausted; `sigaltstack` provides an independent buffer to execute crash-reporting handlers."
+        "exp": "When a stack overflow occurs, the primary stack is exhausted; sigaltstack provides an independent buffer to execute crash-reporting handlers."
     },
     "applicationruntimesupport_l5_q3": {
         "correct": 0,
-        "exp": "Zero-cost exceptions use static DWARF `.eh_frame` tables; normal code runs with zero overhead, and unwinding costs occur only during throws."
+        "exp": "Zero-cost exceptions use static DWARF .eh_frame tables; normal code runs with zero overhead, and unwinding costs occur only during throws."
     },
     "applicationruntimesupport_l6_q1": {
         "correct": 0,

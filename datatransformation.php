@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -848,7 +849,7 @@ html,body{overflow-x:clip}
         <div>
             <div class="level-meta-badge">Academic Level 2</div>
             <div class="level-title">dbt (Data Build Tool) Core Architecture (Tier 2)</div>
-            <div class="level-subtitle">Models as `SELECT` statements, `ref()` dependency DAG compilation, and target warehouse execution.</div>
+            <div class="level-subtitle">Models as <code>SELECT</code> statements, <code>ref()</code> dependency DAG compilation, and target warehouse execution.</div>
         </div>
     </div>
 
@@ -1253,7 +1254,7 @@ html,body{overflow-x:clip}
         <div>
             <div class="level-meta-badge">Academic Level 5 • Master's M.S. Advanced Systems</div>
             <div class="level-title">Automated Data Testing & Documentation in dbt (Tier 5)</div>
-            <div class="level-subtitle">Generic tests (`unique`, `not_null`, `relationships`, `accepted_values`) and singular SQL assertion tests.</div>
+            <div class="level-subtitle">Generic tests (<code>unique</code>, <code>not_null</code>, <code>relationships</code>, <code>accepted_values</code>) and singular SQL assertion tests.</div>
         </div>
     </div>
 

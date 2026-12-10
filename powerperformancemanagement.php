@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -750,8 +751,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 1.3</div>
                 <h3>Measuring System Resource Consumption</h3>
-                <p>To optimize performance, users and administrators must first observe resource consumption. Operating systems expose real-time metrics through system monitors (Task Manager in Windows, Activity Monitor in macOS, `top` and `htop` in Linux).</p>
-                <p>These tools sample CPU utilization, memory pressure, disk I/O rates, and energy impact scores. Behind these dashboards, the OS kernel measures time slices spent by each process in user mode (`utime`) and kernel mode (`stime`), allowing users to identify rogue background tasks draining battery power.</p>
+                <p>To optimize performance, users and administrators must first observe resource consumption. Operating systems expose real-time metrics through system monitors (Task Manager in Windows, Activity Monitor in macOS, <code>top</code> and <code>htop</code> in Linux).</p>
+                <p>These tools sample CPU utilization, memory pressure, disk I/O rates, and energy impact scores. Behind these dashboards, the OS kernel measures time slices spent by each process in user mode (<code>utime</code>) and kernel mode (<code>stime</code>), allowing users to identify rogue background tasks draining battery power.</p>
                 <ul>
                     <li><strong>CPU Utilization:</strong> Percentage of clock cycles spent executing instructions vs executing the idle loop.</li><li><strong>Context Switch Tracking:</strong> Monitoring voluntary vs involuntary thread switches to diagnose scheduling overhead.</li>
                 </ul>
@@ -871,7 +872,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 2.2</div>
                 <h3>CPU C-States: The Idle Sleep Hierarchy</h3>
-                <p>When an individual CPU core has no threads to execute, it enters the OS idle loop. Rather than spinning in a busy loop consuming power, the kernel executes power-saving instructions (like `HLT` or `MWAIT`) to transition the core into low-power C-States.</p>
+                <p>When an individual CPU core has no threads to execute, it enters the OS idle loop. Rather than spinning in a busy loop consuming power, the kernel executes power-saving instructions (like <code>HLT</code> or <code>MWAIT</code>) to transition the core into low-power C-States.</p>
                 <p>C-states are hierarchical: C0 is the operational state. C1 halts the instruction pipeline but keeps clocks running. C2 stops internal clocks. C3/C6 flushes L1/L2 caches to L3 or RAM, drops core voltage to zero, and powers off the execution core completely. Deeper C-states save more power but have higher exit latencies (tens of microseconds) to restore power rails and reload state.</p>
                 <ul>
                     <li><strong>C0 State:</strong> Actively executing instructions.</li><li><strong>C6 Deep Power Down:</strong> Execution core completely unpowered; state saved to static SRAM sleep arrays.</li><li><strong>Exit Latency Penalty:</strong> $T_{\text{exit}}(C_6) \approx 50\text{--}100\,\mu\text{s} \gg T_{\text{exit}}(C_1) \approx 1\,\mu\text{s}$.</li>
@@ -885,7 +886,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 2.3</div>
                 <h3>ACPI Thermal Zones & Thermal Governors</h3>
-                <p>Operating systems must protect hardware from thermal runaway. ACPI divides the physical machine into Thermal Zones, each with temperature sensors and defined Thermal Trip Points: Active (`_AC0`, `_AC1`), Passive (`_PSV`), and Critical (`_CRT`).</p>
+                <p>Operating systems must protect hardware from thermal runaway. ACPI divides the physical machine into Thermal Zones, each with temperature sensors and defined Thermal Trip Points: Active (<code>_AC0</code>, <code>_AC1</code>), Passive (<code>_PSV</code>), and Critical (<code>_CRT</code>).</p>
                 <p>When temperature breaches an Active trip point, the OS turns on or speeds up cooling fans (Active Cooling: no performance impact). If temperature continues rising past the Passive trip point, the OS invokes Passive Cooling: aggressively stepping down CPU clock frequency. If the Critical trip point is reached, the kernel triggers an emergency power-off to save the motherboard.</p>
                 <ul>
                     <li><strong>Active Cooling:</strong> Modulating fan RPM via PWM without impacting computation throughput.</li><li><strong>Passive Cooling:</strong> Throttling CPU clock frequency and voltage when fans cannot dissipate heat.</li><li><strong>Critical Trip Point (_CRT):</strong> Immediate emergency hardware shutdown protecting silicon from melting.</li>
@@ -1007,7 +1008,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 3.2</div>
                 <h3>The Linux CPUFreq Subsystem Architecture</h3>
                 <p>The Linux kernel manages DVFS through the modular CPUFreq framework. CPUFreq separates hardware-specific hardware interactions from high-level scheduling policy decisions.</p>
-                <p>The framework has two layers: CPUFreq Drivers (which interact directly with CPU hardware registers or ACPI methods, such as `intel_pstate`, `amd_pstate`, or `acpi-cpufreq`) and CPUFreq Governors (which analyze system load and command frequency transitions). This separation allows governor algorithms to remain portable across x86, ARM, and RISC-V.</p>
+                <p>The framework has two layers: CPUFreq Drivers (which interact directly with CPU hardware registers or ACPI methods, such as <code>intel_pstate</code>, <code>amd_pstate</code>, or <code>acpi-cpufreq</code>) and CPUFreq Governors (which analyze system load and command frequency transitions). This separation allows governor algorithms to remain portable across x86, ARM, and RISC-V.</p>
                 <ul>
                     <li><strong>CPUFreq Driver:</strong> Translates requested frequencies into Model-Specific Register (MSR) writes.</li><li><strong>CPUFreq Governor:</strong> Decides which frequency target should be selected based on system workload.</li>
                 </ul>
@@ -1020,8 +1021,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 3.3</div>
                 <h3>Traditional CPUFreq Governors</h3>
-                <p>Traditional Linux distributions provided five standard CPUFreq governors. `performance` locks the CPU at maximum P0 frequency for raw throughput. `powersave` locks the CPU at the lowest possible frequency to maximize battery life at the cost of performance.</p>
-                <p>`userspace` allows user applications to set arbitrary frequencies. `ondemand` samples CPU load periodically (e.g., every 10ms); if load exceeds a threshold (e.g. 80%), it immediately spikes frequency to maximum, stepping down slowly when idle. `conservative` steps frequency up and down incrementally to smooth out voltage spikes.</p>
+                <p>Traditional Linux distributions provided five standard CPUFreq governors. <code>performance</code> locks the CPU at maximum P0 frequency for raw throughput. <code>powersave</code> locks the CPU at the lowest possible frequency to maximize battery life at the cost of performance.</p>
+                <p><code>userspace</code> allows user applications to set arbitrary frequencies. <code>ondemand</code> samples CPU load periodically (e.g., every 10ms); if load exceeds a threshold (e.g. 80%), it immediately spikes frequency to maximum, stepping down slowly when idle. <code>conservative</code> steps frequency up and down incrementally to smooth out voltage spikes.</p>
                 <ul>
                     <li><strong>Ondemand Governor:</strong> Fast jump to peak frequency upon detecting load; polling lag causes latency jitter.</li><li><strong>Performance Governor:</strong> Used in enterprise databases and high-frequency trading where zero latency variance is required.</li>
                 </ul>
@@ -1090,7 +1091,7 @@ html,body{overflow-x:clip}
         <div class="quiz-q-wrap" id="q-powerperformancemanagement_l3_q3">
             <div class="quiz-q-text">Which Linux CPUFreq governor always forces the processor to operate continuously at its highest supported clock frequency?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l3_q3', 0)">A) The `performance` governor</button>                <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l3_q3', 1)">B) The `powersave` governor</button>                <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l3_q3', 2)">C) The `conservative` governor</button>                <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l3_q3', 3)">D) The `schedutil` governor</button>
+                <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l3_q3', 0)">A) The <code>performance</code> governor</button>                <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l3_q3', 1)">B) The <code>powersave</code> governor</button>                <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l3_q3', 2)">C) The <code>conservative</code> governor</button>                <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l3_q3', 3)">D) The <code>schedutil</code> governor</button>
             </div>
             <div class="quiz-explanation" id="exp-powerperformancemanagement_l3_q3"></div>
         </div>
@@ -1141,8 +1142,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 4.2</div>
                 <h3>The schedutil Governor & Per-Entity Load Tracking (PELT)</h3>
-                <p>To solve the polling lag of legacy governors (like `ondemand`), modern Linux kernels developed the `schedutil` governor. Rather than running as an independent timer-driven daemon, `schedutil` is invoked directly from inside the Completely Fair Scheduler (CFS) at every task wakeup and context switch.</p>
-                <p>`schedutil` reads Per-Entity Load Tracking (PELT) signals. PELT calculates an exponentially decaying moving average of every single thread's CPU demand ($U_{\text{task}}$). When a thread wakes up, the scheduler instantly calculates the exact required frequency and updates hardware registers with zero polling delay.</p>
+                <p>To solve the polling lag of legacy governors (like <code>ondemand</code>), modern Linux kernels developed the <code>schedutil</code> governor. Rather than running as an independent timer-driven daemon, <code>schedutil</code> is invoked directly from inside the Completely Fair Scheduler (CFS) at every task wakeup and context switch.</p>
+                <p><code>schedutil</code> reads Per-Entity Load Tracking (PELT) signals. PELT calculates an exponentially decaying moving average of every single thread's CPU demand ($U_{\text{task}}$). When a thread wakes up, the scheduler instantly calculates the exact required frequency and updates hardware registers with zero polling delay.</p>
                 <ul>
                     <li><strong>Zero Polling Lag:</strong> Frequency scaled synchronously during scheduling transitions.</li><li><strong>PELT Mathematical Metric:</strong> $L_t = L_{t-1} \cdot y + u_t$, maintaining moving averages across 32ms half-life decay.</li>
                 </ul>
@@ -1209,7 +1210,7 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 4 Conceptual & Quantitative Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-powerperformancemanagement_l4_q1">
-            <div class="quiz-q-text">What key architectural advantage does the `schedutil` governor have over legacy governors like `ondemand`?</div>
+            <div class="quiz-q-text">What key architectural advantage does the <code>schedutil</code> governor have over legacy governors like <code>ondemand</code>?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l4_q1', 0)">A) It is invoked synchronously directly by the scheduler using real-time Per-Entity Load Tracking (PELT) signals, eliminating polling delays</button>                <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l4_q1', 1)">B) It operates exclusively on quantum computers</button>                <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l4_q1', 2)">C) It disables all CPU caches to save power</button>                <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l4_q1', 3)">D) It renames all files to save memory</button>
             </div>
@@ -1290,7 +1291,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 5.3</div>
                 <h3>Linux perf & Brendan Gregg's Flame Graphs</h3>
-                <p>Linux `perf` is the official subsystem for software and hardware performance profiling. Using timer interrupts or hardware PMC overflow interrupts, `perf` samples the instruction pointer and call stack of active processes at high frequency (e.g., 99 Hz).</p>
+                <p>Linux <code>perf</code> is the official subsystem for software and hardware performance profiling. Using timer interrupts or hardware PMC overflow interrupts, <code>perf</code> samples the instruction pointer and call stack of active processes at high frequency (e.g., 99 Hz).</p>
                 <p>Brendan Gregg revolutionized performance analysis by inventing the Flame Graph. Flame graphs aggregate millions of sampled stack traces into a hierarchical, interactive visualization. The horizontal axis represents the total percentage of CPU time spent in each function; the vertical axis represents stack call depth. Engineers identify performance bottlenecks at a single glance.</p>
                 <ul>
                     <li><strong>Stack Sampling:</strong> Low-overhead statistical profiling without instrumenting or recompiling source code.</li><li><strong>Flame Graph Interpretation:</strong> Wide plateaus identify the exact functions consuming the majority of CPU cycles.</li>
@@ -1411,10 +1412,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 6.2</div>
                 <h3>High-Performance Asynchronous I/O: io_uring</h3>
-                <p>For applications that require kernel filesystem and network protections but cannot afford syscall overhead, Linux 5.1 introduced `io_uring`. Created by Jens Axboe, `io_uring` provides high-performance asynchronous I/O through shared memory ring buffers.</p>
-                <p>Two lockless ring buffers are mapped into both kernel and user space: the Submission Queue (SQ) and Completion Queue (CQ). Applications push I/O requests into the SQ and reap completed events from the CQ. Using kernel polling mode (`IORING_SETUP_SQPOLL`), the kernel polls the submission queue continuously, allowing applications to perform millions of IOPS without making a single system call.</p>
+                <p>For applications that require kernel filesystem and network protections but cannot afford syscall overhead, Linux 5.1 introduced <code>io_uring</code>. Created by Jens Axboe, <code>io_uring</code> provides high-performance asynchronous I/O through shared memory ring buffers.</p>
+                <p>Two lockless ring buffers are mapped into both kernel and user space: the Submission Queue (SQ) and Completion Queue (CQ). Applications push I/O requests into the SQ and reap completed events from the CQ. Using kernel polling mode (<code>IORING_SETUP_SQPOLL</code>), the kernel polls the submission queue continuously, allowing applications to perform millions of IOPS without making a single system call.</p>
                 <ul>
-                    <li><strong>Lockless Ring Buffers:</strong> Lockless circular queues shared between user space and kernel via `mmap()`.</li><li><strong>Fixed Buffers & Files:</strong> Pre-registered memory buffers and file descriptors eliminate page pin/unpin overhead.</li>
+                    <li><strong>Lockless Ring Buffers:</strong> Lockless circular queues shared between user space and kernel via <code>mmap()</code>.</li><li><strong>Fixed Buffers & Files:</strong> Pre-registered memory buffers and file descriptors eliminate page pin/unpin overhead.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1425,7 +1426,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 6.3</div>
                 <h3>Continuous In-Kernel eBPF Telemetry</h3>
-                <p>Traditional debugging tools (like `ptrace` or heavy logging) introduce significant performance degradation, altering the very performance characteristics they attempt to measure (the Heisenbug effect). Extended Berkeley Packet Filter (eBPF) provides safe, sandboxed, low-overhead in-kernel programmability.</p>
+                <p>Traditional debugging tools (like <code>ptrace</code> or heavy logging) introduce significant performance degradation, altering the very performance characteristics they attempt to measure (the Heisenbug effect). Extended Berkeley Packet Filter (eBPF) provides safe, sandboxed, low-overhead in-kernel programmability.</p>
                 <p>eBPF programs attach directly to kernel tracepoints, kprobes, and hardware perf events. They execute in-kernel, aggregating latency histograms, measuring spinlock lock contention, and tracking run-queue scheduler delays with sub-microsecond precision and less than 1% CPU overhead. eBPF provides deep observability without modifying kernel source code.</p>
                 <ul>
                     <li><strong>eBPF Verifier:</strong> Mathematical proof engine guaranteeing eBPF bytecode cannot crash the kernel or loop infinitely.</li><li><strong>In-Kernel Aggregation:</strong> Summarizes millions of events in BPF hash maps before passing a single histogram to user space.</li>
@@ -1479,7 +1480,7 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 6 Conceptual & Quantitative Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-powerperformancemanagement_l6_q1">
-            <div class="quiz-q-text">How does Linux `io_uring` with `IORING_SETUP_SQPOLL` achieve millions of IOPS without system call overhead?</div>
+            <div class="quiz-q-text">How does Linux <code>io_uring</code> with <code>IORING_SETUP_SQPOLL</code> achieve millions of IOPS without system call overhead?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l6_q1', 0)">A) By using a dedicated kernel thread that continuously polls submission queue entries directly from a shared-memory ring buffer without syscalls</button>                <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l6_q1', 1)">B) By running all hard drives in memory-safe Rust</button>                <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l6_q1', 2)">C) By eliminating all file permissions on the storage drive</button>                <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l6_q1', 3)">D) By replacing disk storage with network downloads</button>
             </div>
@@ -1493,7 +1494,7 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-powerperformancemanagement_l6_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-powerperformancemanagement_l6_q3">
-            <div class="quiz-q-text">Why is eBPF preferred over traditional `ptrace` or heavy debug logging for production performance telemetry?</div>
+            <div class="quiz-q-text">Why is eBPF preferred over traditional <code>ptrace</code> or heavy debug logging for production performance telemetry?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l6_q3', 0)">A) eBPF runs verified, JIT-compiled bytecode inside the kernel with negligible overhead (&lt;1%) and provable memory safety</button>                <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l6_q3', 1)">B) eBPF has no instructions</button>                <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l6_q3', 2)">C) eBPF deletes slow programs automatically</button>                <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l6_q3', 3)">D) eBPF only functions on Sundays</button>
             </div>
@@ -1532,7 +1533,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 7.1</div>
                 <h3>Autonomous Reinforcement Learning Power Governors</h3>
-                <p>Traditional rule-based governors (`schedutil`, `ondemand`) rely on static heuristic rules that cannot anticipate complex multi-phase workloads or memory stall bottlenecks. Autonomous power governors employ closed-loop Reinforcement Learning (RL) trained directly on hardware performance telemetry.</p>
+                <p>Traditional rule-based governors (<code>schedutil</code>, <code>ondemand</code>) rely on static heuristic rules that cannot anticipate complex multi-phase workloads or memory stall bottlenecks. Autonomous power governors employ closed-loop Reinforcement Learning (RL) trained directly on hardware performance telemetry.</p>
                 <p>The autonomous governor continuously reads dozens of hardware telemetry streams (L3 cache miss rates, memory bus contention, branch prediction confidence) and selects optimal per-core DVFS frequencies and C-state thresholds in real time. Because it recognizes when a thread is memory-bandwidth bound (where running at high frequency wastes power without accelerating computation), it lowers frequency, saving 15% to 25% energy with zero latency penalty.</p>
                 <ul>
                     <li><strong>Memory Stall Frequency Scaling:</strong> Lowering clock frequency during DRAM-bound stalls without impacting throughput.</li><li><strong>Phase-Aware Optimization:</strong> Anticipating computational phase transitions before queue buildups occur.</li>
@@ -1614,7 +1615,7 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 7 Conceptual & Quantitative Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-powerperformancemanagement_l7_q1">
-            <div class="quiz-q-text">How does an autonomous reinforcement learning power governor outperform traditional heuristic governors like `schedutil`?</div>
+            <div class="quiz-q-text">How does an autonomous reinforcement learning power governor outperform traditional heuristic governors like <code>schedutil</code>?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l7_q1', 0)">A) It detects memory-bound stall phases and lowers CPU clock frequency during stalls when high clocks waste power without increasing throughput</button>                <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l7_q1', 1)">B) It turns off all cooling fans completely</button>                <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l7_q1', 2)">C) It forces all users to log off the computer</button>                <button class="quiz-option" onclick="checkQuiz('powerperformancemanagement_l7_q1', 3)">D) It deletes cached memory to increase speed</button>
             </div>
@@ -1867,11 +1868,11 @@ var quizAnswers = {
     },
     "powerperformancemanagement_l3_q3": {
         "correct": 0,
-        "exp": "The `performance` governor locks the CPU to its maximum P0 frequency (including Turbo Boost) to deliver minimum execution latency."
+        "exp": "The performance governor locks the CPU to its maximum P0 frequency (including Turbo Boost) to deliver minimum execution latency."
     },
     "powerperformancemanagement_l4_q1": {
         "correct": 0,
-        "exp": "`schedutil` hooks into CFS scheduling transitions directly; when tasks wake or migrate, frequency updates happen synchronously without polling timers."
+        "exp": "schedutil hooks into CFS scheduling transitions directly; when tasks wake or migrate, frequency updates happen synchronously without polling timers."
     },
     "powerperformancemanagement_l4_q2": {
         "correct": 0,

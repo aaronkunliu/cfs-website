@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -983,7 +984,7 @@ html,body{overflow-x:clip}
         <div>
             <div class="level-meta-badge">Academic Level 3</div>
             <div class="level-title">JSONPath & JSON Pointer Query Specifications (Tier 3)</div>
-            <div class="level-subtitle">Query expressions: dot and bracket notations, recursive descent (`..`), filter predicates (`[?(@.age > 21)]`).</div>
+            <div class="level-subtitle">Query expressions: dot and bracket notations, recursive descent (<code>..</code>), filter predicates (`[?(@.age > 21)]`).</div>
         </div>
     </div>
 
@@ -1388,7 +1389,7 @@ html,body{overflow-x:clip}
         <div>
             <div class="level-meta-badge">Academic Level 6 • Doctoral / Ph.D. Research</div>
             <div class="level-title">Indexing JSON: GIN Indexes & Path Operators (Tier 6)</div>
-            <div class="level-subtitle">PostgreSQL `jsonb_path_ops`, containment operator (`@>`), existence (`?`), and GIN inverted index search.</div>
+            <div class="level-subtitle">PostgreSQL <code>jsonb_path_ops</code>, containment operator (`@><code>), existence (</code>?`), and GIN inverted index search.</div>
         </div>
     </div>
 

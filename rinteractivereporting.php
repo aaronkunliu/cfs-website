@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -737,7 +738,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 1.2</div>
                 <h3>Computational Algorithms & Implementation in R for Reactive Programming Principles & Directed Acyclic Graphs</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how reactive programming principles & directed acyclic graphs is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during reactive programming principles & directed acyclic graphs.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -848,7 +849,7 @@ html,body{overflow-x:clip}
         <div>
             <div class="level-meta-badge">Academic Level 2</div>
             <div class="level-title">Shiny Application Architecture: UI & Server Functions (Tier 2)</div>
-            <div class="level-subtitle">HTML layout generation via `fluidPage`, `bslib` themes, and input/output binding protocols.</div>
+            <div class="level-subtitle">HTML layout generation via <code>fluidPage</code>, <code>bslib</code> themes, and input/output binding protocols.</div>
         </div>
     </div>
 
@@ -872,7 +873,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 2.2</div>
                 <h3>Computational Algorithms & Implementation in R for Shiny Application Architecture: UI & Server Functions</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how shiny application architecture: ui & server functions is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during shiny application architecture: ui & server functions.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -939,23 +940,23 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 2 Conceptual & Practical Statistical Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-rinteractivereporting_l2_q1">
-            <div class="quiz-q-text">In Interactive Applications and Reporting in R (Tier 2: Shiny Application Architecture: UI & Server Functions), which statement accurately defines the theoretical foundation and mathematical invariant governing html layout generation via `fluidpage`, `bslib` themes, and input/output binding protocols?</div>
+            <div class="quiz-q-text">In Interactive Applications and Reporting in R (Tier 2: Shiny Application Architecture: UI & Server Functions), which statement accurately defines the theoretical foundation and mathematical invariant governing html layout generation via <code>fluidpage</code>, <code>bslib</code> themes, and input/output binding protocols?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q1', 0)">A) It replaces automated pipeline dependency graphs with manual ad-hoc interactive script executions.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q1', 1)">B) It loads entire multi-terabyte fab database tables directly into single-threaded RAM without indexing or SQL pushdown.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q1', 2)">C) It disables random number generator seeding and package version tracking, ensuring statistical simulations cannot be reproduced.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q1', 3)">D) It unifies high-throughput computing, reproducible execution pipelines, and database query pushdown to support automated decision-making for html layout generation via `fluidpage`, `bslib` themes, and input/output binding protocols.</button>
+                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q1', 0)">A) It replaces automated pipeline dependency graphs with manual ad-hoc interactive script executions.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q1', 1)">B) It loads entire multi-terabyte fab database tables directly into single-threaded RAM without indexing or SQL pushdown.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q1', 2)">C) It disables random number generator seeding and package version tracking, ensuring statistical simulations cannot be reproduced.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q1', 3)">D) It unifies high-throughput computing, reproducible execution pipelines, and database query pushdown to support automated decision-making for html layout generation via <code>fluidpage</code>, <code>bslib</code> themes, and input/output binding protocols.</button>
             </div>
             <div class="quiz-explanation" id="exp-rinteractivereporting_l2_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rinteractivereporting_l2_q2">
-            <div class="quiz-q-text">Regarding Shiny Application Architecture: UI & Server Functions (Tier 2), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{ShinyApp} = \langle \operatorname{UI}(\text{HTMLLayout}), \operatorname{Server}(\text{input}, \text{output}, \text{session}) \rangle$ in the context of html layout generation via `fluidpage`, `bslib` themes, and input/output binding protocols?</div>
+            <div class="quiz-q-text">Regarding Shiny Application Architecture: UI & Server Functions (Tier 2), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{ShinyApp} = \langle \operatorname{UI}(\text{HTMLLayout}), \operatorname{Server}(\text{input}, \text{output}, \text{session}) \rangle$ in the context of html layout generation via <code>fluidpage</code>, <code>bslib</code> themes, and input/output binding protocols?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q2', 0)">A) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q2', 1)">B) The algorithm evaluates $\text{ShinyApp} = \langle \operatorname{UI}(\text{HTMLLayout}), \operatorname{Server}(\text{input}, \text{output}, \text{session}) \rangle$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during html layout generation via `fluidpage`, `bslib` themes, and input/output binding protocols.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q2', 2)">C) The system replaces all terms in $\text{ShinyApp} = \langle \operatorname{UI}(\text{HTMLLayout}), \operatorname{Server}(\text{input}, \text{output}, \text{session}) \rangle$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q2', 3)">D) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>
+                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q2', 0)">A) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q2', 1)">B) The algorithm evaluates $\text{ShinyApp} = \langle \operatorname{UI}(\text{HTMLLayout}), \operatorname{Server}(\text{input}, \text{output}, \text{session}) \rangle$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during html layout generation via <code>fluidpage</code>, <code>bslib</code> themes, and input/output binding protocols.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q2', 2)">C) The system replaces all terms in $\text{ShinyApp} = \langle \operatorname{UI}(\text{HTMLLayout}), \operatorname{Server}(\text{input}, \text{output}, \text{session}) \rangle$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q2', 3)">D) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>
             </div>
             <div class="quiz-explanation" id="exp-rinteractivereporting_l2_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rinteractivereporting_l2_q3">
-            <div class="quiz-q-text">When deploying Shiny Application Architecture: UI & Server Functions within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for html layout generation via `fluidpage`, `bslib` themes, and input/output binding protocols?</div>
+            <div class="quiz-q-text">When deploying Shiny Application Architecture: UI & Server Functions within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for html layout generation via <code>fluidpage</code>, <code>bslib</code> themes, and input/output binding protocols?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q3', 0)">A) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q3', 1)">B) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q3', 3)">D) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for html layout generation via `fluidpage`, `bslib` themes, and input/output binding protocols.</button>
+                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q3', 0)">A) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q3', 1)">B) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l2_q3', 3)">D) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for html layout generation via <code>fluidpage</code>, <code>bslib</code> themes, and input/output binding protocols.</button>
             </div>
             <div class="quiz-explanation" id="exp-rinteractivereporting_l2_q3"></div>
         </div>
@@ -982,7 +983,7 @@ html,body{overflow-x:clip}
     <div class="level-header">
         <div>
             <div class="level-meta-badge">Academic Level 3</div>
-            <div class="level-title">Enterprise Dashboarding with `bslib` & `flexdashboard` (Tier 3)</div>
+            <div class="level-title">Enterprise Dashboarding with <code>bslib</code> & <code>flexdashboard</code> (Tier 3)</div>
             <div class="level-subtitle">Value boxes, responsive grid sidebars, thematic cards, and modern Bootstrap 5 styling.</div>
         </div>
     </div>
@@ -991,11 +992,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.1</div>
-                <h3>Mathematical Foundations of Enterprise Dashboarding with `bslib` & `flexdashboard`</h3>
-                <p>At Academic Level 3, Interactive Applications and Reporting in R establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing enterprise dashboarding with `bslib` & `flexdashboard`. In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
+                <h3>Mathematical Foundations of Enterprise Dashboarding with <code>bslib</code> & <code>flexdashboard</code></h3>
+                <p>At Academic Level 3, Interactive Applications and Reporting in R establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing enterprise dashboarding with <code>bslib</code> & <code>flexdashboard</code>. In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
                 <p>Statistical theory in Shiny reactive dependency graphs, asynchronous UI rendering, interactive HTML widgets, and enterprise dashboard architecture demands rigorous verification of regularity conditions, parameter identifiability, and convergence in probability. Without exact mathematical formulation at Level 3, analytical procedures risk severe model misspecification, inflated false discovery rates, or catastrophic estimation divergence in high-dimensional observational spaces.</p>
                 <ul>
-                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing enterprise dashboarding with `bslib` & `flexdashboard` and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
+                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing enterprise dashboarding with <code>bslib</code> & <code>flexdashboard</code> and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1005,11 +1006,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.2</div>
-                <h3>Computational Algorithms & Implementation in R for Enterprise Dashboarding with `bslib` & `flexdashboard`</h3>
-                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how enterprise dashboarding with `bslib` & `flexdashboard` is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <h3>Computational Algorithms & Implementation in R for Enterprise Dashboarding with <code>bslib</code> & <code>flexdashboard</code></h3>
+                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how enterprise dashboarding with <code>bslib</code> & <code>flexdashboard</code> is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
-                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during enterprise dashboarding with `bslib` & `flexdashboard`.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
+                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during enterprise dashboarding with <code>bslib</code> & <code>flexdashboard</code>.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1019,8 +1020,8 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.3</div>
-                <h3>Semiconductor Foundry Analytics & Industrial Applications of Enterprise Dashboarding with `bslib` & `flexdashboard`</h3>
-                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing enterprise dashboarding with `bslib` & `flexdashboard` delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
+                <h3>Semiconductor Foundry Analytics & Industrial Applications of Enterprise Dashboarding with <code>bslib</code> & <code>flexdashboard</code></h3>
+                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing enterprise dashboarding with <code>bslib</code> & <code>flexdashboard</code> delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
                 <p>From wafer start planning to post-burn-in reliability screening, applying Shiny reactive dependency graphs, asynchronous UI rendering, interactive HTML widgets, and enterprise dashboard architecture guarantees 99.999% operational precision, automated anomaly detection, and rapid yield ramp-up. By embedding these statistical frameworks within ChipFoundryServices OS, foundry partners gain verifiable analytical pipelines that safeguard capital investments and accelerate time-to-market.</p>
                 <ul>
                     <li><strong>Foundry Yield & Metrology:</strong> Translating Level 3 statistical insights into wafer-level defect reduction and Cpk enhancements.</li><li><strong>Enterprise Production Protocols:</strong> Automated reproducible reporting, audit trails, and real-time fab decision support.</li>
@@ -1074,21 +1075,21 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 3 Conceptual & Practical Statistical Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-rinteractivereporting_l3_q1">
-            <div class="quiz-q-text">In Interactive Applications and Reporting in R (Tier 3: Enterprise Dashboarding with `bslib` & `flexdashboard`), which statement accurately defines the theoretical foundation and mathematical invariant governing value boxes, responsive grid sidebars, thematic cards, and modern bootstrap 5 styling?</div>
+            <div class="quiz-q-text">In Interactive Applications and Reporting in R (Tier 3: Enterprise Dashboarding with <code>bslib</code> & <code>flexdashboard</code>), which statement accurately defines the theoretical foundation and mathematical invariant governing value boxes, responsive grid sidebars, thematic cards, and modern bootstrap 5 styling?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l3_q1', 0)">A) It unifies high-throughput computing, reproducible execution pipelines, and database query pushdown to support automated decision-making for value boxes, responsive grid sidebars, thematic cards, and modern bootstrap 5 styling.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l3_q1', 1)">B) It loads entire multi-terabyte fab database tables directly into single-threaded RAM without indexing or SQL pushdown.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l3_q1', 2)">C) It disables random number generator seeding and package version tracking, ensuring statistical simulations cannot be reproduced.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l3_q1', 3)">D) It replaces automated pipeline dependency graphs with manual ad-hoc interactive script executions.</button>
             </div>
             <div class="quiz-explanation" id="exp-rinteractivereporting_l3_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rinteractivereporting_l3_q2">
-            <div class="quiz-q-text">Regarding Enterprise Dashboarding with `bslib` & `flexdashboard` (Tier 3), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{DashboardLayout} = \operatorname{page\_sidebar}(\operatorname{sidebar}(), \operatorname{card}(\operatorname{card\_header}(), \operatorname{plotOutput}()))$ in the context of value boxes, responsive grid sidebars, thematic cards, and modern bootstrap 5 styling?</div>
+            <div class="quiz-q-text">Regarding Enterprise Dashboarding with <code>bslib</code> & <code>flexdashboard</code> (Tier 3), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{DashboardLayout} = \operatorname{page\_sidebar}(\operatorname{sidebar}(), \operatorname{card}(\operatorname{card\_header}(), \operatorname{plotOutput}()))$ in the context of value boxes, responsive grid sidebars, thematic cards, and modern bootstrap 5 styling?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l3_q2', 0)">A) The system replaces all terms in $\text{DashboardLayout} = \operatorname{page\_sidebar}(\operatorname{sidebar}(), \operatorname{card}(\operatorname{card\_header}(), \operatorname{plotOutput}()))$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l3_q2', 1)">B) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l3_q2', 2)">C) The algorithm evaluates $\text{DashboardLayout} = \operatorname{page\_sidebar}(\operatorname{sidebar}(), \operatorname{card}(\operatorname{card\_header}(), \operatorname{plotOutput}()))$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during value boxes, responsive grid sidebars, thematic cards, and modern bootstrap 5 styling.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l3_q2', 3)">D) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>
             </div>
             <div class="quiz-explanation" id="exp-rinteractivereporting_l3_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rinteractivereporting_l3_q3">
-            <div class="quiz-q-text">When deploying Enterprise Dashboarding with `bslib` & `flexdashboard` within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for value boxes, responsive grid sidebars, thematic cards, and modern bootstrap 5 styling?</div>
+            <div class="quiz-q-text">When deploying Enterprise Dashboarding with <code>bslib</code> & <code>flexdashboard</code> within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for value boxes, responsive grid sidebars, thematic cards, and modern bootstrap 5 styling?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l3_q3', 0)">A) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l3_q3', 1)">B) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l3_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l3_q3', 3)">D) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for value boxes, responsive grid sidebars, thematic cards, and modern bootstrap 5 styling.</button>
             </div>
@@ -1103,7 +1104,7 @@ html,body{overflow-x:clip}
     <div class="cert-card">
         <div class="cert-info">
             <h4>Level 3 Completed: Interactive Applications and Reporting in R Level 3 Certificate of Mastery</h4>
-            <p>Conferred by Chip Foundry Services for demonstrated excellence in enterprise dashboarding with `bslib` & `flexdashboard` and verified computational statistical simulation performance.</p>
+            <p>Conferred by Chip Foundry Services for demonstrated excellence in enterprise dashboarding with <code>bslib</code> & <code>flexdashboard</code> and verified computational statistical simulation performance.</p>
         </div>
         <div class="cert-form">
             <input type="text" class="cert-input" id="cfsrinteract3_name" placeholder="Enter your full name">
@@ -1142,7 +1143,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 4.2</div>
                 <h3>Computational Algorithms & Implementation in R for Interactive HTML Widgets: Plotly, DT & Leaflet</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how interactive html widgets: plotly, dt & leaflet is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during interactive html widgets: plotly, dt & leaflet.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -1252,7 +1253,7 @@ html,body{overflow-x:clip}
     <div class="level-header">
         <div>
             <div class="level-meta-badge">Academic Level 5 • Master's M.S. Advanced Systems</div>
-            <div class="level-title">Asynchronous Processing in Shiny with `promises` & `future` (Tier 5)</div>
+            <div class="level-title">Asynchronous Processing in Shiny with <code>promises</code> & <code>future</code> (Tier 5)</div>
             <div class="level-subtitle">Preventing server event loop blocking during long-running statistical calculations.</div>
         </div>
     </div>
@@ -1261,11 +1262,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.1</div>
-                <h3>Mathematical Foundations of Asynchronous Processing in Shiny with `promises` & `future`</h3>
-                <p>At Academic Level 5, Interactive Applications and Reporting in R establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing asynchronous processing in shiny with `promises` & `future`. In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
+                <h3>Mathematical Foundations of Asynchronous Processing in Shiny with <code>promises</code> & <code>future</code></h3>
+                <p>At Academic Level 5, Interactive Applications and Reporting in R establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing asynchronous processing in shiny with <code>promises</code> & <code>future</code>. In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
                 <p>Statistical theory in Shiny reactive dependency graphs, asynchronous UI rendering, interactive HTML widgets, and enterprise dashboard architecture demands rigorous verification of regularity conditions, parameter identifiability, and convergence in probability. Without exact mathematical formulation at Level 5, analytical procedures risk severe model misspecification, inflated false discovery rates, or catastrophic estimation divergence in high-dimensional observational spaces.</p>
                 <ul>
-                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing asynchronous processing in shiny with `promises` & `future` and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
+                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing asynchronous processing in shiny with <code>promises</code> & <code>future</code> and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1275,11 +1276,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.2</div>
-                <h3>Computational Algorithms & Implementation in R for Asynchronous Processing in Shiny with `promises` & `future`</h3>
-                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how asynchronous processing in shiny with `promises` & `future` is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <h3>Computational Algorithms & Implementation in R for Asynchronous Processing in Shiny with <code>promises</code> & <code>future</code></h3>
+                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how asynchronous processing in shiny with <code>promises</code> & <code>future</code> is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
-                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during asynchronous processing in shiny with `promises` & `future`.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
+                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during asynchronous processing in shiny with <code>promises</code> & <code>future</code>.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1289,8 +1290,8 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.3</div>
-                <h3>Semiconductor Foundry Analytics & Industrial Applications of Asynchronous Processing in Shiny with `promises` & `future`</h3>
-                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing asynchronous processing in shiny with `promises` & `future` delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
+                <h3>Semiconductor Foundry Analytics & Industrial Applications of Asynchronous Processing in Shiny with <code>promises</code> & <code>future</code></h3>
+                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing asynchronous processing in shiny with <code>promises</code> & <code>future</code> delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
                 <p>From wafer start planning to post-burn-in reliability screening, applying Shiny reactive dependency graphs, asynchronous UI rendering, interactive HTML widgets, and enterprise dashboard architecture guarantees 99.999% operational precision, automated anomaly detection, and rapid yield ramp-up. By embedding these statistical frameworks within ChipFoundryServices OS, foundry partners gain verifiable analytical pipelines that safeguard capital investments and accelerate time-to-market.</p>
                 <ul>
                     <li><strong>Foundry Yield & Metrology:</strong> Translating Level 5 statistical insights into wafer-level defect reduction and Cpk enhancements.</li><li><strong>Enterprise Production Protocols:</strong> Automated reproducible reporting, audit trails, and real-time fab decision support.</li>
@@ -1344,21 +1345,21 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 5 Conceptual & Practical Statistical Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-rinteractivereporting_l5_q1">
-            <div class="quiz-q-text">In Interactive Applications and Reporting in R (Tier 5: Asynchronous Processing in Shiny with `promises` & `future`), which statement accurately defines the theoretical foundation and mathematical invariant governing preventing server event loop blocking during long-running statistical calculations?</div>
+            <div class="quiz-q-text">In Interactive Applications and Reporting in R (Tier 5: Asynchronous Processing in Shiny with <code>promises</code> & <code>future</code>), which statement accurately defines the theoretical foundation and mathematical invariant governing preventing server event loop blocking during long-running statistical calculations?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l5_q1', 0)">A) It unifies high-throughput computing, reproducible execution pipelines, and database query pushdown to support automated decision-making for preventing server event loop blocking during long-running statistical calculations.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l5_q1', 1)">B) It loads entire multi-terabyte fab database tables directly into single-threaded RAM without indexing or SQL pushdown.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l5_q1', 2)">C) It disables random number generator seeding and package version tracking, ensuring statistical simulations cannot be reproduced.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l5_q1', 3)">D) It replaces automated pipeline dependency graphs with manual ad-hoc interactive script executions.</button>
             </div>
             <div class="quiz-explanation" id="exp-rinteractivereporting_l5_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rinteractivereporting_l5_q2">
-            <div class="quiz-q-text">Regarding Asynchronous Processing in Shiny with `promises` & `future` (Tier 5), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\operatorname{future\_promise}(\operatorname{heavy\_task}(x)) \longrightarrow \operatorname{renderPlot}()$ in the context of preventing server event loop blocking during long-running statistical calculations?</div>
+            <div class="quiz-q-text">Regarding Asynchronous Processing in Shiny with <code>promises</code> & <code>future</code> (Tier 5), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\operatorname{future\_promise}(\operatorname{heavy\_task}(x)) \longrightarrow \operatorname{renderPlot}()$ in the context of preventing server event loop blocking during long-running statistical calculations?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l5_q2', 0)">A) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l5_q2', 1)">B) The algorithm evaluates $\operatorname{future\_promise}(\operatorname{heavy\_task}(x)) \longrightarrow \operatorname{renderPlot}()$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during preventing server event loop blocking during long-running statistical calculations.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l5_q2', 2)">C) The system replaces all terms in $\operatorname{future\_promise}(\operatorname{heavy\_task}(x)) \longrightarrow \operatorname{renderPlot}()$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l5_q2', 3)">D) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>
             </div>
             <div class="quiz-explanation" id="exp-rinteractivereporting_l5_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rinteractivereporting_l5_q3">
-            <div class="quiz-q-text">When deploying Asynchronous Processing in Shiny with `promises` & `future` within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for preventing server event loop blocking during long-running statistical calculations?</div>
+            <div class="quiz-q-text">When deploying Asynchronous Processing in Shiny with <code>promises</code> & <code>future</code> within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for preventing server event loop blocking during long-running statistical calculations?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l5_q3', 0)">A) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for preventing server event loop blocking during long-running statistical calculations.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l5_q3', 1)">B) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l5_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l5_q3', 3)">D) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>
             </div>
@@ -1373,7 +1374,7 @@ html,body{overflow-x:clip}
     <div class="cert-card">
         <div class="cert-info">
             <h4>Level 5 Completed: Interactive Applications and Reporting in R Level 5 Certificate of Mastery</h4>
-            <p>Conferred by Chip Foundry Services for demonstrated excellence in asynchronous processing in shiny with `promises` & `future` and verified computational statistical simulation performance.</p>
+            <p>Conferred by Chip Foundry Services for demonstrated excellence in asynchronous processing in shiny with <code>promises</code> & <code>future</code> and verified computational statistical simulation performance.</p>
         </div>
         <div class="cert-form">
             <input type="text" class="cert-input" id="cfsrinteract5_name" placeholder="Enter your full name">
@@ -1388,7 +1389,7 @@ html,body{overflow-x:clip}
         <div>
             <div class="level-meta-badge">Academic Level 6 • Doctoral / Ph.D. Research</div>
             <div class="level-title">Modular Application Design with Shiny Modules (Tier 6)</div>
-            <div class="level-subtitle">Namespace isolation (`NS()`), reusable reactive components, and scalable UI engineering.</div>
+            <div class="level-subtitle">Namespace isolation (<code>NS()</code>), reusable reactive components, and scalable UI engineering.</div>
         </div>
     </div>
 
@@ -1412,7 +1413,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 6.2</div>
                 <h3>Computational Algorithms & Implementation in R for Modular Application Design with Shiny Modules</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how modular application design with shiny modules is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during modular application design with shiny modules.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -1479,23 +1480,23 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 6 Conceptual & Practical Statistical Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-rinteractivereporting_l6_q1">
-            <div class="quiz-q-text">In Interactive Applications and Reporting in R (Tier 6: Modular Application Design with Shiny Modules), which statement accurately defines the theoretical foundation and mathematical invariant governing namespace isolation (`ns()`), reusable reactive components, and scalable ui engineering?</div>
+            <div class="quiz-q-text">In Interactive Applications and Reporting in R (Tier 6: Modular Application Design with Shiny Modules), which statement accurately defines the theoretical foundation and mathematical invariant governing namespace isolation (<code>ns()</code>), reusable reactive components, and scalable ui engineering?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q1', 0)">A) It unifies high-throughput computing, reproducible execution pipelines, and database query pushdown to support automated decision-making for namespace isolation (`ns()`), reusable reactive components, and scalable ui engineering.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q1', 1)">B) It loads entire multi-terabyte fab database tables directly into single-threaded RAM without indexing or SQL pushdown.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q1', 2)">C) It disables random number generator seeding and package version tracking, ensuring statistical simulations cannot be reproduced.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q1', 3)">D) It replaces automated pipeline dependency graphs with manual ad-hoc interactive script executions.</button>
+                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q1', 0)">A) It unifies high-throughput computing, reproducible execution pipelines, and database query pushdown to support automated decision-making for namespace isolation (<code>ns()</code>), reusable reactive components, and scalable ui engineering.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q1', 1)">B) It loads entire multi-terabyte fab database tables directly into single-threaded RAM without indexing or SQL pushdown.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q1', 2)">C) It disables random number generator seeding and package version tracking, ensuring statistical simulations cannot be reproduced.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q1', 3)">D) It replaces automated pipeline dependency graphs with manual ad-hoc interactive script executions.</button>
             </div>
             <div class="quiz-explanation" id="exp-rinteractivereporting_l6_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rinteractivereporting_l6_q2">
-            <div class="quiz-q-text">Regarding Modular Application Design with Shiny Modules (Tier 6), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{Module} = \langle \operatorname{moduleUI}(\text{id}), \operatorname{moduleServer}(\text{id}, \text{moduleLogic}) \rangle$ in the context of namespace isolation (`ns()`), reusable reactive components, and scalable ui engineering?</div>
+            <div class="quiz-q-text">Regarding Modular Application Design with Shiny Modules (Tier 6), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{Module} = \langle \operatorname{moduleUI}(\text{id}), \operatorname{moduleServer}(\text{id}, \text{moduleLogic}) \rangle$ in the context of namespace isolation (<code>ns()</code>), reusable reactive components, and scalable ui engineering?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q2', 0)">A) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q2', 1)">B) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q2', 2)">C) The system replaces all terms in $\text{Module} = \langle \operatorname{moduleUI}(\text{id}), \operatorname{moduleServer}(\text{id}, \text{moduleLogic}) \rangle$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q2', 3)">D) The algorithm evaluates $\text{Module} = \langle \operatorname{moduleUI}(\text{id}), \operatorname{moduleServer}(\text{id}, \text{moduleLogic}) \rangle$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during namespace isolation (`ns()`), reusable reactive components, and scalable ui engineering.</button>
+                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q2', 0)">A) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q2', 1)">B) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q2', 2)">C) The system replaces all terms in $\text{Module} = \langle \operatorname{moduleUI}(\text{id}), \operatorname{moduleServer}(\text{id}, \text{moduleLogic}) \rangle$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q2', 3)">D) The algorithm evaluates $\text{Module} = \langle \operatorname{moduleUI}(\text{id}), \operatorname{moduleServer}(\text{id}, \text{moduleLogic}) \rangle$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during namespace isolation (<code>ns()</code>), reusable reactive components, and scalable ui engineering.</button>
             </div>
             <div class="quiz-explanation" id="exp-rinteractivereporting_l6_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rinteractivereporting_l6_q3">
-            <div class="quiz-q-text">When deploying Modular Application Design with Shiny Modules within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for namespace isolation (`ns()`), reusable reactive components, and scalable ui engineering?</div>
+            <div class="quiz-q-text">When deploying Modular Application Design with Shiny Modules within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for namespace isolation (<code>ns()</code>), reusable reactive components, and scalable ui engineering?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q3', 0)">A) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q3', 1)">B) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q3', 3)">D) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for namespace isolation (`ns()`), reusable reactive components, and scalable ui engineering.</button>
+                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q3', 0)">A) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q3', 1)">B) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rinteractivereporting_l6_q3', 3)">D) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for namespace isolation (<code>ns()</code>), reusable reactive components, and scalable ui engineering.</button>
             </div>
             <div class="quiz-explanation" id="exp-rinteractivereporting_l6_q3"></div>
         </div>
@@ -1547,7 +1548,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 7.2</div>
                 <h3>Computational Algorithms & Implementation in R for Production Deployment & Performance Optimization</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how production deployment & performance optimization is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during production deployment & performance optimization.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -1847,19 +1848,19 @@ var quizAnswers = {
     },
     "rinteractivereporting_l2_q1": {
         "correct": 3,
-        "exp": "In Shiny Application Architecture: UI & Server Functions, production computational infrastructure couples reproducible workflows (renv, targets) with parallel computation to optimize html layout generation via `fluidpage`, `bslib` themes, and input/output binding protocols."
+        "exp": "In Shiny Application Architecture: UI & Server Functions, production computational infrastructure couples reproducible workflows (renv, targets) with parallel computation to optimize html layout generation via fluidpage, bslib themes, and input/output binding protocols."
     },
     "rinteractivereporting_l2_q2": {
         "correct": 1,
-        "exp": "In Interactive Applications and Reporting in R, $\\text{ShinyApp} = \\langle \\operatorname{UI}(\\text{HTMLLayout}), \\operatorname{Server}(\\text{input}, \\text{output}, \\text{session}) \\rangle$ models the formal statistical mechanics and quantitative boundaries governing html layout generation via `fluidpage`, `bslib` themes, and input/output binding protocols, ensuring rigorous parameter estimation."
+        "exp": "In Interactive Applications and Reporting in R, $\\text{ShinyApp} = \\langle \\operatorname{UI}(\\text{HTMLLayout}), \\operatorname{Server}(\\text{input}, \\text{output}, \\text{session}) \\rangle$ models the formal statistical mechanics and quantitative boundaries governing html layout generation via fluidpage, bslib themes, and input/output binding protocols, ensuring rigorous parameter estimation."
     },
     "rinteractivereporting_l2_q3": {
         "correct": 3,
-        "exp": "In semiconductor manufacturing and foundry services, operational success requires rigorous data validation, spatial awareness, and reproducible modeling when analyzing html layout generation via `fluidpage`, `bslib` themes, and input/output binding protocols."
+        "exp": "In semiconductor manufacturing and foundry services, operational success requires rigorous data validation, spatial awareness, and reproducible modeling when analyzing html layout generation via fluidpage, bslib themes, and input/output binding protocols."
     },
     "rinteractivereporting_l3_q1": {
         "correct": 0,
-        "exp": "In Enterprise Dashboarding with `bslib` & `flexdashboard`, production computational infrastructure couples reproducible workflows (renv, targets) with parallel computation to optimize value boxes, responsive grid sidebars, thematic cards, and modern bootstrap 5 styling."
+        "exp": "In Enterprise Dashboarding with bslib & flexdashboard, production computational infrastructure couples reproducible workflows (renv, targets) with parallel computation to optimize value boxes, responsive grid sidebars, thematic cards, and modern bootstrap 5 styling."
     },
     "rinteractivereporting_l3_q2": {
         "correct": 2,
@@ -1883,7 +1884,7 @@ var quizAnswers = {
     },
     "rinteractivereporting_l5_q1": {
         "correct": 0,
-        "exp": "In Asynchronous Processing in Shiny with `promises` & `future`, production computational infrastructure couples reproducible workflows (renv, targets) with parallel computation to optimize preventing server event loop blocking during long-running statistical calculations."
+        "exp": "In Asynchronous Processing in Shiny with promises & future, production computational infrastructure couples reproducible workflows (renv, targets) with parallel computation to optimize preventing server event loop blocking during long-running statistical calculations."
     },
     "rinteractivereporting_l5_q2": {
         "correct": 1,
@@ -1895,15 +1896,15 @@ var quizAnswers = {
     },
     "rinteractivereporting_l6_q1": {
         "correct": 0,
-        "exp": "In Modular Application Design with Shiny Modules, production computational infrastructure couples reproducible workflows (renv, targets) with parallel computation to optimize namespace isolation (`ns()`), reusable reactive components, and scalable ui engineering."
+        "exp": "In Modular Application Design with Shiny Modules, production computational infrastructure couples reproducible workflows (renv, targets) with parallel computation to optimize namespace isolation (ns()), reusable reactive components, and scalable ui engineering."
     },
     "rinteractivereporting_l6_q2": {
         "correct": 3,
-        "exp": "In Interactive Applications and Reporting in R, $\\text{Module} = \\langle \\operatorname{moduleUI}(\\text{id}), \\operatorname{moduleServer}(\\text{id}, \\text{moduleLogic}) \\rangle$ models the formal statistical mechanics and quantitative boundaries governing namespace isolation (`ns()`), reusable reactive components, and scalable ui engineering, ensuring rigorous parameter estimation."
+        "exp": "In Interactive Applications and Reporting in R, $\\text{Module} = \\langle \\operatorname{moduleUI}(\\text{id}), \\operatorname{moduleServer}(\\text{id}, \\text{moduleLogic}) \\rangle$ models the formal statistical mechanics and quantitative boundaries governing namespace isolation (ns()), reusable reactive components, and scalable ui engineering, ensuring rigorous parameter estimation."
     },
     "rinteractivereporting_l6_q3": {
         "correct": 3,
-        "exp": "In semiconductor manufacturing and foundry services, operational success requires rigorous data validation, spatial awareness, and reproducible modeling when analyzing namespace isolation (`ns()`), reusable reactive components, and scalable ui engineering."
+        "exp": "In semiconductor manufacturing and foundry services, operational success requires rigorous data validation, spatial awareness, and reproducible modeling when analyzing namespace isolation (ns()), reusable reactive components, and scalable ui engineering."
     },
     "rinteractivereporting_l7_q1": {
         "correct": 2,

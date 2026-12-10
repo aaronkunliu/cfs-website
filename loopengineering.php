@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -1131,7 +1132,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 4.1</div>
                 <h3>The ReAct (Reason + Act) Paradigm</h3>
                 <p>Traditional language models predict the next word blindly without checking external reality. Yao et al. (2022) formulated ReAct: an agentic execution loop interleaving Thought, Action, and Observation.</p>
-                <p>1) Thought: the agent verbalizes its internal reasoning about the current situation. 2) Action: it invokes an external tool (e.g. `search_database`). 3) Observation: the environment returns the tool output. The agent feeds the observation back into the loop and repeats until the goal is solved!</p>
+                <p>1) Thought: the agent verbalizes its internal reasoning about the current situation. 2) Action: it invokes an external tool (e.g. <code>search_database</code>). 3) Observation: the environment returns the tool output. The agent feeds the observation back into the loop and repeats until the goal is solved!</p>
                 <ul>
                     <li><strong>Reasoning Trace (Thought):</strong> Internal cognitive reflection guiding action selection.</li><li><strong>Environment Observation:</strong> Ground-truth sensory feedback steering subsequent loop decisions.</li>
                 </ul>
@@ -1414,7 +1415,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 6.2</div>
                 <h3>Loop-Invariant Code Motion (LICM) & Loop Unrolling</h3>
-                <p>If an expression inside a loop produces the exact same value on every single iteration (e.g. `x = a + b` where neither `a` nor `b` change), calculating it 1,000,000 times wastes cycles. Loop-Invariant Code Motion (LICM) hoists the computation out of the loop into the pre-header.</p>
+                <p>If an expression inside a loop produces the exact same value on every single iteration (e.g. <code>x = a + b</code> where neither <code>a</code> nor <code>b</code> change), calculating it 1,000,000 times wastes cycles. Loop-Invariant Code Motion (LICM) hoists the computation out of the loop into the pre-header.</p>
                 <p>Loop Unrolling duplicates the loop body $K$ times (e.g. unrolling by 4), reducing branch instruction overhead, improving instruction-level parallelism (ILP), and exposing SIMD auto-vectorization opportunities.</p>
                 <ul>
                     <li><strong>Code Hoisting (LICM):</strong> Moving static calculations out of the loop body into the pre-header block.</li><li><strong>Loop Unrolling:</strong> Trading larger binary code size for reduced branch instruction overhead.</li>

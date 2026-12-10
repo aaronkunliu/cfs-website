@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -888,7 +889,7 @@ html,body{overflow-x:clip}
                 <p>Operating systems must often access remote files as if they resided on local NVMe storage. Network File System (NFS, developed by Sun) and Server Message Block (SMB, Microsoft) provide distributed network filesystem semantics.</p>
                 <p>NFSv4 is stateful, supporting compound RPC operations, mandatory file locking, and strong Kerberos security. To maintain usable performance over high-latency networks, clients aggressively cache file data. NFS guarantees 'Close-to-Open Consistency': when client A writes to a file and closes it, client B opening the file subsequently is guaranteed to see A's committed changes.</p>
                 <ul>
-                    <li><strong>Compound Operations:</strong> Batches lookup, open, read, and close into a single network round-trip.</li><li><strong>Close-to-Open Consistency:</strong> Flushes dirty write caches to the server upon `close()` and invalidates cached attributes upon `open()`.</li>
+                    <li><strong>Compound Operations:</strong> Batches lookup, open, read, and close into a single network round-trip.</li><li><strong>Close-to-Open Consistency:</strong> Flushes dirty write caches to the server upon <code>close()</code> and invalidates cached attributes upon <code>open()</code>.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1142,7 +1143,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 4.2</div>
                 <h3>The Raft Consensus Protocol</h3>
                 <p>For decades, Paxos was the standard consensus protocol, but its subtle invariants made it notoriously difficult to understand and implement. In 2014, Ongaro and Ousterhout developed Raft, designed explicitly for understandability.</p>
-                <p>Raft decomposes consensus into three independent sub-problems: 1. Leader Election: nodes begin as Followers; if a follower's randomized heartbeat timer expires, it becomes a Candidate and requests votes. Winning a strict majority ($\lfloor N/2 \rfloor + 1$) elects it Leader for that Term. 2. Log Replication: the leader receives client commands, appends them to its log, and broadcasts `AppendEntries` RPCs. 3. Safety: once an entry is stored on a majority of nodes, it is committed.</p>
+                <p>Raft decomposes consensus into three independent sub-problems: 1. Leader Election: nodes begin as Followers; if a follower's randomized heartbeat timer expires, it becomes a Candidate and requests votes. Winning a strict majority ($\lfloor N/2 \rfloor + 1$) elects it Leader for that Term. 2. Log Replication: the leader receives client commands, appends them to its log, and broadcasts <code>AppendEntries</code> RPCs. 3. Safety: once an entry is stored on a majority of nodes, it is committed.</p>
                 <ul>
                     <li><strong>Strict Majority Quorum:</strong> Any two majorities overlap in at least one node: $(\lfloor N/2 \rfloor + 1) + (\lfloor N/2 \rfloor + 1) &gt; N$.</li><li><strong>Randomized Election Timers:</strong> Prevents split-vote ties by staggering election timeouts (150ms to 300ms).</li>
                 </ul>
@@ -1155,8 +1156,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 4.3</div>
                 <h3>Distributed Key-Value Stores: etcd & ZooKeeper</h3>
-                <p>Distributed operating systems (like Kubernetes) rely on consensus backends to store global cluster state. `etcd` (built on Raft) and Apache ZooKeeper (built on ZAB, a Paxos variant) provide strongly consistent, distributed key-value stores.</p>
-                <p>These engines provide primitive primitives: Atomic Compare-and-Swap (CAS), Ephemeral Nodes (keys that automatically expire if a client's heartbeat stops), Distributed Mutex Locks, and Watch Triggers. When a cluster configuration changes in `etcd`, thousands of distributed agents receive immediate streaming notifications over gRPC.</p>
+                <p>Distributed operating systems (like Kubernetes) rely on consensus backends to store global cluster state. <code>etcd</code> (built on Raft) and Apache ZooKeeper (built on ZAB, a Paxos variant) provide strongly consistent, distributed key-value stores.</p>
+                <p>These engines provide primitive primitives: Atomic Compare-and-Swap (CAS), Ephemeral Nodes (keys that automatically expire if a client's heartbeat stops), Distributed Mutex Locks, and Watch Triggers. When a cluster configuration changes in <code>etcd</code>, thousands of distributed agents receive immediate streaming notifications over gRPC.</p>
                 <ul>
                     <li><strong>Distributed Mutex:</strong> Acquiring exclusive locks across thousands of independent servers via sequential ephemeral keys.</li><li><strong>Watch Streams:</strong> Push-based gRPC event streaming notifying controllers of state changes instantly.</li>
                 </ul>
@@ -1223,9 +1224,9 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-distributedcloudos_l4_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-distributedcloudos_l4_q3">
-            <div class="quiz-q-text">Why does Kubernetes use `etcd` rather than a standard SQL database for cluster configuration state?</div>
+            <div class="quiz-q-text">Why does Kubernetes use <code>etcd</code> rather than a standard SQL database for cluster configuration state?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('distributedcloudos_l4_q3', 0)">A) Because `etcd` uses the Raft consensus algorithm to guarantee strongly consistent, fault-tolerant state machine replication across masters</button>                <button class="quiz-option" onclick="checkQuiz('distributedcloudos_l4_q3', 1)">B) Because SQL databases cannot store text strings</button>                <button class="quiz-option" onclick="checkQuiz('distributedcloudos_l4_q3', 2)">C) Because `etcd` is written in raw machine binary</button>                <button class="quiz-option" onclick="checkQuiz('distributedcloudos_l4_q3', 3)">D) Because `etcd` does not require any RAM memory</button>
+                <button class="quiz-option" onclick="checkQuiz('distributedcloudos_l4_q3', 0)">A) Because <code>etcd</code> uses the Raft consensus algorithm to guarantee strongly consistent, fault-tolerant state machine replication across masters</button>                <button class="quiz-option" onclick="checkQuiz('distributedcloudos_l4_q3', 1)">B) Because SQL databases cannot store text strings</button>                <button class="quiz-option" onclick="checkQuiz('distributedcloudos_l4_q3', 2)">C) Because <code>etcd</code> is written in raw machine binary</button>                <button class="quiz-option" onclick="checkQuiz('distributedcloudos_l4_q3', 3)">D) Because <code>etcd</code> does not require any RAM memory</button>
             </div>
             <div class="quiz-explanation" id="exp-distributedcloudos_l4_q3"></div>
         </div>
@@ -1263,7 +1264,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 5.1</div>
                 <h3>From Single Machines to Data Center Operating Systems</h3>
                 <p>In modern cloud computing, treating physical servers as individual pets to be configured manually is obsolete. Hyperscale datacenters deploy Cluster Operating Systems (such as Google Borg and open-source Kubernetes) that manage tens of thousands of servers as a single shared pool.</p>
-                <p>The cluster OS decouples applications from physical hardware. The Control Plane consists of the API Server (REST interface), the Cluster Store (etcd), the Controller Manager (state machine supervisor), and the Scheduler. Worker nodes run a local node agent (`kubelet`) that talks to the container runtime (CRI) to spawn sandboxed pods.</p>
+                <p>The cluster OS decouples applications from physical hardware. The Control Plane consists of the API Server (REST interface), the Cluster Store (etcd), the Controller Manager (state machine supervisor), and the Scheduler. Worker nodes run a local node agent (<code>kubelet</code>) that talks to the container runtime (CRI) to spawn sandboxed pods.</p>
                 <ul>
                     <li><strong>Control Plane vs Data Plane:</strong> Control plane manages global intent; worker nodes execute workloads in pods.</li><li><strong>Kubelet Node Supervisor:</strong> Watches local container health, mounts volumes, and enforces cgroup constraints.</li>
                 </ul>
@@ -1426,7 +1427,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 6.3</div>
                 <h3>Disaggregated Hardware & Compute Express Link (CXL)</h3>
                 <p>For decades, servers were monolithic boxes containing fixed ratios of CPU, memory, and storage. If a workload required 1TB of RAM but only 2 CPU cores, expensive server CPUs sat idle. Compute Express Link (CXL) enables the Disaggregated Datacenter.</p>
-                <p>CXL is an open industry standard built on the PCIe physical layer providing cache-coherent interconnects (`cxl.io`, `cxl.cache`, `cxl.mem`). CXL allows servers to access shared memory chassis across high-speed fabrics. The operating system treats CXL memory as a zero-software-overhead NUMA node, allowing dynamic memory pooling across hundreds of servers.</p>
+                <p>CXL is an open industry standard built on the PCIe physical layer providing cache-coherent interconnects (<code>cxl.io</code>, <code>cxl.cache</code>, <code>cxl.mem</code>). CXL allows servers to access shared memory chassis across high-speed fabrics. The operating system treats CXL memory as a zero-software-overhead NUMA node, allowing dynamic memory pooling across hundreds of servers.</p>
                 <ul>
                     <li><strong>Cache Coherency:</strong> Hardware enforces CPU cache coherency across PCIe links at near-DRAM latencies (&lt;100ns).</li><li><strong>Memory Pooling:</strong> Stranded, unutilized RAM in datacenters reduced from 25% down to under 4%.</li>
                 </ul>
@@ -1547,7 +1548,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 7.2</div>
                 <h3>Autonomous Distributed Fabrics & In-Kernel eBPF Meshes</h3>
                 <p>Traditional cloud networking relies on heavy user-space service mesh sidecars (like Envoy) running alongside every application container. At planetary scale, millions of sidecars introduce substantial memory overhead and multiple context-switching hops.</p>
-                <p>Next-generation distributed cloud operating systems replace sidecars with In-Kernel eBPF Meshes (Cilium Service Mesh). Operating system kernels dynamically attach eBPF programs to socket layers (`sockops`), enforcing mutual TLS (mTLS) encryption, L7 HTTP parsing, and zero-trust security policies directly in the kernel network path with zero user-space context switches.</p>
+                <p>Next-generation distributed cloud operating systems replace sidecars with In-Kernel eBPF Meshes (Cilium Service Mesh). Operating system kernels dynamically attach eBPF programs to socket layers (<code>sockops</code>), enforcing mutual TLS (mTLS) encryption, L7 HTTP parsing, and zero-trust security policies directly in the kernel network path with zero user-space context switches.</p>
                 <ul>
                     <li><strong>Sidecar-Free Mesh:</strong> Bypasses user-space proxies; socket-to-socket fast-path routing inside the Linux kernel.</li><li><strong>Autonomous Traffic Steering:</strong> eBPF monitors inter-datacenter packet loss and autonomously reroutes around optical fiber cuts.</li>
                 </ul>
@@ -1855,7 +1856,7 @@ var quizAnswers = {
     },
     "distributedcloudos_l2_q3": {
         "correct": 0,
-        "exp": "Close-to-open consistency flushes dirty caches to the server upon `close()` and forces an attribute validation upon `open()`."
+        "exp": "Close-to-open consistency flushes dirty caches to the server upon close() and forces an attribute validation upon open()."
     },
     "distributedcloudos_l3_q1": {
         "correct": 0,
@@ -1879,7 +1880,7 @@ var quizAnswers = {
     },
     "distributedcloudos_l4_q3": {
         "correct": 0,
-        "exp": "Kubernetes requires strong linearizable consistency for pod scheduling and state machines; `etcd` provides Raft-backed replication."
+        "exp": "Kubernetes requires strong linearizable consistency for pod scheduling and state machines; etcd provides Raft-backed replication."
     },
     "distributedcloudos_l5_q1": {
         "correct": 0,

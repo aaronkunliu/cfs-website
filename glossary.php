@@ -281,6 +281,12 @@ function render_term_page(array $row, string $slug, mysqli $conn): void {
 @media (max-width:560px){.definition .flow-cycle-row,.definition .flow-cycle-connector{grid-template-columns:1fr}.definition .flow-cycle-row .fc-m,.definition .flow-cycle-connector .fc-m,.definition .flow-cycle-arrow-h{display:none}}
 .definition .math-block{margin:1.25rem 0;padding:1rem 1.25rem;background:#f7f7f7;border:1px solid var(--l2);overflow-x:auto;text-align:center;font-size:1.05rem}
 .definition .math-inline{display:inline-block;vertical-align:middle;padding:0 .2rem}
+.definition code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 6px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+.definition pre code{background:none;border:0;padding:0;color:inherit}
+.definition hr{border:0;border-top:1px solid #2a2a2a;margin:22px 0}
+.definition ol{margin:8px 0 14px;padding-left:22px}
+.definition blockquote{border-left:3px solid var(--g);background:#141414;margin:14px 0;padding:10px 16px;color:#d6d6d6}
+.definition blockquote p{margin:0}
 .katex-display{margin:.5em 0!important;overflow-x:auto;overflow-y:hidden}
 .katex{font-size:1.05em}
 .tool-cta{display:flex;align-items:center;gap:20px;border:1px solid var(--l2);border-left:6px solid var(--g);padding:20px 22px;margin:28px 0 0;background:#fff;flex-wrap:wrap}

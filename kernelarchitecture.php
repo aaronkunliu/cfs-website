@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -1020,10 +1021,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 3.3</div>
                 <h3>Fast System Call Hardware Traps</h3>
-                <p>Historically, user programs requested kernel services using software interrupt instructions like x86 `INT 0x80`. The processor had to read the Interrupt Descriptor Table (IDT), check segment registers, push flags and return addresses onto the stack, and switch privilege levels—requiring upwards of 300 to 500 clock cycles.</p>
-                <p>Modern CPUs introduced dedicated fast system call instructions: `SYSCALL`/`SYSRET` (AMD64) and `SYSENTER`/`SYSEXIT` (Intel x86), as well as `SVC` (Supervisor Call on ARM). These instructions store target handler addresses in Model-Specific Registers (MSRs) and bypass the IDT entirely, completing in under 40 clock cycles.</p>
+                <p>Historically, user programs requested kernel services using software interrupt instructions like x86 <code>INT 0x80</code>. The processor had to read the Interrupt Descriptor Table (IDT), check segment registers, push flags and return addresses onto the stack, and switch privilege levels—requiring upwards of 300 to 500 clock cycles.</p>
+                <p>Modern CPUs introduced dedicated fast system call instructions: <code>SYSCALL</code>/<code>SYSRET</code> (AMD64) and <code>SYSENTER</code>/<code>SYSEXIT</code> (Intel x86), as well as <code>SVC</code> (Supervisor Call on ARM). These instructions store target handler addresses in Model-Specific Registers (MSRs) and bypass the IDT entirely, completing in under 40 clock cycles.</p>
                 <ul>
-                    <li><strong>MSR Configuration:</strong> IA32_LSTAR holds the 64-bit rip address of the kernel syscall entry point (`entry_SYSCALL_64`).</li><li><strong>Atomic State Swap:</strong> Hardware swaps User Stack Pointer (RSP) for Kernel Stack Pointer and saves RIP to RCX atomically.</li>
+                    <li><strong>MSR Configuration:</strong> IA32_LSTAR holds the 64-bit rip address of the kernel syscall entry point (<code>entry_SYSCALL_64</code>).</li><li><strong>Atomic State Swap:</strong> Hardware swaps User Stack Pointer (RSP) for Kernel Stack Pointer and saves RIP to RCX atomically.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1128,9 +1129,9 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 4.1</div>
                 <h3>Loadable Kernel Modules (LKM)</h3>
                 <p>Early monolithic operating systems required a complete kernel recompile and system reboot whenever a new network card or storage controller was installed. Modern OSes solve this through Loadable Kernel Modules (LKMs), dynamically linking object files directly into the running kernel address space.</p>
-                <p>When a module is inserted via `insmod`, the kernel module loader allocates supervisor memory, resolves external symbols against the kernel symbol table (`/proc/kallsyms`), applies ELF relocation entries, and invokes the module's initialization routine (`module_init`).</p>
+                <p>When a module is inserted via <code>insmod</code>, the kernel module loader allocates supervisor memory, resolves external symbols against the kernel symbol table (<code>/proc/kallsyms</code>), applies ELF relocation entries, and invokes the module's initialization routine (<code>module_init</code>).</p>
                 <ul>
-                    <li><strong>Symbol Resolution:</strong> Linking undefined module symbols to kernel functions exported via `EXPORT_SYMBOL()` macros.</li><li><strong>Kernel Tainting:</strong> The kernel sets taint flags if out-of-tree, proprietary, or unsigned modules are inserted into Ring 0.</li>
+                    <li><strong>Symbol Resolution:</strong> Linking undefined module symbols to kernel functions exported via <code>EXPORT_SYMBOL()</code> macros.</li><li><strong>Kernel Tainting:</strong> The kernel sets taint flags if out-of-tree, proprietary, or unsigned modules are inserted into Ring 0.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1279,7 +1280,7 @@ html,body{overflow-x:clip}
                 <p>In an exokernel or unikernel architecture, all operating system services—file systems, TCP/IP networking, memory allocators, and thread schedulers—are compiled into ordinary user-space libraries. A database can link a custom database-optimized filesystem directly into its executable.</p>
                 <p>Because the LibOS and the application share the same memory address space, calls to read a file or send a network packet are ordinary local C function calls. There are zero system calls, zero privilege ring crossings, and zero TLB flushes.</p>
                 <ul>
-                    <li><strong>Customizable Semantics:</strong> A high-performance web server can use a zero-copy user-space network stack tailored specifically for HTTP.</li><li><strong>No Context Switches:</strong> Syscalls compile down to direct assembly `CALL` instructions with sub-nanosecond execution time.</li>
+                    <li><strong>Customizable Semantics:</strong> A high-performance web server can use a zero-copy user-space network stack tailored specifically for HTTP.</li><li><strong>No Context Switches:</strong> Syscalls compile down to direct assembly <code>CALL</code> instructions with sub-nanosecond execution time.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1414,7 +1415,7 @@ html,body{overflow-x:clip}
                 <p>Traditional Unix operating systems authenticate authority using Ambient Authority: if a program runs under user ID 1000, it can read any file readable by user ID 1000, making it vulnerable to confused deputy attacks. seL4 eliminates ambient authority completely in favor of Object Capabilities.</p>
                 <p>A capability is an unforgeable cryptographic-grade token stored in a kernel-protected Capability Table (CNode). An application can only invoke a system service, send an IPC message, or read physical memory if it presents an explicit capability granting those specific rights (Read, Write, Grant).</p>
                 <ul>
-                    <li><strong>Capability Invocation:</strong> Operations are structured as `cap.invoke(method, args)`, checked in hardware by the microkernel.</li><li><strong>Untyped Memory & Retyping:</strong> The initial thread receives capabilities to all raw memory, which it securely retypes into endpoints, page tables, or TCBs.</li>
+                    <li><strong>Capability Invocation:</strong> Operations are structured as <code>cap.invoke(method, args)</code>, checked in hardware by the microkernel.</li><li><strong>Untyped Memory & Retyping:</strong> The initial thread receives capabilities to all raw memory, which it securely retypes into endpoints, page tables, or TCBs.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1891,7 +1892,7 @@ var quizAnswers = {
     },
     "kernelarchitecture_l5_q3": {
         "correct": 0,
-        "exp": "Unikernels contain only the application and minimal OS dependencies; with no shell, no `/bin/sh`, and no file tools, traditional exploit payloads fail."
+        "exp": "Unikernels contain only the application and minimal OS dependencies; with no shell, no /bin/sh, and no file tools, traditional exploit payloads fail."
     },
     "kernelarchitecture_l6_q1": {
         "correct": 0,

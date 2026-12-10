@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -885,8 +886,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 2.3</div>
                 <h3>The App Sandbox & Runtime Permissions</h3>
-                <p>On desktop operating systems, all applications run under the logged-in user account: an infected game can read private documents in `/home/user`. Mobile operating systems pioneered the Application Sandbox.</p>
-                <p>On Android, every installed app is assigned its own distinct Linux User ID (e.g., `u0_a142`). The kernel treats every app as a mutually isolated user. On iOS, apps execute in chroot/container sandboxes with restricted entitlements. Sensitive capabilities (camera, microphone, precise location, contacts) require explicit Runtime User Consent prompts.</p>
+                <p>On desktop operating systems, all applications run under the logged-in user account: an infected game can read private documents in <code>/home/user</code>. Mobile operating systems pioneered the Application Sandbox.</p>
+                <p>On Android, every installed app is assigned its own distinct Linux User ID (e.g., <code>u0_a142</code>). The kernel treats every app as a mutually isolated user. On iOS, apps execute in chroot/container sandboxes with restricted entitlements. Sensitive capabilities (camera, microphone, precise location, contacts) require explicit Runtime User Consent prompts.</p>
                 <ul>
                     <li><strong>Per-App UID Sandboxing:</strong> Kernel filesystem permissions prevent app A from reading app B's data directory.</li><li><strong>Dynamic Permissions:</strong> Fine-grained runtime user prompts with one-time and foreground-only grants.</li>
                 </ul>
@@ -993,7 +994,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 3.1</div>
                 <h3>The Zygote Process & Fast Warm-Start Forking</h3>
                 <p>Initializing an entire language virtual machine (allocating heaps, loading thousands of core framework classes, parsing system layouts) takes several seconds. On a smartphone, multi-second app launch times would be unacceptable.</p>
-                <p>Android solves this through the Zygote Daemon. During device boot, Zygote initializes the Android Runtime (ART), preloads thousands of common Java/Android classes, pre-renders system drawable resources, and listens on a UNIX domain socket. When a user launches an app, the system server writes to Zygote's socket. Zygote issues a `fork()` syscall.</p>
+                <p>Android solves this through the Zygote Daemon. During device boot, Zygote initializes the Android Runtime (ART), preloads thousands of common Java/Android classes, pre-renders system drawable resources, and listens on a UNIX domain socket. When a user launches an app, the system server writes to Zygote's socket. Zygote issues a <code>fork()</code> syscall.</p>
                 <ul>
                     <li><strong>Copy-on-Write (CoW) Sharing:</strong> Forked apps share preloaded framework code in physical RAM without duplicating memory.</li><li><strong>Sub-50ms App Spawning:</strong> Skips runtime bootstrap; newly spawned process simply loads the app's specific APK dex bytecode.</li>
                 </ul>
@@ -1007,7 +1008,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 3.2</div>
                 <h3>The Android Runtime (ART) Evolution</h3>
                 <p>Early Android ran on the Dalvik Virtual Machine, which used an interpreter and basic Just-In-Time (JIT) compiler. In Android 5.0, Google introduced the Android Runtime (ART), completely replacing Dalvik.</p>
-                <p>Initial ART used pure Ahead-of-Time (AOT) compilation: during app installation, `dex2oat` compiled all DEX bytecode into native ELF machine code (`.oat`). While this maximized runtime speed, it caused multi-minute app install times and bloated disk footprints. Modern ART uses Profile-Guided Compilation: combining an interpreter, JIT with runtime profiling, and background AOT compilation during overnight idle charging.</p>
+                <p>Initial ART used pure Ahead-of-Time (AOT) compilation: during app installation, <code>dex2oat</code> compiled all DEX bytecode into native ELF machine code (<code>.oat</code>). While this maximized runtime speed, it caused multi-minute app install times and bloated disk footprints. Modern ART uses Profile-Guided Compilation: combining an interpreter, JIT with runtime profiling, and background AOT compilation during overnight idle charging.</p>
                 <ul>
                     <li><strong>Profile-Guided Optimization (PGO):</strong> Profiles track frequently executed 'hot' methods during active user sessions.</li><li><strong>dex2oat Background Daemon:</strong> Recompiles hot methods into native machine code when the device is idle and charging.</li>
                 </ul>
@@ -1021,7 +1022,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 3.3</div>
                 <h3>iOS App Launch & Mach-O Execution</h3>
                 <p>Apple iOS takes a fundamentally different path: iOS apps are compiled directly to native ARM64 machine code ahead-of-time (AOT) using Clang and LLVM. No bytecode interpreter or virtual machine is present at runtime.</p>
-                <p>When an iOS app launches, the kernel spawns a process, and the dynamic linker (`dyld`) maps the Mach-O binary into virtual memory. To achieve instant launch, iOS pre-links all system frameworks into a single unified in-memory file called the `dyld shared cache`. Symbols are resolved in microseconds, and execution jumps straight to native ARM64 instructions.</p>
+                <p>When an iOS app launches, the kernel spawns a process, and the dynamic linker (<code>dyld</code>) maps the Mach-O binary into virtual memory. To achieve instant launch, iOS pre-links all system frameworks into a single unified in-memory file called the <code>dyld shared cache</code>. Symbols are resolved in microseconds, and execution jumps straight to native ARM64 instructions.</p>
                 <ul>
                     <li><strong>dyld Shared Cache:</strong> All iOS frameworks pre-linked and mapped into shared memory at fixed addresses.</li><li><strong>Zero-Overhead Native Code:</strong> Swift and Objective-C run directly on bare silicon with manual/automatic reference counting (ARC).</li>
                 </ul>
@@ -1076,7 +1077,7 @@ html,body{overflow-x:clip}
         <div class="quiz-q-wrap" id="q-mobileoperatingsystems_l3_q1">
             <div class="quiz-q-text">How does the Android Zygote daemon accelerate application startup times?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l3_q1', 0)">A) By preloading all framework classes and resources at boot and using `fork()` to spawn apps with instant Copy-on-Write memory sharing</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l3_q1', 1)">B) By deleting the operating system kernel before starting an app</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l3_q1', 2)">C) By disabling all CPU security checks</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l3_q1', 3)">D) By downloading app code from the cloud on every launch</button>
+                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l3_q1', 0)">A) By preloading all framework classes and resources at boot and using <code>fork()</code> to spawn apps with instant Copy-on-Write memory sharing</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l3_q1', 1)">B) By deleting the operating system kernel before starting an app</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l3_q1', 2)">C) By disabling all CPU security checks</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l3_q1', 3)">D) By downloading app code from the cloud on every launch</button>
             </div>
             <div class="quiz-explanation" id="exp-mobileoperatingsystems_l3_q1"></div>
         </div>
@@ -1128,7 +1129,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 4.1</div>
                 <h3>Android Binder IPC Architecture</h3>
                 <p>In Android, components communicate constantly across process boundaries: an app talking to the LocationManagerService, AudioFlinger, or CameraService. Standard Linux IPC mechanisms (UNIX domain sockets, pipes) require copying data twice: from client user space to kernel memory, and from kernel memory to server user space.</p>
-                <p>Android Binder is a custom kernel driver (`/dev/binder`) engineered specifically to achieve Single-Copy IPC. During process initialization, the process issues an `mmap()` call to `/dev/binder`. The Binder driver maps a 1MB shared memory buffer between the receiving process's user space and kernel space. When a client sends an IPC transaction, the kernel copies the data directly into the receiver's mapped buffer: exactly one memory copy.</p>
+                <p>Android Binder is a custom kernel driver (<code>/dev/binder</code>) engineered specifically to achieve Single-Copy IPC. During process initialization, the process issues an <code>mmap()</code> call to <code>/dev/binder</code>. The Binder driver maps a 1MB shared memory buffer between the receiving process's user space and kernel space. When a client sends an IPC transaction, the kernel copies the data directly into the receiver's mapped buffer: exactly one memory copy.</p>
                 <ul>
                     <li><strong>Single-Copy Efficiency:</strong> Data copied directly from sender user space into receiver mapped buffer.</li><li><strong>Synchronous RPC Semantics:</strong> Client thread blocks while server thread pool executes transaction.</li>
                 </ul>
@@ -1141,8 +1142,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 4.2</div>
                 <h3>AIDL, Transactions & Thread Pools</h3>
-                <p>Developers define remote interfaces using the Android Interface Definition Language (AIDL). The AIDL compiler generates Java and C++ stubs (server-side) and proxies (client-side). When an app invokes a remote method, the proxy flattens parameters into a `Parcel` byte stream.</p>
-                <p>The proxy executes `ioctl(BINDER_WRITE_READ)`. In the target process, the Binder driver wakes up a worker thread from its internal Binder Thread Pool (capped at 16 threads by default). Crucially, Binder enforces Priority Inheritance across IPC boundaries: if a high-priority foreground app calls a background system service, the service worker thread's priority is temporarily boosted to match the caller.</p>
+                <p>Developers define remote interfaces using the Android Interface Definition Language (AIDL). The AIDL compiler generates Java and C++ stubs (server-side) and proxies (client-side). When an app invokes a remote method, the proxy flattens parameters into a <code>Parcel</code> byte stream.</p>
+                <p>The proxy executes <code>ioctl(BINDER_WRITE_READ)</code>. In the target process, the Binder driver wakes up a worker thread from its internal Binder Thread Pool (capped at 16 threads by default). Crucially, Binder enforces Priority Inheritance across IPC boundaries: if a high-priority foreground app calls a background system service, the service worker thread's priority is temporarily boosted to match the caller.</p>
                 <ul>
                     <li><strong>Binder Thread Pool:</strong> 16 dedicated worker threads processing concurrent incoming transactions.</li><li><strong>Priority Inheritance:</strong> Propagates caller thread priority across IPC boundaries to prevent audio and UI stutters.</li>
                 </ul>
@@ -1211,7 +1212,7 @@ html,body{overflow-x:clip}
         <div class="quiz-q-wrap" id="q-mobileoperatingsystems_l4_q1">
             <div class="quiz-q-text">How does the Android Binder kernel driver achieve high-speed single-copy IPC?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l4_q1', 0)">A) By using `mmap()` to map a shared memory buffer between the receiver's user space and kernel space, copying data only once</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l4_q1', 1)">B) By transmitting data over Bluetooth</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l4_q1', 2)">C) By saving data onto an external SD card</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l4_q1', 3)">D) By converting all data into text messages</button>
+                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l4_q1', 0)">A) By using <code>mmap()</code> to map a shared memory buffer between the receiver's user space and kernel space, copying data only once</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l4_q1', 1)">B) By transmitting data over Bluetooth</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l4_q1', 2)">C) By saving data onto an external SD card</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l4_q1', 3)">D) By converting all data into text messages</button>
             </div>
             <div class="quiz-explanation" id="exp-mobileoperatingsystems_l4_q1"></div>
         </div>
@@ -1276,7 +1277,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 5.2</div>
                 <h3>SurfaceFlinger & Hardware Composer (HWC)</h3>
-                <p>In Android, every visible element (the app window, status bar, navigation bar, and wallpaper) renders into an independent offscreen graphic buffer (`GraphicBuffer` allocated via Gralloc). The system compositor is SurfaceFlinger.</p>
+                <p>In Android, every visible element (the app window, status bar, navigation bar, and wallpaper) renders into an independent offscreen graphic buffer (<code>GraphicBuffer</code> allocated via Gralloc). The system compositor is SurfaceFlinger.</p>
                 <p>SurfaceFlinger accepts buffer queues from all active surfaces and determines how to blend them into a final framebuffer. Rather than doing expensive alpha-blending on the 3D GPU, SurfaceFlinger offloads layers to the Hardware Composer (HWC) HAL: dedicated silicon display processor hardware (overlay planes) that blends multi-layer images on-the-fly during display scanout with zero GPU power consumption.</p>
                 <ul>
                     <li><strong>Hardware Overlay Planes:</strong> Dedicated silicon blend engines offloading compositing from the main GPU.</li><li><strong>Gralloc Allocator:</strong> Native memory allocator providing cache-coherent DMA graphic buffers shared across CPU, GPU, and display.</li>
@@ -1291,7 +1292,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 5.3</div>
                 <h3>iOS Core Animation, Metal & Touch Input Pipelines</h3>
                 <p>Apple iOS achieved legendary UI smoothness by prioritizing touch input at the lowest levels of the operating system. The moment a capacitive sensor detects finger contact, an interrupt wakes the kernel, and the touch event is dispatched on an isolated high-priority run-loop thread, preempting background tasks.</p>
-                <p>iOS UI rendering is powered by Core Animation and Metal. Core Animation executes rendering out-of-process in `backboardd` and `SpringBoard`. The app defines UI layer trees; Core Animation packages layers and commits them to the compositor. Even if an application's main thread is locked in an infinite loop, scrolling and system animations continue rendering at a flawless 120 FPS.</p>
+                <p>iOS UI rendering is powered by Core Animation and Metal. Core Animation executes rendering out-of-process in <code>backboardd</code> and <code>SpringBoard</code>. The app defines UI layer trees; Core Animation packages layers and commits them to the compositor. Even if an application's main thread is locked in an infinite loop, scrolling and system animations continue rendering at a flawless 120 FPS.</p>
                 <ul>
                     <li><strong>Out-of-Process Compositing:</strong> Animations execute in system compositor even if app main thread is blocked.</li><li><strong>Metal API:</strong> Low-overhead GPU graphics driver delivering direct access to Apple silicon unified memory.</li>
                 </ul>
@@ -1398,7 +1399,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 6.1</div>
                 <h3>Low-Memory Killer Daemon (LMKD) & oom_score_adj</h3>
                 <p>Traditional desktop operating systems handle memory exhaustion by swapping anonymous memory to hard disk swap space. On mobile devices, swapping to NAND flash is strictly avoided: continuous write-cycles burn out flash memory cells in months, while swap thrashing destroys battery life and introduces multi-second freezing.</p>
-                <p>Instead, mobile operating systems terminate background processes to reclaim physical RAM. Android utilizes the Low-Memory Killer Daemon (LMKD). LMKD monitors in-kernel memory pressure events (via PSI: Pressure Stall Information) and ranks every running process by `oom_score_adj` (-1000 for critical system servers, 0 for foreground apps, 100-200 for visible apps, up to 900+ for cached background apps). When memory breaches threshold watermarks, LMKD sends `SIGKILL` to cached apps in order of score.</p>
+                <p>Instead, mobile operating systems terminate background processes to reclaim physical RAM. Android utilizes the Low-Memory Killer Daemon (LMKD). LMKD monitors in-kernel memory pressure events (via PSI: Pressure Stall Information) and ranks every running process by <code>oom_score_adj</code> (-1000 for critical system servers, 0 for foreground apps, 100-200 for visible apps, up to 900+ for cached background apps). When memory breaches threshold watermarks, LMKD sends <code>SIGKILL</code> to cached apps in order of score.</p>
                 <ul>
                     <li><strong>Zero Flash Wear:</strong> Reclaiming RAM by killing background apps rather than thrashing flash swap.</li><li><strong>oom_score_adj Scale:</strong> System dynamically adjusts scores as users switch apps; cached apps killed first.</li>
                 </ul>
@@ -1412,7 +1413,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 6.2</div>
                 <h3>iOS Jetsam & Dirty vs Clean Memory</h3>
                 <p>Apple iOS employs an analogous memory management subsystem called Jetsam. Jetsam categorizes memory into Clean Memory (read-only pages that can be discarded because they can be re-read from disk, such as mapped executable binaries) and Dirty Memory (pages modified by the app that cannot be discarded without losing state).</p>
-                <p>When memory pressure rises, Jetsam broadcasts memory warning notifications to apps. If total dirty memory breaches hard memory limits, Jetsam terminates the highest-consumption background process instantly with an `EXC_RESOURCE` exception. To conserve memory, iOS also implements in-RAM memory compression (compressing idle pages using lz4 in physical RAM).</p>
+                <p>When memory pressure rises, Jetsam broadcasts memory warning notifications to apps. If total dirty memory breaches hard memory limits, Jetsam terminates the highest-consumption background process instantly with an <code>EXC_RESOURCE</code> exception. To conserve memory, iOS also implements in-RAM memory compression (compressing idle pages using lz4 in physical RAM).</p>
                 <ul>
                     <li><strong>Clean vs Dirty Memory:</strong> Dirty memory cannot be evicted to disk; it must be held in RAM or compressed.</li><li><strong>Jetsam Eviction:</strong> Kernel daemon instantly terminates non-responsive apps exceeding dirty memory quotas.</li>
                 </ul>
@@ -1428,7 +1429,7 @@ html,body{overflow-x:clip}
                 <p>For the first decade of Android, updating to a new version of the OS was notoriously difficult. Silicon vendors (Qualcomm, Samsung, MediaTek) had to rewrite their proprietary device drivers to match changes in the Android framework, causing severe Android fragmentation.</p>
                 <p>In Android 8.0, Google revolutionized Android architecture with Project Treble. Treble introduced a formal, versioned Vendor Interface (VINTF) separating the generic Android OS framework from vendor-specific HAL implementations. HALs were moved out of the system process into standalone vendor daemons communicating via Binder IPC (HIDL / Stable AIDL). This enabled updating the core Android OS without touching silicon vendor drivers.</p>
                 <ul>
-                    <li><strong>VINTF Separation:</strong> Strict architectural division: `/system` partition (Google) vs `/vendor` partition (Silicon OEM).</li><li><strong>Stable AIDL HALs:</strong> Versioned IPC contracts guaranteeing backward binary compatibility across major OS updates.</li>
+                    <li><strong>VINTF Separation:</strong> Strict architectural division: <code>/system</code> partition (Google) vs <code>/vendor</code> partition (Silicon OEM).</li><li><strong>Stable AIDL HALs:</strong> Versioned IPC contracts guaranteeing backward binary compatibility across major OS updates.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1488,7 +1489,7 @@ html,body{overflow-x:clip}
         <div class="quiz-q-wrap" id="q-mobileoperatingsystems_l6_q2">
             <div class="quiz-q-text">In Android's Low-Memory Killer Daemon (LMKD), which processes are prioritized for immediate termination when RAM is depleted?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l6_q2', 0)">A) Cached background processes with high `oom_score_adj` values that are invisible to the user</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l6_q2', 1)">B) The currently active foreground application the user is touching</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l6_q2', 2)">C) The system audio driver</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l6_q2', 3)">D) The phone call manager during an emergency call</button>
+                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l6_q2', 0)">A) Cached background processes with high <code>oom_score_adj</code> values that are invisible to the user</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l6_q2', 1)">B) The currently active foreground application the user is touching</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l6_q2', 2)">C) The system audio driver</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l6_q2', 3)">D) The phone call manager during an emergency call</button>
             </div>
             <div class="quiz-explanation" id="exp-mobileoperatingsystems_l6_q2"></div>
         </div>
@@ -1533,7 +1534,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 7.1</div>
                 <h3>ARM TrustZone & Trusted Execution Environments (TEE)</h3>
                 <p>Mobile devices store users' most intimate secrets: banking credentials, cryptographic wallet keys, passwords, and biometric fingerprints. If an attacker achieves root access to the Android Linux kernel, traditional software permissions are worthless.</p>
-                <p>ARM TrustZone solves this by creating two hardware-isolated security domains on a single CPU core: the Normal World (running the rich OS: Android Linux) and the Secure World (running a minimal Trusted OS: Trusty or OP-TEE). The memory bus hardware propagates a Non-Secure (NS) bit: hardware memory controllers physically block the Normal World from reading Secure World RAM. Transitions occur via the `SMC` (Secure Monitor Call) instruction.</p>
+                <p>ARM TrustZone solves this by creating two hardware-isolated security domains on a single CPU core: the Normal World (running the rich OS: Android Linux) and the Secure World (running a minimal Trusted OS: Trusty or OP-TEE). The memory bus hardware propagates a Non-Secure (NS) bit: hardware memory controllers physically block the Normal World from reading Secure World RAM. Transitions occur via the <code>SMC</code> (Secure Monitor Call) instruction.</p>
                 <ul>
                     <li><strong>Hardware Memory Gating:</strong> Physical hardware blocks Normal World access to Secure World registers and RAM.</li><li><strong>Secure Monitor Call (SMC):</strong> Hardware trap switching the CPU execution state into the Secure World.</li>
                 </ul>
@@ -1630,7 +1631,7 @@ html,body{overflow-x:clip}
         <div class="quiz-q-wrap" id="q-mobileoperatingsystems_l7_q3">
             <div class="quiz-q-text">What CPU instruction triggers a hardware transition from the ARM Normal World to the Secure World?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l7_q3', 0)">A) The `SMC` (Secure Monitor Call) instruction</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l7_q3', 1)">B) The `NOP` instruction</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l7_q3', 2)">C) The `HALT` instruction</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l7_q3', 3)">D) The `JMP` instruction</button>
+                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l7_q3', 0)">A) The <code>SMC</code> (Secure Monitor Call) instruction</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l7_q3', 1)">B) The <code>NOP</code> instruction</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l7_q3', 2)">C) The <code>HALT</code> instruction</button>                <button class="quiz-option" onclick="checkQuiz('mobileoperatingsystems_l7_q3', 3)">D) The <code>JMP</code> instruction</button>
             </div>
             <div class="quiz-explanation" id="exp-mobileoperatingsystems_l7_q3"></div>
         </div>
@@ -1859,11 +1860,11 @@ var quizAnswers = {
     },
     "mobileoperatingsystems_l3_q1": {
         "correct": 0,
-        "exp": "Zygote preloads framework classes into a warm template process; spawning an app is a fast `fork()` leveraging Copy-on-Write memory."
+        "exp": "Zygote preloads framework classes into a warm template process; spawning an app is a fast fork() leveraging Copy-on-Write memory."
     },
     "mobileoperatingsystems_l3_q2": {
         "correct": 0,
-        "exp": "Modern ART combines JIT interpretation with runtime profiling; `dex2oat` compiles hot methods to native machine code during overnight charging."
+        "exp": "Modern ART combines JIT interpretation with runtime profiling; dex2oat compiles hot methods to native machine code during overnight charging."
     },
     "mobileoperatingsystems_l3_q3": {
         "correct": 0,
@@ -1871,7 +1872,7 @@ var quizAnswers = {
     },
     "mobileoperatingsystems_l4_q1": {
         "correct": 0,
-        "exp": "Binder uses `mmap()` so the kernel copies data directly from the sender into the receiver's address space in a single memory copy."
+        "exp": "Binder uses mmap() so the kernel copies data directly from the sender into the receiver's address space in a single memory copy."
     },
     "mobileoperatingsystems_l4_q2": {
         "correct": 0,
@@ -1899,11 +1900,11 @@ var quizAnswers = {
     },
     "mobileoperatingsystems_l6_q2": {
         "correct": 0,
-        "exp": "LMKD targets high `oom_score_adj` cached processes, reclaiming RAM while keeping foreground interactive apps unhindered."
+        "exp": "LMKD targets high oom_score_adj cached processes, reclaiming RAM while keeping foreground interactive apps unhindered."
     },
     "mobileoperatingsystems_l6_q3": {
         "correct": 0,
-        "exp": "Treble separates the `/system` framework from the `/vendor` driver partition via versioned HALs, solving Android OS update fragmentation."
+        "exp": "Treble separates the /system framework from the /vendor driver partition via versioned HALs, solving Android OS update fragmentation."
     },
     "mobileoperatingsystems_l7_q1": {
         "correct": 0,
@@ -1915,7 +1916,7 @@ var quizAnswers = {
     },
     "mobileoperatingsystems_l7_q3": {
         "correct": 0,
-        "exp": "The `SMC` (Secure Monitor Call) instruction traps to the Secure Monitor in hardware, switching the processor into the Secure World."
+        "exp": "The SMC (Secure Monitor Call) instruction traps to the Secure Monitor in hardware, switching the processor into the Secure World."
     }
 };
 

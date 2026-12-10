@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -736,10 +737,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 1.2</div>
                 <h3>The main() Function and Printing Text</h3>
-                <p>Every C program begins running at a special door called `int main(void)`. Inside, we tell the computer what to do step-by-step between curly braces `{ ... }`.</p>
-                <p>To show text on the screen, we call the standard library function `printf("Hello, World!\n");`. The `\n` is a secret symbol that tells the terminal to jump to a new line!</p>
+                <p>Every C program begins running at a special door called <code>int main(void)</code>. Inside, we tell the computer what to do step-by-step between curly braces <code>{ ... }</code>.</p>
+                <p>To show text on the screen, we call the standard library function <code>printf("Hello, World!\n");</code>. The <code>\n</code> is a secret symbol that tells the terminal to jump to a new line!</p>
                 <ul>
-                    <li><strong>main():</strong> The mandatory starting entry point of every C executable.</li><li><strong>printf:</strong> Function from `&lt;stdio.h&gt;` that formats and displays text on the screen.</li>
+                    <li><strong>main():</strong> The mandatory starting entry point of every C executable.</li><li><strong>printf:</strong> Function from <code>&lt;stdio.h&gt;</code> that formats and displays text on the screen.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -751,7 +752,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 1.3</div>
                 <h3>Variables: Boxes in Memory</h3>
                 <p>In C, a variable is like a labeled physical box inside the computer's memory chips. Before you put anything inside, you must tell the compiler what kind of data it will hold!</p>
-                <p>We use `int` for whole numbers (like 42), `float` or `double` for decimal numbers (like 3.1415), and `char` for single letters (like 'A').</p>
+                <p>We use <code>int</code> for whole numbers (like 42), <code>float</code> or <code>double</code> for decimal numbers (like 3.1415), and <code>char</code> for single letters (like 'A').</p>
                 <ul>
                     <li><strong>int:</strong> Stores integers, typically occupying 4 bytes (32 bits) of memory.</li><li><strong>char:</strong> Stores a single ASCII character, occupying exactly 1 byte (8 bits).</li>
                 </ul>
@@ -808,14 +809,14 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-cprogramming_l1_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-cprogramming_l1_q2">
-            <div class="quiz-q-text">How many bits of memory does a standard 1-byte `char` occupy in C?</div>
+            <div class="quiz-q-text">How many bits of memory does a standard 1-byte <code>char</code> occupy in C?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('cprogramming_l1_q2', 0)">A) 8 bits</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l1_q2', 1)">B) 16 bits</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l1_q2', 2)">C) 32 bits</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l1_q2', 3)">D) 64 bits</button>
             </div>
             <div class="quiz-explanation" id="exp-cprogramming_l1_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-cprogramming_l1_q3">
-            <div class="quiz-q-text">What header file must be included to use `printf()` and `scanf()` in C?</div>
+            <div class="quiz-q-text">What header file must be included to use <code>printf()</code> and <code>scanf()</code> in C?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('cprogramming_l1_q3', 0)">A) &lt;stdio.h&gt;</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l1_q3', 1)">B) &lt;math.h&gt;</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l1_q3', 2)">C) &lt;stdlib.h&gt;</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l1_q3', 3)">D) &lt;string.h&gt;</button>
             </div>
@@ -854,10 +855,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 2.1</div>
                 <h3>Conditional Branching and Loops</h3>
-                <p>Computers make decisions using `if`, `else if`, and `else`. In C, any non-zero integer is treated as TRUE, while 0 is treated as FALSE.</p>
-                <p>To repeat tasks, C provides `for` loops, `while` loops, and `do-while` loops. The `for (int i = 0; i &lt; N; i++)` pattern is the foundation for iterating through arrays and processing silicon sensor streams.</p>
+                <p>Computers make decisions using <code>if</code>, <code>else if</code>, and <code>else</code>. In C, any non-zero integer is treated as TRUE, while 0 is treated as FALSE.</p>
+                <p>To repeat tasks, C provides <code>for</code> loops, <code>while</code> loops, and <code>do-while</code> loops. The <code>for (int i = 0; i &lt; N; i++)</code> pattern is the foundation for iterating through arrays and processing silicon sensor streams.</p>
                 <ul>
-                    <li><strong>Boolean Truth:</strong> $0 = \text{False}, \quad \ne 0 = \text{True}$.</li><li><strong>Loop Primitives:</strong> `for`, `while`, and `do...while` control structures.</li>
+                    <li><strong>Boolean Truth:</strong> $0 = \text{False}, \quad \ne 0 = \text{True}$.</li><li><strong>Loop Primitives:</strong> <code>for</code>, <code>while</code>, and <code>do...while</code> control structures.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -868,8 +869,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 2.2</div>
                 <h3>Arrays: Contiguous Memory Blocks</h3>
-                <p>An array in C is a sequential block of memory holding items of the exact same type side-by-side. If you declare `int wafers[5]`, the computer reserves 20 consecutive bytes (5 elements $\times$ 4 bytes each).</p>
-                <p>Arrays in C are 0-indexed: `wafers[0]` is the first element. The computer finds `wafers[i]` using lightning-fast arithmetic: `address = base_address + (i * sizeof(element))`.</p>
+                <p>An array in C is a sequential block of memory holding items of the exact same type side-by-side. If you declare <code>int wafers[5]</code>, the computer reserves 20 consecutive bytes (5 elements $\times$ 4 bytes each).</p>
+                <p>Arrays in C are 0-indexed: <code>wafers[0]</code> is the first element. The computer finds <code>wafers[i]</code> using lightning-fast arithmetic: <code>address = base_address + (i * sizeof(element))</code>.</p>
                 <ul>
                     <li><strong>Contiguous Memory:</strong> Elements stored in adjacent memory addresses without gaps.</li><li><strong>Zero-Indexed:</strong> First element offset is zero.</li>
                 </ul>
@@ -881,11 +882,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 2.3</div>
-                <h3>C Strings and the Null Terminator (`\0`)</h3>
-                <p>Unlike modern languages that store strings with an explicit length field, C strings are simply character arrays ending with a special sentinel byte: the Null Terminator `\0` (ASCII 0).</p>
-                <p>Functions like `strlen()` scan byte-by-byte until they hit `\0`. If you forget the null terminator, functions will keep reading through memory until they crash with a segmentation fault!</p>
+                <h3>C Strings and the Null Terminator (<code>\0</code>)</h3>
+                <p>Unlike modern languages that store strings with an explicit length field, C strings are simply character arrays ending with a special sentinel byte: the Null Terminator <code>\0</code> (ASCII 0).</p>
+                <p>Functions like <code>strlen()</code> scan byte-by-byte until they hit <code>\0</code>. If you forget the null terminator, functions will keep reading through memory until they crash with a segmentation fault!</p>
                 <ul>
-                    <li><strong>Null Terminator (`\0`):</strong> Byte value 0 marking the end of a character sequence.</li><li><strong>Buffer Overflow:</strong> Writing more characters than an array can hold, corrupting adjacent memory.</li>
+                    <li><strong>Null Terminator (<code>\0</code>):</strong> Byte value 0 marking the end of a character sequence.</li><li><strong>Buffer Overflow:</strong> Writing more characters than an array can hold, corrupting adjacent memory.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -938,12 +939,12 @@ html,body{overflow-x:clip}
         <div class="quiz-q-wrap" id="q-cprogramming_l2_q1">
             <div class="quiz-q-text">How does C mark the end of a character string in memory?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('cprogramming_l2_q1', 0)">A) With a null terminator byte `\0` (ASCII value 0)</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l2_q1', 1)">B) With a dollar sign `$`</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l2_q1', 2)">C) By storing the string length in the first byte</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l2_q1', 3)">D) By changing the font color to black</button>
+                <button class="quiz-option" onclick="checkQuiz('cprogramming_l2_q1', 0)">A) With a null terminator byte <code>\0</code> (ASCII value 0)</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l2_q1', 1)">B) With a dollar sign <code>$</code></button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l2_q1', 2)">C) By storing the string length in the first byte</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l2_q1', 3)">D) By changing the font color to black</button>
             </div>
             <div class="quiz-explanation" id="exp-cprogramming_l2_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-cprogramming_l2_q2">
-            <div class="quiz-q-text">If `int arr[10]` starts at memory address `0x1000`, what is the address of `arr[3]` on a system with 4-byte integers?</div>
+            <div class="quiz-q-text">If <code>int arr[10]</code> starts at memory address <code>0x1000</code>, what is the address of <code>arr[3]</code> on a system with 4-byte integers?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('cprogramming_l2_q2', 0)">A) 0x100C (0x1000 + 3 * 4 = 12 bytes)</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l2_q2', 1)">B) 0x1003</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l2_q2', 2)">C) 0x1010</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l2_q2', 3)">D) 0x1030</button>
             </div>
@@ -980,7 +981,7 @@ html,body{overflow-x:clip}
         <div>
             <div class="level-meta-badge">Academic Level 3</div>
             <div class="level-title">Pointers and Memory Addresses</div>
-            <div class="level-subtitle">Demystify pointer variables, address-of (`&`), dereferencing (`*`), pointer arithmetic, and `void*` generic buffers.</div>
+            <div class="level-subtitle">Demystify pointer variables, address-of (<code>&</code>), dereferencing (<code>*</code>), pointer arithmetic, and <code>void*</code> generic buffers.</div>
         </div>
     </div>
 
@@ -988,11 +989,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.1</div>
-                <h3>Memory Addresses and the Address-Of Operator (`&amp;`)</h3>
-                <p>Every byte of RAM in your computer has a physical numerical address, just like houses on a street. If an integer variable `x` lives at address `0x7ffee4`, we use the address-of operator `&amp;x` to get that location.</p>
-                <p>A 'pointer' is simply a variable that stores another variable's memory address! We declare pointers with an asterisk: `int *ptr = &amp;x;`.</p>
+                <h3>Memory Addresses and the Address-Of Operator (<code>&amp;</code>)</h3>
+                <p>Every byte of RAM in your computer has a physical numerical address, just like houses on a street. If an integer variable <code>x</code> lives at address <code>0x7ffee4</code>, we use the address-of operator <code>&amp;x</code> to get that location.</p>
+                <p>A 'pointer' is simply a variable that stores another variable's memory address! We declare pointers with an asterisk: <code>int *ptr = &amp;x;</code>.</p>
                 <ul>
-                    <li><strong>Address-Of (`&amp;`):</strong> Yields the memory address where a variable resides.</li><li><strong>Pointer Variable:</strong> A variable whose value is the address of another object in memory.</li>
+                    <li><strong>Address-Of (<code>&amp;</code>):</strong> Yields the memory address where a variable resides.</li><li><strong>Pointer Variable:</strong> A variable whose value is the address of another object in memory.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1002,11 +1003,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.2</div>
-                <h3>Dereferencing Pointers (`*`) and Pass-By-Reference</h3>
-                <p>Once a pointer holds an address, we can use the dereference operator `*` to read or modify the value living at that location: `*ptr = 99;` changes the original variable `x` to 99!</p>
+                <h3>Dereferencing Pointers (<code>*</code>) and Pass-By-Reference</h3>
+                <p>Once a pointer holds an address, we can use the dereference operator <code>*</code> to read or modify the value living at that location: <code>*ptr = 99;</code> changes the original variable <code>x</code> to 99!</p>
                 <p>C functions normally pass arguments by value (making a copy). To let a function modify the caller's variables, we pass pointers. This is known as 'pass-by-reference' via pointers.</p>
                 <ul>
-                    <li><strong>Dereferencing (`*`):</strong> Accessing the value residing at the address stored in the pointer.</li><li><strong>Swap Function:</strong> Classic pattern `void swap(int *a, int *b)` exchanging memory values.</li>
+                    <li><strong>Dereferencing (<code>*</code>):</strong> Accessing the value residing at the address stored in the pointer.</li><li><strong>Swap Function:</strong> Classic pattern <code>void swap(int *a, int *b)</code> exchanging memory values.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1016,9 +1017,9 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.3</div>
-                <h3>Pointer Arithmetic and `void*` Buffers</h3>
-                <p>Adding 1 to a pointer doesn't just add 1 byte! In C, `ptr + 1` advances the address by `1 * sizeof(*ptr)`. If `ptr` is an `int*` (4 bytes), `ptr + 1` moves forward 4 bytes to the next element.</p>
-                <p>A `void*` is a generic pointer pointing to raw memory without type information. It is the backbone of memory allocators (`malloc`) and low-level packet processing.</p>
+                <h3>Pointer Arithmetic and <code>void*</code> Buffers</h3>
+                <p>Adding 1 to a pointer doesn't just add 1 byte! In C, <code>ptr + 1</code> advances the address by <code>1 * sizeof(*ptr)</code>. If <code>ptr</code> is an <code>int*</code> (4 bytes), <code>ptr + 1</code> moves forward 4 bytes to the next element.</p>
+                <p>A <code>void*</code> is a generic pointer pointing to raw memory without type information. It is the backbone of memory allocators (<code>malloc</code>) and low-level packet processing.</p>
                 <ul>
                     <li><strong>Pointer Arithmetic:</strong> Scaling pointer additions by the byte size of the underlying type.</li><li><strong>void*:</strong> Generic raw pointer that can hold any object address but cannot be directly dereferenced.</li>
                 </ul>
@@ -1071,7 +1072,7 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 3 Conceptual Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-cprogramming_l3_q1">
-            <div class="quiz-q-text">If `int *p` points to address `0x2000`, what address does `p + 2` point to on a 32-bit integer system?</div>
+            <div class="quiz-q-text">If <code>int *p</code> points to address <code>0x2000</code>, what address does <code>p + 2</code> point to on a 32-bit integer system?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('cprogramming_l3_q1', 0)">A) 0x2008 (0x2000 + 2 * 4 bytes)</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l3_q1', 1)">B) 0x2002</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l3_q1', 2)">C) 0x2004</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l3_q1', 3)">D) 0x2016</button>
             </div>
@@ -1080,14 +1081,14 @@ html,body{overflow-x:clip}
         <div class="quiz-q-wrap" id="q-cprogramming_l3_q2">
             <div class="quiz-q-text">What operator in C is used to obtain the physical memory address of a variable?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('cprogramming_l3_q2', 0)">A) The address-of operator `&amp;`</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l3_q2', 1)">B) The dereference operator `*`</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l3_q2', 2)">C) The sizeof operator</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l3_q2', 3)">D) The arrow operator `-&gt;`</button>
+                <button class="quiz-option" onclick="checkQuiz('cprogramming_l3_q2', 0)">A) The address-of operator <code>&amp;</code></button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l3_q2', 1)">B) The dereference operator <code>*</code></button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l3_q2', 2)">C) The sizeof operator</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l3_q2', 3)">D) The arrow operator <code>-&gt;</code></button>
             </div>
             <div class="quiz-explanation" id="exp-cprogramming_l3_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-cprogramming_l3_q3">
-            <div class="quiz-q-text">Why can a `void*` generic pointer NOT be dereferenced directly using `*ptr`?</div>
+            <div class="quiz-q-text">Why can a <code>void*</code> generic pointer NOT be dereferenced directly using <code>*ptr</code>?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('cprogramming_l3_q3', 0)">A) Because `void` has an incomplete type with no defined byte size, so the compiler does not know how many bytes to read</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l3_q3', 1)">B) Because `void*` is illegal in the C language</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l3_q3', 2)">C) Because it deletes the variable from memory</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l3_q3', 3)">D) Because it only points to sound cards</button>
+                <button class="quiz-option" onclick="checkQuiz('cprogramming_l3_q3', 0)">A) Because <code>void</code> has an incomplete type with no defined byte size, so the compiler does not know how many bytes to read</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l3_q3', 1)">B) Because <code>void*</code> is illegal in the C language</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l3_q3', 2)">C) Because it deletes the variable from memory</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l3_q3', 3)">D) Because it only points to sound cards</button>
             </div>
             <div class="quiz-explanation" id="exp-cprogramming_l3_q3"></div>
         </div>
@@ -1124,10 +1125,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 4.1</div>
                 <h3>Composite Structures and Struct Memory Layout</h3>
-                <p>A `struct` in C groups heterogeneous variables together into a single composite type: `struct WaferBatch { int id; float thickness; char status; };`. Struct fields are accessed using the dot operator `batch.id` or arrow operator `ptr-&gt;id`.</p>
+                <p>A <code>struct</code> in C groups heterogeneous variables together into a single composite type: <code>struct WaferBatch { int id; float thickness; char status; };</code>. Struct fields are accessed using the dot operator <code>batch.id</code> or arrow operator <code>ptr-&gt;id</code>.</p>
                 <p>Struct fields are laid out in memory in the exact order they are declared in source code, but the compiler inserts invisible 'padding bytes' to satisfy CPU memory alignment requirements.</p>
                 <ul>
-                    <li><strong>Dot Operator (`.`):</strong> Accessing members of a direct struct instance.</li><li><strong>Arrow Operator (`-&gt;`):</strong> Syntactic sugar for dereferencing a pointer and accessing a member: `p-&gt;x \equiv (*p).x`.</li>
+                    <li><strong>Dot Operator (<code>.</code>):</strong> Accessing members of a direct struct instance.</li><li><strong>Arrow Operator (<code>-&gt;</code>):</strong> Syntactic sugar for dereferencing a pointer and accessing a member: <code>p-&gt;x \equiv (*p).x</code>.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1139,7 +1140,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 4.2</div>
                 <h3>Hardware Alignment Rules and Padding Holes</h3>
                 <p>CPUs fetch data from memory most efficiently when $k$-byte primitives are aligned at memory addresses that are multiples of $k$ (e.g. 4-byte integers at multiples of 4, 8-byte doubles at multiples of 8).</p>
-                <p>Consider `struct Bad { char a; int b; char c; };`. Field `a` takes 1 byte, followed by 3 wasted padding bytes so `b` aligns at 4! Then `c` takes 1 byte, followed by 3 tail padding bytes—wasting 6 bytes out of 12! Reordering fields saves 33% RAM!</p>
+                <p>Consider <code>struct Bad { char a; int b; char c; };</code>. Field <code>a</code> takes 1 byte, followed by 3 wasted padding bytes so <code>b</code> aligns at 4! Then <code>c</code> takes 1 byte, followed by 3 tail padding bytes—wasting 6 bytes out of 12! Reordering fields saves 33% RAM!</p>
                 <ul>
                     <li><strong>Natural Alignment:</strong> Memory address must be divisible by member size ($Addr \pmod k == 0$).</li><li><strong>Tail Padding:</strong> Added to make total struct size a multiple of its largest member's alignment.</li>
                 </ul>
@@ -1152,8 +1153,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 4.3</div>
                 <h3>Unions and Bit-Fields</h3>
-                <p>A `union` shares the exact same memory location among all its members! Its total size is equal to its largest single member. Writing to one member overwrites the others, enabling type punning and low-level protocol parsing.</p>
-                <p>Bit-fields allow packing integer variables into specific bit widths: `struct Flags { unsigned int is_ready : 1; unsigned int error_code : 3; };`—packing multiple status flags into a single byte!</p>
+                <p>A <code>union</code> shares the exact same memory location among all its members! Its total size is equal to its largest single member. Writing to one member overwrites the others, enabling type punning and low-level protocol parsing.</p>
+                <p>Bit-fields allow packing integer variables into specific bit widths: <code>struct Flags { unsigned int is_ready : 1; unsigned int error_code : 3; };</code>—packing multiple status flags into a single byte!</p>
                 <ul>
                     <li><strong>Union:</strong> Mutually exclusive member storage sharing the same base memory address.</li><li><strong>Bit-Field:</strong> Specifying explicit bit allocations for hardware register mapping.</li>
                 </ul>
@@ -1210,16 +1211,16 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-cprogramming_l4_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-cprogramming_l4_q2">
-            <div class="quiz-q-text">What is the memory size of a `union` in C?</div>
+            <div class="quiz-q-text">What is the memory size of a <code>union</code> in C?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('cprogramming_l4_q2', 0)">A) At least the size of its largest member, with members sharing the same base address</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l4_q2', 1)">B) The sum of the sizes of all its members</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l4_q2', 2)">C) Always 4 bytes</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l4_q2', 3)">D) Zero bytes</button>
             </div>
             <div class="quiz-explanation" id="exp-cprogramming_l4_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-cprogramming_l4_q3">
-            <div class="quiz-q-text">If a struct contains `char c; int i; char d; double x;` on a 64-bit architecture, what is the best way to minimize its size?</div>
+            <div class="quiz-q-text">If a struct contains <code>char c; int i; char d; double x;</code> on a 64-bit architecture, what is the best way to minimize its size?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('cprogramming_l4_q3', 0)">A) Reorder fields in descending order of size: `double x; int i; char c; char d;`</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l4_q3', 1)">B) Convert all variables to strings</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l4_q3', 2)">C) Delete the struct definition</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l4_q3', 3)">D) Change the compiler to Python</button>
+                <button class="quiz-option" onclick="checkQuiz('cprogramming_l4_q3', 0)">A) Reorder fields in descending order of size: <code>double x; int i; char c; char d;</code></button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l4_q3', 1)">B) Convert all variables to strings</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l4_q3', 2)">C) Delete the struct definition</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l4_q3', 3)">D) Change the compiler to Python</button>
             </div>
             <div class="quiz-explanation" id="exp-cprogramming_l4_q3"></div>
         </div>
@@ -1255,9 +1256,9 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.1</div>
-                <h3>The Heap and Dynamic Allocation (`malloc`, `free`)</h3>
-                <p>Stack memory is fast and automatically freed, but stack frames have fixed sizes and disappear when functions return. For dynamic datasets whose size is only known at runtime, we allocate heap memory using `malloc(size_t bytes)`.</p>
-                <p>`malloc()` returns a `void*` pointing to the allocated block (or `NULL` if memory is exhausted). When finished, you MUST invoke `free(ptr)`. Forgetting to free memory creates a 'Memory Leak', which exhausts server RAM over time.</p>
+                <h3>The Heap and Dynamic Allocation (<code>malloc</code>, <code>free</code>)</h3>
+                <p>Stack memory is fast and automatically freed, but stack frames have fixed sizes and disappear when functions return. For dynamic datasets whose size is only known at runtime, we allocate heap memory using <code>malloc(size_t bytes)</code>.</p>
+                <p><code>malloc()</code> returns a <code>void*</code> pointing to the allocated block (or <code>NULL</code> if memory is exhausted). When finished, you MUST invoke <code>free(ptr)</code>. Forgetting to free memory creates a 'Memory Leak', which exhausts server RAM over time.</p>
                 <ul>
                     <li><strong>malloc:</strong> Allocates uninitialized memory on the heap.</li><li><strong>calloc:</strong> Allocates and zeroes out memory.</li><li><strong>realloc:</strong> Resizes an existing heap allocation, copying data if necessary.</li>
                 </ul>
@@ -1273,7 +1274,7 @@ html,body{overflow-x:clip}
                 <p>In C, 'Undefined Behavior' (UB) means the C standard places no requirements on what the program does: it may crash, output nonsense, or appear to work while silently corrupting memory. The compiler assumes UB never happens and optimizes code aggressively!</p>
                 <p>Common UB includes: Buffer Overflow, Use-After-Free (dereferencing a freed pointer), Double Free, Signed Integer Overflow, and Dereferencing a NULL pointer.</p>
                 <ul>
-                    <li><strong>Use-After-Free:</strong> Reading or writing to memory after calling `free(ptr)`.</li><li><strong>Double Free:</strong> Calling `free(ptr)` twice on the same memory address.</li>
+                    <li><strong>Use-After-Free:</strong> Reading or writing to memory after calling <code>free(ptr)</code>.</li><li><strong>Double Free:</strong> Calling <code>free(ptr)</code> twice on the same memory address.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1284,7 +1285,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 5.3</div>
                 <h3>Sanitizers: AddressSanitizer (ASan) & Valgrind</h3>
-                <p>Debugging C memory bugs manually is notoriously difficult. Modern engineering relies on compiler-integrated sanitizers like AddressSanitizer (`-fsanitize=address`) and UndefinedBehaviorSanitizer (`-fsanitize=undefined`).</p>
+                <p>Debugging C memory bugs manually is notoriously difficult. Modern engineering relies on compiler-integrated sanitizers like AddressSanitizer (<code>-fsanitize=address</code>) and UndefinedBehaviorSanitizer (<code>-fsanitize=undefined</code>).</p>
                 <p>ASan instruments memory accesses with 'shadow memory', surrounding heap allocations with poison redzones. If your code reads even 1 byte out-of-bounds, ASan immediately crashes the program with a detailed stack trace pinpointing the line!</p>
                 <ul>
                     <li><strong>AddressSanitizer (ASan):</strong> Fast memory error detector catching overflows and use-after-free.</li><li><strong>Shadow Memory:</strong> 1 byte of shadow memory tracking the validity of 8 bytes of application RAM.</li>
@@ -1338,7 +1339,7 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 5 Conceptual Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-cprogramming_l5_q1">
-            <div class="quiz-q-text">What happens when you call `free(ptr)` twice on the same heap pointer (Double Free)?</div>
+            <div class="quiz-q-text">What happens when you call <code>free(ptr)</code> twice on the same heap pointer (Double Free)?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('cprogramming_l5_q1', 0)">A) It triggers Undefined Behavior and corrupts the internal free-list metadata of the heap allocator</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l5_q1', 1)">B) It frees the memory twice as fast</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l5_q1', 2)">C) It creates a second heap block</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l5_q1', 3)">D) The compiler ignores it completely</button>
             </div>
@@ -1352,9 +1353,9 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-cprogramming_l5_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-cprogramming_l5_q3">
-            <div class="quiz-q-text">What is the key difference between `malloc()` and `calloc()`?</div>
+            <div class="quiz-q-text">What is the key difference between <code>malloc()</code> and <code>calloc()</code>?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('cprogramming_l5_q3', 0)">A) `calloc()` initializes all allocated bytes to zero, whereas `malloc()` leaves memory uninitialized with garbage values</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l5_q3', 1)">B) `malloc()` can only allocate 10 bytes</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l5_q3', 2)">C) `calloc()` allocates memory in the CPU cache instead of RAM</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l5_q3', 3)">D) There is no difference</button>
+                <button class="quiz-option" onclick="checkQuiz('cprogramming_l5_q3', 0)">A) <code>calloc()</code> initializes all allocated bytes to zero, whereas <code>malloc()</code> leaves memory uninitialized with garbage values</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l5_q3', 1)">B) <code>malloc()</code> can only allocate 10 bytes</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l5_q3', 2)">C) <code>calloc()</code> allocates memory in the CPU cache instead of RAM</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l5_q3', 3)">D) There is no difference</button>
             </div>
             <div class="quiz-explanation" id="exp-cprogramming_l5_q3"></div>
         </div>
@@ -1391,10 +1392,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 6.1</div>
                 <h3>Arena (Bump) Allocators for Game Engines & Fabs</h3>
-                <p>Standard `malloc()` has overhead: it maintains metadata headers per block and uses mutex locks for thread safety. In high-frequency telemetry and frame loops, calling `malloc()` thousands of times per second degrades performance.</p>
+                <p>Standard <code>malloc()</code> has overhead: it maintains metadata headers per block and uses mutex locks for thread safety. In high-frequency telemetry and frame loops, calling <code>malloc()</code> thousands of times per second degrades performance.</p>
                 <p>An Arena Allocator pre-reserves a large contiguous memory block (e.g. 64 MB). Allocating memory simply advances an offset integer pointer ('bumping the pointer'). Freeing everything takes $O(1)$ time: simply resetting the offset pointer back to zero!</p>
                 <ul>
-                    <li><strong>Bump Pointer:</strong> `offset += size; return base + offset;` executed in single-digit nanoseconds.</li><li><strong>Zero Fragmentation:</strong> All allocations reside in a single contiguous block freed simultaneously.</li>
+                    <li><strong>Bump Pointer:</strong> <code>offset += size; return base + offset;</code> executed in single-digit nanoseconds.</li><li><strong>Zero Fragmentation:</strong> All allocations reside in a single contiguous block freed simultaneously.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1420,7 +1421,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 6.3</div>
                 <h3>Cache-Line Alignment and False Sharing</h3>
                 <p>Modern CPU architectures load data into L1/L2/L3 caches in chunks of 64 bytes called 'Cache Lines'. If two separate threads on different CPU cores write to independent variables that happen to share the same 64-byte cache line, performance collapses.</p>
-                <p>The CPU cache coherence hardware (MESI protocol) constantly invalidates the cache line across cores, causing 'False Sharing'. We use `_Alignas(64)` to align thread-local state onto private cache lines.</p>
+                <p>The CPU cache coherence hardware (MESI protocol) constantly invalidates the cache line across cores, causing 'False Sharing'. We use <code>_Alignas(64)</code> to align thread-local state onto private cache lines.</p>
                 <ul>
                     <li><strong>Cache Line:</strong> The 64-byte atomic transfer granularity between CPU caches and main memory.</li><li><strong>False Sharing:</strong> Cache line bouncing between cores caused by concurrent independent writes to adjacent memory.</li>
                 </ul>
@@ -1435,7 +1436,7 @@ html,body{overflow-x:clip}
         <div class="lab-header">
             <div class="lab-tag">⚡ Interactive Laboratory L6</div>
             <div class="lab-title">Arena vs Malloc Allocation Speed Lab</div>
-            <div class="lab-subtitle">Benchmark 1,000,000 object allocations comparing standard `malloc()` free-list traversal against Arena bump allocation latency.</div>
+            <div class="lab-subtitle">Benchmark 1,000,000 object allocations comparing standard <code>malloc()</code> free-list traversal against Arena bump allocation latency.</div>
         </div>
         <div class="lab-content">
             <div class="controls-grid">
@@ -1473,7 +1474,7 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 6 Conceptual Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-cprogramming_l6_q1">
-            <div class="quiz-q-text">Why is an Arena (Bump) allocator dramatically faster than `malloc()` for temporary batch allocations?</div>
+            <div class="quiz-q-text">Why is an Arena (Bump) allocator dramatically faster than <code>malloc()</code> for temporary batch allocations?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('cprogramming_l6_q1', 0)">A) It allocates by incrementing an offset pointer in a pre-allocated buffer without locks or individual metadata headers</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l6_q1', 1)">B) It uses quantum computing algorithms</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l6_q1', 2)">C) It converts C into assembly language automatically</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l6_q1', 3)">D) It saves all allocations to a database</button>
             </div>
@@ -1489,7 +1490,7 @@ html,body{overflow-x:clip}
         <div class="quiz-q-wrap" id="q-cprogramming_l6_q3">
             <div class="quiz-q-text">How does a Pool (Slab) allocator achieve deterministic $O(1)$ deallocation without memory fragmentation?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('cprogramming_l6_q3', 0)">A) It manages identical fixed-size slots using an embedded singly linked freelist threaded through vacant slots</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l6_q3', 1)">B) It invokes the Linux kernel `reboot` system call</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l6_q3', 2)">C) It shifts all memory down to fill gaps</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l6_q3', 3)">D) It compresses all data using zip format</button>
+                <button class="quiz-option" onclick="checkQuiz('cprogramming_l6_q3', 0)">A) It manages identical fixed-size slots using an embedded singly linked freelist threaded through vacant slots</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l6_q3', 1)">B) It invokes the Linux kernel <code>reboot</code> system call</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l6_q3', 2)">C) It shifts all memory down to fill gaps</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l6_q3', 3)">D) It compresses all data using zip format</button>
             </div>
             <div class="quiz-explanation" id="exp-cprogramming_l6_q3"></div>
         </div>
@@ -1517,7 +1518,7 @@ html,body{overflow-x:clip}
         <div>
             <div class="level-meta-badge">Academic Level 7 • Industry Fellow</div>
             <div class="level-title">Lock-Free Concurrency, Memory Models & Strict Aliasing</div>
-            <div class="level-subtitle">Master C11 atomics (`stdatomic.h`), acquire/release memory fences, strict aliasing optimization, and Link-Time Optimization (LTO).</div>
+            <div class="level-subtitle">Master C11 atomics (<code>stdatomic.h</code>), acquire/release memory fences, strict aliasing optimization, and Link-Time Optimization (LTO).</div>
         </div>
     </div>
 
@@ -1526,8 +1527,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 7.1</div>
                 <h3>C11 Atomics & Hardware Memory Ordering</h3>
-                <p>Traditional mutex locks put threads to sleep via kernel futexes, incurring microsecond context switch penalties. Lock-free programming uses CPU atomic instructions (`atomic_compare_exchange_strong`) operating directly on memory bus hardware.</p>
-                <p>Modern out-of-order CPUs and compilers reorder instructions for performance. C11 `&lt;stdatomic.h&gt;` provides explicit memory models: `memory_order_relaxed`, `memory_order_acquire`, `memory_order_release`, and `memory_order_seq_cst`.</p>
+                <p>Traditional mutex locks put threads to sleep via kernel futexes, incurring microsecond context switch penalties. Lock-free programming uses CPU atomic instructions (<code>atomic_compare_exchange_strong</code>) operating directly on memory bus hardware.</p>
+                <p>Modern out-of-order CPUs and compilers reorder instructions for performance. C11 <code>&lt;stdatomic.h&gt;</code> provides explicit memory models: <code>memory_order_relaxed</code>, <code>memory_order_acquire</code>, <code>memory_order_release</code>, and <code>memory_order_seq_cst</code>.</p>
                 <ul>
                     <li><strong>Acquire-Release Semantics:</strong> Guarantees preceding writes are visible to other threads acquiring the atomic variable.</li><li><strong>Compare-and-Swap (CAS):</strong> Hardware primitive atomically updating a memory value only if it matches an expected value.</li>
                 </ul>
@@ -1540,10 +1541,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 7.2</div>
                 <h3>The Strict Aliasing Rule and Pointer Casting</h3>
-                <p>Can the compiler assume that `int *a` and `float *b` point to different memory locations? Under ISO C's Strict Aliasing Rule, two pointers of incompatible types are assumed NEVER to alias the same memory address.</p>
-                <p>This allows compilers to keep values in CPU registers without constantly reloading from RAM. Casting pointers across incompatible types (e.g. `*(int*)&amp;my_float`) violates strict aliasing, leading to disastrous miscompilations. The standard-compliant solution is `memcpy()`!</p>
+                <p>Can the compiler assume that <code>int *a</code> and <code>float *b</code> point to different memory locations? Under ISO C's Strict Aliasing Rule, two pointers of incompatible types are assumed NEVER to alias the same memory address.</p>
+                <p>This allows compilers to keep values in CPU registers without constantly reloading from RAM. Casting pointers across incompatible types (e.g. <code>*(int*)&amp;my_float</code>) violates strict aliasing, leading to disastrous miscompilations. The standard-compliant solution is <code>memcpy()</code>!</p>
                 <ul>
-                    <li><strong>Strict Aliasing:</strong> Optimization rule assuming pointers of distinct types do not point to the same memory.</li><li><strong>Type Punning:</strong> Reading memory as a different type; safe via `memcpy()` or unions in C99/C11.</li>
+                    <li><strong>Strict Aliasing:</strong> Optimization rule assuming pointers of distinct types do not point to the same memory.</li><li><strong>Type Punning:</strong> Reading memory as a different type; safe via <code>memcpy()</code> or unions in C99/C11.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1554,7 +1555,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 7.3</div>
                 <h3>Link-Time Optimization (LTO) and Whole-Program Analysis</h3>
-                <p>Historically, C compilers compiled each `.c` translation unit in complete isolation, unable to inline functions across separate files. Link-Time Optimization (`-flto`) preserves intermediate representation (GIMPLE/LLVM IR) until link time.</p>
+                <p>Historically, C compilers compiled each <code>.c</code> translation unit in complete isolation, unable to inline functions across separate files. Link-Time Optimization (<code>-flto</code>) preserves intermediate representation (GIMPLE/LLVM IR) until link time.</p>
                 <p>The linker analyzes the entire application graph, performing whole-program dead code elimination, devirtualization, and cross-file function inlining, yielding up to 25% throughput speedups in production foundry firmware.</p>
                 <ul>
                     <li><strong>LTO (-flto):</strong> Cross-module inlining and dead-code pruning performed at link time.</li><li><strong>Whole-Program Devirtualization:</strong> Converting indirect function pointer calls into direct inline calls.</li>
@@ -1608,7 +1609,7 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 7 Conceptual Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-cprogramming_l7_q1">
-            <div class="quiz-q-text">What is the key performance benefit of `memory_order_acquire` and `memory_order_release` over `memory_order_seq_cst`?</div>
+            <div class="quiz-q-text">What is the key performance benefit of <code>memory_order_acquire</code> and <code>memory_order_release</code> over <code>memory_order_seq_cst</code>?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('cprogramming_l7_q1', 0)">A) Acquire/release synchronizes only relevant read/write dependencies without enforcing expensive total global memory bus serialization</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l7_q1', 1)">B) It turns off memory encryption</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l7_q1', 2)">C) It doubles the size of RAM</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l7_q1', 3)">D) It prevents programs from running on multiple cores</button>
             </div>
@@ -1617,14 +1618,14 @@ html,body{overflow-x:clip}
         <div class="quiz-q-wrap" id="q-cprogramming_l7_q2">
             <div class="quiz-q-text">Under the ISO C Strict Aliasing Rule, what is the standard-compliant, portable way to renumber a float's bits as an integer?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('cprogramming_l7_q2', 0)">A) Use `memcpy(&amp;my_int, &amp;my_float, sizeof(int));` which compilers optimize to a single register move</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l7_q2', 1)">B) Use `*(int*)&amp;my_float;` directly</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l7_q2', 2)">C) Print the float to a text file and read it back</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l7_q2', 3)">D) Cast the pointer to `void***`</button>
+                <button class="quiz-option" onclick="checkQuiz('cprogramming_l7_q2', 0)">A) Use <code>memcpy(&amp;my_int, &amp;my_float, sizeof(int));</code> which compilers optimize to a single register move</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l7_q2', 1)">B) Use <code>*(int*)&amp;my_float;</code> directly</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l7_q2', 2)">C) Print the float to a text file and read it back</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l7_q2', 3)">D) Cast the pointer to <code>void***</code></button>
             </div>
             <div class="quiz-explanation" id="exp-cprogramming_l7_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-cprogramming_l7_q3">
             <div class="quiz-q-text">What optimization does Link-Time Optimization (LTO) enable that traditional compilation cannot do?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('cprogramming_l7_q3', 0)">A) Inlining functions and pruning dead code across separate `.c` source files during the linking stage</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l7_q3', 1)">B) Translating C directly into HTML</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l7_q3', 2)">C) Downloading code from GitHub at runtime</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l7_q3', 3)">D) Running C binaries without an operating system</button>
+                <button class="quiz-option" onclick="checkQuiz('cprogramming_l7_q3', 0)">A) Inlining functions and pruning dead code across separate <code>.c</code> source files during the linking stage</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l7_q3', 1)">B) Translating C directly into HTML</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l7_q3', 2)">C) Downloading code from GitHub at runtime</button>                <button class="quiz-option" onclick="checkQuiz('cprogramming_l7_q3', 3)">D) Running C binaries without an operating system</button>
             </div>
             <div class="quiz-explanation" id="exp-cprogramming_l7_q3"></div>
         </div>
@@ -1809,23 +1810,23 @@ function switchLevel(lvl) {
 var quizAnswers = {
     "cprogramming_l1_q1": {
         "correct": 0,
-        "exp": "In the ISO C standard, program execution commences at the `main()` function."
+        "exp": "In the ISO C standard, program execution commences at the main() function."
     },
     "cprogramming_l1_q2": {
         "correct": 0,
-        "exp": "By definition in C, `sizeof(char)` is always 1 byte, which on modern systems consists of exactly 8 bits (CHAR_BIT)."
+        "exp": "By definition in C, sizeof(char) is always 1 byte, which on modern systems consists of exactly 8 bits (CHAR_BIT)."
     },
     "cprogramming_l1_q3": {
         "correct": 0,
-        "exp": "`<stdio.h>` stands for Standard Input/Output and declares input/output functions including `printf`."
+        "exp": "`<stdio.h> stands for Standard Input/Output and declares input/output functions including printf`."
     },
     "cprogramming_l2_q1": {
         "correct": 0,
-        "exp": "C strings are null-terminated (`\\0`). Library functions scan memory sequentially until encountering the null byte."
+        "exp": "C strings are null-terminated (\\0). Library functions scan memory sequentially until encountering the null byte."
     },
     "cprogramming_l2_q2": {
         "correct": 0,
-        "exp": "Element address is `Base + (Index * sizeof(type))`. $0x1000 + (3 \\times 4) = 0x1000 + 12 = 0x100C$."
+        "exp": "Element address is Base + (Index * sizeof(type)). $0x1000 + (3 \\times 4) = 0x1000 + 12 = 0x100C$."
     },
     "cprogramming_l2_q3": {
         "correct": 0,
@@ -1833,15 +1834,15 @@ var quizAnswers = {
     },
     "cprogramming_l3_q1": {
         "correct": 0,
-        "exp": "Pointer arithmetic scales increments by the size of the referenced type: $2 \\times \\text{sizeof}(int) = 2 \\times 4 = 8$ bytes, yielding `0x2008`."
+        "exp": "Pointer arithmetic scales increments by the size of the referenced type: $2 \\times \\text{sizeof}(int) = 2 \\times 4 = 8$ bytes, yielding 0x2008."
     },
     "cprogramming_l3_q2": {
         "correct": 0,
-        "exp": "The unary ampersand `&` operator returns a pointer representing the memory address of its operand."
+        "exp": "The unary ampersand & operator returns a pointer representing the memory address of its operand."
     },
     "cprogramming_l3_q3": {
         "correct": 0,
-        "exp": "Dereferencing requires knowing the type and byte width of the target data; since `void` has no size, it must be cast to a concrete type (e.g. `int*`) first."
+        "exp": "Dereferencing requires knowing the type and byte width of the target data; since void has no size, it must be cast to a concrete type (e.g. int*) first."
     },
     "cprogramming_l4_q1": {
         "correct": 0,
@@ -1865,7 +1866,7 @@ var quizAnswers = {
     },
     "cprogramming_l5_q3": {
         "correct": 0,
-        "exp": "`malloc()` returns raw uninitialized memory containing whatever data was previously there; `calloc()` zeroes out all allocated memory bytes."
+        "exp": "malloc() returns raw uninitialized memory containing whatever data was previously there; calloc() zeroes out all allocated memory bytes."
     },
     "cprogramming_l6_q1": {
         "correct": 0,
@@ -1881,11 +1882,11 @@ var quizAnswers = {
     },
     "cprogramming_l7_q1": {
         "correct": 0,
-        "exp": "Sequentially consistent (`seq_cst`) requires full hardware memory barriers across all cores; acquire-release only enforces ordering between participating reader and writer threads."
+        "exp": "Sequentially consistent (seq_cst) requires full hardware memory barriers across all cores; acquire-release only enforces ordering between participating reader and writer threads."
     },
     "cprogramming_l7_q2": {
         "correct": 0,
-        "exp": "`memcpy()` does not violate strict aliasing and modern optimizing compilers (GCC/Clang) recognize the pattern and compile it down to a zero-cost register move."
+        "exp": "memcpy() does not violate strict aliasing and modern optimizing compilers (GCC/Clang) recognize the pattern and compile it down to a zero-cost register move."
     },
     "cprogramming_l7_q3": {
         "correct": 0,

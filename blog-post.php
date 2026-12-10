@@ -99,34 +99,82 @@ $canonical   = 'https://www.chipfoundryservices.com/blog-post.php?slug=' . rawur
 <main class="wrap narrow doc">
 <article>
 <?php
-$blocks = preg_split('/\r?\n\s*\r?\n/', trim((string)$post['body'])) ?: [];
-foreach ($blocks as $block):
-    $block = trim($block);
-    if ($block === '') continue;
-    $lines = preg_split('/\r?\n/', $block) ?: [];
-    if (count($lines) === 1 && preg_match('/^##\s+(.+)$/', $lines[0], $hm)) {
-        echo '<h2>' . htmlspecialchars(trim($hm[1]), ENT_QUOTES, 'UTF-8') . "</h2>\n";
+$blogInline = static function (string $t): string {
+    $t = htmlspecialchars($t, ENT_QUOTES, 'UTF-8');
+    $codes = [];
+    $t = preg_replace_callback('/`([^`\n]+)`/', static function ($m) use (&$codes) {
+        $i = count($codes);
+        $codes[] = '<code>' . $m[1] . '</code>';
+        return "\x01C{$i}\x01";
+    }, $t);
+    $t = preg_replace_callback('/\[([^\]]+)\]\(((?:https?:\/\/|\/|#)[^)\s]+)\)/', static function ($m) {
+        $url = htmlspecialchars(str_replace('&amp;', '&', $m[2]), ENT_QUOTES, 'UTF-8');
+        $ext = preg_match('/^https?:\/\//i', $m[2]) ? ' target="_blank" rel="noopener noreferrer"' : '';
+        return '<a href="' . $url . '"' . $ext . '>' . $m[1] . '</a>';
+    }, $t);
+    $t = preg_replace('/\*\*([\s\S]+?)\*\*/', '<strong>$1</strong>', $t);
+    $t = preg_replace('/(^|[\s(\[\{\x{2014}-])\*([^\s*](?:[^*\n]*?[^\s*])?)\*(?=$|[\s.,;:!?\)\]\}\'"])/u', '$1<em>$2</em>', $t);
+    if (!empty($codes)) {
+        $t = preg_replace_callback('/\x01C(\d+)\x01/', static fn($m) => $codes[(int)$m[1]], $t);
+    }
+    return $t;
+};
+
+$lines = preg_split('/\r?\n/', trim((string)$post['body'])) ?: [];
+$nLines = count($lines);
+$para = [];
+$listTag = null;
+$flushPara = static function () use (&$para, $blogInline): void {
+    if (!empty($para)) {
+        echo '<p>' . implode('<br>', array_map($blogInline, $para)) . "</p>\n";
+        $para = [];
+    }
+};
+$closeList = static function () use (&$listTag): void {
+    if ($listTag !== null) {
+        echo "</{$listTag}>\n";
+        $listTag = null;
+    }
+};
+for ($i = 0; $i < $nLines; $i++) {
+    $raw = $lines[$i];
+    $tr = trim($raw);
+    if ($tr === '') { $flushPara(); $closeList(); continue; }
+    if (preg_match('/^(?:-{3,}|\*{3,}|_{3,})$/', preg_replace('/\s+/', '', $tr))) {
+        $flushPara(); $closeList(); echo "<hr>\n"; continue;
+    }
+    if (preg_match('/^(#{1,4})\s+(.+?)\s*#*$/', $tr, $hm)) {
+        $flushPara(); $closeList();
+        $lv = min(4, max(2, strlen($hm[1])));
+        echo "<h{$lv}>" . $blogInline(trim($hm[2])) . "</h{$lv}>\n";
         continue;
     }
-    if (count($lines) === 1 && preg_match('/^###\s+(.+)$/', $lines[0], $hm)) {
-        echo '<h3>' . htmlspecialchars(trim($hm[1]), ENT_QUOTES, 'UTF-8') . "</h3>\n";
-        continue;
-    }
-    $allList = true;
-    foreach ($lines as $ln) {
-        if (!preg_match('/^-\s+\S/', trim($ln))) { $allList = false; break; }
-    }
-    if ($allList) {
-        echo "<ul>\n";
-        foreach ($lines as $ln) {
-            $item = preg_replace('/^-\s+/', '', trim($ln));
-            echo '<li>' . htmlspecialchars($item, ENT_QUOTES, 'UTF-8') . "</li>\n";
+    if (preg_match('/^>\s?(.*)$/', $tr, $bqm)) {
+        $flushPara(); $closeList();
+        $bq = [$bqm[1]];
+        while ($i + 1 < $nLines && preg_match('/^>\s?(.*)$/', trim($lines[$i + 1]), $nbq)) {
+            $bq[] = $nbq[1]; $i++;
         }
-        echo "</ul>\n";
+        echo '<blockquote><p>' . implode('<br>', array_map($blogInline, $bq)) . "</p></blockquote>\n";
         continue;
     }
-    echo '<p>' . nl2br(htmlspecialchars($block, ENT_QUOTES, 'UTF-8')) . "</p>\n";
-endforeach;
+    if (preg_match('/^\s*[-*+•]\s+(.+)$/u', $raw, $ulm)) {
+        $flushPara();
+        if ($listTag !== 'ul') { $closeList(); echo "<ul>\n"; $listTag = 'ul'; }
+        echo '<li>' . $blogInline(trim($ulm[1])) . "</li>\n";
+        continue;
+    }
+    if (preg_match('/^\s*\d+[.)]\s+(.+)$/', $raw, $olm)) {
+        $flushPara();
+        if ($listTag !== 'ol') { $closeList(); echo "<ol>\n"; $listTag = 'ol'; }
+        echo '<li>' . $blogInline(trim($olm[1])) . "</li>\n";
+        continue;
+    }
+    $closeList();
+    $para[] = $tr;
+}
+$flushPara();
+$closeList();
 ?>
 </article>
 <div class="ad-wrap"><!-- cfs-blogpost-responsive --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>

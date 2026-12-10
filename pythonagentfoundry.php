@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -737,7 +738,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 1.2</div>
                 <h3>The Reason-and-Act Cycle</h3>
                 <p>How does an agent solve a mystery? It uses a loop: first it Thinks about the user's request, then it Acts by picking a tool, and then it Observes the answer from that tool.</p>
-                <p>If you ask: 'What is 384 multiplied by 927?', the agent thinks 'I should use my calculator tool', acts by sending `multiply(384, 927)`, observes `355968`, and tells you the final answer!</p>
+                <p>If you ask: 'What is 384 multiplied by 927?', the agent thinks 'I should use my calculator tool', acts by sending <code>multiply(384, 927)</code>, observes <code>355968</code>, and tells you the final answer!</p>
                 <ul>
                     <li><strong>Thought:</strong> The reasoning step where the agent explains what it needs to do.</li><li><strong>Action:</strong> Executing a Python function to interact with the external world.</li>
                 </ul>
@@ -858,7 +859,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 2.1</div>
                 <h3>Function Calling via JSON Schemas</h3>
                 <p>When an LLM calls a Python function, it doesn't execute the bytecode directly. Instead, modern APIs use function signatures converted into JSON Schemas: parameter names, types, descriptions, and required fields.</p>
-                <p>The model outputs a valid JSON object matching the schema: `{"tool": "query_database", "arguments": {"table": "wafers", "id": 42}}`. Python parses this JSON and executes the function safely.</p>
+                <p>The model outputs a valid JSON object matching the schema: <code>{"tool": "query_database", "arguments": {"table": "wafers", "id": 42}}</code>. Python parses this JSON and executes the function safely.</p>
                 <ul>
                     <li><strong>JSON Schema:</strong> A standardized format describing expected input parameters for tool execution.</li><li><strong>Function Signature:</strong> Typed docstring specifying parameter types and return values.</li>
                 </ul>
@@ -872,7 +873,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 2.2</div>
                 <h3>Validating Data with Pydantic Models</h3>
                 <p>LLMs can occasionally hallucinate strings instead of integers or miss mandatory fields. In Python, Pydantic is the gold standard for data validation and parsing.</p>
-                <p>By inheriting from `pydantic.BaseModel`, we define strict classes: `class WaferInspection(BaseModel): wafer_id: int, defect_count: int, pass_status: bool`. Pydantic automatically validates the JSON output.</p>
+                <p>By inheriting from <code>pydantic.BaseModel</code>, we define strict classes: <code>class WaferInspection(BaseModel): wafer_id: int, defect_count: int, pass_status: bool</code>. Pydantic automatically validates the JSON output.</p>
                 <ul>
                     <li><strong>BaseModel:</strong> Core Pydantic class enabling runtime type coercion and validation.</li><li><strong>ValidationError:</strong> Exception raised when LLM tool arguments fail schema constraints.</li>
                 </ul>
@@ -885,10 +886,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 2.3</div>
                 <h3>Building a Real Python Tool Registry</h3>
-                <p>An agent foundry organizes tools into a registry or dictionary where keys are function names and values are callable Python functions. A decorator like `@tool` inspects function docstrings and type annotations.</p>
-                <p>This allows developers to write normal Python functions: `def search_fab(query: str) -&gt; str: ...` and automatically expose them to the agent without manual JSON schema writing!</p>
+                <p>An agent foundry organizes tools into a registry or dictionary where keys are function names and values are callable Python functions. A decorator like <code>@tool</code> inspects function docstrings and type annotations.</p>
+                <p>This allows developers to write normal Python functions: <code>def search_fab(query: str) -&gt; str: ...</code> and automatically expose them to the agent without manual JSON schema writing!</p>
                 <ul>
-                    <li><strong>Tool Registry:</strong> A hash map mapping string identifiers to callable Python routines.</li><li><strong>Reflection/Inspection:</strong> Using `inspect.signature()` to extract argument names and types at runtime.</li>
+                    <li><strong>Tool Registry:</strong> A hash map mapping string identifiers to callable Python routines.</li><li><strong>Reflection/Inspection:</strong> Using <code>inspect.signature()</code> to extract argument names and types at runtime.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -992,8 +993,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 3.1</div>
                 <h3>Constructing the Autonomous Loop</h3>
-                <p>At the core of an agent is a `while` loop with a maximum iteration guard. In each iteration, the agent inspects the message history, invokes the LLM API, checks if the model produced a final answer or a tool call, executes the tool, and appends the result.</p>
-                <p>If the model requests a tool call, we look up the function in our registry, invoke it inside a `try...except` block, and serialize the response into a `ToolMessage`. The loop repeats until `is_finished` is true.</p>
+                <p>At the core of an agent is a <code>while</code> loop with a maximum iteration guard. In each iteration, the agent inspects the message history, invokes the LLM API, checks if the model produced a final answer or a tool call, executes the tool, and appends the result.</p>
+                <p>If the model requests a tool call, we look up the function in our registry, invoke it inside a <code>try...except</code> block, and serialize the response into a <code>ToolMessage</code>. The loop repeats until <code>is_finished</code> is true.</p>
                 <ul>
                     <li><strong>Max Iterations Guard:</strong> Prevents infinite loops and runaway API token consumption.</li><li><strong>Message History:</strong> List of SystemMessage, HumanMessage, AIMessage, and ToolMessage objects.</li>
                 </ul>
@@ -1021,7 +1022,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 3.3</div>
                 <h3>Graceful Tool Exception Handling</h3>
                 <p>External APIs fail: database connections drop, rate limits hit 429 Too Many Requests, and web scrapers encounter 404 Not Found errors. An agent must never crash on tool failure.</p>
-                <p>We wrap tool executions in a comprehensive exception handler that captures standard errors and returns a helpful natural language explanation: `"Error: Wafer ID 993 not found in MES database. Please verify the ID."`. The agent adapts and tries another query.</p>
+                <p>We wrap tool executions in a comprehensive exception handler that captures standard errors and returns a helpful natural language explanation: <code>"Error: Wafer ID 993 not found in MES database. Please verify the ID."</code>. The agent adapts and tries another query.</p>
                 <ul>
                     <li><strong>Soft Failure:</strong> Returning error descriptions as tool observations rather than raising unhandled exceptions.</li><li><strong>Exponential Backoff:</strong> Retrying transient network errors with increasing delays.</li>
                 </ul>
@@ -1081,7 +1082,7 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-pythonagentfoundry_l3_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-pythonagentfoundry_l3_q2">
-            <div class="quiz-q-text">When a tool raises a `requests.exceptions.ConnectionError`, how should a robust agent handle it?</div>
+            <div class="quiz-q-text">When a tool raises a <code>requests.exceptions.ConnectionError</code>, how should a robust agent handle it?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('pythonagentfoundry_l3_q2', 0)">A) Catch the exception and format it as a ToolMessage stating the network issue so the agent can retry or adjust</button>                <button class="quiz-option" onclick="checkQuiz('pythonagentfoundry_l3_q2', 1)">B) Allow the entire application to terminate immediately</button>                <button class="quiz-option" onclick="checkQuiz('pythonagentfoundry_l3_q2', 2)">C) Delete the user prompt from history</button>                <button class="quiz-option" onclick="checkQuiz('pythonagentfoundry_l3_q2', 3)">D) Pretend the tool succeeded and invent fake data</button>
             </div>
@@ -1128,7 +1129,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 4.1</div>
                 <h3>StateGraph Architecture and State Reducers</h3>
                 <p>Linear loops struggle with complex, multi-stage workflows. Modern agent engineering uses cyclical directed graphs (like LangGraph). An agent is modeled as a StateGraph where nodes are Python functions and edges define transitions.</p>
-                <p>A central `AgentState` is defined as a `TypedDict`. State reducers (e.g. `Annotated[list, operator.add]`) specify how new node outputs merge into existing state without overwriting past history.</p>
+                <p>A central <code>AgentState</code> is defined as a <code>TypedDict</code>. State reducers (e.g. <code>Annotated[list, operator.add]</code>) specify how new node outputs merge into existing state without overwriting past history.</p>
                 <ul>
                     <li><strong>StateGraph:</strong> A stateful computation graph supporting cycles, branching, and state persistence.</li><li><strong>Reducer:</strong> A binary function defining how new field updates combine with existing state.</li>
                 </ul>
@@ -1141,10 +1142,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 4.2</div>
                 <h3>Nodes, Edges, and Conditional Branching</h3>
-                <p>Nodes are pure or side-effecting Python callables that receive current state and return state updates: `def call_model(state: AgentState) -&gt; dict: ...`. Edges connect nodes sequentially or conditionally.</p>
-                <p>Conditional edges evaluate a router function: `def should_continue(state) -&gt; Literal['tools', '__end__']: ...`. If tool calls are present, the graph transitions to the `tools` node; otherwise it halts.</p>
+                <p>Nodes are pure or side-effecting Python callables that receive current state and return state updates: <code>def call_model(state: AgentState) -&gt; dict: ...</code>. Edges connect nodes sequentially or conditionally.</p>
+                <p>Conditional edges evaluate a router function: <code>def should_continue(state) -&gt; Literal['tools', '__end__']: ...</code>. If tool calls are present, the graph transitions to the <code>tools</code> node; otherwise it halts.</p>
                 <ul>
-                    <li><strong>Node Callable:</strong> `f: \text{State} \to \Delta \text{State}`.</li><li><strong>Conditional Edge:</strong> Dynamically routes to destination nodes based on inspectable state values.</li>
+                    <li><strong>Node Callable:</strong> <code>f: \text{State} \to \Delta \text{State}</code>.</li><li><strong>Conditional Edge:</strong> Dynamically routes to destination nodes based on inspectable state values.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1155,8 +1156,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 4.3</div>
                 <h3>Compiling and Executing Agent Graphs</h3>
-                <p>Once nodes and edges are added, the graph is compiled: `app = workflow.compile()`. The compiled application is a runnable object supporting `.invoke()`, `.stream()`, and `.batch()`.</p>
-                <p>Streaming mode (`app.stream(inputs)`) emits state snapshots after each node finishes execution, allowing live user interfaces to show real-time agent thoughts and tool progress.</p>
+                <p>Once nodes and edges are added, the graph is compiled: <code>app = workflow.compile()</code>. The compiled application is a runnable object supporting <code>.invoke()</code>, <code>.stream()</code>, and <code>.batch()</code>.</p>
+                <p>Streaming mode (<code>app.stream(inputs)</code>) emits state snapshots after each node finishes execution, allowing live user interfaces to show real-time agent thoughts and tool progress.</p>
                 <ul>
                     <li><strong>Compiled Graph:</strong> Validated runtime executable with cycle detection and type safety.</li><li><strong>Event Streaming:</strong> Real-time asynchronous emission of state deltas and LLM tokens.</li>
                 </ul>
@@ -1262,8 +1263,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 5.1</div>
                 <h3>Persistent State Checkpointers</h3>
-                <p>In production, an agent workflow must survive server restarts and span days or weeks. Checkpointers (like `MemorySaver`, `SqliteSaver`, or `PostgresSaver`) serialize state snapshots after every single node execution.</p>
-                <p>Each conversation is tracked via a unique `thread_id`. When a request arrives with a known `thread_id`, the checkpointer restores the exact state snapshot, allowing seamless multi-turn conversations across distributed worker pools.</p>
+                <p>In production, an agent workflow must survive server restarts and span days or weeks. Checkpointers (like <code>MemorySaver</code>, <code>SqliteSaver</code>, or <code>PostgresSaver</code>) serialize state snapshots after every single node execution.</p>
+                <p>Each conversation is tracked via a unique <code>thread_id</code>. When a request arrives with a known <code>thread_id</code>, the checkpointer restores the exact state snapshot, allowing seamless multi-turn conversations across distributed worker pools.</p>
                 <ul>
                     <li><strong>Checkpointer:</strong> Persistence engine writing state diffs and snapshots to durable storage.</li><li><strong>Thread ID:</strong> Unique partition key isolating independent user or process state histories.</li>
                 </ul>
@@ -1290,7 +1291,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 5.3</div>
                 <h3>Human-in-the-Loop Interrupts & Resumption</h3>
-                <p>By adding `interrupt_before=['tools']` or using dynamic interrupt functions, the execution engine halts immediately before executing a node and commits state to storage.</p>
+                <p>By adding <code>interrupt_before=['tools']</code> or using dynamic interrupt functions, the execution engine halts immediately before executing a node and commits state to storage.</p>
                 <p>A human operator inspects the proposed tool call in a dashboard. The human can approve, reject, or edit the tool arguments directly in the checkpoint before sending a resume command to continue execution.</p>
                 <ul>
                     <li><strong>Interrupt:</strong> Pauses graph execution right before or after specified nodes.</li><li><strong>State Injection:</strong> Modifying state payload while the graph is in interrupted state.</li>
@@ -1351,7 +1352,7 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-pythonagentfoundry_l5_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-pythonagentfoundry_l5_q2">
-            <div class="quiz-q-text">What happens when an agent graph encounters an `interrupt_before=['tools']` configuration?</div>
+            <div class="quiz-q-text">What happens when an agent graph encounters an <code>interrupt_before=['tools']</code> configuration?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('pythonagentfoundry_l5_q2', 0)">A) Execution pauses immediately prior to running the tools node, persisting state and waiting for an external resume signal</button>                <button class="quiz-option" onclick="checkQuiz('pythonagentfoundry_l5_q2', 1)">B) The tool node is deleted from the Python file</button>                <button class="quiz-option" onclick="checkQuiz('pythonagentfoundry_l5_q2', 2)">C) The process raises an unhandled KeyboardInterrupt exception</button>                <button class="quiz-option" onclick="checkQuiz('pythonagentfoundry_l5_q2', 3)">D) The database drops all tables</button>
             </div>
@@ -1411,7 +1412,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 6.2</div>
                 <h3>Decentralized Swarms and Handoff Protocols</h3>
-                <p>Unlike hierarchical supervisors, decentralized agent swarms operate via direct peer-to-peer handoffs. An agent can call a specialized handoff tool: `transfer_to_support(issue_id=12)`.</p>
+                <p>Unlike hierarchical supervisors, decentralized agent swarms operate via direct peer-to-peer handoffs. An agent can call a specialized handoff tool: <code>transfer_to_support(issue_id=12)</code>.</p>
                 <p>The execution engine detects the transfer tool, transitions active context to the target agent, and updates the system prompt and available tools seamlessly without central coordinator bottleneck.</p>
                 <ul>
                     <li><strong>Handoff Tool:</strong> A dedicated function whose execution transfers active control to another agent.</li><li><strong>Peer-to-Peer Protocol:</strong> Agents collaborate without a rigid parent-child hierarchy.</li>
@@ -1851,11 +1852,11 @@ var quizAnswers = {
     },
     "pythonagentfoundry_l4_q1": {
         "correct": 0,
-        "exp": "State reducers specify how updates merge into state; for instance, `operator.add` appends new messages to a conversation list rather than replacing it."
+        "exp": "State reducers specify how updates merge into state; for instance, operator.add appends new messages to a conversation list rather than replacing it."
     },
     "pythonagentfoundry_l4_q2": {
         "correct": 0,
-        "exp": "Conditional edges evaluate a router function against current state (e.g. checking whether `state['messages'][-1]` contains tool calls) to select the next node."
+        "exp": "Conditional edges evaluate a router function against current state (e.g. checking whether state['messages'][-1] contains tool calls) to select the next node."
     },
     "pythonagentfoundry_l4_q3": {
         "correct": 0,
@@ -1867,7 +1868,7 @@ var quizAnswers = {
     },
     "pythonagentfoundry_l5_q2": {
         "correct": 0,
-        "exp": "`interrupt_before` halts graph execution at that boundary, writing the current state to storage so an external system or human can inspect it before resuming."
+        "exp": "interrupt_before halts graph execution at that boundary, writing the current state to storage so an external system or human can inspect it before resuming."
     },
     "pythonagentfoundry_l5_q3": {
         "correct": 0,

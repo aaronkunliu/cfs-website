@@ -145,11 +145,15 @@ function strip_to_text(string $html): string {
     $text = preg_replace('/\[([^\]]+)\]\([^)]+\)/', '$1', $text);
     $text = preg_replace('/\(#[a-zA-Z0-9_\-]+\)/', ' ', $text);
     $text = preg_replace('/^\s*---+\s*$/m', ' ', $text);
+    $text = preg_replace('/`([^`\n]+)`/', '$1', $text);
+    $text = preg_replace('/```[a-zA-Z0-9_+-]*[ \t]*/', ' ', $text);
     $text = preg_replace('/\*\*([\s\S]+?)\*\*/', '$1', $text);
-    $text = str_replace(['**', '$$', '||'], ' ', $text);
-    $text = preg_replace('/^\s*[-*]\s+/m', '', $text);
+    $text = preg_replace('/(?<=^|[\s(\[])\*([^\s*](?:[^*\n]*?[^\s*])?)\*(?=$|[\s.,;:!?)\]])/', '$1', $text);
+    $text = str_replace(['**', '$$', '||', '`'], ' ', $text);
+    $text = preg_replace('/^\s*[-*•]\s+/m', '', $text);
     $text = preg_replace('/^\s{0,3}#{1,6}\s+/m', '', $text);
     $text = preg_replace('/^\s*\|?[\s:|-]+\|?\s*$/m', ' ', $text);
+    $text = preg_replace('/^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/m', ' ', $text);
     $text = str_replace(['|', '---'], ' ', $text);
 
     // 4. Decode HTML entities and collapse whitespace
@@ -170,9 +174,12 @@ function strip_to_text(string $html): string {
         if ($mathSymbolLen / $totalLen > 0.3) {
             // Fallback: brute-force safe tag-strip on original, take first sentence
             $raw = trim(preg_replace('/\s+/', ' ', preg_replace('/<[a-zA-Z\/!][^<>]*>/', '', $html)));
-            // Still clean up leftover Markdown bold so the fallback text
-            // doesn't leak raw "**" into meta descriptions/JSON-LD either.
+            // Still clean up leftover Markdown markers so the fallback text
+            // doesn't leak raw "**", "`", "##", or "---" into meta descriptions/JSON-LD either.
+            $raw = preg_replace('/`([^`\n]+)`/', '$1', $raw);
             $raw = preg_replace('/\*\*(.+?)\*\*/', '$1', $raw);
+            $raw = preg_replace('/^\s{0,3}#{1,6}\s+/m', '', $raw);
+            $raw = str_replace(['**', '`', '---'], ' ', $raw);
             if (preg_match('/^(.+?[.!?])\s/', $raw, $m)) {
                 $text = $m[1];
             } else {
@@ -1163,94 +1170,161 @@ function md_to_html(string $response): string {
     // as markup (e.g. inline JSX/HTML code examples in unrelated entries).
     $s = str_replace(['&', '<', '>'], ['&amp;', '&lt;', '&gt;'], $s);
 
-    // ATX-style Markdown headings (#, ##, ###, ####) never had a rendering
-    // rule: without this, a heading line falls through to the generic
-    // paragraph branch below and the literal hash marks print as visible
-    // text (e.g. "## Introduction & Motivation" shown verbatim on the page).
-    // Force every heading line onto its own block first, so a generator
-    // that used a single \n instead of a blank line before/after a heading
-    // (already-known bug, normally mitigated per-row) still isolates
-    // correctly here regardless. Only matches at the start of a line so a
-    // mid-line "#" (e.g. "C#", a stray hashtag) is never affected.
-    $s = preg_replace('/(^|\n)[ \t]*(#{1,4}[ \t]+[^\n]+)/', '$1' . "\n\n" . '$2' . "\n\n", $s);
-    $s = preg_replace('/\n{3,}/', "\n\n", $s);
-
-    $blocks = preg_split('/\n{2,}/', $s);
+    // Inline Markdown formatter: protect `code` spans first, then links, bold, italic.
     $inline = function (string $t): string {
+        $codes = [];
+        $t = preg_replace_callback('/`([^`\n]+)`/', function ($m) use (&$codes) {
+            $i = count($codes);
+            $codes[] = '<code>' . $m[1] . '</code>';
+            return "\x01C{$i}\x01";
+        }, $t);
+        $t = preg_replace_callback('/\[([^\]]+)\]\(((?:https?:\/\/|\/|#)[^)\s]+)\)/', function ($m) {
+            $url = htmlspecialchars(str_replace('&amp;', '&', $m[2]), ENT_QUOTES, 'UTF-8');
+            $ext = preg_match('/^https?:\/\//i', $m[2]) ? ' target="_blank" rel="noopener noreferrer"' : '';
+            return '<a href="' . $url . '"' . $ext . '>' . $m[1] . '</a>';
+        }, $t);
+        $t = preg_replace('/\*\*\*([^*\n]+?)\*\*\*/', '<strong><em>$1</em></strong>', $t);
         $t = preg_replace('/\*\*([\s\S]+?)\*\*/', '<strong>$1</strong>', $t);
+        $t = preg_replace('/__([^_\n]+?)__/', '<strong>$1</strong>', $t);
         $t = str_replace('**', '', $t);
+        $t = preg_replace('/(^|[\s(\[\{\x{2014}-])\*([^\s*](?:[^*\n]*?[^\s*])?)\*(?=$|[\s.,;:!?\)\]\}\'"])/u', '$1<em>$2</em>', $t);
+        if (!empty($codes)) {
+            $t = preg_replace_callback('/\x01C(\d+)\x01/', fn($m) => $codes[(int)$m[1]], $t);
+        }
         return $t;
     };
 
+    $isTableRow = static function (string $line): bool {
+        $tr = trim($line);
+        return strpos($tr, '|') !== false && ($tr[0] === '|' || substr_count($tr, '|') >= 2);
+    };
+    $isTableSep = static function (string $line): bool {
+        $tr = trim($line);
+        return strpos($tr, '-') !== false && (bool)preg_match('/^\|?[\s:|-]+\|?$/', $tr);
+    };
+    $cellsOf = static function (string $line) use ($inline): array {
+        $line = preg_replace('/\|\|+/', '|', trim($line));
+        $line = preg_replace('/^\||\|$/', '', $line);
+        return array_map(fn($c) => $inline(trim($c)), explode('|', $line));
+    };
+
+    // Line-by-line block parser so headings, rules, lists, quotes, and tables
+    // never leak literal Markdown even when separated by a single newline.
+    $allLines = explode("\n", $s);
+    $nLines = count($allLines);
     $out = [];
-    foreach ($blocks as $b) {
-        $b = trim($b);
-        if ($b === '') {
+    $para = [];
+    $listTag = null;
+
+    $flushPara = static function () use (&$para, &$out, $inline): void {
+        if (!empty($para)) {
+            $pText = str_replace('||', ' ', implode('<br>', $para));
+            $out[] = '<p>' . $inline($pText) . '</p>';
+            $para = [];
+        }
+    };
+    $closeList = static function () use (&$listTag, &$out): void {
+        if ($listTag !== null) {
+            $out[] = "</{$listTag}>";
+            $listTag = null;
+        }
+    };
+
+    for ($li = 0; $li < $nLines; $li++) {
+        $rawLine = $allLines[$li];
+        $tr = trim($rawLine);
+
+        if ($tr === '') {
+            $flushPara();
+            $closeList();
             continue;
         }
 
-        $lines = array_values(array_filter(
-            array_map('trim', explode("\n", $b)),
-            fn($l) => $l !== ''
-        ));
-
-        // ATX-style heading: a lone line of 1-4 leading "#" chars + text.
-        // Mapped to h2-h5 (not h1) since the page template already emits
-        // its own single <h1> page title outside this content block.
-        if (count($lines) === 1 && preg_match('/^(#{1,4})[ \t]+(.+)$/', $lines[0], $hm)) {
-            $level = strlen($hm[1]) + 1;
-            $out[] = "<h{$level}>" . $inline(trim($hm[2])) . "</h{$level}>";
+        // Lone raw HTML/diagram sentinel or display math sentinel
+        if (preg_match('/^\x01[RM]\d+\x01$/', $tr)) {
+            $flushPara();
+            $closeList();
+            $out[] = $tr;
             continue;
         }
 
-        // Thematic break: a lone line of 3+ "-" or "_" characters (the
-        // section separator every article template uses between H2
-        // sections). Never had a rendering rule, so it fell through to the
-        // generic paragraph branch and printed as literal visible "---"
-        // text. Can't collide with a pipe-table separator row (that's
-        // always part of a multi-line block containing "|") or inline
-        // em-dash usage (never isolated as its own single-line block).
-        if (count($lines) === 1 && preg_match('/^(-{3,}|_{3,})$/', $lines[0])) {
+        // Thematic break: ---, ***, ___
+        if (preg_match('/^(?:-{3,}|\*{3,}|_{3,})$/', preg_replace('/\s+/', '', $tr))) {
+            $flushPara();
+            $closeList();
             $out[] = '<hr>';
             continue;
         }
 
+        // ATX-style heading (#..###### -> h2..h5)
+        if (preg_match('/^(#{1,6})[ \t]+(.+?)[ \t]*#*$/', $tr, $hm)) {
+            $flushPara();
+            $closeList();
+            $level = min(5, max(2, strlen($hm[1]) + 1));
+            $out[] = "<h{$level}>" . $inline(trim($hm[2])) . "</h{$level}>";
+            continue;
+        }
+
         // Pipe table: header row + "---|---" separator + body rows
-        if (count($lines) >= 2
-            && strpos($lines[0], '|') !== false
-            && preg_match('/^[|: -]+$/', $lines[1])
-            && strpos($lines[1], '-') !== false
-        ) {
-            $cellsOf = function (string $line) use ($inline): array {
-                $line = preg_replace('/\|\|+/', '|', $line);
-                $line = preg_replace('/^\||\|$/', '', $line);
-                $cells = array_map(fn($c) => $inline(trim($c)), explode('|', $line));
-                return array_filter($cells, fn($c) => $c !== '');
-            };
-            $head = implode('', array_map(fn($c) => "<th>$c</th>", $cellsOf($lines[0])));
-            $rows = implode('', array_map(
-                fn($l) => '<tr>' . implode('', array_map(fn($c) => "<td>$c</td>", $cellsOf($l))) . '</tr>',
-                array_slice($lines, 2)
-            ));
+        if ($isTableRow($tr) && $li + 1 < $nLines && $isTableSep($allLines[$li + 1])) {
+            $flushPara();
+            $closeList();
+            $headCells = array_filter($cellsOf($tr), fn($c) => $c !== '');
+            $head = implode('', array_map(fn($c) => "<th>{$c}</th>", $headCells));
+            $li += 2;
+            $rows = '';
+            while ($li < $nLines && trim($allLines[$li]) !== '' && $isTableRow($allLines[$li])) {
+                $rowCells = array_filter($cellsOf($allLines[$li]), fn($c) => $c !== '');
+                $rows .= '<tr>' . implode('', array_map(fn($c) => "<td>{$c}</td>", $rowCells)) . '</tr>';
+                $li++;
+            }
+            $li--;
             $out[] = "<table><thead><tr>{$head}</tr></thead><tbody>{$rows}</tbody></table>";
             continue;
         }
 
-        // Unordered list: every non-empty line starts with "- "
-        if (preg_match('/^-\s/', $lines[0])
-            && array_reduce($lines, fn($ok, $l) => $ok && (bool)preg_match('/^-\s/', $l), true)
-        ) {
-            $items = implode('', array_map(
-                fn($l) => '<li>' . $inline(preg_replace('/^-\s*/', '', $l)) . '</li>',
-                $lines
-            ));
-            $out[] = "<ul>{$items}</ul>";
+        // Blockquote (&gt; ...)
+        if (preg_match('/^&gt;\s?(.*)$/', $tr, $bqm)) {
+            $flushPara();
+            $closeList();
+            $bqLines = [$bqm[1]];
+            while ($li + 1 < $nLines && preg_match('/^&gt;\s?(.*)$/', trim($allLines[$li + 1]), $nbq)) {
+                $bqLines[] = $nbq[1];
+                $li++;
+            }
+            $out[] = '<blockquote><p>' . $inline(implode('<br>', $bqLines)) . '</p></blockquote>';
             continue;
         }
 
-        $pText = str_replace('||', ' ', implode('<br>', $lines));
-        $out[] = '<p>' . $inline($pText) . '</p>';
+        // Unordered list (-, *, +, •)
+        if (preg_match('/^\s*(?:[-*+•])\s+(.+)$/u', $rawLine, $ulm)) {
+            $flushPara();
+            if ($listTag !== 'ul') {
+                $closeList();
+                $out[] = '<ul>';
+                $listTag = 'ul';
+            }
+            $out[] = '<li>' . $inline(trim($ulm[1])) . '</li>';
+            continue;
+        }
+
+        // Ordered list (1. or 1))
+        if (preg_match('/^\s*\d+[.)]\s+(.+)$/', $rawLine, $olm)) {
+            $flushPara();
+            if ($listTag !== 'ol') {
+                $closeList();
+                $out[] = '<ol>';
+                $listTag = 'ol';
+            }
+            $out[] = '<li>' . $inline(trim($olm[1])) . '</li>';
+            continue;
+        }
+
+        $closeList();
+        $para[] = $tr;
     }
+    $flushPara();
+    $closeList();
 
     $html = implode('', $out);
 

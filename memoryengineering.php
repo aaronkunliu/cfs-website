@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -1411,7 +1412,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 6.2</div>
                 <h3>Self-Directed Memory Management Tools</h3>
-                <p>In MemGPT architectures, the model itself is given explicit memory management tools: `core_memory_append(key, value)`, `core_memory_replace(key, old, new)`, `archival_memory_insert(content)`, and `archival_memory_search(query)`.</p>
+                <p>In MemGPT architectures, the model itself is given explicit memory management tools: <code>core_memory_append(key, value)</code>, <code>core_memory_replace(key, old, new)</code>, <code>archival_memory_insert(content)</code>, and <code>archival_memory_search(query)</code>.</p>
                 <p>When the agent learns a user's name, preference, or goal, it autonomously invokes memory tools to persist that knowledge to disk. When questioned about past events, it issues vector searches to retrieve forgotten facts back into active context.</p>
                 <ul>
                     <li><strong>Autonomous Memory Editing:</strong> The agent updates its own persistent state without human intervention.</li><li><strong>Memory Paging:</strong> Swapping facts between persistent storage and active working memory.</li>

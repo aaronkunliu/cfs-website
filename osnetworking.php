@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -736,7 +737,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 1.2</div>
                 <h3>Cables, Wi-Fi & The Network Interface Card (NIC)</h3>
-                <p>The physical bridge connecting a computer to the outside world is the Network Interface Card (NIC). Every NIC manufactured on Earth has a globally unique 48-bit hardware identifier burned into its ROM: the Media Access Control (MAC) address (e.g., `00:1A:2B:3C:4D:5E`).</p>
+                <p>The physical bridge connecting a computer to the outside world is the Network Interface Card (NIC). Every NIC manufactured on Earth has a globally unique 48-bit hardware identifier burned into its ROM: the Media Access Control (MAC) address (e.g., <code>00:1A:2B:3C:4D:5E</code>).</p>
                 <p>While IP addresses are logical and change based on where you plug into a network (like a hotel room number), MAC addresses are permanent physical identifiers (like a passport number). The operating system maintains an Address Resolution Protocol (ARP) cache mapping logical IP addresses to physical MAC addresses on the local network.</p>
                 <ul>
                     <li><strong>MAC Address:</strong> 48-bit link-layer hardware address formatted as six pairs of hexadecimal digits.</li><li><strong>ARP Cache:</strong> In-kernel table pairing local IP addresses with target Ethernet MAC addresses.</li>
@@ -884,11 +885,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 2.3</div>
-                <h3>The Linux `sk_buff` (Socket Buffer) Architecture</h3>
-                <p>In the Linux kernel, every network packet entering or leaving the system is encapsulated inside a `struct sk_buff` (Socket Buffer). Allocating and freeing memory for millions of packets per second would cripple performance, so `sk_buff` is engineered for extreme efficiency.</p>
-                <p>An `sk_buff` contains four boundary pointers within a continuous memory slab: `head`, `data`, `tail`, and `end`. As a packet moves down the network stack, the kernel prepends headers simply by adjusting the `data` pointer backward (`skb_push()`) without reallocating or copying data.</p>
+                <h3>The Linux <code>sk_buff</code> (Socket Buffer) Architecture</h3>
+                <p>In the Linux kernel, every network packet entering or leaving the system is encapsulated inside a <code>struct sk_buff</code> (Socket Buffer). Allocating and freeing memory for millions of packets per second would cripple performance, so <code>sk_buff</code> is engineered for extreme efficiency.</p>
+                <p>An <code>sk_buff</code> contains four boundary pointers within a continuous memory slab: <code>head</code>, <code>data</code>, <code>tail</code>, and <code>end</code>. As a packet moves down the network stack, the kernel prepends headers simply by adjusting the <code>data</code> pointer backward (<code>skb_push()</code>) without reallocating or copying data.</p>
                 <ul>
-                    <li><strong>Headroom & Tailroom:</strong> Extra pre-allocated buffer space allowing layers to prepend or append protocol headers without memory reallocation.</li><li><strong>Zero-Copy Clones:</strong> Multiple `sk_buff` descriptors can point to the same shared packet payload memory, incrementing reference counts.</li>
+                    <li><strong>Headroom & Tailroom:</strong> Extra pre-allocated buffer space allowing layers to prepend or append protocol headers without memory reallocation.</li><li><strong>Zero-Copy Clones:</strong> Multiple <code>sk_buff</code> descriptors can point to the same shared packet payload memory, incrementing reference counts.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -993,9 +994,9 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 3.1</div>
                 <h3>The POSIX BSD Sockets API</h3>
                 <p>Created at UC Berkeley in 1983 for 4.2BSD Unix, the BSD Sockets API remains the universal programming interface for network communication. Sockets adhere to the Unix philosophy: 'Everything is a file'. Once connected, programs interact with sockets using standard file descriptors.</p>
-                <p>A server follows a strict system call lifecycle: 1. `socket()` creates the network endpoint; 2. `bind()` assigns an IP and port; 3. `listen()` transitions the socket into a passive state; 4. `accept()` blocks waiting for incoming client connections, returning a new connected file descriptor. Clients initiate connections via `connect()`.</p>
+                <p>A server follows a strict system call lifecycle: 1. <code>socket()</code> creates the network endpoint; 2. <code>bind()</code> assigns an IP and port; 3. <code>listen()</code> transitions the socket into a passive state; 4. <code>accept()</code> blocks waiting for incoming client connections, returning a new connected file descriptor. Clients initiate connections via <code>connect()</code>.</p>
                 <ul>
-                    <li><strong>Server Lifecycle:</strong> `socket() &amp;rarr; bind() &amp;rarr; listen() &amp;rarr; accept() &amp;rarr; read()/write() &amp;rarr; close()`.</li><li><strong>Client Lifecycle:</strong> `socket() &amp;rarr; connect() &amp;rarr; write()/read() &amp;rarr; close()`.</li>
+                    <li><strong>Server Lifecycle:</strong> `socket() &amp;rarr; bind() &amp;rarr; listen() &amp;rarr; accept() &amp;rarr; read()/write() &amp;rarr; close()`.</li><li><strong>Client Lifecycle:</strong> <code>socket() &amp;rarr; connect() &amp;rarr; write()/read() &amp;rarr; close()</code>.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1006,7 +1007,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 3.2</div>
                 <h3>Kernel Connection Queues & SYN Cookies</h3>
-                <p>Behind every listening TCP socket, the operating system kernel maintains two distinct queues: 1. The SYN Queue (Incomplete Connection Queue), holding connections that have received SYN but have not completed the handshake; 2. The Accept Queue (Completed Connection Queue), holding fully established connections awaiting user `accept()`.</p>
+                <p>Behind every listening TCP socket, the operating system kernel maintains two distinct queues: 1. The SYN Queue (Incomplete Connection Queue), holding connections that have received SYN but have not completed the handshake; 2. The Accept Queue (Completed Connection Queue), holding fully established connections awaiting user <code>accept()</code>.</p>
                 <p>In a SYN Flood Denial-of-Service attack, an attacker floods the server with millions of spoofed SYN packets without ever sending final ACKs, filling the SYN queue and blocking legitimate users. Modern kernels deploy SYN Cookies: the server encodes the connection state cryptographically into the initial sequence number ($seq=f(\text{IP}, \text{Port}, \text{Secret})$), allocating zero memory until the valid client ACK returns.</p>
                 <ul>
                     <li><strong>SYN Queue Overflow:</strong> If the backlog fills, incoming connection attempts are silently dropped or reset.</li><li><strong>SYN Cookies:</strong> Stateless connection initiation eliminating in-kernel state allocation during SYN receipt.</li>
@@ -1020,8 +1021,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 3.3</div>
                 <h3>Blocking vs Non-Blocking I/O & Event Multiplexing</h3>
-                <p>By default, network sockets are Blocking: when a thread calls `recv()`, if no data has arrived, the thread is put to sleep by the scheduler. In early multi-user servers, handling 10,000 concurrent clients required spawning 10,000 threads, consuming gigabytes of stack memory and crushing the CPU in context switch overhead.</p>
-                <p>Setting the `O_NONBLOCK` flag transforms socket behavior: if no data is ready, `recv()` returns immediately with an error code (`EWOULDBLOCK` or `EAGAIN`). Non-blocking I/O allows a single event-loop thread (like Node.js or Nginx) to supervise thousands of active connections using I/O multiplexers (`select`, `poll`, and `epoll`).</p>
+                <p>By default, network sockets are Blocking: when a thread calls <code>recv()</code>, if no data has arrived, the thread is put to sleep by the scheduler. In early multi-user servers, handling 10,000 concurrent clients required spawning 10,000 threads, consuming gigabytes of stack memory and crushing the CPU in context switch overhead.</p>
+                <p>Setting the <code>O_NONBLOCK</code> flag transforms socket behavior: if no data is ready, <code>recv()</code> returns immediately with an error code (<code>EWOULDBLOCK</code> or <code>EAGAIN</code>). Non-blocking I/O allows a single event-loop thread (like Node.js or Nginx) to supervise thousands of active connections using I/O multiplexers (<code>select</code>, <code>poll</code>, and <code>epoll</code>).</p>
                 <ul>
                     <li><strong>O_NONBLOCK Flag:</strong> Syscall returns immediately rather than sleeping in kernel wait queues.</li><li><strong>Event-Driven Concurrency:</strong> Single-threaded asynchronous engines managing tens of thousands of active client streams.</li>
                 </ul>
@@ -1088,7 +1089,7 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-osnetworking_l3_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-osnetworking_l3_q3">
-            <div class="quiz-q-text">What happens when a program reads from a non-blocking socket (`O_NONBLOCK`) that currently has no data in its receive buffer?</div>
+            <div class="quiz-q-text">What happens when a program reads from a non-blocking socket (<code>O_NONBLOCK</code>) that currently has no data in its receive buffer?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('osnetworking_l3_q3', 0)">A) The system call returns immediately with -1 and sets errno to EAGAIN or EWOULDBLOCK</button>                <button class="quiz-option" onclick="checkQuiz('osnetworking_l3_q3', 1)">B) The program freezes and sleeps for 1 hour</button>                <button class="quiz-option" onclick="checkQuiz('osnetworking_l3_q3', 2)">C) The operating system reboots</button>                <button class="quiz-option" onclick="checkQuiz('osnetworking_l3_q3', 3)">D) The socket is closed permanently</button>
             </div>
@@ -1128,9 +1129,9 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 4.1</div>
                 <h3>The Kernel IP Routing Table</h3>
                 <p>When an operating system receives an IP packet or generates an outgoing packet, it must decide where to send it. This decision is made by the Kernel Routing Table using the Longest Prefix Match algorithm.</p>
-                <p>The routing table contains destination network prefixes (CIDR notation, e.g., `192.168.1.0/24`), subnet masks, gateway addresses, and interface names. The kernel matches the destination IP against all routes; the entry with the most specific (longest) subnet mask wins. If no specific match exists, the packet is forwarded to the Default Gateway (`0.0.0.0/0`).</p>
+                <p>The routing table contains destination network prefixes (CIDR notation, e.g., <code>192.168.1.0/24</code>), subnet masks, gateway addresses, and interface names. The kernel matches the destination IP against all routes; the entry with the most specific (longest) subnet mask wins. If no specific match exists, the packet is forwarded to the Default Gateway (<code>0.0.0.0/0</code>).</p>
                 <ul>
-                    <li><strong>Longest Prefix Match:</strong> A route to `10.1.2.0/24` takes precedence over `10.0.0.0/8` for destination `10.1.2.15`.</li><li><strong>Forwarding Flag:</strong> Linux acts as a router only if IP forwarding is enabled: `sysctl net.ipv4.ip_forward=1`.</li>
+                    <li><strong>Longest Prefix Match:</strong> A route to <code>10.1.2.0/24</code> takes precedence over <code>10.0.0.0/8</code> for destination <code>10.1.2.15</code>.</li><li><strong>Forwarding Flag:</strong> Linux acts as a router only if IP forwarding is enabled: <code>sysctl net.ipv4.ip_forward=1</code>.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1142,7 +1143,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 4.2</div>
                 <h3>Linux Netfilter Hook Architecture</h3>
                 <p>Every firewall, packet filter, and Network Address Translation (NAT) engine in Linux is built on top of the in-kernel Netfilter framework. Netfilter defines five distinct hook points along the packet traversal path inside the kernel network stack.</p>
-                <p>The five hooks are: 1. `NF_INET_PRE_ROUTING` (immediately after NIC reception); 2. `NF_INET_LOCAL_IN` (packets destined for local processes); 3. `NF_INET_FORWARD` (packets routed through this machine to another host); 4. `NF_INET_LOCAL_OUT` (packets created locally); 5. `NF_INET_POST_ROUTING` (packets about to leave the physical wire). Software utilities like `iptables` and `nftables` register callback filters at these hooks.</p>
+                <p>The five hooks are: 1. <code>NF_INET_PRE_ROUTING</code> (immediately after NIC reception); 2. <code>NF_INET_LOCAL_IN</code> (packets destined for local processes); 3. <code>NF_INET_FORWARD</code> (packets routed through this machine to another host); 4. <code>NF_INET_LOCAL_OUT</code> (packets created locally); 5. <code>NF_INET_POST_ROUTING</code> (packets about to leave the physical wire). Software utilities like <code>iptables</code> and <code>nftables</code> register callback filters at these hooks.</p>
                 <ul>
                     <li><strong>Five Hook Points:</strong> Prerouting, Local Input, Forward, Local Output, and Postrouting.</li><li><strong>nftables Bytecode Engine:</strong> Modern replacement for iptables running high-performance JIT-compiled rule evaluation.</li>
                 </ul>
@@ -1155,10 +1156,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 4.3</div>
                 <h3>Connection Tracking (conntrack) & NAT</h3>
-                <p>A stateless firewall inspects packets in isolation, which fails against complex attacks. The Netfilter Connection Tracking module (`conntrack`) makes Linux firewalls stateful. It tracks the exact protocol state of millions of simultaneous connections: `NEW`, `ESTABLISHED`, `RELATED`, and `INVALID`.</p>
+                <p>A stateless firewall inspects packets in isolation, which fails against complex attacks. The Netfilter Connection Tracking module (<code>conntrack</code>) makes Linux firewalls stateful. It tracks the exact protocol state of millions of simultaneous connections: <code>NEW</code>, <code>ESTABLISHED</code>, <code>RELATED</code>, and <code>INVALID</code>.</p>
                 <p>Network Address Translation (NAT) leverages conntrack. In Source NAT (SNAT / Masquerading), the kernel rewrites the private source IP of outgoing packets to the router's public IP, remembering the translation in a state table. In Destination NAT (DNAT / Port Forwarding), incoming public packets are redirected to internal server IPs.</p>
                 <ul>
-                    <li><strong>Stateful Rules:</strong> `iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT`.</li><li><strong>NAT Port Mapping:</strong> Rewriting IP addresses and TCP/UDP ports while recalculating checksums on the fly.</li>
+                    <li><strong>Stateful Rules:</strong> <code>iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT</code>.</li><li><strong>NAT Port Mapping:</strong> Rewriting IP addresses and TCP/UDP ports while recalculating checksums on the fly.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1261,11 +1262,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.1</div>
-                <h3>Conquering the C10K Problem: `epoll`</h3>
-                <p>In 1999, Dan Kegel published 'The C10K Problem': how does a web server efficiently handle 10,000 concurrent client connections on a single machine? Legacy multiplexing primitives like `select()` and `poll()` scaled with $O(N)$ complexity: every time a single socket received data, the user program had to pass an array of 10,000 file descriptors into the kernel, and the kernel had to linearly scan all 10,000.</p>
-                <p>Linux 2.6 solved this with `epoll` ($O(1)$ complexity). The application registers sockets with `epoll_ctl()` once. The kernel maintains an internal Red-Black Tree tracking all monitored sockets and an active Ready List (doubly linked list). When a NIC interrupt occurs, the driver adds only the ready socket to the Ready List. An `epoll_wait()` call returns immediately in $O(1)$ time containing only sockets with active data.</p>
+                <h3>Conquering the C10K Problem: <code>epoll</code></h3>
+                <p>In 1999, Dan Kegel published 'The C10K Problem': how does a web server efficiently handle 10,000 concurrent client connections on a single machine? Legacy multiplexing primitives like <code>select()</code> and <code>poll()</code> scaled with $O(N)$ complexity: every time a single socket received data, the user program had to pass an array of 10,000 file descriptors into the kernel, and the kernel had to linearly scan all 10,000.</p>
+                <p>Linux 2.6 solved this with <code>epoll</code> ($O(1)$ complexity). The application registers sockets with <code>epoll_ctl()</code> once. The kernel maintains an internal Red-Black Tree tracking all monitored sockets and an active Ready List (doubly linked list). When a NIC interrupt occurs, the driver adds only the ready socket to the Ready List. An <code>epoll_wait()</code> call returns immediately in $O(1)$ time containing only sockets with active data.</p>
                 <ul>
-                    <li><strong>Edge-Triggered (EPOLLET):</strong> Notifies the program only when a socket transitions from unreadable to readable, requiring non-blocking loops until `EAGAIN`.</li><li><strong>Level-Triggered (Default):</strong> Repeatedly notifies the program as long as data remains in the socket buffer.</li>
+                    <li><strong>Edge-Triggered (EPOLLET):</strong> Notifies the program only when a socket transitions from unreadable to readable, requiring non-blocking loops until <code>EAGAIN</code>.</li><li><strong>Level-Triggered (Default):</strong> Repeatedly notifies the program as long as data remains in the socket buffer.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1398,7 +1399,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 6.1</div>
                 <h3>The Kernel Networking Bottleneck at 100GbE</h3>
                 <p>At 100-gigabit line rate, an Ethernet link can carry up to 148.8 million minimum-sized (64-byte) packets per second. That leaves the operating system precisely 6.72 nanoseconds to process each packet before the next packet arrives.</p>
-                <p>A single processor memory read to DRAM takes 60 to 80 nanoseconds. The standard Linux kernel network stack spends hundreds of nanoseconds per packet: allocating `sk_buff` structs, managing locks, firing interrupts, traversing Netfilter hooks, and copying data to user space. To handle 100GbE to 800GbE, modern OSes must bypass or accelerate the kernel.</p>
+                <p>A single processor memory read to DRAM takes 60 to 80 nanoseconds. The standard Linux kernel network stack spends hundreds of nanoseconds per packet: allocating <code>sk_buff</code> structs, managing locks, firing interrupts, traversing Netfilter hooks, and copying data to user space. To handle 100GbE to 800GbE, modern OSes must bypass or accelerate the kernel.</p>
                 <ul>
                     <li><strong>Nanosecond Budget:</strong> 6.72 nanoseconds per packet at 100GbE; standard kernel stack overhead is &gt;200 nanoseconds.</li><li><strong>Bottleneck Culprits:</strong> Interrupt storm handling, dynamic buffer allocation, and cross-layer memory copying.</li>
                 </ul>
@@ -1411,8 +1412,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 6.2</div>
                 <h3>eXpress Data Path (XDP) & In-Kernel eBPF</h3>
-                <p>eXpress Data Path (XDP) provides high-performance, programmable packet processing directly inside the Linux kernel. XDP executes sandboxed eBPF (extended Berkeley Packet Filter) bytecode at the lowest possible software level: directly inside the network driver's RX ring buffer before the kernel ever allocates an `sk_buff`.</p>
-                <p>When a packet arrives in the DMA ring, the CPU executes the verified eBPF program in a few nanoseconds. The program inspects packet headers and returns an immediate verdict: `XDP_DROP` (instantly discarding DDoS packets), `XDP_TX` (bouncing the packet out another port for load balancing), or `XDP_PASS` (passing it up to the standard Linux stack).</p>
+                <p>eXpress Data Path (XDP) provides high-performance, programmable packet processing directly inside the Linux kernel. XDP executes sandboxed eBPF (extended Berkeley Packet Filter) bytecode at the lowest possible software level: directly inside the network driver's RX ring buffer before the kernel ever allocates an <code>sk_buff</code>.</p>
+                <p>When a packet arrives in the DMA ring, the CPU executes the verified eBPF program in a few nanoseconds. The program inspects packet headers and returns an immediate verdict: <code>XDP_DROP</code> (instantly discarding DDoS packets), <code>XDP_TX</code> (bouncing the packet out another port for load balancing), or <code>XDP_PASS</code> (passing it up to the standard Linux stack).</p>
                 <ul>
                     <li><strong>Sub-Microsecond Line Rate:</strong> Dropping up to 24 million packets per second per CPU core with zero memory allocation.</li><li><strong>In-Kernel Verification:</strong> The eBPF static verifier mathematically guarantees that XDP programs cannot crash, loop infinitely, or corrupt memory.</li>
                 </ul>
@@ -1425,7 +1426,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 6.3</div>
                 <h3>AF_XDP: High-Speed Zero-Copy Sockets</h3>
-                <p>While frameworks like DPDK achieve high performance by completely taking over the network hardware in user space, they disconnect the device from standard Linux tools (`ip`, `tcpdump`, `iptables`). AF_XDP (Address Family XDP) provides the best of both worlds.</p>
+                <p>While frameworks like DPDK achieve high performance by completely taking over the network hardware in user space, they disconnect the device from standard Linux tools (<code>ip</code>, <code>tcpdump</code>, <code>iptables</code>). AF_XDP (Address Family XDP) provides the best of both worlds.</p>
                 <p>AF_XDP introduces a new socket address family designed for ultra-high-speed packet transfer. It sets up a shared memory buffer pool (UMEM) between user space and the kernel. Using XDP redirect rules, raw packet payloads are placed directly into user-space UMEM frames via lockless ring buffers with zero intermediate copies and zero kernel transitions.</p>
                 <ul>
                     <li><strong>UMEM Architecture:</strong> Pre-allocated contiguous memory slab registered with the kernel, split into fixed-size packet frames.</li><li><strong>Coexistence with Linux:</strong> Standard applications can use AF_XDP on specific queues while normal Linux networking runs on others.</li>
@@ -1535,7 +1536,7 @@ html,body{overflow-x:clip}
                 <p>In modern distributed AI training clusters scaling across thousands of GPU accelerators, training large language models requires exabytes of tensor exchange. Traditional TCP socket networking introduces unacceptable microsecond latency spikes and burns valuable host CPU cores on packet serialization.</p>
                 <p>Remote Direct Memory Access (RDMA) allows the network adapter of Server A to read or write directly into the physical memory of Server B across the data center network with zero host CPU involvement on either end. RDMA over Converged Ethernet (RoCE v2) encapsulates InfiniBand transport packets inside UDP/IP, delivering sub-2-microsecond latencies.</p>
                 <ul>
-                    <li><strong>Kernel Bypass & Zero-Copy:</strong> Hardware queue pairs (QP) mapped directly to user space, eliminating all OS interrupts and copying.</li><li><strong>One-Sided Operations:</strong> `RDMA_WRITE` and `RDMA_READ` executed entirely by the remote NIC without interrupting remote CPU execution.</li>
+                    <li><strong>Kernel Bypass & Zero-Copy:</strong> Hardware queue pairs (QP) mapped directly to user space, eliminating all OS interrupts and copying.</li><li><strong>One-Sided Operations:</strong> <code>RDMA_WRITE</code> and <code>RDMA_READ</code> executed entirely by the remote NIC without interrupting remote CPU execution.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1851,7 +1852,7 @@ var quizAnswers = {
     },
     "osnetworking_l2_q2": {
         "correct": 0,
-        "exp": "`sk_buff` provides pre-allocated headroom; layers prepend headers by adjusting the `data` pointer backward (`skb_push()`) without reallocations."
+        "exp": "sk_buff provides pre-allocated headroom; layers prepend headers by adjusting the data pointer backward (skb_push()) without reallocations."
     },
     "osnetworking_l2_q3": {
         "correct": 0,
@@ -1859,7 +1860,7 @@ var quizAnswers = {
     },
     "osnetworking_l3_q1": {
         "correct": 0,
-        "exp": "`listen()` transitions a bound socket into passive mode, preparing the kernel SYN and Accept queues to receive incoming handshakes."
+        "exp": "listen() transitions a bound socket into passive mode, preparing the kernel SYN and Accept queues to receive incoming handshakes."
     },
     "osnetworking_l3_q2": {
         "correct": 0,
@@ -1867,7 +1868,7 @@ var quizAnswers = {
     },
     "osnetworking_l3_q3": {
         "correct": 0,
-        "exp": "Non-blocking sockets never sleep; if no data is available, they return immediately with an `EAGAIN` / `EWOULDBLOCK` error code."
+        "exp": "Non-blocking sockets never sleep; if no data is available, they return immediately with an EAGAIN / EWOULDBLOCK error code."
     },
     "osnetworking_l4_q1": {
         "correct": 0,
@@ -1879,11 +1880,11 @@ var quizAnswers = {
     },
     "osnetworking_l4_q3": {
         "correct": 0,
-        "exp": "`conntrack` tracks bidirectional network flows, enabling stateful firewalling where return packets belonging to established sessions are automatically permitted."
+        "exp": "conntrack tracks bidirectional network flows, enabling stateful firewalling where return packets belonging to established sessions are automatically permitted."
     },
     "osnetworking_l5_q1": {
         "correct": 0,
-        "exp": "`select` and `poll` linearly scan all $N$ file descriptors on every wake-up; `epoll` maintains a ready list, returning only descriptors with pending events in $O(1)$."
+        "exp": "select and poll linearly scan all $N$ file descriptors on every wake-up; epoll maintains a ready list, returning only descriptors with pending events in $O(1)$."
     },
     "osnetworking_l5_q2": {
         "correct": 0,
@@ -1899,7 +1900,7 @@ var quizAnswers = {
     },
     "osnetworking_l6_q2": {
         "correct": 0,
-        "exp": "XDP runs in the driver before `sk_buff` allocation, making decisions (drop, redirect, transmit) in nanoseconds with zero memory allocation."
+        "exp": "XDP runs in the driver before sk_buff allocation, making decisions (drop, redirect, transmit) in nanoseconds with zero memory allocation."
     },
     "osnetworking_l6_q3": {
         "correct": 0,

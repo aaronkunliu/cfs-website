@@ -30,15 +30,15 @@
  * details go to error_log() only.
  *
  * CORRECTED per independent Codex review (Team MCP #357, finding 6): the
- * search response now includes a top-level `pillars_classified` boolean so
+ * search response now includes a top-level <code>pillars_classified</code> boolean so
  * the front-end can hide the pillar filter bar entirely until a separate
  * backfill/classification pass has run — see search_v2_lib.php's
  * cfs_v2_any_pillar_classified() and DEPLOYMENT_PACKAGE.md.
  *
  * FURTHER CORRECTED per independent Codex follow-up review (Team MCP
  * #359):
- *   - finding 2: `pillars_classified` (boolean) is replaced by
- *     `pillars_available` (the array of pillar keys that actually have
+ *   - finding 2: <code>pillars_classified</code> (boolean) is replaced by
+ *     <code>pillars_available</code> (the array of pillar keys that actually have
  *     classified rows right now) — see search_v2_lib.php's
  *     cfs_v2_available_pillars().
  *   - finding 3 (transport half): every parameter this endpoint reads —

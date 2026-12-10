@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -723,7 +724,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 1.1</div>
                 <h3>Microcontrollers vs Microprocessors</h3>
                 <p>Embedded systems are specialized computers engineered to perform dedicated tasks within larger mechanical or electrical systems (automotive engine controllers, medical pacemakers, smart thermostats, industrial robots). Unlike general-purpose PCs, embedded systems are powered by Microcontroller Units (MCUs).</p>
-                <p>An MCU integrates the CPU core, small static RAM (SRAM, 16KB to 1MB), non-volatile Flash memory (64KB to 4MB), and hardware peripheral controllers (GPIO, SPI, I2C, CAN, UART, ADC) onto a single silicon die. Bare-metal firmware executes directly on the bare silicon without an operating system: `void main() { setup(); while(1) { loop(); } }`.</p>
+                <p>An MCU integrates the CPU core, small static RAM (SRAM, 16KB to 1MB), non-volatile Flash memory (64KB to 4MB), and hardware peripheral controllers (GPIO, SPI, I2C, CAN, UART, ADC) onto a single silicon die. Bare-metal firmware executes directly on the bare silicon without an operating system: <code>void main() { setup(); while(1) { loop(); } }</code>.</p>
                 <ul>
                     <li><strong>Single-Die Silicon:</strong> CPU, RAM, flash, and peripherals fabricated together to slash cost and power.</li><li><strong>Resource Constraints:</strong> Memory measured in kilobytes rather than gigabytes; milliwatt power budgets.</li>
                 </ul>
@@ -886,7 +887,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 2.3</div>
                 <h3>Hardware Timers, SysTick & State Machines</h3>
                 <p>Software in embedded systems requires precise timekeeping. Microcontrollers include hardware 16-bit and 32-bit Timers capable of generating periodic interrupts, measuring input pulse widths, and synthesizing Pulse-Width Modulation (PWM) signals for motor drive circuits.</p>
-                <p>Every ARM Cortex-M core includes a standardized SysTick Timer: a 24-bit down-counting timer that generates periodic interrupts (typically every 1 millisecond) to drive the RTOS scheduler. In bare-metal systems without an RTOS, developers structure programs as Non-Blocking Finite State Machines (FSMs), avoiding blocking `delay()` calls completely.</p>
+                <p>Every ARM Cortex-M core includes a standardized SysTick Timer: a 24-bit down-counting timer that generates periodic interrupts (typically every 1 millisecond) to drive the RTOS scheduler. In bare-metal systems without an RTOS, developers structure programs as Non-Blocking Finite State Machines (FSMs), avoiding blocking <code>delay()</code> calls completely.</p>
                 <ul>
                     <li><strong>SysTick Heartbeat:</strong> Generates the periodic 1ms interrupt that decrements task delay counters in the RTOS.</li><li><strong>Finite State Machine (FSM):</strong> Replaces blocking waits with state transitions evaluated on timer ticks.</li>
                 </ul>
@@ -953,7 +954,7 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-embeddedrtos_l2_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-embeddedrtos_l2_q3">
-            <div class="quiz-q-text">Why is using blocking software delay loops (like `delay(1000)`) strictly forbidden in professional embedded firmware?</div>
+            <div class="quiz-q-text">Why is using blocking software delay loops (like <code>delay(1000)</code>) strictly forbidden in professional embedded firmware?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l2_q3', 0)">A) Busy-waiting wastes 100% of CPU cycles and freezes other tasks or state machines from executing during the delay</button>                <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l2_q3', 1)">B) It causes the CPU clock frequency to decrease to zero</button>                <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l2_q3', 2)">C) It turns off the power supply</button>                <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l2_q3', 3)">D) It converts the C code into Python</button>
             </div>
@@ -1262,10 +1263,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 5.1</div>
                 <h3>FreeRTOS Architecture & Memory Management</h3>
-                <p>FreeRTOS (created by Richard Barry, maintained by Amazon Web Services) is the most widely deployed RTOS kernel on Earth, executing on billions of IoT and embedded devices. Its microkernel core consists of just three C files: `tasks.c`, `queue.c`, and `list.c`.</p>
-                <p>Because standard C `malloc()` is non-deterministic and suffers from memory fragmentation, FreeRTOS provides 5 tailored heap allocators (`heap_1` to `heap_5`). `heap_4.c` is the industry standard: it provides dynamic allocation with first-fit searching and automatically coalesces adjacent freed blocks to prevent fragmentation.</p>
+                <p>FreeRTOS (created by Richard Barry, maintained by Amazon Web Services) is the most widely deployed RTOS kernel on Earth, executing on billions of IoT and embedded devices. Its microkernel core consists of just three C files: <code>tasks.c</code>, <code>queue.c</code>, and <code>list.c</code>.</p>
+                <p>Because standard C <code>malloc()</code> is non-deterministic and suffers from memory fragmentation, FreeRTOS provides 5 tailored heap allocators (<code>heap_1</code> to <code>heap_5</code>). <code>heap_4.c</code> is the industry standard: it provides dynamic allocation with first-fit searching and automatically coalesces adjacent freed blocks to prevent fragmentation.</p>
                 <ul>
-                    <li><strong>Micro-Footprint:</strong> Kernel binary compiles to under 9KB of Flash and a few hundred bytes of RAM.</li><li><strong>Deterministic Heap:</strong> `heap_4` merges adjacent free memory blocks on `vPortFree()` to mitigate heap exhaustion.</li>
+                    <li><strong>Micro-Footprint:</strong> Kernel binary compiles to under 9KB of Flash and a few hundred bytes of RAM.</li><li><strong>Deterministic Heap:</strong> <code>heap_4</code> merges adjacent free memory blocks on <code>vPortFree()</code> to mitigate heap exhaustion.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1277,7 +1278,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 5.2</div>
                 <h3>Zephyr RTOS: The Linux of Embedded Systems</h3>
                 <p>Zephyr RTOS (hosted by the Linux Foundation) is a next-generation, open-source real-time operating system built for modern connected microcontrollers. Zephyr adopts the best architectural practices of the Linux kernel: Kconfig for configuration and Device Tree for hardware description.</p>
-                <p>Using Device Tree (`.dts` and `.dtsi` files), developers declare GPIO pins, I2C buses, and sensor addresses in text schemas, completely decoupling hardware configuration from application source code. Zephyr integrates native Bluetooth Low Energy (BLE 5.4), Wi-Fi, Thread, and POSIX API compatibility layers.</p>
+                <p>Using Device Tree (<code>.dts</code> and <code>.dtsi</code> files), developers declare GPIO pins, I2C buses, and sensor addresses in text schemas, completely decoupling hardware configuration from application source code. Zephyr integrates native Bluetooth Low Energy (BLE 5.4), Wi-Fi, Thread, and POSIX API compatibility layers.</p>
                 <ul>
                     <li><strong>Device Tree (DTS):</strong> Hardware pinmux and peripheral tree parsed at compile-time into static C structs.</li><li><strong>Kconfig Compile-Time Trimming:</strong> Disables unused features, compiling only active drivers to save flash.</li>
                 </ul>
@@ -1291,7 +1292,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 5.3</div>
                 <h3>Memory Protection Units (MPU) vs MMU</h3>
                 <p>Most microcontrollers lack a Virtual Memory MMU with page tables. As a result, all tasks traditionally execute in flat physical memory: a single buggy task with a wild pointer can overwrite the kernel vector table or corrupt other tasks' stacks.</p>
-                <p>Modern Cortex-M MCUs integrate a hardware Memory Protection Unit (MPU). The MPU enforces access permissions (Read/Write/Execute/Privileged) across 8 to 16 programmable memory regions. FreeRTOS-MPU and Zephyr use the MPU to isolate user tasks into unprivileged mode, trapping stack overflows instantly via hardware `MemManage` exceptions before memory corruption occurs.</p>
+                <p>Modern Cortex-M MCUs integrate a hardware Memory Protection Unit (MPU). The MPU enforces access permissions (Read/Write/Execute/Privileged) across 8 to 16 programmable memory regions. FreeRTOS-MPU and Zephyr use the MPU to isolate user tasks into unprivileged mode, trapping stack overflows instantly via hardware <code>MemManage</code> exceptions before memory corruption occurs.</p>
                 <ul>
                     <li><strong>Stack Overflow Guard:</strong> MPU configures an unmapped 32-byte region below each task stack to catch overflow crashes.</li><li><strong>Privileged vs Unprivileged:</strong> Restricting peripheral hardware register writes exclusively to trusted kernel drivers.</li>
                 </ul>
@@ -1353,12 +1354,12 @@ html,body{overflow-x:clip}
         <div class="quiz-q-wrap" id="q-embeddedrtos_l5_q2">
             <div class="quiz-q-text">In Zephyr RTOS, what file format is used to declare hardware peripherals, register addresses, and pin multiplexing?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l5_q2', 0)">A) Device Tree (`.dts` / `.dtsi`)</button>                <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l5_q2', 1)">B) HTML5 files</button>                <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l5_q2', 2)">C) JSON schema definitions</button>                <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l5_q2', 3)">D) Binary registry hives</button>
+                <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l5_q2', 0)">A) Device Tree (<code>.dts</code> / <code>.dtsi</code>)</button>                <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l5_q2', 1)">B) HTML5 files</button>                <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l5_q2', 2)">C) JSON schema definitions</button>                <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l5_q2', 3)">D) Binary registry hives</button>
             </div>
             <div class="quiz-explanation" id="exp-embeddedrtos_l5_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-embeddedrtos_l5_q3">
-            <div class="quiz-q-text">What is the primary function of the `heap_4.c` memory allocator in FreeRTOS?</div>
+            <div class="quiz-q-text">What is the primary function of the <code>heap_4.c</code> memory allocator in FreeRTOS?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l5_q3', 0)">A) It provides dynamic memory allocation with first-fit searching and coalesces adjacent free memory blocks to mitigate fragmentation</button>                <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l5_q3', 1)">B) It allocates memory on remote cloud servers</button>                <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l5_q3', 2)">C) It deletes all tasks when memory is full</button>                <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l5_q3', 3)">D) It runs only when connected to AC power</button>
             </div>
@@ -1412,9 +1413,9 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 6.2</div>
                 <h3>Asymmetric Multiprocessing (AMP) & OpenAMP</h3>
                 <p>Modern industrial and automotive SoCs (like NXP i.MX8 or TI Sitara) combine heterogeneous CPU cores on a single silicon die: 64-bit multi-core Cortex-A cores running Linux for rich graphics and cloud connectivity, paired with real-time Cortex-M or Cortex-R cores running FreeRTOS for safety motor control.</p>
-                <p>This architecture is Asymmetric Multiprocessing (AMP). The cores communicate using the OpenAMP standard framework. OpenAMP defines `RemoteProc` (allowing Linux to power on, load firmware, and reset the RTOS core) and `RPMsg` (Remote Processor Messaging: zero-copy inter-core communication using shared SRAM ring buffers and hardware mailboxes).</p>
+                <p>This architecture is Asymmetric Multiprocessing (AMP). The cores communicate using the OpenAMP standard framework. OpenAMP defines <code>RemoteProc</code> (allowing Linux to power on, load firmware, and reset the RTOS core) and <code>RPMsg</code> (Remote Processor Messaging: zero-copy inter-core communication using shared SRAM ring buffers and hardware mailboxes).</p>
                 <ul>
-                    <li><strong>Heterogeneous Cores:</strong> Cortex-A (Linux rich userland) + Cortex-M (Hard real-time deterministic control).</li><li><strong>RPMsg Shared Memory Ring:</strong> Lockless `vring` ring buffers in shared SRAM passing messages with sub-microsecond latency.</li>
+                    <li><strong>Heterogeneous Cores:</strong> Cortex-A (Linux rich userland) + Cortex-M (Hard real-time deterministic control).</li><li><strong>RPMsg Shared Memory Ring:</strong> Lockless <code>vring</code> ring buffers in shared SRAM passing messages with sub-microsecond latency.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1488,7 +1489,7 @@ html,body{overflow-x:clip}
         <div class="quiz-q-wrap" id="q-embeddedrtos_l6_q2">
             <div class="quiz-q-text">In Asymmetric Multiprocessing (AMP), how do a Linux application core and a real-time Cortex-M core communicate using OpenAMP?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l6_q2', 0)">A) Via RPMsg (Remote Processor Messaging), which passes message descriptors over shared-memory `vring` ring buffers and hardware mailboxes</button>                <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l6_q2', 1)">B) By sending emails over the local area network</button>                <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l6_q2', 2)">C) By writing data to an external SD card and swapping it physically</button>                <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l6_q2', 3)">D) By modulating the physical fan speed</button>
+                <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l6_q2', 0)">A) Via RPMsg (Remote Processor Messaging), which passes message descriptors over shared-memory <code>vring</code> ring buffers and hardware mailboxes</button>                <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l6_q2', 1)">B) By sending emails over the local area network</button>                <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l6_q2', 2)">C) By writing data to an external SD card and swapping it physically</button>                <button class="quiz-option" onclick="checkQuiz('embeddedrtos_l6_q2', 3)">D) By modulating the physical fan speed</button>
             </div>
             <div class="quiz-explanation" id="exp-embeddedrtos_l6_q2"></div>
         </div>
@@ -1891,7 +1892,7 @@ var quizAnswers = {
     },
     "embeddedrtos_l5_q3": {
         "correct": 0,
-        "exp": "`heap_4` manages a single array, merging adjacent freed blocks into larger blocks to prevent heap fragmentation in long-running devices."
+        "exp": "heap_4 manages a single array, merging adjacent freed blocks into larger blocks to prevent heap fragmentation in long-running devices."
     },
     "embeddedrtos_l6_q1": {
         "correct": 0,

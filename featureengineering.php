@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -1535,7 +1536,7 @@ html,body{overflow-x:clip}
                 <p>In production enterprise architectures, maintaining identical feature pipelines across batch training and real-time inference is critical. Feature Stores (Feast, Hopsworks, Tecton) provide a unified abstraction layer connecting two complementary backends.</p>
                 <p>The Offline Store (Parquet on S3, Snowflake, BigQuery) is optimized for high-throughput batch SQL queries over terabytes of historical logs. The Online Store (Redis, DynamoDB) provides ultra-low latency ($&lt;5 \text{ ms}$) key-value lookups for serving live models.</p>
                 <ul>
-                    <li><strong>Dual-Storage Architecture:</strong> Batch analytics lake synchronized continuously with low-latency key-value cache.</li><li><strong>Entity & Feature View:</strong> Declarative schema definitions binding business entities (e.g. `user_id`) to feature schemas.</li>
+                    <li><strong>Dual-Storage Architecture:</strong> Batch analytics lake synchronized continuously with low-latency key-value cache.</li><li><strong>Entity & Feature View:</strong> Declarative schema definitions binding business entities (e.g. <code>user_id</code>) to feature schemas.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1563,7 +1564,7 @@ html,body{overflow-x:clip}
                 <p>Manual feature engineering requires weeks of domain brainstorming. Deep Feature Synthesis (DFS) automates this by traversing relational database schemas along foreign key relationships.</p>
                 <p>DFS systematically stacks mathematical primitives: aggregation primitives (Mean, Sum, Max, Std) summarize child tables into parent entities, while transform primitives (Diff, Log, Percentile) operate across columns, synthesizing thousands of viable candidates evaluated via automated selection.</p>
                 <ul>
-                    <li><strong>Aggregation Primitives:</strong> Rolling up 1-to-many child table transactions (e.g. `user.purchases.amount.mean()`).</li><li><strong>Transform Primitives:</strong> Applying mathematical transformations within individual table entities.</li>
+                    <li><strong>Aggregation Primitives:</strong> Rolling up 1-to-many child table transactions (e.g. <code>user.purchases.amount.mean()</code>).</li><li><strong>Transform Primitives:</strong> Applying mathematical transformations within individual table entities.</li>
                 </ul>
             </div>
             <div class="formula-box">

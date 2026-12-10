@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -723,7 +724,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 1.1</div>
                 <h3>The Linux Shell and Command Line</h3>
                 <p>When you use a computer, you usually click colorful icons with a mouse. But inside supercomputers, spaceships, and fab robots, engineers type text into a black box called the 'terminal' or 'shell'!</p>
-                <p>In Linux, typing a command like `ls` lists your files, `pwd` prints where you are, and `cd` travels into new folders. It feels like casting magic spells directly to the computer's CPU!</p>
+                <p>In Linux, typing a command like <code>ls</code> lists your files, <code>pwd</code> prints where you are, and <code>cd</code> travels into new folders. It feels like casting magic spells directly to the computer's CPU!</p>
                 <ul>
                     <li><strong>Command-Line Interface (CLI):</strong> A text-based program for giving direct orders to the operating system.</li><li><strong>Tux the Penguin:</strong> The friendly, world-famous mascot of the Linux operating system.</li>
                 </ul>
@@ -736,8 +737,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 1.2</div>
                 <h3>The Three Standard Streams: 0, 1, 2</h3>
-                <p>Every program running in Linux gets three invisible conveyor belts: Stream 0 is Standard Input (`stdin`—your keyboard), Stream 1 is Standard Output (`stdout`—the screen), and Stream 2 is Standard Error (`stderr`—for warning messages).</p>
-                <p>You can redirect these streams using symbols! For example, `ls &gt; myfiles.txt` sends the list of files straight into a text file instead of printing on the screen.</p>
+                <p>Every program running in Linux gets three invisible conveyor belts: Stream 0 is Standard Input (<code>stdin</code>—your keyboard), Stream 1 is Standard Output (<code>stdout</code>—the screen), and Stream 2 is Standard Error (<code>stderr</code>—for warning messages).</p>
+                <p>You can redirect these streams using symbols! For example, <code>ls &gt; myfiles.txt</code> sends the list of files straight into a text file instead of printing on the screen.</p>
                 <ul>
                     <li><strong>stdin (FD 0):</strong> The stream where a program reads its inputs.</li><li><strong>stdout (FD 1):</strong> The default stream where normal program output is displayed.</li><li><strong>stderr (FD 2):</strong> The stream dedicated to reporting warnings and errors.</li>
                 </ul>
@@ -750,10 +751,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 1.3</div>
                 <h3>Piping Commands Together</h3>
-                <p>The greatest philosophy of Linux is: 'Make each program do one thing well, and connect them together.' The pipe symbol `|` takes the output of one command and pours it directly into another command!</p>
-                <p>For example, `cat names.txt | sort | uniq` reads a list of names, alphabetizes them, and removes all duplicates in a fraction of a millisecond.</p>
+                <p>The greatest philosophy of Linux is: 'Make each program do one thing well, and connect them together.' The pipe symbol <code>|</code> takes the output of one command and pours it directly into another command!</p>
+                <p>For example, <code>cat names.txt | sort | uniq</code> reads a list of names, alphabetizes them, and removes all duplicates in a fraction of a millisecond.</p>
                 <ul>
-                    <li><strong>Pipe (`|`):</strong> Connects the stdout of the left program to the stdin of the right program.</li><li><strong>Unix Philosophy:</strong> Modular, composable tools that work together seamlessly.</li>
+                    <li><strong>Pipe (<code>|</code>):</strong> Connects the stdout of the left program to the stdin of the right program.</li><li><strong>Unix Philosophy:</strong> Modular, composable tools that work together seamlessly.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -811,7 +812,7 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-linuxprogramming_l1_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-linuxprogramming_l1_q2">
-            <div class="quiz-q-text">What does the pipe operator `|` do when used between two command-line programs?</div>
+            <div class="quiz-q-text">What does the pipe operator <code>|</code> do when used between two command-line programs?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l1_q2', 0)">A) It directs the stdout of the first program directly into the stdin of the second program</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l1_q2', 1)">B) It deletes both programs from the hard drive</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l1_q2', 2)">C) It restarts the computer</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l1_q2', 3)">D) It displays the two programs side-by-side on the monitor</button>
             </div>
@@ -857,10 +858,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 2.1</div>
                 <h3>The 'Everything is a File' Philosophy</h3>
-                <p>In Linux, files aren't just text documents and pictures. Your keyboard is a file (`/dev/input`), your hard drive is a file (`/dev/sda`), running processes are folders of files (`/proc`), and even network sockets are treated as files!</p>
-                <p>This profound design means a programmer can use the exact same functions (`open`, `read`, `write`, `close`) whether reading a text file on a disk or reading packets from a high-speed fiber optic card.</p>
+                <p>In Linux, files aren't just text documents and pictures. Your keyboard is a file (<code>/dev/input</code>), your hard drive is a file (<code>/dev/sda</code>), running processes are folders of files (<code>/proc</code>), and even network sockets are treated as files!</p>
+                <p>This profound design means a programmer can use the exact same functions (<code>open</code>, <code>read</code>, <code>write</code>, <code>close</code>) whether reading a text file on a disk or reading packets from a high-speed fiber optic card.</p>
                 <ul>
-                    <li><strong>Device Nodes (`/dev`):</strong> Character and block special files representing hardware peripherals.</li><li><strong>Procfs (`/proc`):</strong> Virtual filesystem exposing real-time kernel data structures and process state.</li>
+                    <li><strong>Device Nodes (<code>/dev</code>):</strong> Character and block special files representing hardware peripherals.</li><li><strong>Procfs (<code>/proc</code>):</strong> Virtual filesystem exposing real-time kernel data structures and process state.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -886,7 +887,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 2.3</div>
                 <h3>Octal Permissions (chmod 755)</h3>
                 <p>Security in Linux is enforced by permission bits: Read ($r=4$), Write ($w=2$), and Execute ($x=1$). These apply to three categories: Owner (User), Group, and Others.</p>
-                <p>Adding the numbers gives octal notation! For example, `chmod 755 script.sh` means Owner gets $4+2+1 = 7$ (rwx), Group gets $4+0+1 = 5$ (r-x), and Others get $4+0+1 = 5$ (r-x).</p>
+                <p>Adding the numbers gives octal notation! For example, <code>chmod 755 script.sh</code> means Owner gets $4+2+1 = 7$ (rwx), Group gets $4+0+1 = 5$ (r-x), and Others get $4+0+1 = 5$ (r-x).</p>
                 <ul>
                     <li><strong>Octal Bitmask:</strong> $4$ (Read) + $2$ (Write) + $1$ (Execute).</li><li><strong>UMASK:</strong> Default permission filter subtracted when new files or folders are created.</li>
                 </ul>
@@ -946,7 +947,7 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-linuxprogramming_l2_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-linuxprogramming_l2_q2">
-            <div class="quiz-q-text">What permissions does the octal command `chmod 644 document.txt` grant?</div>
+            <div class="quiz-q-text">What permissions does the octal command <code>chmod 644 document.txt</code> grant?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l2_q2', 0)">A) Owner: Read/Write (6), Group: Read-only (4), Others: Read-only (4)</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l2_q2', 1)">B) Owner: Read/Write/Execute (7), Group: None, Others: None</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l2_q2', 2)">C) Everyone has full administrative control</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l2_q2', 3)">D) The file is encrypted and locked permanently</button>
             </div>
@@ -992,10 +993,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 3.1</div>
                 <h3>The Process Tree and PID 1</h3>
-                <p>Every program running in Linux is a 'process' with a unique numerical Process ID (PID). When the Linux kernel boots up, it starts exactly one user-space process: PID 1 (typically `systemd` or `init`).</p>
+                <p>Every program running in Linux is a 'process' with a unique numerical Process ID (PID). When the Linux kernel boots up, it starts exactly one user-space process: PID 1 (typically <code>systemd</code> or <code>init</code>).</p>
                 <p>PID 1 is the great ancestor of every other process on the system. Every time a new process launches, it is created as a child of an existing parent process (PPID), forming a gigantic hierarchical family tree.</p>
                 <ul>
-                    <li><strong>PID 1 (`systemd`):</strong> The root init daemon responsible for adopting orphan processes and bringing up services.</li><li><strong>Process Lifecycle:</strong> Task States include Running (R), Sleeping (S/D), Stopped (T), and Zombie (Z).</li>
+                    <li><strong>PID 1 (<code>systemd</code>):</strong> The root init daemon responsible for adopting orphan processes and bringing up services.</li><li><strong>Process Lifecycle:</strong> Task States include Running (R), Sleeping (S/D), Stopped (T), and Zombie (Z).</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1006,8 +1007,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 3.2</div>
                 <h3>Asynchronous POSIX Signals</h3>
-                <p>Signals are software interrupts sent to a process to notify it of an event. When you press Ctrl+C in a terminal, the kernel sends `SIGINT` (Signal 2). When a memory fault happens, it sends `SIGSEGV` (Signal 11).</p>
-                <p>Processes can register custom signal handler functions using `sigaction()`. However, two signals can NEVER be caught, blocked, or ignored: `SIGKILL` (Signal 9) and `SIGSTOP` (Signal 19).</p>
+                <p>Signals are software interrupts sent to a process to notify it of an event. When you press Ctrl+C in a terminal, the kernel sends <code>SIGINT</code> (Signal 2). When a memory fault happens, it sends <code>SIGSEGV</code> (Signal 11).</p>
+                <p>Processes can register custom signal handler functions using <code>sigaction()</code>. However, two signals can NEVER be caught, blocked, or ignored: <code>SIGKILL</code> (Signal 9) and <code>SIGSTOP</code> (Signal 19).</p>
                 <ul>
                     <li><strong>SIGTERM (15):</strong> Polite request asking a process to clean up resources and terminate gracefully.</li><li><strong>SIGKILL (9):</strong> Instant, uncatchable termination executed directly by the kernel.</li><li><strong>SIGSEGV (11):</strong> Segmentation fault triggered by invalid memory access.</li>
                 </ul>
@@ -1020,10 +1021,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 3.3</div>
                 <h3>Zombie and Orphan Processes</h3>
-                <p>When a child process finishes execution, it exits and leaves an entry in the process table so its parent can read its exit code using `wait()` or `waitpid()`. While waiting for the parent, it is called a 'Zombie' process.</p>
+                <p>When a child process finishes execution, it exits and leaves an entry in the process table so its parent can read its exit code using <code>wait()</code> or <code>waitpid()</code>. While waiting for the parent, it is called a 'Zombie' process.</p>
                 <p>If a parent process dies before its child, the child becomes an 'Orphan'. PID 1 immediately adopts the orphan and reaps its exit status when it finishes, preventing system memory leaks.</p>
                 <ul>
-                    <li><strong>Zombie (Z state):</strong> A terminated process whose parent has not yet called `wait()` to collect its exit status.</li><li><strong>Orphan Reaping:</strong> PID 1 adopting child processes and harvesting their return codes.</li>
+                    <li><strong>Zombie (Z state):</strong> A terminated process whose parent has not yet called <code>wait()</code> to collect its exit status.</li><li><strong>Orphan Reaping:</strong> PID 1 adopting child processes and harvesting their return codes.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1083,7 +1084,7 @@ html,body{overflow-x:clip}
         <div class="quiz-q-wrap" id="q-linuxprogramming_l3_q2">
             <div class="quiz-q-text">What causes a process to become a Zombie in the Linux process table?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l3_q2', 0)">A) The child has terminated execution, but its parent has not yet called `wait()` or `waitpid()` to read its exit code</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l3_q2', 1)">B) The process was infected with malicious malware</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l3_q2', 2)">C) The computer ran out of physical RAM</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l3_q2', 3)">D) The process has been running for more than 24 hours</button>
+                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l3_q2', 0)">A) The child has terminated execution, but its parent has not yet called <code>wait()</code> or <code>waitpid()</code> to read its exit code</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l3_q2', 1)">B) The process was infected with malicious malware</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l3_q2', 2)">C) The computer ran out of physical RAM</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l3_q2', 3)">D) The process has been running for more than 24 hours</button>
             </div>
             <div class="quiz-explanation" id="exp-linuxprogramming_l3_q2"></div>
         </div>
@@ -1127,8 +1128,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 4.1</div>
                 <h3>The Fork-Exec Primitive Pattern</h3>
-                <p>Unlike operating systems with monolithic 'spawn_process' APIs, Linux separates process creation into two distinct system calls: `fork()` and `execve()`. This elegant separation gives developers complete control.</p>
-                <p>`fork()` clones the current process, duplicating its memory space using Copy-on-Write (CoW). The child returns 0, while the parent receives the child's PID. The child can manipulate file descriptors before calling `execve()` to replace its address space with a new binary.</p>
+                <p>Unlike operating systems with monolithic 'spawn_process' APIs, Linux separates process creation into two distinct system calls: <code>fork()</code> and <code>execve()</code>. This elegant separation gives developers complete control.</p>
+                <p><code>fork()</code> clones the current process, duplicating its memory space using Copy-on-Write (CoW). The child returns 0, while the parent receives the child's PID. The child can manipulate file descriptors before calling <code>execve()</code> to replace its address space with a new binary.</p>
                 <ul>
                     <li><strong>fork():</strong> Clones the caller process, returning PID in parent and 0 in child.</li><li><strong>execve():</strong> Overlays the current process image with a new executable program binary.</li><li><strong>Copy-on-Write (CoW):</strong> Virtual memory optimization delaying physical page copying until written to.</li>
                 </ul>
@@ -1141,8 +1142,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 4.2</div>
                 <h3>Low-Level File I/O: open, read, write, and lseek</h3>
-                <p>Standard C library functions (`fopen`, `fread`) are buffered user-space wrappers. The direct POSIX system calls are `open()`, `read()`, `write()`, and `close()`, which operate directly on integer file descriptors.</p>
-                <p>Using flags like `O_RDWR`, `O_CREAT`, `O_TRUNC`, and `O_APPEND`, you command the kernel directly. `lseek()` adjusts the byte offset pointer within an open file, enabling random access across massive datasets.</p>
+                <p>Standard C library functions (<code>fopen</code>, <code>fread</code>) are buffered user-space wrappers. The direct POSIX system calls are <code>open()</code>, <code>read()</code>, <code>write()</code>, and <code>close()</code>, which operate directly on integer file descriptors.</p>
+                <p>Using flags like <code>O_RDWR</code>, <code>O_CREAT</code>, <code>O_TRUNC</code>, and <code>O_APPEND</code>, you command the kernel directly. <code>lseek()</code> adjusts the byte offset pointer within an open file, enabling random access across massive datasets.</p>
                 <ul>
                     <li><strong>File Descriptor Table:</strong> Per-process array indexed by FD pointing to system-wide open file descriptions.</li><li><strong>O_SYNC / O_DIRECT:</strong> Bypassing Linux page cache for zero-overhead direct disk access.</li>
                 </ul>
@@ -1155,8 +1156,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 4.3</div>
                 <h3>Inter-Process Communication with Unnamed Pipes & dup2</h3>
-                <p>How does the shell implement `cat | grep`? It creates an unnamed pipe using `pipe(int fds[2])`. `fds[0]` is opened for reading, and `fds[1]` is opened for writing via a 64KB kernel ring buffer.</p>
-                <p>The parent calls `fork()`. The child uses `dup2(fds[1], STDOUT_FILENO)` to duplicate the write-end of the pipe onto its standard output, closes the spare descriptors, and invokes `execve()`. Data flows seamlessly between processes!</p>
+                <p>How does the shell implement <code>cat | grep</code>? It creates an unnamed pipe using <code>pipe(int fds[2])</code>. <code>fds[0]</code> is opened for reading, and <code>fds[1]</code> is opened for writing via a 64KB kernel ring buffer.</p>
+                <p>The parent calls <code>fork()</code>. The child uses <code>dup2(fds[1], STDOUT_FILENO)</code> to duplicate the write-end of the pipe onto its standard output, closes the spare descriptors, and invokes <code>execve()</code>. Data flows seamlessly between processes!</p>
                 <ul>
                     <li><strong>pipe(fds):</strong> Allocates a unidirectional data channel in kernel memory.</li><li><strong>dup2(oldfd, newfd):</strong> Atomically duplicates an open file descriptor onto a target index.</li>
                 </ul>
@@ -1171,7 +1172,7 @@ html,body{overflow-x:clip}
         <div class="lab-header">
             <div class="lab-tag">⚡ Interactive Laboratory L4</div>
             <div class="lab-title">Fork-Exec & Copy-on-Write Memory Lab</div>
-            <div class="lab-subtitle">Simulate `fork()` memory cloning with Copy-on-Write (CoW) page allocation and track physical memory footprint across write mutations.</div>
+            <div class="lab-subtitle">Simulate <code>fork()</code> memory cloning with Copy-on-Write (CoW) page allocation and track physical memory footprint across write mutations.</div>
         </div>
         <div class="lab-content">
             <div class="controls-grid">
@@ -1209,23 +1210,23 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 4 Conceptual Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-linuxprogramming_l4_q1">
-            <div class="quiz-q-text">What return values does `fork()` provide to the parent and child processes upon success?</div>
+            <div class="quiz-q-text">What return values does <code>fork()</code> provide to the parent and child processes upon success?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l4_q1', 0)">A) Returns the child's PID to the parent process, and returns 0 to the child process</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l4_q1', 1)">B) Returns 0 to both parent and child</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l4_q1', 2)">C) Returns -1 to the child and 1 to the parent</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l4_q1', 3)">D) Returns a string containing the child's hostname</button>
             </div>
             <div class="quiz-explanation" id="exp-linuxprogramming_l4_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-linuxprogramming_l4_q2">
-            <div class="quiz-q-text">How does Copy-on-Write (CoW) optimize process creation during a `fork()` call?</div>
+            <div class="quiz-q-text">How does Copy-on-Write (CoW) optimize process creation during a <code>fork()</code> call?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l4_q2', 0)">A) It marks memory pages as read-only and shares them between parent and child, physically copying a page only when one process writes to it</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l4_q2', 1)">B) It saves all data to floppy disks before launching the program</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l4_q2', 2)">C) It compresses RAM using gzip algorithms</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l4_q2', 3)">D) It deletes the parent's memory immediately</button>
             </div>
             <div class="quiz-explanation" id="exp-linuxprogramming_l4_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-linuxprogramming_l4_q3">
-            <div class="quiz-q-text">What does `dup2(oldfd, newfd)` do in Linux systems programming?</div>
+            <div class="quiz-q-text">What does <code>dup2(oldfd, newfd)</code> do in Linux systems programming?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l4_q3', 0)">A) It duplicates `oldfd` onto `newfd`, closing `newfd` first if it was already open, atomically redirecting the stream</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l4_q3', 1)">B) It deletes both file descriptors from the system</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l4_q3', 2)">C) It doubles the size of the file on disk</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l4_q3', 3)">D) It prints the file to the physical printer</button>
+                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l4_q3', 0)">A) It duplicates <code>oldfd</code> onto <code>newfd</code>, closing <code>newfd</code> first if it was already open, atomically redirecting the stream</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l4_q3', 1)">B) It deletes both file descriptors from the system</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l4_q3', 2)">C) It doubles the size of the file on disk</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l4_q3', 3)">D) It prints the file to the physical printer</button>
             </div>
             <div class="quiz-explanation" id="exp-linuxprogramming_l4_q3"></div>
         </div>
@@ -1276,8 +1277,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 5.2</div>
                 <h3>Memory-Mapped I/O (mmap)</h3>
-                <p>Instead of repeatedly calling `read()` and `write()` (which copies data from kernel page cache into user buffers), high-performance software uses `mmap()`. `mmap()` maps a file directly into the process's virtual address space.</p>
-                <p>The developer accesses file contents by dereferencing a regular C pointer (`char *data`). Reading triggers demand paging directly into the page cache; writing with `MAP_SHARED` marks pages dirty, and the kernel flushes them to disk asynchronously.</p>
+                <p>Instead of repeatedly calling <code>read()</code> and <code>write()</code> (which copies data from kernel page cache into user buffers), high-performance software uses <code>mmap()</code>. <code>mmap()</code> maps a file directly into the process's virtual address space.</p>
+                <p>The developer accesses file contents by dereferencing a regular C pointer (<code>char *data</code>). Reading triggers demand paging directly into the page cache; writing with <code>MAP_SHARED</code> marks pages dirty, and the kernel flushes them to disk asynchronously.</p>
                 <ul>
                     <li><strong>Zero-Copy I/O:</strong> Eliminates extra data copies between kernel buffers and user-space memory.</li><li><strong>MAP_SHARED vs MAP_PRIVATE:</strong> Shared writes flush to disk; private writes trigger Copy-on-Write.</li>
                 </ul>
@@ -1290,10 +1291,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 5.3</div>
                 <h3>POSIX Threads (pthreads) and Synchronization</h3>
-                <p>Unlike processes (which have isolated memory), threads created with `pthread_create()` share the same virtual address space, heap, and open file descriptors, having only private registers and stack frames.</p>
-                <p>Because threads share memory, concurrent writes cause data races. We synchronize access using `pthread_mutex_t` (mutual exclusion locks) and coordinate worker threads using `pthread_cond_t` (condition variables).</p>
+                <p>Unlike processes (which have isolated memory), threads created with <code>pthread_create()</code> share the same virtual address space, heap, and open file descriptors, having only private registers and stack frames.</p>
+                <p>Because threads share memory, concurrent writes cause data races. We synchronize access using <code>pthread_mutex_t</code> (mutual exclusion locks) and coordinate worker threads using <code>pthread_cond_t</code> (condition variables).</p>
                 <ul>
-                    <li><strong>Mutex (`pthread_mutex_lock`):</strong> Ensures only one thread executes a critical section at a time.</li><li><strong>Futex (Fast Userspace Mutex):</strong> Linux kernel primitive avoiding system call overhead when locks are uncontended.</li>
+                    <li><strong>Mutex (<code>pthread_mutex_lock</code>):</strong> Ensures only one thread executes a critical section at a time.</li><li><strong>Futex (Fast Userspace Mutex):</strong> Linux kernel primitive avoiding system call overhead when locks are uncontended.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1306,7 +1307,7 @@ html,body{overflow-x:clip}
         <div class="lab-header">
             <div class="lab-tag">⚡ Interactive Laboratory L5</div>
             <div class="lab-title">MMAP vs Read() Throughput & Page Fault Lab</div>
-            <div class="lab-subtitle">Simulate reading a multi-gigabyte dataset comparing `read()` system call buffer copies versus `mmap()` demand zero-copy paging.</div>
+            <div class="lab-subtitle">Simulate reading a multi-gigabyte dataset comparing <code>read()</code> system call buffer copies versus <code>mmap()</code> demand zero-copy paging.</div>
         </div>
         <div class="lab-content">
             <div class="controls-grid">
@@ -1344,7 +1345,7 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 5 Conceptual Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-linuxprogramming_l5_q1">
-            <div class="quiz-q-text">Why is `mmap()` significantly faster than standard `read()` for large file processing?</div>
+            <div class="quiz-q-text">Why is <code>mmap()</code> significantly faster than standard <code>read()</code> for large file processing?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l5_q1', 0)">A) It avoids copying data between the kernel page cache and user-space buffers, providing zero-copy pointer access</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l5_q1', 1)">B) It converts file contents into binary machine code</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l5_q1', 2)">C) It skips reading the hard drive completely</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l5_q1', 3)">D) It doubles the CPU clock frequency</button>
             </div>
@@ -1358,7 +1359,7 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-linuxprogramming_l5_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-linuxprogramming_l5_q3">
-            <div class="quiz-q-text">What distinguishes POSIX threads (pthreads) from child processes created by `fork()`?</div>
+            <div class="quiz-q-text">What distinguishes POSIX threads (pthreads) from child processes created by <code>fork()</code>?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l5_q3', 0)">A) Threads share the same virtual address space and heap, whereas processes have isolated virtual address spaces</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l5_q3', 1)">B) Threads cannot run on multi-core processors</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l5_q3', 2)">C) Threads have their own private file descriptor tables</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l5_q3', 3)">D) Processes cannot execute C code</button>
             </div>
@@ -1397,8 +1398,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 6.1</div>
                 <h3>The C10K to C1000K Problem: From Select/Poll to Epoll</h3>
-                <p>Traditional `select()` and `poll()` APIs scan linearly through an array of file descriptors on every single call—an $O(N)$ operation that collapses when managing 100,000 concurrent connections.</p>
-                <p>Linux `epoll` solves this with an $O(1)$ event-driven architecture. The kernel tracks registered sockets in a red-black tree and appends ready events to a ready list. `epoll_wait()` sleeps until events arrive, returning only the ready file descriptors!</p>
+                <p>Traditional <code>select()</code> and <code>poll()</code> APIs scan linearly through an array of file descriptors on every single call—an $O(N)$ operation that collapses when managing 100,000 concurrent connections.</p>
+                <p>Linux <code>epoll</code> solves this with an $O(1)$ event-driven architecture. The kernel tracks registered sockets in a red-black tree and appends ready events to a ready list. <code>epoll_wait()</code> sleeps until events arrive, returning only the ready file descriptors!</p>
                 <ul>
                     <li><strong>epoll_create1 / epoll_ctl:</strong> Registers sockets in an internal kernel red-black tree.</li><li><strong>epoll_wait:</strong> Wakes only when events occur, achieving $O(1)$ event dispatch independent of total monitored sockets.</li>
                 </ul>
@@ -1411,10 +1412,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 6.2</div>
                 <h3>Edge-Triggered (EPOLLET) vs Level-Triggered Modes</h3>
-                <p>In Level-Triggered mode (default), `epoll_wait()` notifies you repeatedly as long as data remains in the socket buffer. In Edge-Triggered mode (`EPOLLET`), it notifies you only when new state changes occur (e.g. new data arrives).</p>
-                <p>Edge-triggered mode requires non-blocking sockets (`O_NONBLOCK`). The server must read in a loop until receiving `EAGAIN` or `EWOULDBLOCK`, preventing missed notifications while eliminating spurious wakeups in high-throughput engines.</p>
+                <p>In Level-Triggered mode (default), <code>epoll_wait()</code> notifies you repeatedly as long as data remains in the socket buffer. In Edge-Triggered mode (<code>EPOLLET</code>), it notifies you only when new state changes occur (e.g. new data arrives).</p>
+                <p>Edge-triggered mode requires non-blocking sockets (<code>O_NONBLOCK</code>). The server must read in a loop until receiving <code>EAGAIN</code> or <code>EWOULDBLOCK</code>, preventing missed notifications while eliminating spurious wakeups in high-throughput engines.</p>
                 <ul>
-                    <li><strong>Level-Triggered:</strong> Wakes as long as buffer has unread bytes.</li><li><strong>Edge-Triggered (ET):</strong> Wakes only on transition edge; requires draining buffer until `EAGAIN`.</li>
+                    <li><strong>Level-Triggered:</strong> Wakes as long as buffer has unread bytes.</li><li><strong>Edge-Triggered (ET):</strong> Wakes only on transition edge; requires draining buffer until <code>EAGAIN</code>.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1425,8 +1426,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 6.3</div>
                 <h3>io_uring: The Asynchronous Ring Buffer Revolution</h3>
-                <p>Even with epoll, every `read()` and `write()` requires a user-to-kernel context switch. Linux `io_uring` introduces two lockless circular ring buffers shared between user space and the kernel: Submission Queue (SQ) and Completion Queue (CQ).</p>
-                <p>User space writes I/O requests into the SQ and rings a doorbell (or enables kernel polling `IORING_SETUP_SQPOLL`). The kernel processes submissions asynchronously and posts completions to the CQ with ZERO system calls!</p>
+                <p>Even with epoll, every <code>read()</code> and <code>write()</code> requires a user-to-kernel context switch. Linux <code>io_uring</code> introduces two lockless circular ring buffers shared between user space and the kernel: Submission Queue (SQ) and Completion Queue (CQ).</p>
+                <p>User space writes I/O requests into the SQ and rings a doorbell (or enables kernel polling <code>IORING_SETUP_SQPOLL</code>). The kernel processes submissions asynchronously and posts completions to the CQ with ZERO system calls!</p>
                 <ul>
                     <li><strong>Submission Queue (SQ):</strong> User space submits batched I/O operations locklessly.</li><li><strong>Completion Queue (CQ):</strong> Kernel posts completed I/O results with return codes.</li><li><strong>Kernel Polling (SQPOLL):</strong> Dedicated kernel thread processes requests with zero syscalls.</li>
                 </ul>
@@ -1441,7 +1442,7 @@ html,body{overflow-x:clip}
         <div class="lab-header">
             <div class="lab-tag">⚡ Interactive Laboratory L6</div>
             <div class="lab-title">Epoll vs io_uring IOPS & Syscall Scaling Lab</div>
-            <div class="lab-subtitle">Benchmark event processing throughput and system call counts across `select`, `epoll`, and `io_uring` across 1,000 to 100,000 concurrent sockets.</div>
+            <div class="lab-subtitle">Benchmark event processing throughput and system call counts across <code>select</code>, <code>epoll</code>, and <code>io_uring</code> across 1,000 to 100,000 concurrent sockets.</div>
         </div>
         <div class="lab-content">
             <div class="controls-grid">
@@ -1479,21 +1480,21 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 6 Conceptual Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-linuxprogramming_l6_q1">
-            <div class="quiz-q-text">Why does `epoll` scale efficiently to hundreds of thousands of concurrent sockets while `select` does not?</div>
+            <div class="quiz-q-text">Why does <code>epoll</code> scale efficiently to hundreds of thousands of concurrent sockets while <code>select</code> does not?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l6_q1', 0)">A) `epoll` monitors sockets via kernel red-black trees and returns only ready events in $O(1)$ time, avoiding $O(N)$ linear scans</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l6_q1', 1)">B) `epoll` requires fiber optic internet cables</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l6_q1', 2)">C) `epoll` drops all incoming connections</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l6_q1', 3)">D) `select` is disabled on 64-bit operating systems</button>
+                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l6_q1', 0)">A) <code>epoll</code> monitors sockets via kernel red-black trees and returns only ready events in $O(1)$ time, avoiding $O(N)$ linear scans</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l6_q1', 1)">B) <code>epoll</code> requires fiber optic internet cables</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l6_q1', 2)">C) <code>epoll</code> drops all incoming connections</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l6_q1', 3)">D) <code>select</code> is disabled on 64-bit operating systems</button>
             </div>
             <div class="quiz-explanation" id="exp-linuxprogramming_l6_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-linuxprogramming_l6_q2">
-            <div class="quiz-q-text">When using `epoll` in Edge-Triggered (EPOLLET) mode, what must a server program do when notified of incoming data?</div>
+            <div class="quiz-q-text">When using <code>epoll</code> in Edge-Triggered (EPOLLET) mode, what must a server program do when notified of incoming data?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l6_q2', 0)">A) Read in a loop using non-blocking sockets until `read()` returns -1 with `errno == EAGAIN` or `EWOULDBLOCK`</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l6_q2', 1)">B) Immediately call `close()` on the socket</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l6_q2', 2)">C) Read exactly 1 byte and sleep for 10 seconds</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l6_q2', 3)">D) Send a SIGKILL signal to the client</button>
+                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l6_q2', 0)">A) Read in a loop using non-blocking sockets until <code>read()</code> returns -1 with <code>errno == EAGAIN</code> or <code>EWOULDBLOCK</code></button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l6_q2', 1)">B) Immediately call <code>close()</code> on the socket</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l6_q2', 2)">C) Read exactly 1 byte and sleep for 10 seconds</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l6_q2', 3)">D) Send a SIGKILL signal to the client</button>
             </div>
             <div class="quiz-explanation" id="exp-linuxprogramming_l6_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-linuxprogramming_l6_q3">
-            <div class="quiz-q-text">How does Linux `io_uring` eliminate system call overhead during high-volume asynchronous I/O?</div>
+            <div class="quiz-q-text">How does Linux <code>io_uring</code> eliminate system call overhead during high-volume asynchronous I/O?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l6_q3', 0)">A) By utilizing shared lockless circular ring buffers (SQ and CQ) between user space and kernel, optionally polled by a kernel thread</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l6_q3', 1)">B) By running all user programs in kernel ring 0</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l6_q3', 2)">C) By storing all data in the CPU L1 cache forever</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l6_q3', 3)">D) By disabling operating system security checks</button>
             </div>
@@ -1532,8 +1533,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 7.1</div>
                 <h3>Virtual File System (VFS) Internals & Dentry Caches</h3>
-                <p>The Linux VFS provides an object-oriented abstraction layer inside the kernel. It defines four primary objects: `super_block` (filesystem instance), `inode` (file metadata), `dentry` (directory entry cache), and `file` (open file instance).</p>
-                <p>The Dentry Cache (dcache) caches path lookups in a lockless RCU (Read-Copy-Update) hash table. When you resolve `/usr/bin/python`, the kernel traverses cached dentries without issuing single physical disk reads!</p>
+                <p>The Linux VFS provides an object-oriented abstraction layer inside the kernel. It defines four primary objects: <code>super_block</code> (filesystem instance), <code>inode</code> (file metadata), <code>dentry</code> (directory entry cache), and <code>file</code> (open file instance).</p>
+                <p>The Dentry Cache (dcache) caches path lookups in a lockless RCU (Read-Copy-Update) hash table. When you resolve <code>/usr/bin/python</code>, the kernel traverses cached dentries without issuing single physical disk reads!</p>
                 <ul>
                     <li><strong>Dentry Cache (dcache):</strong> High-speed kernel cache of directory path components.</li><li><strong>Read-Copy-Update (RCU):</strong> Lockless concurrency synchronization mechanism enabling ultra-fast read traversals.</li>
                 </ul>
@@ -1547,7 +1548,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 7.2</div>
                 <h3>Extended Berkeley Packet Filter (eBPF) Tracing</h3>
                 <p>eBPF is a revolutionary technology that allows running sandboxed bytecode inside the Linux kernel without modifying kernel source code or loading unstable kernel modules. The in-kernel verifier guarantees the eBPF program cannot crash the kernel or loop indefinitely.</p>
-                <p>Using kprobes, uprobes, and tracepoints, eBPF hooks into kernel functions (like `sys_enter_execve` or `tcp_v4_connect`), collecting nanosecond-level performance telemetry and executing custom packet filtering at 100 Gbps speeds!</p>
+                <p>Using kprobes, uprobes, and tracepoints, eBPF hooks into kernel functions (like <code>sys_enter_execve</code> or <code>tcp_v4_connect</code>), collecting nanosecond-level performance telemetry and executing custom packet filtering at 100 Gbps speeds!</p>
                 <ul>
                     <li><strong>In-Kernel Verifier:</strong> Proves eBPF bytecode safety, terminating loops and memory bounds.</li><li><strong>BPF Maps:</strong> High-performance shared key-value hash tables bridging kernel bytecode and user-space tooling.</li>
                 </ul>
@@ -1561,7 +1562,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 7.3</div>
                 <h3>Cgroups v2 & SCHED_DEADLINE Real-Time Tasks</h3>
                 <p>Modern containers (Docker, Kubernetes) rely on Linux Control Groups (cgroups v2) to enforce hard hierarchical limits on CPU shares, memory caps, and I/O bandwidth via unified controllers.</p>
-                <p>For hard real-time fab robotics requiring guaranteed sub-microsecond deadlines, the Linux kernel provides `SCHED_DEADLINE`. Utilizing Earliest Deadline First (EDF) scheduling, it guarantees tasks complete before their deadline or reserves CPU bandwidth.</p>
+                <p>For hard real-time fab robotics requiring guaranteed sub-microsecond deadlines, the Linux kernel provides <code>SCHED_DEADLINE</code>. Utilizing Earliest Deadline First (EDF) scheduling, it guarantees tasks complete before their deadline or reserves CPU bandwidth.</p>
                 <ul>
                     <li><strong>Cgroups v2:</strong> Unified hierarchy governing CPU, memory, and blkio resource limits.</li><li><strong>SCHED_DEADLINE:</strong> Hard real-time scheduler governed by runtime ($Q_i$), deadline ($D_i$), and period ($P_i$).</li>
                 </ul>
@@ -1576,7 +1577,7 @@ html,body{overflow-x:clip}
         <div class="lab-header">
             <div class="lab-tag">⚡ Interactive Laboratory L7</div>
             <div class="lab-title">eBPF Tracing Overhead & SCHED_DEADLINE Latency Lab</div>
-            <div class="lab-subtitle">Simulate attaching eBPF kprobe hooks to kernel system calls and configure `SCHED_DEADLINE` parameters to verify zero missed deadlines.</div>
+            <div class="lab-subtitle">Simulate attaching eBPF kprobe hooks to kernel system calls and configure <code>SCHED_DEADLINE</code> parameters to verify zero missed deadlines.</div>
         </div>
         <div class="lab-content">
             <div class="controls-grid">
@@ -1628,7 +1629,7 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-linuxprogramming_l7_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-linuxprogramming_l7_q3">
-            <div class="quiz-q-text">What three parameters govern a real-time task under the Linux `SCHED_DEADLINE` scheduler?</div>
+            <div class="quiz-q-text">What three parameters govern a real-time task under the Linux <code>SCHED_DEADLINE</code> scheduler?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l7_q3', 0)">A) Runtime ($Q_i$), Deadline ($D_i$), and Period ($P_i$)</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l7_q3', 1)">B) Username, Password, and Email</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l7_q3', 2)">C) File size, File count, and Directory name</button>                <button class="quiz-option" onclick="checkQuiz('linuxprogramming_l7_q3', 3)">D) IP address, Port number, and MAC address</button>
             </div>
@@ -1823,7 +1824,7 @@ var quizAnswers = {
     },
     "linuxprogramming_l1_q3": {
         "correct": 0,
-        "exp": "`pwd` stands for Print Working Directory and outputs the absolute path of your current location in the filesystem."
+        "exp": "pwd stands for Print Working Directory and outputs the absolute path of your current location in the filesystem."
     },
     "linuxprogramming_l2_q1": {
         "correct": 0,
@@ -1835,7 +1836,7 @@ var quizAnswers = {
     },
     "linuxprogramming_l2_q3": {
         "correct": 0,
-        "exp": "Deleting a file invokes `unlink()`. The kernel decrements the inode link count; data blocks are freed only when link count reaches zero and no open file handles remain."
+        "exp": "Deleting a file invokes unlink(). The kernel decrements the inode link count; data blocks are freed only when link count reaches zero and no open file handles remain."
     },
     "linuxprogramming_l3_q1": {
         "correct": 0,
@@ -1843,15 +1844,15 @@ var quizAnswers = {
     },
     "linuxprogramming_l3_q2": {
         "correct": 0,
-        "exp": "A zombie is a terminated process that still occupies an entry in the process table solely to hold its exit status until the parent retrieves it via `waitpid()`."
+        "exp": "A zombie is a terminated process that still occupies an entry in the process table solely to hold its exit status until the parent retrieves it via waitpid()."
     },
     "linuxprogramming_l3_q3": {
         "correct": 0,
-        "exp": "Orphaned processes are adopted by PID 1, which periodically invokes `wait()` to collect their exit codes and prevent persistent zombies."
+        "exp": "Orphaned processes are adopted by PID 1, which periodically invokes wait() to collect their exit codes and prevent persistent zombies."
     },
     "linuxprogramming_l4_q1": {
         "correct": 0,
-        "exp": "`fork()` returns twice: the parent receives the new child's positive PID, while the newly created child process receives 0."
+        "exp": "fork() returns twice: the parent receives the new child's positive PID, while the newly created child process receives 0."
     },
     "linuxprogramming_l4_q2": {
         "correct": 0,
@@ -1859,11 +1860,11 @@ var quizAnswers = {
     },
     "linuxprogramming_l4_q3": {
         "correct": 0,
-        "exp": "`dup2()` atomically closes `newfd` (if open) and assigns it to refer to the same open file description as `oldfd`, frequently used for I/O redirection."
+        "exp": "dup2() atomically closes newfd (if open) and assigns it to refer to the same open file description as oldfd, frequently used for I/O redirection."
     },
     "linuxprogramming_l5_q1": {
         "correct": 0,
-        "exp": "`mmap()` maps file pages directly into user virtual address space, eliminating the kernel-to-user memory copy overhead incurred by `read()`."
+        "exp": "mmap() maps file pages directly into user virtual address space, eliminating the kernel-to-user memory copy overhead incurred by read()."
     },
     "linuxprogramming_l5_q2": {
         "correct": 0,
@@ -1875,15 +1876,15 @@ var quizAnswers = {
     },
     "linuxprogramming_l6_q1": {
         "correct": 0,
-        "exp": "`select` requires passing and scanning the entire descriptor set on every call ($O(N)$), whereas `epoll` maintains state in the kernel and returns only active ready events in $O(\\text{events})$ time."
+        "exp": "select requires passing and scanning the entire descriptor set on every call ($O(N)$), whereas epoll maintains state in the kernel and returns only active ready events in $O(\\text{events})$ time."
     },
     "linuxprogramming_l6_q2": {
         "correct": 0,
-        "exp": "Edge-triggered notifications fire only on state changes; to avoid starvation, you must drain the socket buffer until it returns `EAGAIN`."
+        "exp": "Edge-triggered notifications fire only on state changes; to avoid starvation, you must drain the socket buffer until it returns EAGAIN."
     },
     "linuxprogramming_l6_q3": {
         "correct": 0,
-        "exp": "`io_uring` uses memory-mapped submission and completion queues, allowing zero-syscall operation when combined with kernel submission polling (`IORING_SETUP_SQPOLL`)."
+        "exp": "io_uring uses memory-mapped submission and completion queues, allowing zero-syscall operation when combined with kernel submission polling (IORING_SETUP_SQPOLL)."
     },
     "linuxprogramming_l7_q1": {
         "correct": 0,
@@ -1895,7 +1896,7 @@ var quizAnswers = {
     },
     "linuxprogramming_l7_q3": {
         "correct": 0,
-        "exp": "`SCHED_DEADLINE` uses the Constant Bandwidth Server (CBS) and Earliest Deadline First (EDF) model parameterized by runtime ($Q$), deadline ($D$), and period ($P$)."
+        "exp": "SCHED_DEADLINE uses the Constant Bandwidth Server (CBS) and Earliest Deadline First (EDF) model parameterized by runtime ($Q$), deadline ($D$), and period ($P$)."
     }
 };
 

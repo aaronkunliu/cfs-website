@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -737,7 +738,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 1.2</div>
                 <h3>Computational Algorithms & Implementation in R for Tidy Data Philosophy & Normal Forms</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how tidy data philosophy & normal forms is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during tidy data philosophy & normal forms.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -847,8 +848,8 @@ html,body{overflow-x:clip}
     <div class="level-header">
         <div>
             <div class="level-meta-badge">Academic Level 2</div>
-            <div class="level-title">Grammar of Data Manipulation (`dplyr`) (Tier 2)</div>
-            <div class="level-subtitle">Core manipulation verbs: `filter`, `select`, `mutate`, `arrange`, `summarise`, and grouped operations.</div>
+            <div class="level-title">Grammar of Data Manipulation (<code>dplyr</code>) (Tier 2)</div>
+            <div class="level-subtitle">Core manipulation verbs: <code>filter</code>, <code>select</code>, <code>mutate</code>, <code>arrange</code>, <code>summarise</code>, and grouped operations.</div>
         </div>
     </div>
 
@@ -856,11 +857,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 2.1</div>
-                <h3>Mathematical Foundations of Grammar of Data Manipulation (`dplyr`)</h3>
-                <p>At Academic Level 2, Data Cleaning & Transformation establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing grammar of data manipulation (`dplyr`). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
+                <h3>Mathematical Foundations of Grammar of Data Manipulation (<code>dplyr</code>)</h3>
+                <p>At Academic Level 2, Data Cleaning & Transformation establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing grammar of data manipulation (<code>dplyr</code>). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
                 <p>Statistical theory in Tidy data restructuring, dplyr verbs, missing data imputation, string processing, and data.table optimization demands rigorous verification of regularity conditions, parameter identifiability, and convergence in probability. Without exact mathematical formulation at Level 2, analytical procedures risk severe model misspecification, inflated false discovery rates, or catastrophic estimation divergence in high-dimensional observational spaces.</p>
                 <ul>
-                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing grammar of data manipulation (`dplyr`) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
+                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing grammar of data manipulation (<code>dplyr</code>) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -870,11 +871,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 2.2</div>
-                <h3>Computational Algorithms & Implementation in R for Grammar of Data Manipulation (`dplyr`)</h3>
-                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how grammar of data manipulation (`dplyr`) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <h3>Computational Algorithms & Implementation in R for Grammar of Data Manipulation (<code>dplyr</code>)</h3>
+                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how grammar of data manipulation (<code>dplyr</code>) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
-                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during grammar of data manipulation (`dplyr`).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
+                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during grammar of data manipulation (<code>dplyr</code>).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -884,8 +885,8 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 2.3</div>
-                <h3>Semiconductor Foundry Analytics & Industrial Applications of Grammar of Data Manipulation (`dplyr`)</h3>
-                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing grammar of data manipulation (`dplyr`) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
+                <h3>Semiconductor Foundry Analytics & Industrial Applications of Grammar of Data Manipulation (<code>dplyr</code>)</h3>
+                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing grammar of data manipulation (<code>dplyr</code>) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
                 <p>From wafer start planning to post-burn-in reliability screening, applying Tidy data restructuring, dplyr verbs, missing data imputation, string processing, and data.table optimization guarantees 99.999% operational precision, automated anomaly detection, and rapid yield ramp-up. By embedding these statistical frameworks within ChipFoundryServices OS, foundry partners gain verifiable analytical pipelines that safeguard capital investments and accelerate time-to-market.</p>
                 <ul>
                     <li><strong>Foundry Yield & Metrology:</strong> Translating Level 2 statistical insights into wafer-level defect reduction and Cpk enhancements.</li><li><strong>Enterprise Production Protocols:</strong> Automated reproducible reporting, audit trails, and real-time fab decision support.</li>
@@ -939,23 +940,23 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 2 Conceptual & Practical Statistical Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-rdatacleaningtransform_l2_q1">
-            <div class="quiz-q-text">In Data Cleaning & Transformation (Tier 2: Grammar of Data Manipulation (`dplyr`)), which statement accurately defines the theoretical foundation and mathematical invariant governing core manipulation verbs: `filter`, `select`, `mutate`, `arrange`, `summarise`, and grouped operations?</div>
+            <div class="quiz-q-text">In Data Cleaning & Transformation (Tier 2: Grammar of Data Manipulation (<code>dplyr</code>)), which statement accurately defines the theoretical foundation and mathematical invariant governing core manipulation verbs: <code>filter</code>, <code>select</code>, <code>mutate</code>, <code>arrange</code>, <code>summarise</code>, and grouped operations?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q1', 0)">A) It permits uncontrolled global pointer arithmetic, allowing arbitrary memory mutation across thread boundaries without garbage collection.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q1', 1)">B) It establishes strict semantic type immutability, copy-on-modify memory semantics, and functional closure scoping to guarantee deterministic data pipelines for core manipulation verbs: `filter`, `select`, `mutate`, `arrange`, `summarise`, and grouped operations.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q1', 2)">C) It treats all numeric variables as unindexed raw character strings parsed sequentially at runtime without floating-point representation.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q1', 3)">D) It eliminates environment closures, forcing all function arguments to be evaluated as global static singletons.</button>
+                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q1', 0)">A) It permits uncontrolled global pointer arithmetic, allowing arbitrary memory mutation across thread boundaries without garbage collection.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q1', 1)">B) It establishes strict semantic type immutability, copy-on-modify memory semantics, and functional closure scoping to guarantee deterministic data pipelines for core manipulation verbs: <code>filter</code>, <code>select</code>, <code>mutate</code>, <code>arrange</code>, <code>summarise</code>, and grouped operations.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q1', 2)">C) It treats all numeric variables as unindexed raw character strings parsed sequentially at runtime without floating-point representation.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q1', 3)">D) It eliminates environment closures, forcing all function arguments to be evaluated as global static singletons.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdatacleaningtransform_l2_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rdatacleaningtransform_l2_q2">
-            <div class="quiz-q-text">Regarding Grammar of Data Manipulation (`dplyr`) (Tier 2), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{TidyPipeline}: \mathbf{X} \mid&gt; \operatorname{filter}(\mathbf{c}) \mid&gt; \operatorname{mutate}(\mathbf{z} = f(\mathbf{y})) \mid&gt; \operatorname{summarise}(\mu = \bar{\mathbf{z}})$ in the context of core manipulation verbs: `filter`, `select`, `mutate`, `arrange`, `summarise`, and grouped operations?</div>
+            <div class="quiz-q-text">Regarding Grammar of Data Manipulation (<code>dplyr</code>) (Tier 2), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{TidyPipeline}: \mathbf{X} \mid&gt; \operatorname{filter}(\mathbf{c}) \mid&gt; \operatorname{mutate}(\mathbf{z} = f(\mathbf{y})) \mid&gt; \operatorname{summarise}(\mu = \bar{\mathbf{z}})$ in the context of core manipulation verbs: <code>filter</code>, <code>select</code>, <code>mutate</code>, <code>arrange</code>, <code>summarise</code>, and grouped operations?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q2', 0)">A) The algorithm evaluates $\text{TidyPipeline}: \mathbf{X} \mid&gt; \operatorname{filter}(\mathbf{c}) \mid&gt; \operatorname{mutate}(\mathbf{z} = f(\mathbf{y})) \mid&gt; \operatorname{summarise}(\mu = \bar{\mathbf{z}})$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during core manipulation verbs: `filter`, `select`, `mutate`, `arrange`, `summarise`, and grouped operations.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q2', 1)">B) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q2', 2)">C) The system replaces all terms in $\text{TidyPipeline}: \mathbf{X} \mid&gt; \operatorname{filter}(\mathbf{c}) \mid&gt; \operatorname{mutate}(\mathbf{z} = f(\mathbf{y})) \mid&gt; \operatorname{summarise}(\mu = \bar{\mathbf{z}})$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q2', 3)">D) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>
+                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q2', 0)">A) The algorithm evaluates $\text{TidyPipeline}: \mathbf{X} \mid&gt; \operatorname{filter}(\mathbf{c}) \mid&gt; \operatorname{mutate}(\mathbf{z} = f(\mathbf{y})) \mid&gt; \operatorname{summarise}(\mu = \bar{\mathbf{z}})$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during core manipulation verbs: <code>filter</code>, <code>select</code>, <code>mutate</code>, <code>arrange</code>, <code>summarise</code>, and grouped operations.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q2', 1)">B) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q2', 2)">C) The system replaces all terms in $\text{TidyPipeline}: \mathbf{X} \mid&gt; \operatorname{filter}(\mathbf{c}) \mid&gt; \operatorname{mutate}(\mathbf{z} = f(\mathbf{y})) \mid&gt; \operatorname{summarise}(\mu = \bar{\mathbf{z}})$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q2', 3)">D) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdatacleaningtransform_l2_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rdatacleaningtransform_l2_q3">
-            <div class="quiz-q-text">When deploying Grammar of Data Manipulation (`dplyr`) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for core manipulation verbs: `filter`, `select`, `mutate`, `arrange`, `summarise`, and grouped operations?</div>
+            <div class="quiz-q-text">When deploying Grammar of Data Manipulation (<code>dplyr</code>) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for core manipulation verbs: <code>filter</code>, <code>select</code>, <code>mutate</code>, <code>arrange</code>, <code>summarise</code>, and grouped operations?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q3', 0)">A) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q3', 1)">B) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q3', 2)">C) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for core manipulation verbs: `filter`, `select`, `mutate`, `arrange`, `summarise`, and grouped operations.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q3', 3)">D) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>
+                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q3', 0)">A) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q3', 1)">B) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q3', 2)">C) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for core manipulation verbs: <code>filter</code>, <code>select</code>, <code>mutate</code>, <code>arrange</code>, <code>summarise</code>, and grouped operations.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l2_q3', 3)">D) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdatacleaningtransform_l2_q3"></div>
         </div>
@@ -968,7 +969,7 @@ html,body{overflow-x:clip}
     <div class="cert-card">
         <div class="cert-info">
             <h4>Level 2 Completed: Data Cleaning & Transformation Level 2 Certificate of Mastery</h4>
-            <p>Conferred by Chip Foundry Services for demonstrated excellence in grammar of data manipulation (`dplyr`) and verified computational statistical simulation performance.</p>
+            <p>Conferred by Chip Foundry Services for demonstrated excellence in grammar of data manipulation (<code>dplyr</code>) and verified computational statistical simulation performance.</p>
         </div>
         <div class="cert-form">
             <input type="text" class="cert-input" id="cfsrcleaning2_name" placeholder="Enter your full name">
@@ -982,8 +983,8 @@ html,body{overflow-x:clip}
     <div class="level-header">
         <div>
             <div class="level-meta-badge">Academic Level 3</div>
-            <div class="level-title">Reshaping & Relational Joins (`tidyr`) (Tier 3)</div>
-            <div class="level-subtitle">Pivoting longer (`pivot_longer`), pivoting wider (`pivot_wider`), mutating joins, and filtering joins.</div>
+            <div class="level-title">Reshaping & Relational Joins (<code>tidyr</code>) (Tier 3)</div>
+            <div class="level-subtitle">Pivoting longer (<code>pivot_longer</code>), pivoting wider (<code>pivot_wider</code>), mutating joins, and filtering joins.</div>
         </div>
     </div>
 
@@ -991,11 +992,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.1</div>
-                <h3>Mathematical Foundations of Reshaping & Relational Joins (`tidyr`)</h3>
-                <p>At Academic Level 3, Data Cleaning & Transformation establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing reshaping & relational joins (`tidyr`). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
+                <h3>Mathematical Foundations of Reshaping & Relational Joins (<code>tidyr</code>)</h3>
+                <p>At Academic Level 3, Data Cleaning & Transformation establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing reshaping & relational joins (<code>tidyr</code>). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
                 <p>Statistical theory in Tidy data restructuring, dplyr verbs, missing data imputation, string processing, and data.table optimization demands rigorous verification of regularity conditions, parameter identifiability, and convergence in probability. Without exact mathematical formulation at Level 3, analytical procedures risk severe model misspecification, inflated false discovery rates, or catastrophic estimation divergence in high-dimensional observational spaces.</p>
                 <ul>
-                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing reshaping & relational joins (`tidyr`) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
+                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing reshaping & relational joins (<code>tidyr</code>) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1005,11 +1006,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.2</div>
-                <h3>Computational Algorithms & Implementation in R for Reshaping & Relational Joins (`tidyr`)</h3>
-                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how reshaping & relational joins (`tidyr`) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <h3>Computational Algorithms & Implementation in R for Reshaping & Relational Joins (<code>tidyr</code>)</h3>
+                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how reshaping & relational joins (<code>tidyr</code>) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
-                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during reshaping & relational joins (`tidyr`).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
+                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during reshaping & relational joins (<code>tidyr</code>).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1019,8 +1020,8 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.3</div>
-                <h3>Semiconductor Foundry Analytics & Industrial Applications of Reshaping & Relational Joins (`tidyr`)</h3>
-                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing reshaping & relational joins (`tidyr`) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
+                <h3>Semiconductor Foundry Analytics & Industrial Applications of Reshaping & Relational Joins (<code>tidyr</code>)</h3>
+                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing reshaping & relational joins (<code>tidyr</code>) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
                 <p>From wafer start planning to post-burn-in reliability screening, applying Tidy data restructuring, dplyr verbs, missing data imputation, string processing, and data.table optimization guarantees 99.999% operational precision, automated anomaly detection, and rapid yield ramp-up. By embedding these statistical frameworks within ChipFoundryServices OS, foundry partners gain verifiable analytical pipelines that safeguard capital investments and accelerate time-to-market.</p>
                 <ul>
                     <li><strong>Foundry Yield & Metrology:</strong> Translating Level 3 statistical insights into wafer-level defect reduction and Cpk enhancements.</li><li><strong>Enterprise Production Protocols:</strong> Automated reproducible reporting, audit trails, and real-time fab decision support.</li>
@@ -1074,23 +1075,23 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 3 Conceptual & Practical Statistical Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-rdatacleaningtransform_l3_q1">
-            <div class="quiz-q-text">In Data Cleaning & Transformation (Tier 3: Reshaping & Relational Joins (`tidyr`)), which statement accurately defines the theoretical foundation and mathematical invariant governing pivoting longer (`pivot_longer`), pivoting wider (`pivot_wider`), mutating joins, and filtering joins?</div>
+            <div class="quiz-q-text">In Data Cleaning & Transformation (Tier 3: Reshaping & Relational Joins (<code>tidyr</code>)), which statement accurately defines the theoretical foundation and mathematical invariant governing pivoting longer (<code>pivot_longer</code>), pivoting wider (<code>pivot_wider</code>), mutating joins, and filtering joins?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q1', 0)">A) It permits uncontrolled global pointer arithmetic, allowing arbitrary memory mutation across thread boundaries without garbage collection.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q1', 1)">B) It establishes strict semantic type immutability, copy-on-modify memory semantics, and functional closure scoping to guarantee deterministic data pipelines for pivoting longer (`pivot_longer`), pivoting wider (`pivot_wider`), mutating joins, and filtering joins.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q1', 2)">C) It treats all numeric variables as unindexed raw character strings parsed sequentially at runtime without floating-point representation.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q1', 3)">D) It eliminates environment closures, forcing all function arguments to be evaluated as global static singletons.</button>
+                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q1', 0)">A) It permits uncontrolled global pointer arithmetic, allowing arbitrary memory mutation across thread boundaries without garbage collection.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q1', 1)">B) It establishes strict semantic type immutability, copy-on-modify memory semantics, and functional closure scoping to guarantee deterministic data pipelines for pivoting longer (<code>pivot_longer</code>), pivoting wider (<code>pivot_wider</code>), mutating joins, and filtering joins.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q1', 2)">C) It treats all numeric variables as unindexed raw character strings parsed sequentially at runtime without floating-point representation.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q1', 3)">D) It eliminates environment closures, forcing all function arguments to be evaluated as global static singletons.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdatacleaningtransform_l3_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rdatacleaningtransform_l3_q2">
-            <div class="quiz-q-text">Regarding Reshaping & Relational Joins (`tidyr`) (Tier 3), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{PivotLonger}: \mathbf{X}_{N \times (1 + K)} \longleftrightarrow \mathbf{Y}_{(N \cdot K) \times 3}(\text{ID}, \text{Key}, \text{Value})$ in the context of pivoting longer (`pivot_longer`), pivoting wider (`pivot_wider`), mutating joins, and filtering joins?</div>
+            <div class="quiz-q-text">Regarding Reshaping & Relational Joins (<code>tidyr</code>) (Tier 3), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{PivotLonger}: \mathbf{X}_{N \times (1 + K)} \longleftrightarrow \mathbf{Y}_{(N \cdot K) \times 3}(\text{ID}, \text{Key}, \text{Value})$ in the context of pivoting longer (<code>pivot_longer</code>), pivoting wider (<code>pivot_wider</code>), mutating joins, and filtering joins?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q2', 0)">A) The algorithm evaluates $\text{PivotLonger}: \mathbf{X}_{N \times (1 + K)} \longleftrightarrow \mathbf{Y}_{(N \cdot K) \times 3}(\text{ID}, \text{Key}, \text{Value})$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during pivoting longer (`pivot_longer`), pivoting wider (`pivot_wider`), mutating joins, and filtering joins.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q2', 1)">B) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q2', 2)">C) The system replaces all terms in $\text{PivotLonger}: \mathbf{X}_{N \times (1 + K)} \longleftrightarrow \mathbf{Y}_{(N \cdot K) \times 3}(\text{ID}, \text{Key}, \text{Value})$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q2', 3)">D) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>
+                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q2', 0)">A) The algorithm evaluates $\text{PivotLonger}: \mathbf{X}_{N \times (1 + K)} \longleftrightarrow \mathbf{Y}_{(N \cdot K) \times 3}(\text{ID}, \text{Key}, \text{Value})$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during pivoting longer (<code>pivot_longer</code>), pivoting wider (<code>pivot_wider</code>), mutating joins, and filtering joins.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q2', 1)">B) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q2', 2)">C) The system replaces all terms in $\text{PivotLonger}: \mathbf{X}_{N \times (1 + K)} \longleftrightarrow \mathbf{Y}_{(N \cdot K) \times 3}(\text{ID}, \text{Key}, \text{Value})$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q2', 3)">D) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdatacleaningtransform_l3_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rdatacleaningtransform_l3_q3">
-            <div class="quiz-q-text">When deploying Reshaping & Relational Joins (`tidyr`) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for pivoting longer (`pivot_longer`), pivoting wider (`pivot_wider`), mutating joins, and filtering joins?</div>
+            <div class="quiz-q-text">When deploying Reshaping & Relational Joins (<code>tidyr</code>) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for pivoting longer (<code>pivot_longer</code>), pivoting wider (<code>pivot_wider</code>), mutating joins, and filtering joins?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q3', 0)">A) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q3', 1)">B) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q3', 2)">C) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for pivoting longer (`pivot_longer`), pivoting wider (`pivot_wider`), mutating joins, and filtering joins.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q3', 3)">D) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>
+                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q3', 0)">A) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q3', 1)">B) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q3', 2)">C) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for pivoting longer (<code>pivot_longer</code>), pivoting wider (<code>pivot_wider</code>), mutating joins, and filtering joins.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l3_q3', 3)">D) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdatacleaningtransform_l3_q3"></div>
         </div>
@@ -1103,7 +1104,7 @@ html,body{overflow-x:clip}
     <div class="cert-card">
         <div class="cert-info">
             <h4>Level 3 Completed: Data Cleaning & Transformation Level 3 Certificate of Mastery</h4>
-            <p>Conferred by Chip Foundry Services for demonstrated excellence in reshaping & relational joins (`tidyr`) and verified computational statistical simulation performance.</p>
+            <p>Conferred by Chip Foundry Services for demonstrated excellence in reshaping & relational joins (<code>tidyr</code>) and verified computational statistical simulation performance.</p>
         </div>
         <div class="cert-form">
             <input type="text" class="cert-input" id="cfsrcleaning3_name" placeholder="Enter your full name">
@@ -1117,7 +1118,7 @@ html,body{overflow-x:clip}
     <div class="level-header">
         <div>
             <div class="level-meta-badge">Academic Level 4 • Undergraduate B.S. Core</div>
-            <div class="level-title">String Manipulation & Regular Expressions (`stringr`) (Tier 4)</div>
+            <div class="level-title">String Manipulation & Regular Expressions (<code>stringr</code>) (Tier 4)</div>
             <div class="level-subtitle">UTF-8 string operations, PCRE regex pattern matching, extraction, substitution, and tokenization.</div>
         </div>
     </div>
@@ -1126,11 +1127,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 4.1</div>
-                <h3>Mathematical Foundations of String Manipulation & Regular Expressions (`stringr`)</h3>
-                <p>At Academic Level 4, Data Cleaning & Transformation establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing string manipulation & regular expressions (`stringr`). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
+                <h3>Mathematical Foundations of String Manipulation & Regular Expressions (<code>stringr</code>)</h3>
+                <p>At Academic Level 4, Data Cleaning & Transformation establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing string manipulation & regular expressions (<code>stringr</code>). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
                 <p>Statistical theory in Tidy data restructuring, dplyr verbs, missing data imputation, string processing, and data.table optimization demands rigorous verification of regularity conditions, parameter identifiability, and convergence in probability. Without exact mathematical formulation at Level 4, analytical procedures risk severe model misspecification, inflated false discovery rates, or catastrophic estimation divergence in high-dimensional observational spaces.</p>
                 <ul>
-                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing string manipulation & regular expressions (`stringr`) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
+                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing string manipulation & regular expressions (<code>stringr</code>) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1140,11 +1141,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 4.2</div>
-                <h3>Computational Algorithms & Implementation in R for String Manipulation & Regular Expressions (`stringr`)</h3>
-                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how string manipulation & regular expressions (`stringr`) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <h3>Computational Algorithms & Implementation in R for String Manipulation & Regular Expressions (<code>stringr</code>)</h3>
+                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how string manipulation & regular expressions (<code>stringr</code>) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
-                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during string manipulation & regular expressions (`stringr`).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
+                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during string manipulation & regular expressions (<code>stringr</code>).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1154,8 +1155,8 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 4.3</div>
-                <h3>Semiconductor Foundry Analytics & Industrial Applications of String Manipulation & Regular Expressions (`stringr`)</h3>
-                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing string manipulation & regular expressions (`stringr`) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
+                <h3>Semiconductor Foundry Analytics & Industrial Applications of String Manipulation & Regular Expressions (<code>stringr</code>)</h3>
+                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing string manipulation & regular expressions (<code>stringr</code>) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
                 <p>From wafer start planning to post-burn-in reliability screening, applying Tidy data restructuring, dplyr verbs, missing data imputation, string processing, and data.table optimization guarantees 99.999% operational precision, automated anomaly detection, and rapid yield ramp-up. By embedding these statistical frameworks within ChipFoundryServices OS, foundry partners gain verifiable analytical pipelines that safeguard capital investments and accelerate time-to-market.</p>
                 <ul>
                     <li><strong>Foundry Yield & Metrology:</strong> Translating Level 4 statistical insights into wafer-level defect reduction and Cpk enhancements.</li><li><strong>Enterprise Production Protocols:</strong> Automated reproducible reporting, audit trails, and real-time fab decision support.</li>
@@ -1209,21 +1210,21 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 4 Conceptual & Practical Statistical Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-rdatacleaningtransform_l4_q1">
-            <div class="quiz-q-text">In Data Cleaning & Transformation (Tier 4: String Manipulation & Regular Expressions (`stringr`)), which statement accurately defines the theoretical foundation and mathematical invariant governing utf-8 string operations, pcre regex pattern matching, extraction, substitution, and tokenization?</div>
+            <div class="quiz-q-text">In Data Cleaning & Transformation (Tier 4: String Manipulation & Regular Expressions (<code>stringr</code>)), which statement accurately defines the theoretical foundation and mathematical invariant governing utf-8 string operations, pcre regex pattern matching, extraction, substitution, and tokenization?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l4_q1', 0)">A) It permits uncontrolled global pointer arithmetic, allowing arbitrary memory mutation across thread boundaries without garbage collection.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l4_q1', 1)">B) It establishes strict semantic type immutability, copy-on-modify memory semantics, and functional closure scoping to guarantee deterministic data pipelines for utf-8 string operations, pcre regex pattern matching, extraction, substitution, and tokenization.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l4_q1', 2)">C) It treats all numeric variables as unindexed raw character strings parsed sequentially at runtime without floating-point representation.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l4_q1', 3)">D) It eliminates environment closures, forcing all function arguments to be evaluated as global static singletons.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdatacleaningtransform_l4_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rdatacleaningtransform_l4_q2">
-            <div class="quiz-q-text">Regarding String Manipulation & Regular Expressions (`stringr`) (Tier 4), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\mathbf{matches} = \operatorname{str\_extract\_all}(\mathbf{text}, \text{pattern} = \text{'[0-9]+'})$ in the context of utf-8 string operations, pcre regex pattern matching, extraction, substitution, and tokenization?</div>
+            <div class="quiz-q-text">Regarding String Manipulation & Regular Expressions (<code>stringr</code>) (Tier 4), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\mathbf{matches} = \operatorname{str\_extract\_all}(\mathbf{text}, \text{pattern} = \text{'[0-9]+'})$ in the context of utf-8 string operations, pcre regex pattern matching, extraction, substitution, and tokenization?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l4_q2', 0)">A) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l4_q2', 1)">B) The algorithm evaluates $\mathbf{matches} = \operatorname{str\_extract\_all}(\mathbf{text}, \text{pattern} = \text{'[0-9]+'})$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during utf-8 string operations, pcre regex pattern matching, extraction, substitution, and tokenization.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l4_q2', 2)">C) The system replaces all terms in $\mathbf{matches} = \operatorname{str\_extract\_all}(\mathbf{text}, \text{pattern} = \text{'[0-9]+'})$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l4_q2', 3)">D) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdatacleaningtransform_l4_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rdatacleaningtransform_l4_q3">
-            <div class="quiz-q-text">When deploying String Manipulation & Regular Expressions (`stringr`) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for utf-8 string operations, pcre regex pattern matching, extraction, substitution, and tokenization?</div>
+            <div class="quiz-q-text">When deploying String Manipulation & Regular Expressions (<code>stringr</code>) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for utf-8 string operations, pcre regex pattern matching, extraction, substitution, and tokenization?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l4_q3', 0)">A) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l4_q3', 1)">B) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for utf-8 string operations, pcre regex pattern matching, extraction, substitution, and tokenization.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l4_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l4_q3', 3)">D) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>
             </div>
@@ -1238,7 +1239,7 @@ html,body{overflow-x:clip}
     <div class="cert-card">
         <div class="cert-info">
             <h4>Level 4 Completed: Data Cleaning & Transformation Level 4 Certificate of Mastery</h4>
-            <p>Conferred by Chip Foundry Services for demonstrated excellence in string manipulation & regular expressions (`stringr`) and verified computational statistical simulation performance.</p>
+            <p>Conferred by Chip Foundry Services for demonstrated excellence in string manipulation & regular expressions (<code>stringr</code>) and verified computational statistical simulation performance.</p>
         </div>
         <div class="cert-form">
             <input type="text" class="cert-input" id="cfsrcleaning4_name" placeholder="Enter your full name">
@@ -1252,7 +1253,7 @@ html,body{overflow-x:clip}
     <div class="level-header">
         <div>
             <div class="level-meta-badge">Academic Level 5 • Master's M.S. Advanced Systems</div>
-            <div class="level-title">Temporal Data Engineering (`lubridate`) (Tier 5)</div>
+            <div class="level-title">Temporal Data Engineering (<code>lubridate</code>) (Tier 5)</div>
             <div class="level-subtitle">Parsing dates, intervals, durations, periods, time-zone offsets, and ISO-8601 formatting.</div>
         </div>
     </div>
@@ -1261,11 +1262,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.1</div>
-                <h3>Mathematical Foundations of Temporal Data Engineering (`lubridate`)</h3>
-                <p>At Academic Level 5, Data Cleaning & Transformation establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing temporal data engineering (`lubridate`). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
+                <h3>Mathematical Foundations of Temporal Data Engineering (<code>lubridate</code>)</h3>
+                <p>At Academic Level 5, Data Cleaning & Transformation establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing temporal data engineering (<code>lubridate</code>). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
                 <p>Statistical theory in Tidy data restructuring, dplyr verbs, missing data imputation, string processing, and data.table optimization demands rigorous verification of regularity conditions, parameter identifiability, and convergence in probability. Without exact mathematical formulation at Level 5, analytical procedures risk severe model misspecification, inflated false discovery rates, or catastrophic estimation divergence in high-dimensional observational spaces.</p>
                 <ul>
-                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing temporal data engineering (`lubridate`) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
+                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing temporal data engineering (<code>lubridate</code>) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1275,11 +1276,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.2</div>
-                <h3>Computational Algorithms & Implementation in R for Temporal Data Engineering (`lubridate`)</h3>
-                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how temporal data engineering (`lubridate`) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <h3>Computational Algorithms & Implementation in R for Temporal Data Engineering (<code>lubridate</code>)</h3>
+                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how temporal data engineering (<code>lubridate</code>) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
-                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during temporal data engineering (`lubridate`).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
+                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during temporal data engineering (<code>lubridate</code>).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1289,8 +1290,8 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.3</div>
-                <h3>Semiconductor Foundry Analytics & Industrial Applications of Temporal Data Engineering (`lubridate`)</h3>
-                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing temporal data engineering (`lubridate`) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
+                <h3>Semiconductor Foundry Analytics & Industrial Applications of Temporal Data Engineering (<code>lubridate</code>)</h3>
+                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing temporal data engineering (<code>lubridate</code>) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
                 <p>From wafer start planning to post-burn-in reliability screening, applying Tidy data restructuring, dplyr verbs, missing data imputation, string processing, and data.table optimization guarantees 99.999% operational precision, automated anomaly detection, and rapid yield ramp-up. By embedding these statistical frameworks within ChipFoundryServices OS, foundry partners gain verifiable analytical pipelines that safeguard capital investments and accelerate time-to-market.</p>
                 <ul>
                     <li><strong>Foundry Yield & Metrology:</strong> Translating Level 5 statistical insights into wafer-level defect reduction and Cpk enhancements.</li><li><strong>Enterprise Production Protocols:</strong> Automated reproducible reporting, audit trails, and real-time fab decision support.</li>
@@ -1344,21 +1345,21 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 5 Conceptual & Practical Statistical Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-rdatacleaningtransform_l5_q1">
-            <div class="quiz-q-text">In Data Cleaning & Transformation (Tier 5: Temporal Data Engineering (`lubridate`)), which statement accurately defines the theoretical foundation and mathematical invariant governing parsing dates, intervals, durations, periods, time-zone offsets, and iso-8601 formatting?</div>
+            <div class="quiz-q-text">In Data Cleaning & Transformation (Tier 5: Temporal Data Engineering (<code>lubridate</code>)), which statement accurately defines the theoretical foundation and mathematical invariant governing parsing dates, intervals, durations, periods, time-zone offsets, and iso-8601 formatting?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l5_q1', 0)">A) It establishes strict semantic type immutability, copy-on-modify memory semantics, and functional closure scoping to guarantee deterministic data pipelines for parsing dates, intervals, durations, periods, time-zone offsets, and iso-8601 formatting.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l5_q1', 1)">B) It permits uncontrolled global pointer arithmetic, allowing arbitrary memory mutation across thread boundaries without garbage collection.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l5_q1', 2)">C) It treats all numeric variables as unindexed raw character strings parsed sequentially at runtime without floating-point representation.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l5_q1', 3)">D) It eliminates environment closures, forcing all function arguments to be evaluated as global static singletons.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdatacleaningtransform_l5_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rdatacleaningtransform_l5_q2">
-            <div class="quiz-q-text">Regarding Temporal Data Engineering (`lubridate`) (Tier 5), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\Delta t = t_2 - t_1 \in \text{Duration}(\text{seconds}) \lor \text{Period}(\text{months})$ in the context of parsing dates, intervals, durations, periods, time-zone offsets, and iso-8601 formatting?</div>
+            <div class="quiz-q-text">Regarding Temporal Data Engineering (<code>lubridate</code>) (Tier 5), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\Delta t = t_2 - t_1 \in \text{Duration}(\text{seconds}) \lor \text{Period}(\text{months})$ in the context of parsing dates, intervals, durations, periods, time-zone offsets, and iso-8601 formatting?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l5_q2', 0)">A) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l5_q2', 1)">B) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l5_q2', 2)">C) The system replaces all terms in $\Delta t = t_2 - t_1 \in \text{Duration}(\text{seconds}) \lor \text{Period}(\text{months})$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l5_q2', 3)">D) The algorithm evaluates $\Delta t = t_2 - t_1 \in \text{Duration}(\text{seconds}) \lor \text{Period}(\text{months})$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during parsing dates, intervals, durations, periods, time-zone offsets, and iso-8601 formatting.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdatacleaningtransform_l5_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rdatacleaningtransform_l5_q3">
-            <div class="quiz-q-text">When deploying Temporal Data Engineering (`lubridate`) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for parsing dates, intervals, durations, periods, time-zone offsets, and iso-8601 formatting?</div>
+            <div class="quiz-q-text">When deploying Temporal Data Engineering (<code>lubridate</code>) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for parsing dates, intervals, durations, periods, time-zone offsets, and iso-8601 formatting?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l5_q3', 0)">A) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l5_q3', 1)">B) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l5_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l5_q3', 3)">D) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for parsing dates, intervals, durations, periods, time-zone offsets, and iso-8601 formatting.</button>
             </div>
@@ -1373,7 +1374,7 @@ html,body{overflow-x:clip}
     <div class="cert-card">
         <div class="cert-info">
             <h4>Level 5 Completed: Data Cleaning & Transformation Level 5 Certificate of Mastery</h4>
-            <p>Conferred by Chip Foundry Services for demonstrated excellence in temporal data engineering (`lubridate`) and verified computational statistical simulation performance.</p>
+            <p>Conferred by Chip Foundry Services for demonstrated excellence in temporal data engineering (<code>lubridate</code>) and verified computational statistical simulation performance.</p>
         </div>
         <div class="cert-form">
             <input type="text" class="cert-input" id="cfsrcleaning5_name" placeholder="Enter your full name">
@@ -1412,7 +1413,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 6.2</div>
                 <h3>Computational Algorithms & Implementation in R for Missing Data Imputation & Validation</h3>
                 <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how missing data imputation & validation is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
                     <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during missing data imputation & validation.</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
@@ -1522,8 +1523,8 @@ html,body{overflow-x:clip}
     <div class="level-header">
         <div>
             <div class="level-meta-badge">Academic Level 7 • Distinguished Industry Fellow</div>
-            <div class="level-title">High-Performance In-Memory Processing (`data.table`) (Tier 7)</div>
-            <div class="level-subtitle">Reference semantics (`:=`), secondary indices, fast radix sorting, and parallel memory-mapped aggregations.</div>
+            <div class="level-title">High-Performance In-Memory Processing (<code>data.table</code>) (Tier 7)</div>
+            <div class="level-subtitle">Reference semantics (<code>:=</code>), secondary indices, fast radix sorting, and parallel memory-mapped aggregations.</div>
         </div>
     </div>
 
@@ -1531,11 +1532,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 7.1</div>
-                <h3>Mathematical Foundations of High-Performance In-Memory Processing (`data.table`)</h3>
-                <p>At Academic Level 7, Data Cleaning & Transformation establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing high-performance in-memory processing (`data.table`). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
+                <h3>Mathematical Foundations of High-Performance In-Memory Processing (<code>data.table</code>)</h3>
+                <p>At Academic Level 7, Data Cleaning & Transformation establishes the formal mathematical principles, measure-theoretic invariants, and asymptotic theorems governing high-performance in-memory processing (<code>data.table</code>). In rigorous statistical research, computational modeling, and semiconductor yield engineering, understanding the underlying probabilistic axioms guarantees unbiased estimators, minimum variance bounds, and well-behaved loss manifolds under severe real-world data constraints.</p>
                 <p>Statistical theory in Tidy data restructuring, dplyr verbs, missing data imputation, string processing, and data.table optimization demands rigorous verification of regularity conditions, parameter identifiability, and convergence in probability. Without exact mathematical formulation at Level 7, analytical procedures risk severe model misspecification, inflated false discovery rates, or catastrophic estimation divergence in high-dimensional observational spaces.</p>
                 <ul>
-                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing high-performance in-memory processing (`data.table`) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
+                    <li><strong>Theoretical Invariants:</strong> The formal mathematical formulations governing high-performance in-memory processing (<code>data.table</code>) and its asymptotic properties.</li><li><strong>Error & Risk Bounds:</strong> Quantifying minimax risk, Cramér-Rao lower bounds, and information-theoretic criteria.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1545,11 +1546,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 7.2</div>
-                <h3>Computational Algorithms & Implementation in R for High-Performance In-Memory Processing (`data.table`)</h3>
-                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how high-performance in-memory processing (`data.table`) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
-                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like `profvis` and `bench`) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
+                <h3>Computational Algorithms & Implementation in R for High-Performance In-Memory Processing (<code>data.table</code>)</h3>
+                <p>Translating statistical equations into efficient numerical routines requires mastering GNU R's computational internals, vectorization primitives, and memory layout. This module investigates how high-performance in-memory processing (<code>data.table</code>) is implemented in optimized packages, leveraging BLAS/LAPACK matrix routines, S3/S4 generic method dispatches, and compiled C++/Fortran foreign function calls to achieve sub-millisecond execution times on multi-gigabyte datasets.</p>
+                <p>Modern computational statistics avoids naive iteration by exploiting SIMD instruction sets, column-oriented contiguous arrays, and sparse matrix representations. Systems architects analyze algorithmic complexity, numerical condition numbers, and memory allocations (using profiling tools like <code>profvis</code> and <code>bench</code>) to eliminate performance bottlenecks during high-throughput iterative fitting.</p>
                 <ul>
-                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during high-performance in-memory processing (`data.table`).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
+                    <li><strong>Algorithmic Efficiency:</strong> Time complexity $\mathcal{O}(N \log N)$ and memory bounds during high-performance in-memory processing (<code>data.table</code>).</li><li><strong>R Ecosystem Primitives:</strong> Idiomatic vectorization, vectorized wrappers, and integration with compiled C++ backends.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1559,8 +1560,8 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 7.3</div>
-                <h3>Semiconductor Foundry Analytics & Industrial Applications of High-Performance In-Memory Processing (`data.table`)</h3>
-                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing high-performance in-memory processing (`data.table`) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
+                <h3>Semiconductor Foundry Analytics & Industrial Applications of High-Performance In-Memory Processing (<code>data.table</code>)</h3>
+                <p>In advanced semiconductor wafer fabs, advanced packaging facilities, and high-frequency automated test lines, operationalizing high-performance in-memory processing (<code>data.table</code>) delivers vital actionable intelligence. Yield engineers, metrology scientists, and process architects apply these techniques to quantify nanometer-scale line roughness, isolate tool drift in extreme ultraviolet (EUV) photolithography, and perform root-cause attribution across billions of electrical test measurements.</p>
                 <p>From wafer start planning to post-burn-in reliability screening, applying Tidy data restructuring, dplyr verbs, missing data imputation, string processing, and data.table optimization guarantees 99.999% operational precision, automated anomaly detection, and rapid yield ramp-up. By embedding these statistical frameworks within ChipFoundryServices OS, foundry partners gain verifiable analytical pipelines that safeguard capital investments and accelerate time-to-market.</p>
                 <ul>
                     <li><strong>Foundry Yield & Metrology:</strong> Translating Level 7 statistical insights into wafer-level defect reduction and Cpk enhancements.</li><li><strong>Enterprise Production Protocols:</strong> Automated reproducible reporting, audit trails, and real-time fab decision support.</li>
@@ -1614,23 +1615,23 @@ html,body{overflow-x:clip}
             <div class="quiz-title">Level 7 Conceptual & Practical Statistical Mastery Assessment</div>
         </div>
         <div class="quiz-q-wrap" id="q-rdatacleaningtransform_l7_q1">
-            <div class="quiz-q-text">In Data Cleaning & Transformation (Tier 7: High-Performance In-Memory Processing (`data.table`)), which statement accurately defines the theoretical foundation and mathematical invariant governing reference semantics (`:=`), secondary indices, fast radix sorting, and parallel memory-mapped aggregations?</div>
+            <div class="quiz-q-text">In Data Cleaning & Transformation (Tier 7: High-Performance In-Memory Processing (<code>data.table</code>)), which statement accurately defines the theoretical foundation and mathematical invariant governing reference semantics (<code>:=</code>), secondary indices, fast radix sorting, and parallel memory-mapped aggregations?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q1', 0)">A) It establishes strict semantic type immutability, copy-on-modify memory semantics, and functional closure scoping to guarantee deterministic data pipelines for reference semantics (`:=`), secondary indices, fast radix sorting, and parallel memory-mapped aggregations.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q1', 1)">B) It permits uncontrolled global pointer arithmetic, allowing arbitrary memory mutation across thread boundaries without garbage collection.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q1', 2)">C) It treats all numeric variables as unindexed raw character strings parsed sequentially at runtime without floating-point representation.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q1', 3)">D) It eliminates environment closures, forcing all function arguments to be evaluated as global static singletons.</button>
+                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q1', 0)">A) It establishes strict semantic type immutability, copy-on-modify memory semantics, and functional closure scoping to guarantee deterministic data pipelines for reference semantics (<code>:=</code>), secondary indices, fast radix sorting, and parallel memory-mapped aggregations.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q1', 1)">B) It permits uncontrolled global pointer arithmetic, allowing arbitrary memory mutation across thread boundaries without garbage collection.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q1', 2)">C) It treats all numeric variables as unindexed raw character strings parsed sequentially at runtime without floating-point representation.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q1', 3)">D) It eliminates environment closures, forcing all function arguments to be evaluated as global static singletons.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdatacleaningtransform_l7_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rdatacleaningtransform_l7_q2">
-            <div class="quiz-q-text">Regarding High-Performance In-Memory Processing (`data.table`) (Tier 7), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{DT}[\text{i}, \text{j}, \text{by}] = \operatorname{ExecuteInPlace}(\text{Query}) \quad (\mathcal{O}(1) \text{ Copy Overhead})$ in the context of reference semantics (`:=`), secondary indices, fast radix sorting, and parallel memory-mapped aggregations?</div>
+            <div class="quiz-q-text">Regarding High-Performance In-Memory Processing (<code>data.table</code>) (Tier 7), how does the computational algorithm evaluate or enforce the mathematical expression represented by $\text{DT}[\text{i}, \text{j}, \text{by}] = \operatorname{ExecuteInPlace}(\text{Query}) \quad (\mathcal{O}(1) \text{ Copy Overhead})$ in the context of reference semantics (<code>:=</code>), secondary indices, fast radix sorting, and parallel memory-mapped aggregations?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q2', 0)">A) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q2', 1)">B) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q2', 2)">C) The system replaces all terms in $\text{DT}[\text{i}, \text{j}, \text{by}] = \operatorname{ExecuteInPlace}(\text{Query}) \quad (\mathcal{O}(1) \text{ Copy Overhead})$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q2', 3)">D) The algorithm evaluates $\text{DT}[\text{i}, \text{j}, \text{by}] = \operatorname{ExecuteInPlace}(\text{Query}) \quad (\mathcal{O}(1) \text{ Copy Overhead})$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during reference semantics (`:=`), secondary indices, fast radix sorting, and parallel memory-mapped aggregations.</button>
+                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q2', 0)">A) The mathematical computation is executed without floating-point precision checks, producing random truncation errors.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q2', 1)">B) The formula represents a deprecated baseline that is discarded by modern R numerical engines in favor of unverified heuristic guesses.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q2', 2)">C) The system replaces all terms in $\text{DT}[\text{i}, \text{j}, \text{by}] = \operatorname{ExecuteInPlace}(\text{Query}) \quad (\mathcal{O}(1) \text{ Copy Overhead})$ with arbitrary static constants, disabling dynamic statistical adaptation.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q2', 3)">D) The algorithm evaluates $\text{DT}[\text{i}, \text{j}, \text{by}] = \operatorname{ExecuteInPlace}(\text{Query}) \quad (\mathcal{O}(1) \text{ Copy Overhead})$ to solve for optimal parameters, calculate convergence thresholds, or quantify confidence bounds during reference semantics (<code>:=</code>), secondary indices, fast radix sorting, and parallel memory-mapped aggregations.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdatacleaningtransform_l7_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-rdatacleaningtransform_l7_q3">
-            <div class="quiz-q-text">When deploying High-Performance In-Memory Processing (`data.table`) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for reference semantics (`:=`), secondary indices, fast radix sorting, and parallel memory-mapped aggregations?</div>
+            <div class="quiz-q-text">When deploying High-Performance In-Memory Processing (<code>data.table</code>) within high-volume semiconductor fab metrology or Chip Foundry Services operational analytics, what is the critical engineering imperative for reference semantics (<code>:=</code>), secondary indices, fast radix sorting, and parallel memory-mapped aggregations?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q3', 0)">A) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q3', 1)">B) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for reference semantics (`:=`), secondary indices, fast radix sorting, and parallel memory-mapped aggregations.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q3', 3)">D) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>
+                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q3', 0)">A) Engineers should discard all wafer outliers and defective dies without investigation to artificially inflate reported process capability indices.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q3', 1)">B) Data scientists must validate data integrity, account for chamber-to-chamber matching, prevent data leakage, and establish reproducible audit trails to ensure reliable decisions for reference semantics (<code>:=</code>), secondary indices, fast radix sorting, and parallel memory-mapped aggregations.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q3', 2)">C) Operators should calibrate statistical models on uncleaned tool sensor streams containing sensor dropout spikes and communication packet losses.</button>                <button class="quiz-option" onclick="checkQuiz('rdatacleaningtransform_l7_q3', 3)">D) Fab analysts should apply unadjusted p-value thresholds across tens of thousands of metrology sensors, accepting false discovery rates above 80%.</button>
             </div>
             <div class="quiz-explanation" id="exp-rdatacleaningtransform_l7_q3"></div>
         </div>
@@ -1639,7 +1640,7 @@ html,body{overflow-x:clip}
     <div class="cert-card">
         <div class="cert-info">
             <h4>Level 7 Completed: Data Cleaning & Transformation Level 7 Certificate of Mastery</h4>
-            <p>Conferred by Chip Foundry Services for demonstrated excellence in high-performance in-memory processing (`data.table`) and verified computational statistical simulation performance.</p>
+            <p>Conferred by Chip Foundry Services for demonstrated excellence in high-performance in-memory processing (<code>data.table</code>) and verified computational statistical simulation performance.</p>
         </div>
         <div class="cert-form">
             <input type="text" class="cert-input" id="cfsrcleaning7_name" placeholder="Enter your full name">
@@ -1847,31 +1848,31 @@ var quizAnswers = {
     },
     "rdatacleaningtransform_l2_q1": {
         "correct": 1,
-        "exp": "In Grammar of Data Manipulation (`dplyr`), R language semantics enforce lexical scoping, first-class environments, and copy-on-modify mechanics to ensure data integrity during core manipulation verbs: `filter`, `select`, `mutate`, `arrange`, `summarise`, and grouped operations."
+        "exp": "In Grammar of Data Manipulation (dplyr), R language semantics enforce lexical scoping, first-class environments, and copy-on-modify mechanics to ensure data integrity during core manipulation verbs: filter, select, mutate, arrange, summarise, and grouped operations."
     },
     "rdatacleaningtransform_l2_q2": {
         "correct": 0,
-        "exp": "In Data Cleaning & Transformation, $\\text{TidyPipeline}: \\mathbf{X} \\mid> \\operatorname{filter}(\\mathbf{c}) \\mid> \\operatorname{mutate}(\\mathbf{z} = f(\\mathbf{y})) \\mid> \\operatorname{summarise}(\\mu = \\bar{\\mathbf{z}})$ models the formal statistical mechanics and quantitative boundaries governing core manipulation verbs: `filter`, `select`, `mutate`, `arrange`, `summarise`, and grouped operations, ensuring rigorous parameter estimation."
+        "exp": "In Data Cleaning & Transformation, $\\text{TidyPipeline}: \\mathbf{X} \\mid> \\operatorname{filter}(\\mathbf{c}) \\mid> \\operatorname{mutate}(\\mathbf{z} = f(\\mathbf{y})) \\mid> \\operatorname{summarise}(\\mu = \\bar{\\mathbf{z}})$ models the formal statistical mechanics and quantitative boundaries governing core manipulation verbs: filter, select, mutate, arrange, summarise, and grouped operations, ensuring rigorous parameter estimation."
     },
     "rdatacleaningtransform_l2_q3": {
         "correct": 2,
-        "exp": "In semiconductor manufacturing and foundry services, operational success requires rigorous data validation, spatial awareness, and reproducible modeling when analyzing core manipulation verbs: `filter`, `select`, `mutate`, `arrange`, `summarise`, and grouped operations."
+        "exp": "In semiconductor manufacturing and foundry services, operational success requires rigorous data validation, spatial awareness, and reproducible modeling when analyzing core manipulation verbs: filter, select, mutate, arrange, summarise, and grouped operations."
     },
     "rdatacleaningtransform_l3_q1": {
         "correct": 1,
-        "exp": "In Reshaping & Relational Joins (`tidyr`), R language semantics enforce lexical scoping, first-class environments, and copy-on-modify mechanics to ensure data integrity during pivoting longer (`pivot_longer`), pivoting wider (`pivot_wider`), mutating joins, and filtering joins."
+        "exp": "In Reshaping & Relational Joins (tidyr), R language semantics enforce lexical scoping, first-class environments, and copy-on-modify mechanics to ensure data integrity during pivoting longer (pivot_longer), pivoting wider (pivot_wider), mutating joins, and filtering joins."
     },
     "rdatacleaningtransform_l3_q2": {
         "correct": 0,
-        "exp": "In Data Cleaning & Transformation, $\\text{PivotLonger}: \\mathbf{X}_{N \\times (1 + K)} \\longleftrightarrow \\mathbf{Y}_{(N \\cdot K) \\times 3}(\\text{ID}, \\text{Key}, \\text{Value})$ models the formal statistical mechanics and quantitative boundaries governing pivoting longer (`pivot_longer`), pivoting wider (`pivot_wider`), mutating joins, and filtering joins, ensuring rigorous parameter estimation."
+        "exp": "In Data Cleaning & Transformation, $\\text{PivotLonger}: \\mathbf{X}_{N \\times (1 + K)} \\longleftrightarrow \\mathbf{Y}_{(N \\cdot K) \\times 3}(\\text{ID}, \\text{Key}, \\text{Value})$ models the formal statistical mechanics and quantitative boundaries governing pivoting longer (pivot_longer), pivoting wider (pivot_wider), mutating joins, and filtering joins, ensuring rigorous parameter estimation."
     },
     "rdatacleaningtransform_l3_q3": {
         "correct": 2,
-        "exp": "In semiconductor manufacturing and foundry services, operational success requires rigorous data validation, spatial awareness, and reproducible modeling when analyzing pivoting longer (`pivot_longer`), pivoting wider (`pivot_wider`), mutating joins, and filtering joins."
+        "exp": "In semiconductor manufacturing and foundry services, operational success requires rigorous data validation, spatial awareness, and reproducible modeling when analyzing pivoting longer (pivot_longer), pivoting wider (pivot_wider), mutating joins, and filtering joins."
     },
     "rdatacleaningtransform_l4_q1": {
         "correct": 1,
-        "exp": "In String Manipulation & Regular Expressions (`stringr`), R language semantics enforce lexical scoping, first-class environments, and copy-on-modify mechanics to ensure data integrity during utf-8 string operations, pcre regex pattern matching, extraction, substitution, and tokenization."
+        "exp": "In String Manipulation & Regular Expressions (stringr), R language semantics enforce lexical scoping, first-class environments, and copy-on-modify mechanics to ensure data integrity during utf-8 string operations, pcre regex pattern matching, extraction, substitution, and tokenization."
     },
     "rdatacleaningtransform_l4_q2": {
         "correct": 1,
@@ -1883,7 +1884,7 @@ var quizAnswers = {
     },
     "rdatacleaningtransform_l5_q1": {
         "correct": 0,
-        "exp": "In Temporal Data Engineering (`lubridate`), R language semantics enforce lexical scoping, first-class environments, and copy-on-modify mechanics to ensure data integrity during parsing dates, intervals, durations, periods, time-zone offsets, and iso-8601 formatting."
+        "exp": "In Temporal Data Engineering (lubridate), R language semantics enforce lexical scoping, first-class environments, and copy-on-modify mechanics to ensure data integrity during parsing dates, intervals, durations, periods, time-zone offsets, and iso-8601 formatting."
     },
     "rdatacleaningtransform_l5_q2": {
         "correct": 3,
@@ -1907,15 +1908,15 @@ var quizAnswers = {
     },
     "rdatacleaningtransform_l7_q1": {
         "correct": 0,
-        "exp": "In High-Performance In-Memory Processing (`data.table`), R language semantics enforce lexical scoping, first-class environments, and copy-on-modify mechanics to ensure data integrity during reference semantics (`:=`), secondary indices, fast radix sorting, and parallel memory-mapped aggregations."
+        "exp": "In High-Performance In-Memory Processing (data.table), R language semantics enforce lexical scoping, first-class environments, and copy-on-modify mechanics to ensure data integrity during reference semantics (:=), secondary indices, fast radix sorting, and parallel memory-mapped aggregations."
     },
     "rdatacleaningtransform_l7_q2": {
         "correct": 3,
-        "exp": "In Data Cleaning & Transformation, $\\text{DT}[\\text{i}, \\text{j}, \\text{by}] = \\operatorname{ExecuteInPlace}(\\text{Query}) \\quad (\\mathcal{O}(1) \\text{ Copy Overhead})$ models the formal statistical mechanics and quantitative boundaries governing reference semantics (`:=`), secondary indices, fast radix sorting, and parallel memory-mapped aggregations, ensuring rigorous parameter estimation."
+        "exp": "In Data Cleaning & Transformation, $\\text{DT}[\\text{i}, \\text{j}, \\text{by}] = \\operatorname{ExecuteInPlace}(\\text{Query}) \\quad (\\mathcal{O}(1) \\text{ Copy Overhead})$ models the formal statistical mechanics and quantitative boundaries governing reference semantics (:=), secondary indices, fast radix sorting, and parallel memory-mapped aggregations, ensuring rigorous parameter estimation."
     },
     "rdatacleaningtransform_l7_q3": {
         "correct": 1,
-        "exp": "In semiconductor manufacturing and foundry services, operational success requires rigorous data validation, spatial awareness, and reproducible modeling when analyzing reference semantics (`:=`), secondary indices, fast radix sorting, and parallel memory-mapped aggregations."
+        "exp": "In semiconductor manufacturing and foundry services, operational success requires rigorous data validation, spatial awareness, and reproducible modeling when analyzing reference semantics (:=), secondary indices, fast radix sorting, and parallel memory-mapped aggregations."
     }
 };
 

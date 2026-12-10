@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -736,7 +737,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 1.2</div>
                 <h3>Physical Memory vs Virtual Memory</h3>
-                <p>In early personal computers, programs wrote directly to physical memory addresses on motherboard RAM chips. If program A wrote to address `0x00100000`, it overwrote whatever was already there. A buggy program or malicious software could easily crash the operating system or steal passwords.</p>
+                <p>In early personal computers, programs wrote directly to physical memory addresses on motherboard RAM chips. If program A wrote to address <code>0x00100000</code>, it overwrote whatever was already there. A buggy program or malicious software could easily crash the operating system or steal passwords.</p>
                 <p>Virtual memory creates an indispensable layer of hardware abstraction. Every process runs with the illusion that it possesses a vast, private, contiguous block of memory starting at address zero. The hardware Memory Management Unit (MMU) seamlessly translates these virtual addresses into actual physical RAM addresses.</p>
                 <ul>
                     <li><strong>Process Isolation:</strong> Process A cannot read or modify physical memory belonging to Process B because its page table maps to different physical frames.</li><li><strong>Protection Attributes:</strong> Individual memory ranges are tagged with hardware permissions: Read, Write, and No-Execute (NX bit).</li>
@@ -1128,7 +1129,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 4.1</div>
                 <h3>Demand Paging & The Page Fault Handler (#PF)</h3>
                 <p>In modern operating systems, programs are not loaded entirely into physical RAM when launched. Instead, the OS uses Demand Paging: pages are brought into memory only when the CPU actually attempts to read or execute code from them.</p>
-                <p>When a thread references an unmapped virtual address, the MMU checks the PTE. Seeing the 'Present' bit is zero, the MMU halts execution and triggers a Page Fault Exception (Interrupt Vector 14 / `#PF`), saving the faulting address into register CR2. The kernel's page fault handler analyzes the fault, allocates a physical frame, reads the page from disk, updates the PTE, and resumes the thread seamlessly.</p>
+                <p>When a thread references an unmapped virtual address, the MMU checks the PTE. Seeing the 'Present' bit is zero, the MMU halts execution and triggers a Page Fault Exception (Interrupt Vector 14 / <code>#PF</code>), saving the faulting address into register CR2. The kernel's page fault handler analyzes the fault, allocates a physical frame, reads the page from disk, updates the PTE, and resumes the thread seamlessly.</p>
                 <ul>
                     <li><strong>Minor Page Fault:</strong> The page is already in physical memory (e.g., shared library or cached page) and only requires a page table update.</li><li><strong>Major Page Fault:</strong> The page must be loaded from secondary disk/SSD storage, suspending the thread for milliseconds.</li>
                 </ul>
@@ -1262,7 +1263,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 5.1</div>
                 <h3>The Binary Buddy Allocator</h3>
-                <p>While user programs request variable-sized memory blocks via `malloc()`, the kernel's core physical memory manager operates on whole page frames (4KB chunks). Linux uses the binary Buddy Allocator to manage physical page frames across memory zones (ZONE_DMA, ZONE_NORMAL, ZONE_HIGHMEM).</p>
+                <p>While user programs request variable-sized memory blocks via <code>malloc()</code>, the kernel's core physical memory manager operates on whole page frames (4KB chunks). Linux uses the binary Buddy Allocator to manage physical page frames across memory zones (ZONE_DMA, ZONE_NORMAL, ZONE_HIGHMEM).</p>
                 <p>The Buddy Allocator maintains lists of free blocks in powers of two ($2^0, 2^1, \dots, 2^{10}$ pages, from 4KB up to 4MB). When an allocation arrives for an order-$k$ block, if none is available, an order-$(k+1)$ block is split into two equal 'buddies'. When a block is freed, the allocator checks if its buddy is also free, recursively coalescing them back into larger blocks.</p>
                 <ul>
                     <li><strong>Zero External Fragmentation:</strong> Merging sibling buddies recursively prevents physical memory from degrading into unusable fragments.</li><li><strong>Bitwise Buddy Address:</strong> Sibling buddy address computed via single bitwise XOR operation: $\text{BuddyAddress} = \text{BlockAddress} \oplus \text{BlockSize}$.</li>
@@ -1276,7 +1277,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 5.2</div>
                 <h3>The SLAB, SLUB, and SLOB Allocators</h3>
-                <p>The kernel frequently allocates millions of small, fixed-size data structures: `struct task_struct`, `struct inode`, `struct dentry`, and `struct sk_buff`. Allocating an entire 4KB page for a 128-byte object would waste over 96% of memory to internal fragmentation.</p>
+                <p>The kernel frequently allocates millions of small, fixed-size data structures: <code>struct task_struct</code>, <code>struct inode</code>, <code>struct dentry</code>, and <code>struct sk_buff</code>. Allocating an entire 4KB page for a 128-byte object would waste over 96% of memory to internal fragmentation.</p>
                 <p>Jeff Bonwick invented the SLAB allocator at Sun Microsystems. The SLAB allocator requests whole pages from the Buddy Allocator and carves them into caches of pre-initialized, fixed-size objects. When an object is freed, it is not returned to the page allocator; it remains in the SLAB cache ready for immediate reuse.</p>
                 <ul>
                     <li><strong>Object Caching:</strong> Eliminates CPU constructor/destructor overhead by preserving initialized data structures.</li><li><strong>SLUB Allocator:</strong> The default modern Linux allocator, eliminating complex per-slab metadata queues in favor of lockless freelists.</li>
@@ -1289,9 +1290,9 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.3</div>
-                <h3>Kernel Memory APIs: `kmalloc()` vs `vmalloc()`</h3>
-                <p>Device drivers and kernel subsystems allocate dynamic memory using two primary functions: `kmalloc()` and `vmalloc()`. Understanding the distinction is vital for kernel engineers.</p>
-                <p>`kmalloc()` allocates memory that is physically contiguous in RAM. It is fast (backed by SLUB caches) and is strictly mandatory for Direct Memory Access (DMA) hardware buffers. In contrast, `vmalloc()` allocates memory that is virtually contiguous but scattered across non-contiguous physical pages, suitable for massive software buffers.</p>
+                <h3>Kernel Memory APIs: <code>kmalloc()</code> vs <code>vmalloc()</code></h3>
+                <p>Device drivers and kernel subsystems allocate dynamic memory using two primary functions: <code>kmalloc()</code> and <code>vmalloc()</code>. Understanding the distinction is vital for kernel engineers.</p>
+                <p><code>kmalloc()</code> allocates memory that is physically contiguous in RAM. It is fast (backed by SLUB caches) and is strictly mandatory for Direct Memory Access (DMA) hardware buffers. In contrast, <code>vmalloc()</code> allocates memory that is virtually contiguous but scattered across non-contiguous physical pages, suitable for massive software buffers.</p>
                 <ul>
                     <li><strong>kmalloc():</strong> Physically and virtually contiguous; low allocation latency; required for peripheral DMA transfers.</li><li><strong>vmalloc():</strong> Virtually contiguous only; requires allocating new page table entries; higher latency; no size limits from fragmentation.</li>
                 </ul>
@@ -1400,7 +1401,7 @@ html,body{overflow-x:clip}
                 <p>Standard 4KB page sizes cause severe Translation Lookaside Buffer (TLB) thrashing in modern high-performance databases, machine learning training workloads, and hypervisors. A 64GB database consumes 16 million 4KB page entries, vastly exceeding the typical 2,048 entries of a CPU L2 TLB.</p>
                 <p>Modern processors support Huge Pages: 2MB pages (skipping the Page Table level, mapping directly from the Page Directory) and 1GB pages (skipping Page Directory, mapping from PDPT). A single 2MB huge page covers 512 standard pages with a single TLB entry, increasing TLB reach by a factor of 512.</p>
                 <ul>
-                    <li><strong>Transparent Huge Pages (THP):</strong> Kernel daemon (`khugepaged`) that automatically identifies contiguous 4KB pages and collapses them into 2MB huge pages.</li><li><strong>TLB Coverage:</strong> 2,048 TLB entries with 4KB pages covers only 8MB; with 2MB huge pages, the same TLB covers 4GB of working set.</li>
+                    <li><strong>Transparent Huge Pages (THP):</strong> Kernel daemon (<code>khugepaged</code>) that automatically identifies contiguous 4KB pages and collapses them into 2MB huge pages.</li><li><strong>TLB Coverage:</strong> 2,048 TLB entries with 4KB pages covers only 8MB; with 2MB huge pages, the same TLB covers 4GB of working set.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1410,11 +1411,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 6.2</div>
-                <h3>Memory-Mapped Files & Zero-Copy I/O (`mmap`)</h3>
-                <p>Traditional file reads using `read()` require double copying: the storage controller DMAs the file into the kernel page cache, and then the CPU copies the data from kernel space into the user application buffer. This consumes memory bandwidth and pollutes CPU caches.</p>
-                <p>The `mmap()` system call maps a file directly into the process virtual address space. The application accesses file contents via ordinary pointer dereferences (`ptr[i]`). When a byte is read, the MMU triggers a demand page fault that pages the file directly into the kernel page cache, shared directly with the user space.</p>
+                <h3>Memory-Mapped Files & Zero-Copy I/O (<code>mmap</code>)</h3>
+                <p>Traditional file reads using <code>read()</code> require double copying: the storage controller DMAs the file into the kernel page cache, and then the CPU copies the data from kernel space into the user application buffer. This consumes memory bandwidth and pollutes CPU caches.</p>
+                <p>The <code>mmap()</code> system call maps a file directly into the process virtual address space. The application accesses file contents via ordinary pointer dereferences (<code>ptr[i]</code>). When a byte is read, the MMU triggers a demand page fault that pages the file directly into the kernel page cache, shared directly with the user space.</p>
                 <ul>
-                    <li><strong>Zero-Copy Architecture:</strong> User process reads directly from the OS page cache without intermediate kernel-to-user buffer copying.</li><li><strong>Shared Memory IPC:</strong> Multiple processes mapping the same file with `MAP_SHARED` can communicate at full memory bus speeds.</li>
+                    <li><strong>Zero-Copy Architecture:</strong> User process reads directly from the OS page cache without intermediate kernel-to-user buffer copying.</li><li><strong>Shared Memory IPC:</strong> Multiple processes mapping the same file with <code>MAP_SHARED</code> can communicate at full memory bus speeds.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1425,7 +1426,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 6.3</div>
                 <h3>NUMA Memory Policies & Page Migration</h3>
-                <p>On multi-socket servers, allocating memory on a remote NUMA node increases latency from 80ns to 160ns and saturates interconnect links. The operating system provides NUMA memory policies configured per-process or per-thread via `set_mempolicy()` and `mbind()`.</p>
+                <p>On multi-socket servers, allocating memory on a remote NUMA node increases latency from 80ns to 160ns and saturates interconnect links. The operating system provides NUMA memory policies configured per-process or per-thread via <code>set_mempolicy()</code> and <code>mbind()</code>.</p>
                 <p>Common policies include: Local Allocation / First-Touch (allocate memory on the node executing the thread when the first page fault occurs), Interleave (round-robin distribution of pages across all nodes to maximize bandwidth), and Preferred/Bind (strictly constraining allocations to specific hardware nodes).</p>
                 <ul>
                     <li><strong>First-Touch Pitfall:</strong> If an initialization thread allocates memory on Node 0 before worker threads start, all workers on Node 1 suffer remote penalties.</li><li><strong>AutoNUMA Migration:</strong> Kernel unmaps pages periodically; when a remote CPU accesses them, the page fault handler migrates the page to the local node.</li>
@@ -1546,10 +1547,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 7.2</div>
                 <h3>Heterogeneous Memory Management (HMM) & Unified Virtual Memory</h3>
-                <p>Modern artificial intelligence supercomputers combine host CPUs with multiple accelerator GPUs, each with its own physical memory space (CPU DDR5 vs GPU HBM3). Historically, developers had to manually manage CUDA memory transfers (`cudaMemcpy`), duplicating data and complicating code.</p>
+                <p>Modern artificial intelligence supercomputers combine host CPUs with multiple accelerator GPUs, each with its own physical memory space (CPU DDR5 vs GPU HBM3). Historically, developers had to manually manage CUDA memory transfers (<code>cudaMemcpy</code>), duplicating data and complicating code.</p>
                 <p>Heterogeneous Memory Management (HMM) integrates accelerator device memory directly into the Linux kernel virtual memory manager. Using hardware page migration engines, the CPU and GPU share a single, unified pointer space: if the GPU accesses a page residing in CPU RAM, the kernel transparently migrates it to high-bandwidth HBM over NVLink/CXL.</p>
                 <ul>
-                    <li><strong>Single Pointer Space:</strong> Pointers allocated via `malloc()` are universally valid across both host CPUs and GPU compute kernels.</li><li><strong>Hardware Fault Migration:</strong> Device page faults trigger autonomous page migration without application software intervention.</li>
+                    <li><strong>Single Pointer Space:</strong> Pointers allocated via <code>malloc()</code> are universally valid across both host CPUs and GPU compute kernels.</li><li><strong>Hardware Fault Migration:</strong> Device page faults trigger autonomous page migration without application software intervention.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1883,7 +1884,7 @@ var quizAnswers = {
     },
     "memorymanagement_l5_q1": {
         "correct": 0,
-        "exp": "Because buddy blocks are aligned on powers of two, the sibling buddy address is derived instantaneously via `BlockAddress ^ BlockSize`."
+        "exp": "Because buddy blocks are aligned on powers of two, the sibling buddy address is derived instantaneously via BlockAddress ^ BlockSize."
     },
     "memorymanagement_l5_q2": {
         "correct": 0,
@@ -1899,7 +1900,7 @@ var quizAnswers = {
     },
     "memorymanagement_l6_q2": {
         "correct": 0,
-        "exp": "`mmap()` establishes virtual page table mappings directly to the kernel page cache, enabling direct in-place access with zero buffer copying."
+        "exp": "mmap() establishes virtual page table mappings directly to the kernel page cache, enabling direct in-place access with zero buffer copying."
     },
     "memorymanagement_l6_q3": {
         "correct": 0,

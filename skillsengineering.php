@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -871,10 +872,10 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 2.2</div>
                 <h3>JSON Schema Validation</h3>
-                <p>If an agent calls a database search tool with `limit = 'twenty'` instead of an integer `limit = 20`, the backend server crashes. JSON Schema provides automated runtime validation.</p>
+                <p>If an agent calls a database search tool with <code>limit = 'twenty'</code> instead of an integer <code>limit = 20</code>, the backend server crashes. JSON Schema provides automated runtime validation.</p>
                 <p>Tools validate arguments against formal schemas before execution: checking required fields, minimum/maximum values, regex string formats, and allowed enumeration options.</p>
                 <ul>
-                    <li><strong>Type Checking:</strong> Rejecting string inputs for numeric fields before code runs.</li><li><strong>Enum Constraints:</strong> Restricting choices to fixed options (e.g. `unit: ['celsius', 'fahrenheit']`).</li>
+                    <li><strong>Type Checking:</strong> Rejecting string inputs for numeric fields before code runs.</li><li><strong>Enum Constraints:</strong> Restricting choices to fixed options (e.g. <code>unit: ['celsius', 'fahrenheit']</code>).</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -886,7 +887,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 2.3</div>
                 <h3>Structured Error Handling & Status Codes</h3>
                 <p>When a tool execution fails (e.g. file not found or network timeout), simply crashing the agent causes an infinite retry loop. Tools must return structured error payloads.</p>
-                <p>A well-designed error return includes: 1) A clear error status code (`HTTP 404`, `FILE_NOT_FOUND`), 2) A human-readable diagnostic explanation, and 3) An actionable suggestion on how the agent can fix the call on its next turn.</p>
+                <p>A well-designed error return includes: 1) A clear error status code (<code>HTTP 404</code>, <code>FILE_NOT_FOUND</code>), 2) A human-readable diagnostic explanation, and 3) An actionable suggestion on how the agent can fix the call on its next turn.</p>
                 <ul>
                     <li><strong>Actionable Feedback:</strong> Guiding the agent on what parameter to change to succeed.</li><li><strong>Retry Quotas:</strong> Bounding repeated failed tool attempts to prevent billing spikes.</li>
                 </ul>
@@ -992,7 +993,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 3.1</div>
                 <h3>Why Agents Need Sandboxes</h3>
-                <p>When an agent is empowered to execute arbitrary Python, Bash, or SQL code, it becomes vulnerable to both bugs and malicious prompt injection. If an agent runs `rm -rf /` or opens an unauthorized reverse shell, the host system is destroyed.</p>
+                <p>When an agent is empowered to execute arbitrary Python, Bash, or SQL code, it becomes vulnerable to both bugs and malicious prompt injection. If an agent runs <code>rm -rf /</code> or opens an unauthorized reverse shell, the host system is destroyed.</p>
                 <p>Sandboxes provide multi-layered isolation: ensuring the agent operates in an ephemeral environment where files, network access, and processes are strictly segregated from the host machine.</p>
                 <ul>
                     <li><strong>Host Compromise Risk:</strong> Arbitrary code execution without isolation can compromise servers.</li><li><strong>Ephemeral Lifecycles:</strong> Spinning up fresh execution environments and discarding them after every job.</li>
@@ -1007,7 +1008,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 3.2</div>
                 <h3>gVisor & User-Space Kernel Virtualization</h3>
                 <p>Standard Docker containers share the host Linux kernel directly via namespaces and cgroups. A kernel vulnerability (e.g. Dirty COW) allows an attacker to escape the container onto the host system.</p>
-                <p>Google's gVisor provides a virtualization layer implemented in user space (the Sentry kernel). When the untrusted agent executes a system call (like `open()` or `socket()`), gVisor intercepts and handles the syscall internally in memory, preventing untrusted code from ever touching the real host kernel.</p>
+                <p>Google's gVisor provides a virtualization layer implemented in user space (the Sentry kernel). When the untrusted agent executes a system call (like <code>open()</code> or <code>socket()</code>), gVisor intercepts and handles the syscall internally in memory, preventing untrusted code from ever touching the real host kernel.</p>
                 <ul>
                     <li><strong>gVisor Sentry:</strong> User-space kernel intercepting and handling guest system calls.</li><li><strong>Seccomp Filters:</strong> Restricting the host kernel syscalls that gVisor itself can execute.</li>
                 </ul>
@@ -1263,7 +1264,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 5.1</div>
                 <h3>Skill Composition & Abstraction Hierarchies</h3>
                 <p>Real-world engineering challenges cannot be solved by a single tool invocation. Designing a microchip or analyzing a genomics sample requires coordinating dozens of individual operations.</p>
-                <p>Hierarchical Skill Composition encapsulates low-level atomic tools (e.g. `read_file`, `git_commit`, `compile_code`) into high-level composite skills (e.g. `deploy_feature` or `synthesize_floorplan`), abstracting complexity and providing clean interfaces.</p>
+                <p>Hierarchical Skill Composition encapsulates low-level atomic tools (e.g. <code>read_file</code>, <code>git_commit</code>, <code>compile_code</code>) into high-level composite skills (e.g. <code>deploy_feature</code> or <code>synthesize_floorplan</code>), abstracting complexity and providing clean interfaces.</p>
                 <ul>
                     <li><strong>Atomic Tool:</strong> Single-action primitive (e.g. HTTP GET or SQL query).</li><li><strong>Composite Skill:</strong> High-level orchestration chaining multiple atomic tools with error handling.</li>
                 </ul>
@@ -1397,8 +1398,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 6.1</div>
                 <h3>Traceback Analysis & Root-Cause Diagnosis</h3>
-                <p>When an agent writes or executes code that crashes with a Python traceback or compilation error, naive systems halt. Reflexive systems capture standard error (`stderr`) streams and feed them back to the model as diagnostic observations.</p>
-                <p>The agent parses the stack trace, identifies the offending line number and exception type (e.g. `KeyError: 'temperature'` or `TypeError: cannot unpack non-iterable`), and analyzes the root cause before attempting a patch.</p>
+                <p>When an agent writes or executes code that crashes with a Python traceback or compilation error, naive systems halt. Reflexive systems capture standard error (<code>stderr</code>) streams and feed them back to the model as diagnostic observations.</p>
+                <p>The agent parses the stack trace, identifies the offending line number and exception type (e.g. <code>KeyError: 'temperature'</code> or <code>TypeError: cannot unpack non-iterable</code>), and analyzes the root cause before attempting a patch.</p>
                 <ul>
                     <li><strong>Stderr Capture:</strong> Routing compiler and runtime exception traces directly back into agent context.</li><li><strong>Exception Disambiguation:</strong> Distinguishing syntax errors from logic bugs or external environment outages.</li>
                 </ul>
@@ -1533,7 +1534,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 7.1</div>
                 <h3>The Voyager Paradigm: Lifelong Skill Accumulation</h3>
                 <p>Traditional AI agents start from scratch on every run, repeating the same mistakes. Wang et al. (2023) introduced Voyager, the first autonomous lifelong learning agent (demonstrated in Minecraft).</p>
-                <p>Voyager accumulates an ever-expanding library of verified executable skills stored as Python programs. Once a new skill is mastered (e.g. `craft_wooden_pickaxe`), it is committed to a persistent Skill Library and retrieved to solve increasingly complex downstream quests.</p>
+                <p>Voyager accumulates an ever-expanding library of verified executable skills stored as Python programs. Once a new skill is mastered (e.g. <code>craft_wooden_pickaxe</code>), it is committed to a persistent Skill Library and retrieved to solve increasingly complex downstream quests.</p>
                 <ul>
                     <li><strong>Persistent Skill Library:</strong> Permanent vector database storing verified, modular skill programs.</li><li><strong>Lifelong Accumulation:</strong> New skills build upon existing mastered skills in an ascending curriculum.</li>
                 </ul>
@@ -1835,7 +1836,7 @@ var quizAnswers = {
     },
     "skillsengineering_l2_q3": {
         "correct": 0,
-        "exp": "Enum schemas restrict inputs to a closed whitelist of permitted choices (e.g. `['read', 'write', 'append']`)."
+        "exp": "Enum schemas restrict inputs to a closed whitelist of permitted choices (e.g. ['read', 'write', 'append'])."
     },
     "skillsengineering_l3_q1": {
         "correct": 0,

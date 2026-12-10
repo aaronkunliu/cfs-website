@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -1523,7 +1524,7 @@ html,body{overflow-x:clip}
         <div>
             <div class="level-meta-badge">Academic Level 7 • Distinguished Industry Fellow</div>
             <div class="level-title">High-Performance CSV Ingestion into Enterprise Databases (Tier 7)</div>
-            <div class="level-subtitle">PostgreSQL `COPY FROM`, MySQL `LOAD DATA INFILE`, and direct DuckDB parquet conversion.</div>
+            <div class="level-subtitle">PostgreSQL <code>COPY FROM</code>, MySQL <code>LOAD DATA INFILE</code>, and direct DuckDB parquet conversion.</div>
         </div>
     </div>
 

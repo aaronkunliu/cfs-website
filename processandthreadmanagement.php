@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -870,11 +871,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 2.2</div>
-                <h3>The Process Control Block (PCB / `task_struct`)</h3>
-                <p>To manage thousands of concurrent processes, the kernel maintains an internal data structure for each task: the Process Control Block (PCB), represented in Linux by `struct task_struct`. The PCB is the digital passport of a process.</p>
+                <h3>The Process Control Block (PCB / <code>task_struct</code>)</h3>
+                <p>To manage thousands of concurrent processes, the kernel maintains an internal data structure for each task: the Process Control Block (PCB), represented in Linux by <code>struct task_struct</code>. The PCB is the digital passport of a process.</p>
                 <p>The PCB stores the unique Process Identifier (PID), process state, CPU register saves during context switches, memory management descriptors (pointers to page tables), scheduling priorities, open file descriptor tables, and parent/child relationship pointers.</p>
                 <ul>
-                    <li><strong>Task Descriptor:</strong> In Linux, `task_struct` spans several kilobytes and links into double-linked process list trees.</li><li><strong>File Descriptor Table:</strong> PCB contains an array mapping integer file descriptors (0=stdin, 1=stdout, 2=stderr) to open file structs.</li>
+                    <li><strong>Task Descriptor:</strong> In Linux, <code>task_struct</code> spans several kilobytes and links into double-linked process list trees.</li><li><strong>File Descriptor Table:</strong> PCB contains an array mapping integer file descriptors (0=stdin, 1=stdout, 2=stderr) to open file structs.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -884,11 +885,11 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 2.3</div>
-                <h3>Process Creation: `fork()`, `execve()`, and Copy-on-Write</h3>
-                <p>In UNIX and POSIX operating systems, new processes are created using the `fork()` system call. `fork()` creates an exact duplicate of the parent process, returning the new child PID to the parent and 0 to the child.</p>
-                <p>Copy-on-Write (CoW) optimizes `fork()`. Instead of immediately duplicating megabytes of physical RAM, the kernel marks all page tables as read-only and shares the physical frames. Only when the parent or child attempts to write to a page does the MMU trigger a page fault, prompting the kernel to allocate a new physical page.</p>
+                <h3>Process Creation: <code>fork()</code>, <code>execve()</code>, and Copy-on-Write</h3>
+                <p>In UNIX and POSIX operating systems, new processes are created using the <code>fork()</code> system call. <code>fork()</code> creates an exact duplicate of the parent process, returning the new child PID to the parent and 0 to the child.</p>
+                <p>Copy-on-Write (CoW) optimizes <code>fork()</code>. Instead of immediately duplicating megabytes of physical RAM, the kernel marks all page tables as read-only and shares the physical frames. Only when the parent or child attempts to write to a page does the MMU trigger a page fault, prompting the kernel to allocate a new physical page.</p>
                 <ul>
-                    <li><strong>execve() Overlay:</strong> Replaces the calling process memory image, stack, and heap with a new binary executable.</li><li><strong>Zombies & Orphans:</strong> A terminated child awaiting parent `wait()` is a Zombie; if the parent terminates first, PID 1 adopts the orphan.</li>
+                    <li><strong>execve() Overlay:</strong> Replaces the calling process memory image, stack, and heap with a new binary executable.</li><li><strong>Zombies & Orphans:</strong> A terminated child awaiting parent <code>wait()</code> is a Zombie; if the parent terminates first, PID 1 adopts the orphan.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -948,7 +949,7 @@ html,body{overflow-x:clip}
         <div class="quiz-q-wrap" id="q-processandthreadmanagement_l2_q2">
             <div class="quiz-q-text">What data structure does the operating system kernel use to store the state, registers, and memory descriptors of a process?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('processandthreadmanagement_l2_q2', 0)">A) Process Control Block (PCB, or `struct task_struct` in Linux)</button>                <button class="quiz-option" onclick="checkQuiz('processandthreadmanagement_l2_q2', 1)">B) Dynamic Link Library (DLL)</button>                <button class="quiz-option" onclick="checkQuiz('processandthreadmanagement_l2_q2', 2)">C) HTML Document Object Model (DOM)</button>                <button class="quiz-option" onclick="checkQuiz('processandthreadmanagement_l2_q2', 3)">D) Hard drive boot sector</button>
+                <button class="quiz-option" onclick="checkQuiz('processandthreadmanagement_l2_q2', 0)">A) Process Control Block (PCB, or <code>struct task_struct</code> in Linux)</button>                <button class="quiz-option" onclick="checkQuiz('processandthreadmanagement_l2_q2', 1)">B) Dynamic Link Library (DLL)</button>                <button class="quiz-option" onclick="checkQuiz('processandthreadmanagement_l2_q2', 2)">C) HTML Document Object Model (DOM)</button>                <button class="quiz-option" onclick="checkQuiz('processandthreadmanagement_l2_q2', 3)">D) Hard drive boot sector</button>
             </div>
             <div class="quiz-explanation" id="exp-processandthreadmanagement_l2_q2"></div>
         </div>
@@ -993,7 +994,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 3.1</div>
                 <h3>Inside a CPU Context Switch</h3>
                 <p>When the operating system preempts process A to run process B, it performs a context switch. This low-level routine must capture the exact architectural state of the running CPU so that process A can resume later with zero knowledge that it was ever interrupted.</p>
-                <p>The kernel pushes general-purpose registers (RAX, RBX, RCX, RDX, RSI, RDI, R8-R15) onto the kernel stack, saves the Instruction Pointer (RIP) and Stack Pointer (RSP), and saves extended floating-point and vector registers (AVX-512 / SSE state via `XSAVE` instructions).</p>
+                <p>The kernel pushes general-purpose registers (RAX, RBX, RCX, RDX, RSI, RDI, R8-R15) onto the kernel stack, saves the Instruction Pointer (RIP) and Stack Pointer (RSP), and saves extended floating-point and vector registers (AVX-512 / SSE state via <code>XSAVE</code> instructions).</p>
                 <ul>
                     <li><strong>State Preservation:</strong> Modern 512-bit vector registers expand context save footprints to over 2.5 kilobytes per switch.</li><li><strong>XSAVEOPT Instruction:</strong> Hardware optimization executing register saves only for registers modified since the last dispatch.</li>
                 </ul>
@@ -1156,7 +1157,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 4.3</div>
                 <h3>The Linux Completely Fair Scheduler (CFS)</h3>
                 <p>Since Linux 2.6.23, the standard desktop and server scheduler has been the Completely Fair Scheduler (CFS), engineered by Ingo Molnar. CFS models an 'ideal multi-tasking CPU' where $N$ processes run simultaneously, each receiving $1/N$ of processor power.</p>
-                <p>CFS tracks the execution time of each task via virtual runtime (`vruntime`). Runnable tasks are organized in a self-balancing Red-Black Tree keyed on `vruntime`. The scheduler always picks the leftmost node (the task that has executed least). Tasks with lower nice values (higher priority) accumulate `vruntime` more slowly.</p>
+                <p>CFS tracks the execution time of each task via virtual runtime (<code>vruntime</code>). Runnable tasks are organized in a self-balancing Red-Black Tree keyed on <code>vruntime</code>. The scheduler always picks the leftmost node (the task that has executed least). Tasks with lower nice values (higher priority) accumulate <code>vruntime</code> more slowly.</p>
                 <ul>
                     <li><strong>Virtual Runtime ($vruntime$):</strong> Normalized metric tracking how much execution time a process has consumed.</li><li><strong>Red-Black Tree:</strong> $O(1)$ pick-next selection of the leftmost node and $O(\log N)$ re-insertion after quantum execution.</li>
                 </ul>
@@ -1262,8 +1263,8 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 5.1</div>
                 <h3>Race Conditions & Hardware Atomic Primitives</h3>
-                <p>When two threads simultaneously execute `counter++`, the assembly code performs three operations: load memory into register, increment register, and store register back to memory. If a context switch occurs mid-sequence, one increment is lost—a catastrophic race condition.</p>
-                <p>CPUs prevent race conditions via hardware atomic instructions: Compare-And-Swap (`CMPXCHG` on x86) and Load-Linked/Store-Conditional (`LL/SC` on ARM). These instructions lock cache lines at the L1/L2 cache coherency protocol level (MESI), guaranteeing indivisible execution across cores.</p>
+                <p>When two threads simultaneously execute <code>counter++</code>, the assembly code performs three operations: load memory into register, increment register, and store register back to memory. If a context switch occurs mid-sequence, one increment is lost—a catastrophic race condition.</p>
+                <p>CPUs prevent race conditions via hardware atomic instructions: Compare-And-Swap (<code>CMPXCHG</code> on x86) and Load-Linked/Store-Conditional (<code>LL/SC</code> on ARM). These instructions lock cache lines at the L1/L2 cache coherency protocol level (MESI), guaranteeing indivisible execution across cores.</p>
                 <ul>
                     <li><strong>Critical Section:</strong> A region of code accessing shared resources that must not be accessed concurrently by more than one thread.</li><li><strong>Compare-And-Swap (CAS):</strong> Atomically updates a memory location from old value $A$ to new value $B$ if and only if its current value equals $A$.</li>
                 </ul>
@@ -1276,7 +1277,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 5.2</div>
                 <h3>Mutexes, Spinlocks, Semaphores & RCU</h3>
-                <p>Operating systems provide various synchronization primitives. A spinlock repeatedly polls an atomic flag in a tight loop; it is ideal for ultra-short critical sections in interrupt handlers where sleeping is forbidden. A mutex (mutual exclusion lock) puts contending threads to sleep via the `futex` (fast userspace mutex) system call.</p>
+                <p>Operating systems provide various synchronization primitives. A spinlock repeatedly polls an atomic flag in a tight loop; it is ideal for ultra-short critical sections in interrupt handlers where sleeping is forbidden. A mutex (mutual exclusion lock) puts contending threads to sleep via the <code>futex</code> (fast userspace mutex) system call.</p>
                 <p>Read-Copy-Update (RCU) is an advanced synchronization mechanism widely used in the Linux kernel. Readers access shared data lock-free with zero overhead. Writers allocate a copy of the data, update the copy, atomically swap the pointer, and defer freeing the old memory until all existing readers complete a 'grace period'.</p>
                 <ul>
                     <li><strong>Spinlock vs Mutex:</strong> Spinlocks burn CPU cycles waiting; mutexes yield the processor and sleep in a kernel wait queue.</li><li><strong>RCU Read Lock:</strong> Completely lockless read operations that scale linearly across thousands of multicore processors.</li>
@@ -1851,7 +1852,7 @@ var quizAnswers = {
     },
     "processandthreadmanagement_l2_q2": {
         "correct": 0,
-        "exp": "The PCB (`task_struct`) contains all accounting, scheduling, memory, and register information required to manage an execution thread."
+        "exp": "The PCB (task_struct) contains all accounting, scheduling, memory, and register information required to manage an execution thread."
     },
     "processandthreadmanagement_l2_q3": {
         "correct": 0,
@@ -1871,7 +1872,7 @@ var quizAnswers = {
     },
     "processandthreadmanagement_l4_q1": {
         "correct": 0,
-        "exp": "CFS uses a red-black tree keyed on `vruntime`; selecting the leftmost task takes O(1) time and tree re-insertion takes O(log N)."
+        "exp": "CFS uses a red-black tree keyed on vruntime; selecting the leftmost task takes O(1) time and tree re-insertion takes O(log N)."
     },
     "processandthreadmanagement_l4_q2": {
         "correct": 0,

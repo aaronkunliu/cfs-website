@@ -255,9 +255,10 @@
     return '<pre><code>'+esc(body)+'</code></pre>';
   }
   function md(src){
+    src=String(src||'').replace(/\r\n?/g,'\n').replace(/\\r\\n|\\r(?![a-zA-Z])/g,'\n').replace(/(?:\\n){2,}/g,'\n\n').replace(/\\n(?![a-zA-Z])/g,'\n');
     var blocks=[];
     src=src.replace(/```([\w-]*)[^\n]*\n([\s\S]*?)```/g,function(_,lang,body){blocks.push(block(lang,body.replace(/\n$/,'')));return '\n\u0001'+(blocks.length-1)+'\u0001\n';});
-    var math=[];src=src.replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g,function(m){math.push(m);return '\u0000'+(math.length-1)+'\u0000';});
+    var math=[];src=src.replace(/\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$[^$\n]+?\$/g,function(m){math.push(m);return '\u0000'+(math.length-1)+'\u0000';});
     var lines=esc(src).split(/\n/),out=[],list=null,para=[];
     function flush(){if(para.length){out.push('<p>'+para.join(' ')+'</p>');para=[];}}
     function endList(){if(list){out.push('</'+list+'>');list=null;}}
@@ -272,15 +273,20 @@
         li--;out.push(tb+'</tbody></table></div>');continue;
       }
       var l=lines[li];
-      var b=l.match(/^\u0001(\d+)\u0001$/),h=l.match(/^(#{1,4})\s+(.*)/),ul=l.match(/^\s*[-*•]\s+(.*)/),ol=l.match(/^\s*\d+[.)]\s+(.*)/);
+      var b=l.match(/^\u0001(\d+)\u0001$/),h=l.match(/^(#{1,6})\s+(.*)/),ul=l.match(/^\s*[-*+•]\s+(.*)/),ol=l.match(/^\s*\d+[.)]\s+(.*)/),bq=l.match(/^\s*&gt;\s?(.*)/);
       if(b){flush();endList();out.push('\u0002'+b[1]+'\u0002');}
       else if(/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(l)){flush();endList();out.push('<hr>');}
       else if(h){flush();endList();var n=Math.min(4,h[1].length+1);out.push('<h'+n+'>'+h[2]+'</h'+n+'>');}
+      else if(bq){flush();endList();out.push('<blockquote><p>'+bq[1]+'</p></blockquote>');}
       else if(ul||ol){flush();var t=ul?'ul':'ol';if(list!==t){endList();out.push('<'+t+'>');list=t;}out.push('<li>'+(ul||ol)[1]+'</li>');}
       else if(!l.trim()){flush();endList();}
       else{endList();para.push(l);}
     }flush();endList();
-    var html=out.join('').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>');
+    var codes=[];
+    var html=out.join('').replace(/`([^`\n]+)`/g,function(_,c){codes.push('<code>'+c+'</code>');return '\u0003'+(codes.length-1)+'\u0003';});
+    html=html.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/|#)[^)\s]+)\)/g,function(_,lbl,u){return '<a href="'+u.replace(/&amp;/g,'&')+'">'+lbl+'</a>';});
+    html=html.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[\s(\[{\u2014-])\*([^\s*](?:[^*\n]*?[^\s*])?)\*(?=$|[\s.,;:!?)\]}'"])/g,'$1<em>$2</em>');
+    html=html.replace(/\u0003(\d+)\u0003/g,function(_,i){return codes[+i];});
     html=html.replace(/\u0000(\d+)\u0000/g,function(_,i){return esc(math[+i]);});
     return html.replace(/\u0002(\d+)\u0002/g,function(_,i){return blocks[+i];});
   }

@@ -638,6 +638,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
 </style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+<style id="cfs-code-pill">.module-card code,.lab-subtitle code,.level-subtitle code,.hero code,.quiz-box code{background:#1b1f1a;color:#b8e66b;border:1px solid #2e382a;border-radius:4px;padding:1px 5px;font-size:.88em;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -713,7 +714,7 @@ html,body{overflow-x:clip}
         <div>
             <div class="level-meta-badge">Academic Level 1</div>
             <div class="level-title">The Office OpenXML Document Format (.docx) (Tier 1)</div>
-            <div class="level-subtitle">Package hierarchy, `word/document.xml`, style definitions, numbering parts, and relationship trees.</div>
+            <div class="level-subtitle">Package hierarchy, <code>word/document.xml</code>, style definitions, numbering parts, and relationship trees.</div>
         </div>
     </div>
 
@@ -848,7 +849,7 @@ html,body{overflow-x:clip}
         <div>
             <div class="level-meta-badge">Academic Level 2</div>
             <div class="level-title">The Document Object Model: Body, Paragraph & Run (Tier 2)</div>
-            <div class="level-subtitle">Hierarchical structure: `w:body` containing `w:p` (paragraphs), containing `w:r` (runs) with text nodes.</div>
+            <div class="level-subtitle">Hierarchical structure: <code>w:body</code> containing <code>w:p</code> (paragraphs), containing <code>w:r</code> (runs) with text nodes.</div>
         </div>
     </div>
 
@@ -983,7 +984,7 @@ html,body{overflow-x:clip}
         <div>
             <div class="level-meta-badge">Academic Level 3</div>
             <div class="level-title">Table Data Extraction & Structured Grid Parsing (Tier 3)</div>
-            <div class="level-subtitle">Extracting tabular data from `w:tbl`, `w:tr`, and `w:tc` elements, handling merged and nested cells.</div>
+            <div class="level-subtitle">Extracting tabular data from <code>w:tbl</code>, <code>w:tr</code>, and <code>w:tc</code> elements, handling merged and nested cells.</div>
         </div>
     </div>
 
