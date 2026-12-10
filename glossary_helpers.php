@@ -1081,6 +1081,9 @@ function md_to_html(string $response): string {
     $s = preg_replace('/(?:\\\\n){2,}/', "\n\n", $s);
     $s = preg_replace('/\\\\n(?![a-zA-Z])/', "\n", $s);
     $s = preg_replace('/\\\\t(?![a-zA-Z])/', '  ', $s);
+    // Repair DB entries where an old import stripped backslashes from \n\n and |\n|
+    $s = preg_replace('/([.!?…)"\'\]|]|\*\*|__)nn(?=\*\*|#{1,6}\s|\||[-*]\s|\d+\.\s|[A-Z])/u', "$1\n\n", $s);
+    $s = preg_replace('/\|n(?=\|)/', "|\n", $s);
 
     // Hold aside authored HTML/diagram blocks so they render as real markup
     // rather than escaped tag text. Uses \x01 (not \x00) as the sentinel

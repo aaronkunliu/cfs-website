@@ -93,6 +93,9 @@
     s = s.replace(/(?:\\n){2,}/g, '\n\n');
     s = s.replace(/\\n(?![a-zA-Z])/g, '\n');
     s = s.replace(/\\t(?![a-zA-Z])/g, '  ');
+    // Repair DB entries where an old import stripped backslashes from \n\n and |\n|
+    s = s.replace(/([.!?…)"'\]|]|\*\*|__)nn(?=\*\*|#{1,6}\s|\||[-*]\s|\d+\.\s|[A-Z])/g, '$1\n\n');
+    s = s.replace(/\|n(?=\|)/g, '|\n');
 
     var raw = [];
     var RSENT = '\u0001R';
