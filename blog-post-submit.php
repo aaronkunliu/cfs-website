@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $honeypot = trim((string)($_POST['website'] ?? ''));
 $title    = trim((string)($_POST['title'] ?? ''));
-$category = trim((string)($_POST['category'] ?? 'General'));
+$category = trim((string)($_POST['category'] ?? 'Chip Design & Architecture'));
 $author   = trim((string)($_POST['author'] ?? ''));
 $excerpt  = trim((string)($_POST['excerpt'] ?? ''));
 $body     = trim((string)($_POST['body'] ?? ''));
@@ -28,9 +28,16 @@ if (mb_strlen($body) < 200) {
     exit;
 }
 
-$allowedCategories = ['Semiconductor', 'Generative AI', 'Chip Design', 'Foundry', 'Careers', 'General'];
+$allowedCategories = [
+    'Chip Design & Architecture',
+    'Fab & Process',
+    'Industry & Supply Chain',
+    'Packaging & Interconnects',
+    'AI & Compute',
+    'Memory & Storage',
+];
 if (!in_array($category, $allowedCategories, true)) {
-    $category = 'General';
+    $category = 'Chip Design & Architecture';
 }
 
 $title   = mb_substr($title, 0, 150);

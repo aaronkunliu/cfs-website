@@ -70,12 +70,12 @@
 
   <label for="category">Category</label>
   <select id="category" name="category">
-    <option>Semiconductor</option>
-    <option>Generative AI</option>
-    <option>Chip Design</option>
-    <option>Foundry</option>
-    <option>Careers</option>
-    <option>General</option>
+    <option>Chip Design &amp; Architecture</option>
+    <option>Fab &amp; Process</option>
+    <option>Industry &amp; Supply Chain</option>
+    <option>Packaging &amp; Interconnects</option>
+    <option>AI &amp; Compute</option>
+    <option>Memory &amp; Storage</option>
   </select>
 
   <label for="author">Your Name</label>
