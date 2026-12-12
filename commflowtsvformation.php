@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Through-Silicon Vias (TSV) for RF Grounding | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in Bosch DRIE deep silicon TSV etching, conformal isolation liner, barrier/seed PVD, copper superfill, wafer thinning, and providing ultra-low parasitic inductance (<10 pH) ground return paths for RFICs.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowtsvformation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

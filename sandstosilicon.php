@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="From Sands to Silicon | CFS Masterclasses">
     <meta property="og:description" content="The raw physical journey from quartz sand to 300mm electronic-grade monocrystalline wafers: CZ crystal pulling, diamond wire sawing, CMP planarization, and Voronkov defect dynamics.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sandstosilicon.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')    renderMath();
     window.addEventListener('load', renderMath);

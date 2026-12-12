@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Capacitively Coupled Plasma | CFS Masterclasses">
     <meta property="og:description" content="Capacitively coupled plasma (CCP) reactors use parallel electrodes driven by RF power. Characterized by moderate plasma density (10^9 to 10^10 cm^-3), high sheath voltages, and strong ion bombardment, dual-frequency CCP enables independent density and ion energy control for dielectric etching.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmacapacitycoupled.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

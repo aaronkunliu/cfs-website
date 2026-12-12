@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Wet-Process Chemistry | CFS Masterclasses">
     <meta property="og:description" content="Wet processing includes: Wafer cleaning, photoresist stripping, native-oxide removal, metal/dielectric etching, surface conditioning, particle removal, electroplating, bath age, rinse quality, drying.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/chemistrywetprocess.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

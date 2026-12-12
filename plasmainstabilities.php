@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Plasma Instabilities | CFS Masterclasses">
     <meta property="og:description" content="Plasma discharges are prone to macroscopic and microscopic instabilities: ionization instabilities, electronegative attachment oscillations, Kelvin-Helmholtz shear modes, Rayleigh-Taylor Rayleigh-plateau striations, RF chattering, and filamentation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmainstabilities.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

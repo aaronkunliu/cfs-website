@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Power Chamber Cleaning, Seasoning and Baking | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring NF3 RPS cleans, UHV bake-out water desorption kinetics, first-wafer effect suppression, soft pump/vent valves, and RGA moisture verification.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerchambercleaning.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

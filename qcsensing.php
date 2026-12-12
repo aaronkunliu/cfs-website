@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Sensing | CFS Masterclasses">
     <meta property="og:description" content="Quantum sensing exploits quantum coherence to achieve precision measurements of magnetic fields, electric fields, time, frequency, rotation, and gravity. Platforms include diamond NV centers, atomic vapor cells, atomic clocks, and SQUIDs, surpassing the Standard Quantum Limit.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcsensing.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

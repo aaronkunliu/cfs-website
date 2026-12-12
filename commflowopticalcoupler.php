@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Optical Fiber Couplers & Edge Tapers | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in shallow-etched 70nm sub-wavelength diffraction grating couplers for vertical fiber probing, and cantilevered inverted taper spot-size converters for low-loss (<1 dB) edge fiber coupling.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowopticalcoupler.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

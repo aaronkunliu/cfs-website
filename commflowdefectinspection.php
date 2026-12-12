@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Broadband Defect Metrology in Communications | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in full-wafer broadband plasma optical defect inspection, automated defect classification (ADC), high-resolution review SEM, wafer edge defect inspection, and defect clustering analysis across heterogeneous material domains.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowdefectinspection.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

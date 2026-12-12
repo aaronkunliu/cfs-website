@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Trapped-Ion Qubits | CFS Masterclasses">
     <meta property="og:description" content="Trapped-ion systems confine atomic ions using radio-frequency electromagnetic Paul traps in ultra-high vacuum. Qubits are encoded in hyperfine or optical states, manipulated with laser or microwave pulses, and entangled via shared collective motional modes (phonons).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qctrappedionqubits.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

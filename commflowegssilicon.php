@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Electronic-Grade Silicon Production | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass from high-purity quartzite reduction to volatile trichlorosilane distillation, fluidized bed Siemens CVD polysilicon synthesis, and sub-parts-per-billion purity qualification for high-frequency telecommunications.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowegssilicon.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

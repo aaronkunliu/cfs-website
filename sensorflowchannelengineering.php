@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="CMOS ASIC Low-Noise Channel Engineering | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in analog and mixed-signal channel engineering: multi-Vt threshold adjustment (low-Vt, standard-Vt, high-Vt), 1/f flicker noise minimization, matched transistor pair engineering for differential amplifiers, and halo/punch-through implant optimization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowchannelengineering.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

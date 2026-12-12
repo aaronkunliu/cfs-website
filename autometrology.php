@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automotive Metrology and Inspection | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass detailing CD-SEM 3σ < 0.3nm precision, OCD scatterometry RCWA, darkfield SP7 laser inspection, multi-beam voltage contrast, DBO overlay, and GDBN spatial filtering.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autometrology.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

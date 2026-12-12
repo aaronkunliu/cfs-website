@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantization | CFS Masterclasses">
     <meta property="og:description" content="Certain physical quantities occur only in discrete allowed values. For photons, $E = h\nu = \hbar\omega$. Quantization explains atomic emission spectra, electronic subbands, optical bandgap transitions, and discrete charge conduction.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumquantization.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

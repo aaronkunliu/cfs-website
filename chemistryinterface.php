@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Interface Chemistry | CFS Masterclasses">
     <meta property="og:description" content="Interface chemistry studies boundaries between solid-gas, solid-liquid, solid-solid, dissimilar thin films: Silicon-oxide, semiconductor-metal, dielectric-metal, barrier-interconnect, interface states, adhesion.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/chemistryinterface.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

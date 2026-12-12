@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Logic Fab Defect Excursion & Yield Engineering | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring Statistical Process Control (SPC), killer defect density ($D_0$), baseline yield ramping, rapid defect excursion containment, transmission electron microscopy (TEM) root-cause failure analysis, and zero-defect quality.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/flowyielddefectexcursion.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

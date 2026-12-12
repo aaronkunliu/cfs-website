@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Peripheral Replacement Gate (HKMG Gate-Last) | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring peripheral contact etch-stop layer (CESL), interlayer dielectric (ILD0) CMP planarization, sacrificial dummy polysilicon removal, interfacial oxide chemical re-growth, atomic layer deposition of HfO2 high-k dielectric, work-function metal patterning, and metal gate CMP.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowperipheralgatelast.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

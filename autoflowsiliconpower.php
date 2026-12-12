@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Vertical Silicon Power MOSFETs & IGBTs | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in automotive vertical trench MOSFETs and IGBTs: deep epitaxial drift layers, trench gate etching and rounding, thick frontside aluminum/copper power metal, ultra-thin backgrinding (<100µm), backside collector implants, and laser annealing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowsiliconpower.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

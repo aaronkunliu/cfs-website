@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Embedded and Real-Time Systems | CFS Masterclasses">
     <meta property="og:description" content="The definitive masterclass in embedded and hard real-time operating systems: bare-metal vs RTOS, deterministic scheduling, Rate-Monotonic Scheduling (RMS), Earliest Deadline First (EDF), Priority Inversion and Priority Ceiling Protocol (PCP), FreeRTOS, Zephyr RTOS, hardware timers, ISR latency, zero-copy IPC, memory protection (MPU vs MMU), ISO 26262 ASIL-D, and DO-178C avionics certification.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/embeddedrtos.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

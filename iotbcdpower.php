@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="High-Voltage & BCD Power Management Architecture | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on Bipolar-CMOS-DMOS (BCD) technology and power management integrated circuits (PMICs) for IoT nodes: monolithic integration of bipolar precision analog, low-voltage CMOS logic, and high-voltage DMOS power transistors ($12\text{–}60\,\text{V}$), ultra-low quiescent current ($I_q < 50\,\text{nA}$) Low-Dropout (LDO) regulators, inductive DC-DC converters, and multi-rail energy routers.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotbcdpower.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

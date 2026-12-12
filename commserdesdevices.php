@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="SerDes Device Applications | CFS Masterclasses">
     <meta property="og:description" content="Rigorous masterclass on wireline SerDes devices: TX-FIR de-emphasis, analog CTLEs, speculative loop-unrolled DFEs, time-interleaved ADC front-ends, sub-80fs LC-VCO PLLs, and 224G/448G PAM4 architectures.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commserdesdevices.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

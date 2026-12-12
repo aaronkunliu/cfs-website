@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Buried-Wordline Trench & Saddle-Fin Etching | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring wordline hardmask deposition, lithography patterning, silicon trench plasma etching, recess-channel array transistor (RCAT) formation, saddle-fin 3D channel wrapping, trench bottom rounding, and plasma damage restoration for DRAM memory.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowburiedwordline.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

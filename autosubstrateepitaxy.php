@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automotive Substrate and Epitaxy | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring RPCVD silicon epitaxy, thick high-voltage BCD overgrowth, autodoping suppression, strained SiGe for automotive radar, and zero-defect epi screening.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autosubstrateepitaxy.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

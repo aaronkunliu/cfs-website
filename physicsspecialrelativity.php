@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Special Relativity | CFS Masterclasses">
     <meta property="og:description" content="Special relativity: physics at velocities approaching the speed of light; Lorentz transformations, spacetime metrics, time dilation, length contraction, and relativistic dynamics.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/physicsspecialrelativity.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Harmonic Oscillator | CFS Masterclasses">
     <meta property="og:description" content="The quantum harmonic oscillator has equispaced energy levels $E_n = \hbar\omega(n + 1/2)$, with non-zero zero-point energy $E_0 = (1/2)\hbar\omega$. Solved via ladder operators $\hat{a}$ and $\hat{a}^\dagger$, it models molecular vibrations, phonons, and photon modes.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumharmonicoscillator.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

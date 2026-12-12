@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Energy Harvesting & Battery Interface Applications | CFS Masterclasses">
     <meta property="og:description" content="The materials science, deposition, and integration processes for on-chip energy harvesting and micro-storage devices: thin-film thermoelectric bismuth-telluride ($\text{Bi}_2\text{Te}_3$) deposition and etching, piezoelectric scandium aluminum nitride ($\text{Sc}_x\text{Al}_{1-x}\text{N}$) high-coupling sputtering, solid-state thin-film lithium phosphorus oxynitride (LiPON) battery fabrication, and integrated high-efficiency low-loss rectifier junctions.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotenergyprocess.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

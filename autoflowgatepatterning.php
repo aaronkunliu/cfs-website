@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Gate Patterning, Etch & CD Trim | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in polysilicon or dummy gate deposition, gate hardmask open, 193nm immersion photolithography, plasma ash CD trimming, anisotropic stop-on-oxide gate plasma etch, and post-etch residue clean.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowgatepatterning.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

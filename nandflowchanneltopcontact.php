@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Channel-Top Contact (Drain Contact) | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring dielectric cap deposition, channel-top contact hole photolithography, selective oxide plasma etching to drain polysilicon plugs, barrier deposition (Ti/TiN), tungsten contact fill, CMP planarization, and channel-to-bitline interface resistance for 3D NAND.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowchanneltopcontact.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

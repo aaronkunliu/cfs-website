@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Transport | CFS Masterclasses">
     <meta property="og:description" content="Quantum transport governs carrier flow when wave coherence, subband quantization, and phase interference dominate over classical scattering. The Landauer formula links conductance to transmission: $G = (2e^2/h)\sum_n T_n$.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumtransport.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Orthogonality | CFS Masterclasses">
     <meta property="og:description" content="Two vectors are orthogonal when their inner product is zero. An orthonormal set consists of mutually orthogonal unit vectors. Orthogonal representations decouple multidimensional problems into independent 1D problems.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebraorthogonality.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

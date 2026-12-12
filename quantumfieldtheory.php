@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Field Theory | CFS Masterclasses">
     <meta property="og:description" content="Quantum Field Theory (QFT) treats particles as localized excitations of underlying continuous quantum fields. Uniting quantum mechanics, special relativity, and variable particle counts, QFT provides the mathematical framework for particle physics and condensed matter.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumfieldtheory.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

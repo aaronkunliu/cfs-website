@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Sensor Contacts and Interconnect | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring ohmic contacts (Ti/Al, Cr/Au, Ti/Pt/Au), low-stress thick aluminum metallization (>5µm), copper damascene interconnect, redistribution layers (RDL), and wire bonding.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorcontactsinterconnect.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

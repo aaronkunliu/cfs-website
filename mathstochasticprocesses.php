@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Stochastic Processes | CFS Masterclasses">
     <meta property="og:description" content="Stochastic processes: Markov chains, transition matrices, Poisson processes, Brownian motion, stochastic differential equations, Itô calculus, and martingales.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/mathstochasticprocesses.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Process-Kit Applications | CFS Masterclasses">
     <meta property="og:description" content="The materials engineering and consumable hardware science of DRAM process kits: single-crystal silicon and silicon carbide (SiC) focus rings, plasma-resistant yttrium oxide ($Y_2O_3$) ceramic coatings, gas distribution showerheads, dual-zone ceramic electrostatic chucks (ESC) with backside helium cooling, and lifetime management.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramprocesskits.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Waveguide Active Doping & Phase Shifters | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in self-aligned multi-energy boron and phosphorus ion implantation creating lateral p-n and interleaved interdigitated junctions for high-speed plasma dispersion carrier depletion optical phase shifting.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowwaveguidedoping.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

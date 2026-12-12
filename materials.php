@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Semiconductor Material | CFS Masterclasses">
     <meta property="og:description" content="Interactive masterclasses covering semiconductor material science from Level 1 to Level 7 and industry engineers.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/materials.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')    renderMath();
     window.addEventListener('load', renderMath);

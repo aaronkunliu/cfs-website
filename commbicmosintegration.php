@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="BiCMOS Integration Applications | CFS Masterclasses">
     <meta property="og:description" content="Masterclass on BiCMOS integration: combining sub-350 GHz SiGe HBTs with dense submicron CMOS, deep trench isolation (DTI), CML logic, optical TIAs, and mmWave phased-array tiles.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commbicmosintegration.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

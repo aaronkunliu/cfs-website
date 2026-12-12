@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Replacement Metal Gate Stack | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring interfacial oxide formation, atomic layer deposition (ALD) of HfO2 high-k dielectric, threshold-voltage work-function tuning metals (TiN, TaN, TiAlC), tungsten/cobalt gate fill, CMP, and gate-cut lithography.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/flowreplacementmetalgate.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

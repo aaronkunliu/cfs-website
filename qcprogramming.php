@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Programming | CFS Masterclasses">
     <meta property="og:description" content="Quantum programs are implemented using circuit models, assembly languages, Python SDKs (Qiskit, Cirq, Pennylane), and pulse-level frameworks. Core programming workflows allocate qubits, schedule gates, trigger measurements, execute shot repetitions, and calculate statistical errors.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcprogramming.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

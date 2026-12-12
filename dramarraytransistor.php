@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="DRAM Array Transistor Applications | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on DRAM array access transistor optimization: resolving the fundamental conflict between high drive current ($I_{on} > 20\,\mu\text{A}$) for sub-10ns cell write speeds and ultra-low off-state leakage ($I_{off} < 0.1\,\text{fA}$) for multi-millisecond retention, band-to-band tunneling (BTBT), and trap-assisted leakage.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramarraytransistor.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

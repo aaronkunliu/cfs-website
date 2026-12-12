@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Power Pad Opening & Inspection | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in bond pad dry etching and inspection: photolithographic exposure of thick resist/polyimide, fluorine-based plasma etching through nitride/oxide passivation, endpoint detection stopping on top metal without sputtering Al/Cu, and bond pad metrology.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerflowpadopening.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

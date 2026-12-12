@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Active-Cell Definition & Hardmask | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in active-cell layout definition: bottom anti-reflective coating (BARC), DUV/i-line photolithography, active-area hardmask etching, cellular vs. striped layout design rules, cell pitch scaling, and CD/overlay metrology for ultra-dense vertical power MOSFETs.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerflowactivecellpattern.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

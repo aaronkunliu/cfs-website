@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="ADAS and Central-Compute Logic | CFS Masterclasses">
     <meta property="og:description" content="7-level rigorous curriculum covering multi-hundred TOPS neural processing units, sub-5nm GAA automotive logic, 2.5D chiplet packaging, and ISO 26262 ASIL D fail-operational compute.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoadascompute.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

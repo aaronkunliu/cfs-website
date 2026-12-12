@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Plasma | CFS Masterclasses">
     <meta property="og:description" content="Plasma science covers ionized gases containing electrons, ions, neutral particles, radicals, excited species, metastables, and photons whose collective behavior is influenced by electric and magnetic fields.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasma.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

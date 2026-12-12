@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Atomic Structure | CFS Masterclasses">
     <meta property="og:description" content="Atoms contain: Protons, Neutrons, Electrons, Atomic nuclei, Electron orbitals, Quantized energy states. Atomic number, mass number, isotopes, electron configuration, valence electrons, ionization energy, electron affinity, atomic radius.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/chemistryatomicstructure.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

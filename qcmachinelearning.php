@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Machine Learning | CFS Masterclasses">
     <meta property="og:description" content="Quantum Machine Learning investigates quantum methods for classification, regression, clustering, kernel estimation, and generative modeling. Critical engineering constraints include classical data-loading bottlenecks, trainability, generalization bounds, and fair classical baselines.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcmachinelearning.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

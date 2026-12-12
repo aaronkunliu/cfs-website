@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Copper CMP & Dielectric Capping | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring multi-platen copper CMP: bulk copper polish, soft landing on barrier, barrier/liner removal, dishing and erosion control, post-CMP megasonic cleaning, corrosion inhibition (BTA), and dielectric capping (CoWP, SiCN).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/flowcoppercmp.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

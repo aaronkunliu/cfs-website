@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Planar Process | CFS Masterclasses">
     <meta property="og:description" content="The architectural bedrock that birthed the microchip: Jean Hoerni's silicon dioxide passivation, Robert Noyce's monolithic integration, photolithographic patterning, Deal-Grove kinetics, ion implantation, copper dual damascene, and atomic layer precision.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/planarprocess.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

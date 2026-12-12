@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Solid-State Physics | CFS Masterclasses">
     <meta property="og:description" content="Solid-state physics: crystal structures, reciprocal lattices, X-ray diffraction, electron transport, dielectric properties, and magnetic order in solids.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/physicssolidstate.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

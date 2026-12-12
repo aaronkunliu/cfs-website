@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Wafer Acceptance Testing (WAT) & Electrical PCM | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring scribe-line Process Control Monitor (PCM) test structures, parametric electrical probing, array access transistor Ion/Ioff characterization, threshold voltage matching, wordline/bitline resistance, capacitor storage capacitance, dielectric breakdown, data retention margin, and lot acceptance/disposition.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowwaferacceptancetest.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

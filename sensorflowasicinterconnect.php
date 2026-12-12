@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Multilevel ASIC Interconnect & Shielding | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in sensor interface back-end-of-line (BEOL): dual-damascene copper metallization (M1–M5), ultra-low-k intermetal dielectric (IMD), copper electroplating, metal CMP, analog Faraday shielding ground planes, low-noise routing, and wafer probe test.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowasicinterconnect.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

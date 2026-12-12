@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Measurement in Semiconductor Manufacturing | CFS Masterclasses">
     <meta property="og:description" content="Commercial semiconductor fabs rely on quantum mechanical interactions for inline process monitoring: TEM matter-wave imaging, XPS core-level shifts, Raman phonon spectroscopy, spectroscopic ellipsometry, and X-ray reflectivity (XRR).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantummeasurementsemiconductor.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

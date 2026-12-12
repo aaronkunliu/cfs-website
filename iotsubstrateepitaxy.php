@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Starting Substrate & Epitaxy | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on epitaxial semiconductor crystal growth for IoT applications: high-purity single-crystal silicon epitaxy, thick N-type epitaxial layers for BCD high-voltage isolation ($5\text{–}25\,\mu\text{m}$), low-temperature selective epitaxial growth (SEG) for elevated source/drain landing pads, embedded silicon-germanium ($\text{Si}_{1-x}\text{Ge}_x$) for pMOS strain engineering, and autodoping suppression across buried layer transitions.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotsubstrateepitaxy.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

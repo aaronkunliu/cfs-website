@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Deploy approved change | CFS Masterclasses">
     <meta property="og:description" content="Blue-green switching, canary traffic routing, atomic rollouts, schema migrations, and hot-swapping running agents.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/deployapprovedchange.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

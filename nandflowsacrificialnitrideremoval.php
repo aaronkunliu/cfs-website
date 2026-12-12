@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Lateral Sacrificial Nitride Removal | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring lateral selective chemical removal of sacrificial Si3N4 tiers through slit trenches, hot phosphoric acid (H3PO4 at 160°C), vapor HF alternatives, extreme selectivity (>150:1) over SiO2 and channel memory films, cavity structural collapse prevention, and horizontal wordline cavity clearing for 3D NAND.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowsacrificialnitrideremoval.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

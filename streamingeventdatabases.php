@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Streaming and Event Databases | CFS Masterclasses">
     <meta property="og:description" content="Real-time event collection and processing using platforms such as Kafka, Flink, and Materialize.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/streamingeventdatabases.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

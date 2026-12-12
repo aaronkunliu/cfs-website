@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="CIS Backside Processing | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass detailing temporary carrier bonding, ultra-precision wafer grinding to <3µm, chemical-mechanical polishing (CMP), backside p+ surface passivation, and antireflective (ARC) stacks.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorcisbacksideprocessing.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

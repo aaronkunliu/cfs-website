@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Initial Wafer Clean & Surface Conditioning | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring RCA SC-1 organic cleaning, dilute HF native oxide dissolution, SC-2 metal desorption, Marangoni IPA surface-tension gradient drying, megasonic particle removal, and atomic hydrogen passivation for 3D NAND substrates.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowinitialclean.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

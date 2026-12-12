@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Electronic-Grade Silicon Production | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring silica mining, submerged electric arc reduction to metallurgical-grade silicon (MGS 98-99%), trichlorosilane (SiHCl3) synthesis, fluidized bed reactors (FBR), Siemens CVD deposition, and 11N electronic-grade polysilicon qualification for high-density DRAM fabs.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowegssilicon.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

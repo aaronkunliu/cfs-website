@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Self-Aligned Low-Resistance RF Silicide | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in PVD nickel-platinum alloy (NiPt 5-10%), two-step rapid thermal anneal, selective unreacted metal wet strip, forming ultra-low sheet resistance (<2.5 Ohm/sq) silicide contacts with thermal stability up to 750°C.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowrfsilicide.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

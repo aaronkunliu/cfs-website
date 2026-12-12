@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Silicon Waveguide Patterning and Etch | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in 193nm immersion photolithography and reactive ion etching of 220nm SOI rib and strip optical waveguides with sub-nanometer sidewall roughness (<0.15 dB/cm propagation loss).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowwaveguideetch.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

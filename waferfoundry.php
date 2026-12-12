@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Wafer Foundry | CFS Masterclasses">
     <meta property="og:description" content="The master engineering of semiconductor wafer fabrication: single-crystal silicon ingots, sub-nanometer EUV photolithography, atomic layer deposition (ALD), reactive ion etching (RIE), chemical-mechanical planarization (CMP), contamination control, and giga-fab yield optimization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/waferfoundry.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

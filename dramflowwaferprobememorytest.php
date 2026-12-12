@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Wafer Sort, BIST Memory Probe & Laser/eFuse Repair | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring automated wafer sort probers, multi-site high-parallelism probe cards, Built-In Self-Test (BIST) memory test algorithms (March C-, Checkerboard, Butterfly), variable retention time (VRT) screening, Rowhammer stress, spare row/column redundancy analysis, and laser/eFuse repair programming.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowwaferprobememorytest.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

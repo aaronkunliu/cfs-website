@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Containers and Orchestration | CFS Masterclasses">
     <meta property="og:description" content="Container runtime and orchestration: Docker, Podman, containerd, Kubernetes (kubeadm, MicroK8s), namespaces, cgroups v2, and overlay2 storage.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/ubuntucontainersorchestration.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

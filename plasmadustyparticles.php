@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Dusty and Particle-Containing Plasmas | CFS Masterclasses">
     <meta property="og:description" content="Nanometer and micrometer dust particles in plasmas collect fast electrons rapidly, acquiring massive negative charges (10^2 to 10^5 elementary charges). Electrostatic levitation, Coulomb crystallization, dust acoustic waves, and particle transport govern killer-defect contamination control in semiconductor foundries.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmadustyparticles.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Bloch-Sphere Representation | CFS Masterclasses">
     <meta property="og:description" content="A pure qubit state is parameterized on the unit Bloch sphere as $|\psi\rangle = \cos(\theta/2)|0\rangle + e^{i\phi}\sin(\theta/2)|1\rangle$. The Bloch sphere visualizes state preparation, single-qubit rotations, relative phases, coherent driving, and decoherence noise.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcblochsphere.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

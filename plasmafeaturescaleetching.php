@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Feature-Scale Etching | CFS Masterclasses">
     <meta property="og:description" content="At the nanoscale feature scale (10 nm to 10 um), transport and reactions are governed by Knudsen neutral diffusion, ion shadowing, differential sidewall charging, ion deflection, and byproduct redeposition. Understanding ARDE lag, bowing, micro-trenching, and tilting ensures profile fidelity.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmafeaturescaleetching.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Bare Wafer and Wafer Preparation | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on bare silicon wafer preparation for DRAM manufacturing: 300mm prime p-type substrates, site flatness (SFQR < 15nm), edge exclusion zones, controlled interstitial oxygen ($[O_i]$) for internal gettering of heavy metal contaminants, and crystal-originated particle (COP) suppression.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/drambarewafer.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

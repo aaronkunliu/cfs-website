@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Covariance Matrices | CFS Masterclasses">
     <meta property="og:description" content="A covariance matrix records pairwise variation: $\Sigma_{ij} = \operatorname{Cov}(X_i, X_j)$. It is symmetric positive semidefinite, capturing variable relationships, measurement uncertainty, process variability, portfolio risk, and multivariate Gaussian dispersion.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebracovariancematrices.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="User Interfaces | CFS Masterclasses">
     <meta property="og:description" content="The complete science of operating system user interfaces: TTY/PTY subsystems, standard I/O pipelines, framebuffers, VSync/Double Buffering, X11 vs Wayland, DRM/KMS kernel graphics, hardware overlay planes, libinput gesture pipelines, AT-SPI accessibility, spatial 6-DoF compositing, and direct neural BCI interfaces.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/userinterfaces.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

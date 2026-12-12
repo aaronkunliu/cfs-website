@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Application to Chip Chemistry and Foundry Chemistry | CFS Masterclasses">
     <meta property="og:description" content="Chemistry provides the transformation layer across the company's nine pillars: Materials, Devices, Chip Design, Wafer Fab, Infrastructure, AI, LLMs, Applications, Agent Platform.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/chemistrychipfoundryservices.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

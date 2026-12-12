@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Plasma Etch and Selective-Removal Applications | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on plasma etching in DRAM manufacturing: ultra-high aspect ratio (UHAR > 50:1 to 80:1) capacitor hole etching, cryogenic plasma etching (-60°C to -100°C) for polymer passivation, suppression of bowing, twisting, striation, and bottom opening verification.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramplasmaetch.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

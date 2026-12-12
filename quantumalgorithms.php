@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Algorithms | CFS Masterclasses">
     <meta property="og:description" content="Quantum algorithms provide provable speedups over classical algorithms: Shor's polynomial-time factoring ($O((\log N)^3)$), Grover's quadratic unstructured search ($O(\sqrt{N})$), Quantum Phase Estimation (QPE), the HHL linear solver, and VQE for quantum chemistry.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumalgorithms.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

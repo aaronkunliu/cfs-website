@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Databases and Data Engineering | CFS Masterclasses">
     <meta property="og:description" content="Database operations: PostgreSQL, MariaDB/MySQL, Redis in-memory caches, MongoDB, replication topologies, WAL tuning, and kernel caching.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/ubuntudatabasesdataengineering.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Societal and systemic safety | CFS Masterclasses">
     <meta property="og:description" content="Studying labor disruption, concentration of power, misinformation, market instability, environmental effects, and geopolitical risks.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/societalsystemicsafety.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

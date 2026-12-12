@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Wafer Sort, Probe & Electronic Binning | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring high-throughput multi-site wafer probe cards, scan chain and Built-In Self-Test (BIST), memory BIST with repair/eFuse, dynamic speed/voltage binning, electronic wafer maps, and Known-Good-Die (KGD) release.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/flowwafersortprobe.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

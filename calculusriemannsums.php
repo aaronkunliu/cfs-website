@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Riemann Sums | CFS Masterclasses">
     <meta property="og:description" content="A definite integral is defined as a limit of sums: dividing a continuous accumulation problem into increasingly small discrete contributions. Partitions include left, right, midpoint, and trapezoid.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculusriemannsums.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

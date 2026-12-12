@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Endpoint Detection Applications | CFS Masterclasses">
     <meta property="og:description" content="Complete masterclass on endpoint detection: OES radical tracking, laser interferometry for sub-1.5nm waveguide ribs, RGA mass spectrometry for III-V mesas, RF harmonic impedance, and multivariate APC/PCA.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commendpointdetection.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

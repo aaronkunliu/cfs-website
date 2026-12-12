@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Effects in Memory | CFS Masterclasses">
     <meta property="og:description" content="Advanced memory technologies rely on quantum mechanical processes: Fowler-Nordheim tunneling in 3D NAND flash, direct tunneling in FeRAM, spin-transfer torque in STT-MRAM, and phase-change atomic order-disorder transformations.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantummemory.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

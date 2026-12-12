@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Multilayer Mold-Stack Deposition | CFS Masterclasses">
     <meta property="og:description" content="The definitive thin-film masterclass on Multilayer Mold-Stack Deposition: alternating plasma-enhanced chemical vapor deposition (PECVD) of silicon oxide ($\text{SiO}_2$) and silicon nitride ($\text{Si}_3\text{N}_4$) pairs, atomic thickness uniformity ($\pm 0.5\,\%$ across 300mm), cumulative intrinsic film stress compensation, and particle defect suppression across 300+ layer stacks.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandmolddeposition.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

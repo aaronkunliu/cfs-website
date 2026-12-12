@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Expectation Values | CFS Masterclasses">
     <meta property="og:description" content="The expected value $\langle A\rangle = \langle\psi|\hat{A}|\psi\rangle$ represents the statistical ensemble mean of measurements performed on identically prepared quantum systems. In position space, $\langle A\rangle = \int \psi^* \hat{A} \psi d^3r$.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumexpectationvalues.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

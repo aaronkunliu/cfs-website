@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Incoming Wafer Qualification & FOUP Load | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring SEMI T7 laser marking, automated wafer genealogy, laser surface inspection (LSIS), frontside/backside particle mapping, edge roll-off (ERO), four-point probe resistivity, and cleanroom FOUP loading for 3D NAND fabs.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowincomingbarewafer.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

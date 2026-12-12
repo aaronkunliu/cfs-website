@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Tunneling | CFS Masterclasses">
     <meta property="og:description" content="A quantum particle can cross a potential barrier even when its classical kinetic energy is below the barrier height. Transmission decreases exponentially: $T \propto e^{-2\kappa a}$, where $\kappa = \sqrt{2m(V_0 - E)/\hbar^2}$.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumtunneling.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

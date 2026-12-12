@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Computational Methods | CFS Masterclasses">
     <meta property="og:description" content="Computational methods allowing an AI model to dynamically determine which parts of its input, memory, or internal state are most relevant to the current task.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/computationalmethods.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

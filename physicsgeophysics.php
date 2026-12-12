@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Geophysics and Atmospheric Physics | CFS Masterclasses">
     <meta property="og:description" content="Geophysics and atmospheric physics: physical dynamics of planetary and atmospheric systems; seismic waves, geomagnetism, radiative transfer, and cleanroom vibration isolation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/physicsgeophysics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

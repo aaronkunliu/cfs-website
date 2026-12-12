@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Upper-Deck HAR Channel-Hole Etch | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring high-aspect-ratio reactive ion etching (HAR-RIE) through upper-deck alternating oxide/nitride layers (>100 tiers), cryogenic wafer cooling (-80°C to -100°C), hydrofluorocarbon gas pulsing (C4F6/CH2F2/O2), ion deflection suppression, and landing on the middle deck interface stop layer for 3D NAND.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowupperdeckholeetch.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

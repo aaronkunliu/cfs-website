@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Semiconductor Quantum Physics | CFS Masterclasses">
     <meta property="og:description" content="Quantum physics governs semiconductor bandgaps ($E_g$), electron and hole effective masses ($m^*$), density of states ($g(E)$), carrier statistics, optical transitions, and interface states. Classical particle mechanics fails entirely to describe modern transistors.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumsemiconductorphysics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

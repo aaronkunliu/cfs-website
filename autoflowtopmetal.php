@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Thick Top Metal, Seal Rings & Crack-Stops | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in ultra-thick top metal electroplating (3 to 6µm Cu/AlCu), high-current power buses, wire-bond/flip-chip landing pads, crack-stop seal rings, and preventing mechanical stress propagation during wafer dicing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowtopmetal.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

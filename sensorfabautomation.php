@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Sensor Wafer Handling and Factory Automation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass detailing non-contact Bernoulli and vortex grippers for warped/thinned wafers, FOUP N2 purging, automated material handling (AMHS), SECS/GEM electronic tracking, and yield analytics.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorfabautomation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

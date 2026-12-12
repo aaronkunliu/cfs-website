@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Vertical-Channel Formation | CFS Masterclasses">
     <meta property="og:description" content="Advanced semiconductor device and thin-film masterclass on Vertical Channel Formation: conformal LPCVD/ALD deposition of sub-10nm polycrystalline silicon hollow 'Macaroni' channels, grain boundary defect passivation, solid-phase crystallization (SPC), high-pressure deuterium annealing, and channel carrier mobility enhancement across deep vertical strings.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandverticalchannel.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

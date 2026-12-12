@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Thin-Film Deposition Applications | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on thin-film deposition technologies for smart IoT, sensor, and mixed-signal fabrication: Atomic Layer Deposition (ALD) for ultra-conformal high-k gate and capacitor dielectrics ($\text{HfO}_2, \text{Al}_2\text{O}_3, \text{ZrO}_2$), Plasma-Enhanced Chemical Vapor Deposition (PECVD) silicon nitride moisture encapsulation below 300°C, physical vapor deposition (PVD) sputtering of piezoelectric aluminum nitride (AlN) and barrier metals (Ti/TiN, Ta/TaN), and wafer-level stress balancing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotthinfilm.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Matrix Calculus | CFS Masterclasses">
     <meta property="og:description" content="Matrix calculus differentiates scalar, vector, and matrix functions with respect to vectors and matrices. For $f(x) = (1/2) x^T A x - b^T x$ with symmetric A, $\nabla f(x) = Ax - b$. Setting the gradient to zero gives $Ax = b$, directly linking linear algebra with optimization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebramatrixcalculus.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

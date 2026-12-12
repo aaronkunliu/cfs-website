@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Data Visualization | CFS Masterclasses">
     <meta property="og:description" content="Visual data encoding: visual grammars (Wilkinson), low-latency visual queries, WebGL, and dashboard ergonomics.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/datavisualization.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

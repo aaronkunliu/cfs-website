@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Multi-Oxide & High-k Gate Dielectric Formation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass detailing triple-gate oxide architecture: ultra-thin core dielectric (1.2-1.8nm), 3.3V I/O oxide (5-7nm), and 12V-40V high-voltage gate oxide, with ALD HfO2 and DPN nitridation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotflowgatedielectric.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

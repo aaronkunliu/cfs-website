@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Ionization Degree | CFS Masterclasses">
     <meta property="og:description" content="The ionization degree alpha = ni / (ni + nn) quantifies the fraction of ionized particles. Processing plasmas are typically weakly ionized (10^-6 to 10^-1), while fusion plasmas approach complete ionization (alpha approx 1).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmaionizationdegree.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

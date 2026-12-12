@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Server Infrastructure | CFS Masterclasses">
     <meta property="og:description" content="Datacenter server engineering: NGINX, Apache, MariaDB, reverse proxies, DNS (bind9), high availability (Keepalived, HAProxy), and Let's Encrypt TLS.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/ubuntuserverinfrastructure.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

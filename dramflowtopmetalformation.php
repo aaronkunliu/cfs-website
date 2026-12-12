@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Top-Metal Redistribution, Buses & Bond Pads | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring top-level intermetal dielectric, top via etching, barrier deposition, thick aluminum/copper metallization (>2-3µm), low-resistance global power/ground delivery rings, clock distribution trees, wire bond pads, probe pads, chip edge seal rings, and dicing crack stops.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowtopmetalformation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

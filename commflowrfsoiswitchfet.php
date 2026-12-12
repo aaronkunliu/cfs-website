@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="RF-SOI Stacked-FET Switch Formation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in high-power cellular RF switches: body-contacted multi-gate stacked FET architecture (12 to 16 transistors in series), voltage division balancing, gate-resistor decoupling, and high linearity under +35dBm transmit power.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowrfsoiswitchfet.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

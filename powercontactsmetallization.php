@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Power Contacts and Metallization | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring specific contact resistivity <10⁻⁷ Ω·cm², Ni2Si contacts to SiC, gold-free GaN contacts, >10µm thick copper electroplating, and wirebond-free copper clips.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powercontactsmetallization.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

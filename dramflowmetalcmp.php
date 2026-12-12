@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Metal Chemical Mechanical Planarization (CMP) | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring multi-platen chemical mechanical polishing (CMP), bulk copper overburden removal, soft landing, barrier layer polishing, dishing/erosion minimization, post-CMP chemical brush cleaning, corrosion inhibitors, and dielectric capping layer deposition.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowmetalcmp.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Backside Redistribution (RDL) & Under-Bump Metallurgy | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring backside redistribution layer (RDL) processing, polymer dielectric passivation, copper seed sputtering, high-density line electroplating, under-bump metallurgy (UBM: Ti/Ni/Au or Ti/Cu), and pad surface wettability for 3D NAND wafer-level packaging.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowrdlubm.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

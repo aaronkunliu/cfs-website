@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Networking | CFS Masterclasses">
     <meta property="og:description" content="The complete discipline of operating system networking: packet encapsulation, the Linux sk_buff architecture, BSD sockets, SYN flood defenses, Netfilter five-hook filtering, stateful NAT, epoll C10K scaling, TCP BBR congestion control, in-driver XDP/eBPF acceleration, and RDMA / DPU cloud fabrics.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/osnetworking.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

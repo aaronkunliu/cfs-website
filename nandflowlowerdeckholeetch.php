@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Lower-Deck Channel-Hole Connection & Bottom Landing | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring lower-deck channel-hole continuation through the deck interface stop, aspect ratios exceeding 70:1, landing on the bottom common source line, bottom oxide breakthrough without source punch-through, and joint alignment physics for 3D NAND vertical memory strings.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowlowerdeckholeetch.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

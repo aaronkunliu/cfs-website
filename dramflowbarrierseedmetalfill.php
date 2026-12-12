@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Barrier, Seed & Copper/Tungsten Superfill | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring in-situ degassing, PVD/ALD tantalum nitride (TaN) / tantalum (Ta) diffusion barriers, thin copper seed deposition, electrochemical copper plating (ECP), three-additive bottom-up superfill (accelerator, suppressor, leveler), and void-free metal fill in dual damascene structures.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowbarrierseedmetalfill.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

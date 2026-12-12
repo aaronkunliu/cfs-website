@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Final Wafer Defect Inspection & Defect Mapping | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring full-wafer optical brightfield/darkfield defect scanning, high-speed electron beam inspection, wafer bevel/edge review, automated defect classification (ADC) with AI, SEM review, and Klarf defect maps.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/flowfinalwaferdefectinspection.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

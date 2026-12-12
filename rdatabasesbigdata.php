@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Databases and Big Data in R | CFS Masterclasses">
     <meta property="og:description" content="Databases and big data in R: database connectivity (DBI, RPostgreSQL, RMySQL, odbc), Apache Spark (sparklyr), Arrow, Parquet, disk-backed data frames (duckdb), and streaming.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/rdatabasesbigdata.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

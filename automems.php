@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="MEMS Inertial and Pressure Sensors | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring Bosch DRIE processing, capacitive comb fingers, vacuum-sealed wafer-level caps, crash shock withstand, and tactical-grade autonomous IMUs.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/automems.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Full-Wafer Final Defect Inspection & SEM Review | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring high-speed brightfield/darkfield laser defect inspection, full-wafer optical scanning, automated defect classification (ADC), automated review scanning electron microscopy (SEM), spatial pattern clustering signatures, tool excursion root cause analysis, and dispositioning for DRAM memory.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowfinalphysicalinspection.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

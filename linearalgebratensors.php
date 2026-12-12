@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Tensors | CFS Masterclasses">
     <meta property="og:description" content="A tensor generalizes scalars (order 0), vectors (order 1), and matrices (order 2) to multidimensional arrays (order 3+). Tensors represent images, video, neural activations, stress/strain, high-dimensional wafer data, and physical material properties.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebratensors.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

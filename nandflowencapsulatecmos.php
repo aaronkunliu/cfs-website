@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Protect & Encapsulate CMOS (CuA Foundation) | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring thick interlayer dielectric encapsulation, high-density gapfill around peripheral gates, high-rate oxide CMP planarization, array-to-CMOS diffusion barrier deposition, and thermal/mechanical shielding for 3D NAND CMOS-under-array (CuA) architectures.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowencapsulatecmos.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

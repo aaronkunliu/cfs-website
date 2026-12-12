@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Phase Estimation | CFS Masterclasses">
     <meta property="og:description" content="Quantum Phase Estimation determines the eigenphase $\phi$ of a unitary operator: $U|u\rangle = e^{2\pi i \phi}|u\rangle$. It serves as the foundational algorithmic primitive for Shor's factoring, quantum chemistry Hamiltonians, and HHL linear system solvers.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcphaseestimation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

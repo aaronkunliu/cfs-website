@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Skills Engineering | CFS Masterclasses">
     <meta property="og:description" content="The architectural discipline of designing, sandboxing, dynamically discovering, and self-evolving executable capabilities for autonomous AI agents: JSON Schema tool contracts, gVisor/WASM containerization, semantic tool retrieval, hierarchical DAG composition, and Voyager-style skill evolution.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/skillsengineering.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="SPAD Avalanche Photodiodes & LiDAR | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in deep single-photon avalanche diodes (SPAD): p-n junction avalanche multiplication, guard rings to prevent edge breakdown, active/passive quenching circuits, picosecond timing jitter, and automotive time-of-flight LiDAR.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowspadlidar.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

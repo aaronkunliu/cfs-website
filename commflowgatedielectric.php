@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Triple Gate Dielectric Formation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in multi-thickness gate oxides: ultra-thin core dielectric (1.2-1.5nm) for high-speed digital modem cores, intermediate analog dielectric (2.5nm), and thick 3.3V/5V I/O dielectric with ALD HfO2 and decoupled plasma nitridation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowgatedielectric.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

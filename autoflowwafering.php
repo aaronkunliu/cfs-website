@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Bare-Wafer Manufacturing & Substrates | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in diamond wire saw ingot slicing, edge rounding, double-side lapping, chemical damage removal, CMP surface finishing, laser marking, and specialized substrates: Float-Zone, FD-SOI, RF-SOI, SiC, and MEMS-grade SOI.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowwafering.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Wafer Acceptance Testing & Electrical PCM | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass covering Wafer Acceptance Testing (WAT) and Process Control Monitors (PCM) in scribe lines: threshold voltage (Vt), drive current (Idsat), subthreshold leakage, contact chain resistance, ring oscillators, and line yield disposition.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/flowwaferacceptancetest.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -58,7 +58,7 @@ $ogImage     = 'https://www.chipfoundryservices.com/og-image.png';
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/cfs-v2.css?v=11">
-<link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+<link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
 <script defer src="/assets/katex/katex.min.js"></script>
 <script defer src="/assets/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
 <style>

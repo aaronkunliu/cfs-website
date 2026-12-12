@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Complex Vector Spaces | CFS Masterclasses">
     <meta property="og:description" content="In physical systems, vectors inhabit C^n. The conjugate transpose is $A^* = \overline{A}^T$. A Hermitian matrix satisfies $A = A^*$. Complex linear algebra is fundamental to quantum mechanics, RF engineering, wave physics, and Fourier analysis.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebracomplexvectorspaces.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

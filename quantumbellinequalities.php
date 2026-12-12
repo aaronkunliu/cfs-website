@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Bell Inequalities | CFS Masterclasses">
     <meta property="og:description" content="Bell inequalities establish that no local classical hidden-variable theory can reproduce all quantum mechanical predictions. The Clauser-Horne-Shimony-Holt (CHSH) inequality bounds classical correlations at $|S| \le 2$, while quantum mechanics achieves Tsirelson's bound $2\sqrt{2} \approx 2.828$.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumbellinequalities.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Screen Oxide for Power Termination | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in sacrificial screen oxide growth for power devices: dry thermal oxidation (15–30 nm), ion channeling suppression, surface knock-on contamination mitigation, spectroscopic ellipsometry thickness verification, and defect metrology prior to edge termination implants.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerflowscreenoxide.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

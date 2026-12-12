@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Iterative Solvers | CFS Masterclasses">
     <meta property="og:description" content="Massive systems are solved using iterative methods: Jacobi, Gauss-Seidel, Conjugate Gradient, GMRES, BiCGSTAB, and Multigrid. Convergence depends on matrix properties, spectrum clustering, scaling, preconditioning, and stopping criteria.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebraiterativesolvers.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

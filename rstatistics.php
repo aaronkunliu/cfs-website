@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="R Statistics | CFS Masterclasses">
     <meta property="og:description" content="The domain of R: statistical computing, data analysis, visualization, mathematical modeling, machine learning, and reproducible scientific communication.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/rstatistics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

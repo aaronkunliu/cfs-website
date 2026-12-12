@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Metrology and Inspection | CFS Masterclasses">
     <meta property="og:description" content="The metrological science of DRAM process control: Critical Dimension Scanning Electron Microscopy (CD-SEM) at low landing energies, Optical Scatterometry (OCD) Rigorous Coupled-Wave Analysis for 3D capacitor profiles, broadband plasma (BBP) darkfield defect inspection, and voltage-contrast electron beam detection of bitline opens and shorts.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/drammetrology.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

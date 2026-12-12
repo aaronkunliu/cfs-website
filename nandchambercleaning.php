@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Chamber Seasoning, Baking and Cleaning | CFS Masterclasses">
     <meta property="og:description" content="Advanced process and equipment engineering masterclass on Chamber Cleaning, Seasoning, and Baking in 3D NAND fabs: remote plasma sources (RPS) using nitrogen trifluoride ($\text{NF}_3$) radical cleans, post-clean polymer wall seasoning, ultra-high-vacuum thermal bake-out, particle fall-on prevention, and Mean Time Between Cleans (MTBC) maximization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandchambercleaning.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

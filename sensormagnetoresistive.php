@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Hall and Magnetoresistive Sensors | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring spinning-current Hall plates, Anisotropic (AMR), Giant (GMR), and Tunnel Magnetoresistance (TMR), magnetic tunnel junction (MTJ) stacks, and angle sensing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensormagnetoresistive.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

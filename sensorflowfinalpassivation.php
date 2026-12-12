@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Hermetic Passivation & Pad Openings | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in sensor final passivation and contact opening: moisture-impermeable PECVD SiNx/SiO2 dielectric stacks, fluoropolymer hydrophobic coatings, reactive ion etch (RIE) pad opening with selective endpointing, and environmental protection against harsh media.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowfinalpassivation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

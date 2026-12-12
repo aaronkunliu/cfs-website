@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Staircase-Contact Photolithography | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring high-precision photolithography for staircase contacts landing on narrow wordline terraces, multi-reticle split exposures, optical proximity correction (OPC) for variable-pitch contact arrays, depth of focus (DOF) optimization over topography, and overlay alignment (<2.0nm) for 3D NAND.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowstaircasecontactlitho.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

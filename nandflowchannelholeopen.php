@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Channel-Hole Hardmask Open & Profile Transfer | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring BARC open, SiON cap etching, anisotropic plasma etching of thick amorphous carbon (ACL), oxygen/carbonyl chemistry, sidewall polymer passivation, mask taper control, and CD shrinkage/expansion tuning for 3D NAND channel holes.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowchannelholeopen.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

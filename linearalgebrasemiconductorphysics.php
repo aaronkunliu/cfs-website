@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Linear Algebra in Semiconductor Physics | CFS Masterclasses">
     <meta property="og:description" content="Linear algebra powers Schrödinger eigenproblems, Poisson solvers, drift-diffusion models, band-structure calculations, circuit simulation, heat transfer, and device parameter extraction across modern nanoelectronics.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebrasemiconductorphysics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

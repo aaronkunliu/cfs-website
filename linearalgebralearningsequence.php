@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Linear-Algebra Learning Sequence | CFS Masterclasses">
     <meta property="og:description" content="A practical progression: Vectors -> matrices -> linear systems -> projections -> least squares -> eigenvalues -> SVD -> numerical stability -> sparse computation -> matrix calculus -> semiconductor and AI applications.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebralearningsequence.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

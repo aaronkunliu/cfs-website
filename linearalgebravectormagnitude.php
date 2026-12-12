@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Vector Magnitude | CFS Masterclasses">
     <meta property="og:description" content="The Euclidean norm measures vector length. Other norms include the Manhattan L1 norm and Chebyshev L-infinity norm. Norms measure magnitude, distance, error, model complexity, and perturbation size across engineering.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebravectormagnitude.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

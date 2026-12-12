@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Operators and Observables | CFS Masterclasses">
     <meta property="og:description" content="Physical observables are represented by linear operators acting on Hilbert space. Observable quantities correspond to self-adjoint Hermitian operators ($\hat{A} = \hat{A}^\dagger$), guaranteeing strictly real eigenvalues that match physical laboratory measurements.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumoperatorsobservables.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

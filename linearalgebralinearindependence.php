@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Linear Independence | CFS Masterclasses">
     <meta property="og:description" content="Vectors are linearly independent if $c_1 v_1 + ... + c_k v_k = 0$ implies all coefficients are zero. If one vector can be constructed from the others, the collection is linearly dependent and contains redundant information.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebralinearindependence.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Calculus in Semiconductor Engineering | CFS Masterclasses">
     <meta property="og:description" content="Calculus supports dopant diffusion, carrier transport, electric potential, heat transfer, plasma transport, reaction kinetics, film growth, and stress analysis in semiconductor devices.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculussemiconductor.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

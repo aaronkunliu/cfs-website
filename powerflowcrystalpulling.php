@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Power Monocrystalline Crystal Growth | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in Czochralski monocrystalline ingot pulling for power devices: heavy antimony, arsenic, and red-phosphorus doping to achieve ultra-low substrate resistivity (<0.002 Ω·cm), Dash neck dislocation elimination, diameter control, and point-defect engineering.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerflowcrystalpulling.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

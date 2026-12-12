@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Chamber Seasoning, Baking and Cleaning | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on chamber conditioning, cleaning, and seasoning in DRAM fabs: in-situ remote plasma cleans using nitrogen trifluoride ($NF_3$), chamber wall seasoning layers for reproducible plasma chemistry, high-vacuum bake-out thermal desorption, particle flaking suppression, and baseline recovery cycles.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramchambercleaning.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

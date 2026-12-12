@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Power Thin-Film Deposition | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass detailing conformality in >20:1 trenches, thick PECVD passivation stress control, LPCVD polysilicon gate fill, HiPIMS thick metallization, and Gc > 5 J/m² adhesion.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerthinfilm.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

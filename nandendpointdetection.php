@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Endpoint Detection and Process Control | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on Endpoint Detection and Advanced Process Control (APC) in 3D NAND: Optical Emission Spectroscopy (OES) radical tracking, multi-wavelength laser interferometry (IEP), real-time plasma impedance monitoring, high-aspect-ratio etch punch-through detection, and run-to-run (R2R) feedback control algorithms.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandendpointdetection.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

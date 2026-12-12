@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Photolithography & Patterning | CFS Masterclasses">
     <meta property="og:description" content="Engineering masterclass on lithography for communications: ArFi/EUV scaling, e-beam lithography for sub-50nm III-V T-gates, optical waveguide line-edge roughness reduction, and SAQP multiple patterning.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commlithography.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

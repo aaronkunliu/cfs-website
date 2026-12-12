@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Mean Value Theorem | CFS Masterclasses">
     <meta property="og:description" content="If f is continuous on [a,b] and differentiable on (a,b), then f'(c) = (f(b)-f(a))/(b-a) for some c in (a,b). It connects average change over an interval with instantaneous change at a point.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculusmeanvaluetheorem.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

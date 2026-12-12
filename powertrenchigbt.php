@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Planar and Trench IGBT Applications | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring field-stop trench gates, carrier injection enhancement, tail current recombination, 10µs short-circuit withstand, thin wafer laser anneals, and MW traction inverters.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powertrenchigbt.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

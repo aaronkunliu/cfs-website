@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Top-Metal Formation & Bond Pads | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring top-level metallization: ultra-thick copper/aluminum layers (>3µm), low sheet resistance for global power grids, wire bond and flip-chip pads, probe test pads, and perimeter crack-stop seal rings.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/flowtopmetalpad.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

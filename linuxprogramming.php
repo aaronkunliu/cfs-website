@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Linux Programming | CFS Masterclasses">
     <meta property="og:description" content="The deep engineering of Linux systems programming: POSIX APIs, file descriptors, fork/exec process trees, Virtual File System (VFS), memory-mapped I/O (mmap), asynchronous multiplexing (epoll), pthreads, inter-process communication (IPC), and eBPF kernel instrumentation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linuxprogramming.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

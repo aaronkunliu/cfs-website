@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Design improvement | CFS Masterclasses">
     <meta property="og:description" content="Synthesizing candidate hypotheses, code patches, prompt revisions, architecture updates, and hyperparameter policies.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/designimprovement.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

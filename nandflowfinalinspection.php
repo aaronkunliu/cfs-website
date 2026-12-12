@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Full-Wafer Patterned Defect Inspection & Review | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring full-wafer optical patterned defect inspection (broadband plasma / darkfield laser scattering), automated SEM defect review (ADR), defect classification algorithms, spatial clustering signatures, excursion disposition, and yield learning for 3D NAND.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowfinalinspection.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

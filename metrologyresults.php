@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Metrology Results | CFS Masterclasses">
     <meta property="og:description" content="Cross-attending over CD-SEM line-edge roughness, optical critical dimension (OCD) scatterometry, spectroscopic ellipsometry, and AFM profiles.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/metrologyresults.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

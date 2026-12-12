@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Particle-in-Cell and Monte Carlo Collision Simulation | CFS Masterclasses">
     <meta property="og:description" content="Particle-in-cell with Monte Carlo collisions (PIC-MCC) models plasmas kinetically. Computational superparticles represent billions of physical particles, interpolating charge to spatial grids, solving Maxwell/Poisson equations, pushing particles via Lorentz force, and handling collisions via null-collision techniques.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmapicmcc.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

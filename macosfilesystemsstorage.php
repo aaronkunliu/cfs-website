@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="File Systems and Storage | CFS Masterclasses">
     <meta property="og:description" content="APFS container and volume architecture, copy-on-write metadata, snapshots, cloning, space sharing, encryption, and legacy formats.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/macosfilesystemsstorage.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

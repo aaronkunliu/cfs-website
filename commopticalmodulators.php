@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Silicon Optical Modulators | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on optical modulators: carrier depletion plasma dispersion, push-pull traveling-wave MZMs, Vpi*L optimization, micro-ring modulators (< 10 fJ/bit), and thin-film LiNbO3 hybrid integration.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commopticalmodulators.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

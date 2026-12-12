@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Photolithography & Patterning | CFS Masterclasses">
     <meta property="og:description" content="The optical physics and manufacturing execution of photolithography for smart IoT and sensor foundries: cost-effective mix-and-match lithography strategies (193nm immersion for fine-pitch logic/SRAM, 248nm KrF and 365nm i-line for thick MEMS, BCD high-voltage layers, and deep trenches), extreme depth-of-focus (DoF) compensation across severe surface topography, sub-10nm overlay budgets, and thick photoresist processing ($> 15\,\mu\text{m}$).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotlithography.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

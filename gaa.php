@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="GAA | CFS Masterclasses">
     <meta property="og:description" content="The 2nm nanosheet paradigm: transitioning from 3-sided FinFETs to 4-sided Gate-All-Around (GAA) channels, epitaxial Si/SiGe superlattice growth, inner spacer formation, selective sacrificial release etching, ALD high-k metal gate wrapping, nanosheet width modulation, and quantum subband confinement.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/gaa.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

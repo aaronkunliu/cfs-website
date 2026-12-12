@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Initial Surface Preparation Clean | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in wet surface chemistry: standard clean SC-1 (organic/particle removal), dilute HF native oxide strip, SC-2 (metallic decontamination), Marangoni/IPA vapor drying, and surface passivation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowinitialclean.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

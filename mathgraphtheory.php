@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Graph Theory | CFS Masterclasses">
     <meta property="og:description" content="Graph theory: vertices, edges, paths, cycles, trees, planarity, colorings, spectral graph theory, network flows, netlists, and circuit routing algorithms.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/mathgraphtheory.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

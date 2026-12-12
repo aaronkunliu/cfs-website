@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Gaussian Elimination | CFS Masterclasses">
     <meta property="og:description" content="Gaussian elimination solves linear systems through row operations: swapping rows, multiplying a row by a non-zero scalar, and adding a multiple of one row to another. It transforms matrices into row-echelon and reduced row-echelon form.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebragaussianelimination.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

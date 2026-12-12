@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Wafer Handling & Factory Automation | CFS Masterclasses">
     <meta property="og:description" content="The systems engineering, industrial robotics, and software control protocols powering 200mm and 300mm IoT semiconductor manufacturing: Automated Material Handling Systems (AMHS), Overhead Hoist Transport (OHT) vehicles, Front Opening Unified Pods (FOUP), SECS/GEM and GEM300 factory automation protocols, dynamic lot scheduling in high-mix low-volume environments, robotic end-effector handling of ultra-thin bowed wafers, and strict queue-time (Q-time) window enforcement.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotfabautomation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

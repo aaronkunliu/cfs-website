@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Power Wet Clean and Surface Preparation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass covering RCA cleans, SPM organic removal, megasonic deep-trench penetration, Marangoni IPA drying, <10⁸ atoms/cm² metallic purity, and Cpk > 2.0 process control.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerwetclean.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

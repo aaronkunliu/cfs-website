@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Contamination and Particles | CFS Masterclasses">
     <meta property="og:description" content="Particulate and chemical contamination is the primary yield limiter in advanced chip manufacturing. Addressing wall flaking, gas-phase nanoparticle nucleation, electrostatic chuck debris, slow pump-down / vent dynamics, and in-situ laser scattering particle counters.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmacontaminationparticles.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

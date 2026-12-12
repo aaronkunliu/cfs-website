@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Top Redistribution Wiring & Contact Pads | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in top redistribution layer (RDL) fabrication: thick polyimide/PBO dielectric passivation, thick copper/aluminum sputter-electroplate metallization, wire bond pad and flip-chip landing metallization (ENEPIG/NiAu), and low-resistance signal distribution.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowfinalinterconnect.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

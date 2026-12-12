@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Materials Physics | CFS Masterclasses">
     <meta property="og:description" content="Materials physics: connecting atomic crystal structure to macroscopic physical properties; point defects, line dislocations, grain boundaries, stress-strain, and phase stability.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/physicsmaterials.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="MOL and Local Interconnect | CFS Masterclasses">
     <meta property="og:description" content="Advanced masterclass on Middle-of-Line (MOL) and Local Interconnect for 3D NAND: middle-of-line contact straps, pass-through vias connecting buried peripheral CMOS to upper interconnect layers, dense local routing, low contact resistance metallurgy, and via aspect-ratio reliability across thick dielectric stacks.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandmolinterconnect.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

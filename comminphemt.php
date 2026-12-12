@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="InP HBT & HEMT Applications | CFS Masterclasses">
     <meta property="og:description" content="Complete masterclass on Indium Phosphide (InP) electronics: DHBTs with graded superlattices, fT/fmax > 1.0 THz, sub-20nm InP HEMTs, sub-THz 140/300 GHz LNAs, and 6G communications integration.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/comminphemt.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

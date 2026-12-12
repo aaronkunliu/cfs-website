@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Gate Fidelity | CFS Masterclasses">
     <meta property="og:description" content="Gate fidelity quantifies how accurately an experimental operation matches its target unitary. Average gate fidelity, state tomography, process tomography, and Randomized Benchmarking (RB) characterize errors independent of state preparation and measurement (SPAM).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcgatefidelity.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Transistor | CFS Masterclasses">
     <meta property="og:description" content="From 3-terminal active switches and 1947 point-contact germanium crystals to 3D FinFETs, GAA nanosheets, and monolithic CFETs: the complete 7-level masterclass in transistor engineering.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/transistor.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

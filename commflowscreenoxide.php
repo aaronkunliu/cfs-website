@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Sacrificial Screen Oxide Formation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in rapid thermal oxidation of sacrificial screen oxides (5-10nm), preventing ion channeling during high-energy well implants, surface contamination trapping, and selective chemical strip.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowscreenoxide.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

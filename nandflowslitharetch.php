@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="High-Aspect-Ratio Slit Trench Plasma Etch | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring deep reactive ion etching (DRIE) of continuous slit trenches through 6–8µm alternating oxide/nitride stacks, cryogenic fluorocarbon plasma chemistries, profile verticality (>89.5°), avoiding channel hole punch-through, landing on common source line, and polymer cleans for 3D NAND.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowslitharetch.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

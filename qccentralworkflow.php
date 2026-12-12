@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Central Workflow | CFS Masterclasses">
     <meta property="og:description" content="The canonical quantum computing workflow: Prepare qubits -> apply quantum gates -> create useful interference -> measure classical outcomes -> repeat statistically -> verify the result. Quantum computers act as specialized accelerators for structured problems.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qccentralworkflow.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

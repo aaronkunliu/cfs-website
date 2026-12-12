@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Application to Chip Foundry Services | CFS Masterclasses">
     <meta property="og:description" content="Application to Chip Foundry Services: total synthesis of physical science across the CFS 9-pillar architecture: Materials, Devices, Design, Fab, Infrastructure, AI, LLMs, Applications, and Agents.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/physicschipfoundryservices.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

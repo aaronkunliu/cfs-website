@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Bake | CFS Masterclasses">
     <meta property="og:description" content="The master science and thermal engineering of semiconductor bake processes: solvent outgassing in Soft Bake (PAB), sub-0.05°C multi-zone hotplate uniformity, Post-Exposure Bake (PEB) reaction-diffusion kinetics, photoacid diffusion length (L_diff), photodecomposable quenchers (PDQ), Hard Bake cross-linking, and sub-millisecond flash PEB.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/bake.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Common Misconceptions | CFS Masterclasses">
     <meta property="og:description" content="Popular quantum computing myths mislead engineering teams: 'quantum computers try all combinations simultaneously,' 'quantum replaces classical,' 'entanglement communicates faster than light,' 'more physical qubits always means a better computer,' and 'current crypto is dead.'">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcmisconceptions.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

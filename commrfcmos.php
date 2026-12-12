@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="RF-CMOS Transistor Applications | CFS Masterclasses">
     <meta property="og:description" content="Complete masterclass on RF-CMOS: small-signal equivalent circuits, fT/fmax optimization, multi-finger gate layouts, sub-THz FinFET/GAA performance, and cryogenic low-noise quantum operation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commrfcmos.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

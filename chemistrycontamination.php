@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Chemistry of Contamination | CFS Masterclasses">
     <meta property="og:description" content="Semiconductor contamination includes: particles, metals, organics, moisture, mobile ions, airborne molecular contamination (AMC), native oxides, chamber residues, cross-contamination.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/chemistrycontamination.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

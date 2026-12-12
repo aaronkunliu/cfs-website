@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Through-Silicon Vias (TSVs) for 3D/HBM Stacks | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring High-Bandwidth Memory (HBM) 3D stacking, deep Through-Silicon Via (TSV) lithography, Bosch deep reactive ion etching (DRIE, 10µm x 60µm), conformal dielectric liner deposition, barrier/seed sputtering, bottom-up copper electroplating, and TSV CMP planarization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowthroughsiliconvias.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Factory, Wafer Handling and Equipment Control | CFS Masterclasses">
     <meta property="og:description" content="The factory automation and equipment intelligence science of high-volume 300mm DRAM megafabs: Automated Material Handling Systems (AMHS), Front Opening Unified Pod (FOUP) Overhead Transport (OHT) vehicles, SECS/GEM communication protocols, Advanced Process Control (APC), run-to-run (R2R) feedback loops, and queue-time (Q-time) window enforcement.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramfabcontrol.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

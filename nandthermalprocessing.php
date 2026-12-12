@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Oxidation, Diffusion and Thermal Processing | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on thermal processing for 3D NAND: thermal oxidation kinetics (Deal-Grove), rapid thermal processing (RTP), sub-millisecond laser spike annealing (LSA), dopant activation without transient enhanced diffusion (TED), thermal budget allocation across 300+ layer manufacturing, and wafer warpage thermal mechanics.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandthermalprocessing.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

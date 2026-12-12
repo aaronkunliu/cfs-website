@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Inductors, Transformers & Transmission Lines | CFS Masterclasses">
     <meta property="og:description" content="Engineering masterclass exploring thick-metal spiral inductors, patterned ground shields (PGS), monolithic transformers/baluns, coplanar waveguides (CPW), and slow-wave transmission lines.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/comminductortransformers.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Source/Drain Extension Junctions & Halo Implants | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring sub-keV ultra-shallow extension implantation (B/BF2, As/P), conformal offset spacers, tilted quad-halo implants, and Drain-Induced Barrier Lowering (DIBL) control.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotflowextensionjunctions.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

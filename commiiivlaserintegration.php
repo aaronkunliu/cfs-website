@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="III-V Laser Integration Applications | CFS Masterclasses">
     <meta property="og:description" content="Complete masterclass on III-V laser integration: molecular wafer bonding, elastomeric micro-transfer printing, hybrid silicon DFB lasers, quantum dot lasers directly grown on silicon, and CPO laser banks.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commiiivlaserintegration.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

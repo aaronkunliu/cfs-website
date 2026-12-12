@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Causal Attention | CFS Masterclasses">
     <meta property="og:description" content="A token may attend only to itself and earlier tokens, preventing a language model from seeing future tokens during generation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/causalattention.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

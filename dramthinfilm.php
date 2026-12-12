@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Thin-Film Deposition Applications | CFS Masterclasses">
     <meta property="og:description" content="The materials physics and process chemistry of advanced DRAM thin-film dielectric deposition: atomic layer deposition (ALD) of $\text{ZrO}_2 - \text{Al}_2\text{O}_3 - \text{ZrO}_2$ (ZAZ) nano-laminates, $\text{HfO}_2$, $\text{TiO}_2$, perovskite high-k oxides ($\text{SrTiO}_3$), Equivalent Oxide Thickness (EOT < 0.4nm), and quantum leakage suppression.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramthinfilm.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

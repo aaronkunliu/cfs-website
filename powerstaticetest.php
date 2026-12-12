@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Power Static Electrical Wafer Testing | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring high-voltage WAT (>1200V), pulsed 100A Kelvin Rdson testing, tri-temperature sort (-40°C to 175°C), PAT outlier screening, and SECS/GEM electronic wafer mapping.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerstaticetest.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

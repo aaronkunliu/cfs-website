@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Implant | CFS Masterclasses">
     <meta property="og:description" content="The master science and process physics of semiconductor ion implantation: mass-analyzed beamline accelerators, LSS projected range (R_p) and straggle (ΔR_p), crystallographic channeling suppression, Pre-Amorphization Implantation (PAI), cryogenic damage freezing, Plasma Doping (PLAD), and single-atom quantum doping.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/implant.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

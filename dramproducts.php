@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="DRAM Product Architectures (DDR, LPDDR, GDDR, HBM) | CFS Masterclasses">
     <meta property="og:description" content="The definitive systems masterclass on commercial DRAM product architectures: JEDEC standards, DDR4/DDR5 dual-channel topologies and on-die ECC, LPDDR5/5X mobile power domains, GDDR6/7 PAM3 high-frequency signaling, and HBM3/3e/4 multi-stack 2.5D/3D architectures.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramproducts.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

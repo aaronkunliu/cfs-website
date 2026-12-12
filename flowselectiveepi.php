@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Selective Source/Drain Epitaxy | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring selective epitaxial growth (SEG) of in-situ phosphorus-doped Si (Si:P / Si:CP) for nMOS and boron-doped SiGe (SiGe:B) for pMOS, uniaxial channel strain, ultra-low contact resistance, and laser spike annealing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/flowselectiveepi.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="In-Vehicle Networking and Connectivity | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass spanning CAN-FD, single-pair automotive Ethernet (1000BASE-T1), multi-gigabit SerDes, UWB digital car key, and 100Gbps zonal optical backbones.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autonetworking.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

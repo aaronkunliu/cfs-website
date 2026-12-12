@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Biophysics | CFS Masterclasses">
     <meta property="og:description" content="Biophysics: physical principles applied to biological systems; molecular biophysics, lipid membranes, Debye screening in electrolytes, ISFET biosensors, and nanopore sequencing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/physicsbiophysics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

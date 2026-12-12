@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Fermions and Bosons | CFS Masterclasses">
     <meta property="og:description" content="The Spin-Statistics Theorem divides all particles into two classes: Fermions with half-integer spin ($s = 1/2, 3/2, \dots$) obey Fermi-Dirac statistics and exclusion; Bosons with integer spin ($s = 0, 1, 2, \dots$) obey Bose-Einstein statistics and can occupy the same quantum state.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumfermionsbosons.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

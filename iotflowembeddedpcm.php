@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Embedded Phase-Change Memory (PCM) Integration | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring sub-lithographic heater plug formation, chalcogenide Ge2Sb2Te5 (GST) thin films, amorphous-to-crystalline phase transitions, SET/RESET kinetics, and resistance drift control.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotflowembeddedpcm.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Applications of Integration | CFS Masterclasses">
     <meta property="og:description" content="Integration calculates area between curves, volumes of revolution (disk/washer/shell), arc length, surface area, centers of mass, moments of inertia, hydrostatic force, work, and continuous probability.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculusintegrationapplications.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

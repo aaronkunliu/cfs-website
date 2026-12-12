@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Sensor TSV, Redistribution and Bumps | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring high-aspect TSVs in sensors (>20:1), copper / polysilicon via fill, polymer passivation, redistribution layers (RDL), lead-free micro-bumps (Sn-Ag), and flip-chip bonding.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensortsvredistributionbumps.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

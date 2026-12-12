@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Matrix Norms | CFS Masterclasses">
     <meta property="og:description" content="Matrix norms measure matrix size, transformation strength, and operator stretch. Common norms include Frobenius norm, spectral norm, induced 1 and infinity norms, and maximum-entry norm. Norms quantify approximation error, perturbations, and convergence.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebramatrixnorms.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

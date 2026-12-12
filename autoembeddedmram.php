@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automotive Embedded MRAM, RRAM and PCM | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring perpendicular MTJ physics, Δ > 80 thermal stability, 260°C solder reflow immunity, BEOL IBE etching, and 10ns execute-in-place (XiP) automotive readouts.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoembeddedmram.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Silicon Superjunction MOSFET | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass detailing charge compensation theory, multi-epi vs deep trench refill, Coss non-linearity, fast recovery body diodes, and 650V server PFC power supplies.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powersuperjunction.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

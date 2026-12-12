@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Conformal Blocking Dielectric (Al2O3 / SiO2) | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring atomic layer deposition (ALD) of conformal blocking dielectric (Al2O3, SiO2, or high-k laminates), 100% step coverage over 8µm deep channel holes, electron back-injection suppression, post-deposition thermal annealing, and dielectric breakdown reliability for 3D NAND.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowblockingdielectric.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

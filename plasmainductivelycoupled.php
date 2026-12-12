@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Inductively Coupled Plasma | CFS Masterclasses">
     <meta property="og:description" content="Inductively coupled plasma (ICP) reactors use an inductive RF coil outside a dielectric window to produce high plasma densities (10^11 to 10^12 cm^-3) with low sheath voltages. Separate substrate RF bias provides near-complete decoupling of ion flux from ion energy for conductor etching.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmainductivelycoupled.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

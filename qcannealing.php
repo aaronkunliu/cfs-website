@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Annealing | CFS Masterclasses">
     <meta property="og:description" content="Quantum annealing seeks low-energy states of an optimization Hamiltonian $H_P = \sum h_i Z_i + \sum J_{ij} Z_i Z_j$ by initializing in a transverse magnetic field and slowly ramping down quantum fluctuations. Minor embedding overhead and graph connectivity constrain performance.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcannealing.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

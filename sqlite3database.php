@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="SQLite3 | CFS Masterclasses">
     <meta property="og:description" content="SQLite3 architecture: serverless zero-configuration operation, single-file OS storage, and WAL mode.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sqlite3database.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

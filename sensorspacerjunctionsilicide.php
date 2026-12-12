@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Sensor Spacer, Junction and Silicide | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass covering low-stress spacers, shallow LDD junctions, self-aligned silicide (CoSi2, NiSi, Pt-doped NiSi), contact resistance <10⁻⁸ Ω·cm², and optical silicide blocking.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorspacerjunctionsilicide.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

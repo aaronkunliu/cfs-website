@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="RF Front-End Modules (FEM) | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on RF front-end module integration, BAW/SAW acoustic duplexers, RF-SOI antenna switches, GaAs/GaN PAs, envelope tracking, and Antenna-in-Package (AiP).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commrffrontend.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

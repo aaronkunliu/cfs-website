@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="QR Decomposition | CFS Masterclasses">
     <meta property="og:description" content="QR factorization expresses $A = QR$, where Q has orthonormal columns and R is upper triangular. Applications include backward-stable least squares, QR eigenvalue algorithms, orthogonalization, and subspace projection.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebraqr.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

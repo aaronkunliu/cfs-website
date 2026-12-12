@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Isolation and STI | CFS Masterclasses">
     <meta property="og:description" content="Advanced engineering of Shallow Trench Isolation (STI) for 3D NAND peripheral circuitry: sub-25nm isolation trench etching, silicon corner rounding to prevent gate parasitic turn-on, flowable chemical vapor deposition (FCVD) void-free oxide gapfill, high-density plasma (HDP) CVD, and ceria-slurry CMP planarization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandsti.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

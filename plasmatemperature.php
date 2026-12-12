@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Plasma Temperature | CFS Masterclasses">
     <meta property="og:description" content="Semiconductor plasmas exist in extreme thermal non-equilibrium with decoupled temperatures: Electron temperature Te (1 to 5 eV / 11,600 to 58,000 K), Ion temperature Ti (0.03 to 0.1 eV), and Neutral gas temperature Tg (300 to 500 K).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmatemperature.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="CMP and Planarization | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on Chemical Mechanical Planarization (CMP) in DRAM: Shallow Trench Isolation (STI) oxide polish stopping on SiN, doped polysilicon contact plug CMP, tungsten metal bitline/wordline recess planarization, ILD oxide planarization, and pattern-dependent dishing/erosion suppression across dense-to-open array boundaries.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramcmp.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

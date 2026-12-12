@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Control Systems | CFS Masterclasses">
     <meta property="og:description" content="Quantum control hardware synthesizes nanosecond microwave, RF, and optical pulses with sub-degree phase accuracy. Instrument stacks integrate Arbitrary Waveform Generators (AWGs), IQ mixers, digitizers, FPGAs, and AI-driven automated closed-loop calibration algorithms.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qccontrolsystems.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

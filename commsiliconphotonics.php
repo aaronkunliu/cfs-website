@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Silicon Photonics Devices | CFS Masterclasses">
     <meta property="og:description" content="Complete masterclass on silicon photonic devices: 220nm SOI waveguides, carrier-depletion Mach-Zehnder modulators, Ge photodetectors, grating couplers, and WDM micro-ring resonators.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commsiliconphotonics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

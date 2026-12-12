@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Power Endpoint and Process Control | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass detailing OES plasma emission tracking, laser interferometric trench fringe counting, PCA statistical fault detection, eddy current CMP endpoint, and R2R APC control.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerendpoint.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

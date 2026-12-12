@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Thick Frontside Source & Gate Metal | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in thick frontside power metallization: PVD sputtering of 3–5 µm Al-Cu / Al-Si-Cu or pure Cu, barrier metal adhesion, thick-resist lithography, chlorine plasma metal etching, gate pad separation, Kelvin-source layout, and forming gas sintering.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerflowsourcegatemetal.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>
