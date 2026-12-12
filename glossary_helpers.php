@@ -1082,7 +1082,8 @@ function md_to_html(string $response): string {
     $s = preg_replace('/\\\\n(?![a-zA-Z])/', "\n", $s);
     $s = preg_replace('/\\\\t(?![a-zA-Z])/', '  ', $s);
     // Repair DB entries where an old import stripped backslashes from \n\n and |\n|
-    $s = preg_replace('/([.!?…)"\'\]|]|\*\*|__)nn(?=\*\*|#{1,6}\s|\||[-*]\s|\d+\.\s|[A-Z])/u', "$1\n\n", $s);
+    $s = preg_replace('/([.!?…)"\'\]|]|\*\*|__)nn(?=\s*(?:\*\*|#{1,6}\s|\||[-*]\s|\d+\.\s|```|<svg|[A-Z]))/u', "$1\n\n", $s);
+    $s = preg_replace('/(```|<\/svg>)nn(?=\s*(?:\*\*|#{1,6}\s|\||[-*]\s|\d+\.\s|[A-Z]))/iu', "$1\n\n", $s);
     $s = preg_replace('/\|n(?=\|)/', "|\n", $s);
 
     // Hold aside authored HTML/diagram blocks so they render as real markup
