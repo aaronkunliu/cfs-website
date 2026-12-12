@@ -32,8 +32,7 @@ $dateStr     = $post ? htmlspecialchars(date('F Y', strtotime($post['created_at'
 $wordCount   = $post ? str_word_count(strip_tags((string)$post['body'])) : 0;
 $readMin     = max(1, (int)round($wordCount / 200));
 $canonical   = 'https://www.chipfoundryservices.com/blog/' . rawurlencode($slug);
-$featImg     = ($post && !empty($post['featured_image'])) ? (string)$post['featured_image'] : '';
-$ogImage     = $featImg ? ('https://www.chipfoundryservices.com' . $featImg) : 'https://www.chipfoundryservices.com/og-image.png';
+$ogImage     = 'https://www.chipfoundryservices.com/og-image.png';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -113,9 +112,6 @@ $ogImage     = $featImg ? ('https://www.chipfoundryservices.com' . $featImg) : '
 </div></section>
 <main class="wrap narrow doc">
 <article>
-<?php if ($featImg !== ''): ?>
-<figure class="blog-cover"><img src="<?= htmlspecialchars($featImg, ENT_QUOTES, 'UTF-8') ?>" alt="<?= $title ?>"></figure>
-<?php endif; ?>
 <?php
 $bodyFormat = isset($post['body_format']) ? (string)$post['body_format'] : 'markdown';
 if ($bodyFormat === 'html'):

@@ -135,8 +135,6 @@ $canonicalUrl = 'https://www.chipfoundryservices.com/blog.php' . ($page > 1 && $
 .post{display:flex;flex-direction:column;border:1px solid var(--l2);padding:20px 22px;text-decoration:none;color:#f0f0f0;background:#141414;position:relative}
 .post:hover{border-color:var(--g)}
 .post:hover h2{color:var(--g2)}
-.post-thumb{margin:-20px -22px 14px;border-bottom:1px solid var(--l2);overflow:hidden;background:#0d0d0d;aspect-ratio:16/9}
-.post-thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .post .post-meta{color:#9a9a9a;margin:0 0 12px}
 .post h2{font-size:20px;line-height:1.25;margin:0 0 10px;letter-spacing:-.01em;border:0;padding:0;display:block}
 .post p{color:#bbb;margin:0 0 18px;font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -146,7 +144,7 @@ $canonicalUrl = 'https://www.chipfoundryservices.com/blog.php' . ($page > 1 && $
 .blog-pager a:hover{border-color:var(--g);color:#fff}
 .blog-pager .cur{background:var(--g);border-color:var(--g);color:#000}
 @media (max-width:900px){.posts{grid-template-columns:repeat(2,1fr);gap:14px}}
-@media (max-width:600px){.posts{grid-template-columns:1fr;gap:14px}.post{padding:18px}.post-thumb{margin:-18px -18px 12px}.blog-search{width:100%}}
+@media (max-width:600px){.posts{grid-template-columns:1fr;gap:14px}.post{padding:18px}.blog-search{width:100%}}
 </style>
 </head>
 <body class="">
@@ -185,9 +183,8 @@ $canonicalUrl = 'https://www.chipfoundryservices.com/blog.php' . ($page > 1 && $
 <?php foreach ($posts as $p):
   $href = !empty($p['custom_url']) ? (string)$p['custom_url'] : ('/blog/' . rawurlencode((string)$p['slug']));
   $isPinned = !empty($p['pinned']);
-  $thumb = !empty($p['featured_image']) ? (string)$p['featured_image'] : '';
 ?>
-<a class="post" href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>"><?php if ($thumb !== ''): ?><div class="post-thumb"><img src="<?= htmlspecialchars($thumb, ENT_QUOTES, 'UTF-8') ?>" alt="" loading="lazy"></div><?php endif; ?><div class="post-meta"><?php if ($isPinned): ?><span class="cat" style="background:rgba(118,185,0,.16);padding:1px 6px;border-radius:3px">Pinned</span><?php endif; ?><span class="cat"><?= htmlspecialchars((string)$p['category'], ENT_QUOTES, 'UTF-8') ?></span><span>By <?= htmlspecialchars((string)$p['author_name'], ENT_QUOTES, 'UTF-8') ?></span><span><?= htmlspecialchars(date('M j, Y', strtotime((string)$p['created_at'])), ENT_QUOTES, 'UTF-8') ?></span></div><h2><?= htmlspecialchars((string)$p['title'], ENT_QUOTES, 'UTF-8') ?></h2><p><?= htmlspecialchars((string)$p['excerpt'], ENT_QUOTES, 'UTF-8') ?></p><span class="go">Read article <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a>
+<a class="post" href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>"><div class="post-meta"><?php if ($isPinned): ?><span class="cat" style="background:rgba(118,185,0,.16);padding:1px 6px;border-radius:3px">Pinned</span><?php endif; ?><span class="cat"><?= htmlspecialchars((string)$p['category'], ENT_QUOTES, 'UTF-8') ?></span><span>By <?= htmlspecialchars((string)$p['author_name'], ENT_QUOTES, 'UTF-8') ?></span><span><?= htmlspecialchars(date('M j, Y', strtotime((string)$p['created_at'])), ENT_QUOTES, 'UTF-8') ?></span></div><h2><?= htmlspecialchars((string)$p['title'], ENT_QUOTES, 'UTF-8') ?></h2><p><?= htmlspecialchars((string)$p['excerpt'], ENT_QUOTES, 'UTF-8') ?></p><span class="go">Read article <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a>
 <?php endforeach; ?>
 </div>
 <?php endif; ?>
