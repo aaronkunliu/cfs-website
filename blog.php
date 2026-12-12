@@ -6,7 +6,7 @@ $staticFallbackPosts = [
     [
         'slug'        => 'what-is-euv-lithography',
         'title'       => 'What is EUV Lithography? Complete Guide',
-        'category'    => 'Semiconductor',
+        'category'    => 'Fab & Process',
         'excerpt'     => 'Learn how Extreme Ultraviolet (EUV) lithography works, why ASML is the only manufacturer, and how it enables 3nm and 2nm chips at TSMC, Intel, and Samsung.',
         'author_name' => 'Kun Liu',
         'created_at'  => '2026-12-03 10:00:00',
@@ -17,7 +17,7 @@ $staticFallbackPosts = [
     [
         'slug'        => 'how-to-train-llm',
         'title'       => 'How to Train an LLM: Step-by-Step Guide',
-        'category'    => 'Generative AI',
+        'category'    => 'AI & Compute',
         'excerpt'     => 'Complete guide to training Large Language Models from scratch. Covers pre-training, fine-tuning, RLHF, data preparation, and infrastructure requirements.',
         'author_name' => 'Michael Qiao',
         'created_at'  => '2026-12-03 09:00:00',
@@ -28,7 +28,7 @@ $staticFallbackPosts = [
     [
         'slug'        => 'tsmc-vs-intel-vs-samsung',
         'title'       => 'TSMC vs Intel vs Samsung: Foundry Comparison',
-        'category'    => 'Semiconductor',
+        'category'    => 'Industry & Supply Chain',
         'excerpt'     => 'Compare the top 3 semiconductor foundries: TSMC, Intel, and Samsung. Process nodes, technology, customers, market share, and the 2nm transition.',
         'author_name' => 'Kun Liu',
         'created_at'  => '2026-12-02 10:00:00',
@@ -92,23 +92,42 @@ try {
     $totalPosts = count($posts);
 }
 $allCount = array_sum($catCounts) ?: $totalPosts;
-$isIndexable = ($qFilter === '' && $catFilter === '');
-$canonicalUrl = 'https://www.chipfoundryservices.com/blog.php' . ($page > 1 && $isIndexable ? ('?page=' . $page) : '');
+$activeCat = ($catFilter !== '' && $catFilter !== 'All') ? $catFilter : '';
+$isIndexable = ($qFilter === '' && ($activeCat === '' || $page === 1));
+if ($activeCat !== '' && $page === 1 && $qFilter === '') {
+    $canonicalUrl = 'https://www.chipfoundryservices.com/blog.php?cat=' . rawurlencode($activeCat);
+} else {
+    $canonicalUrl = 'https://www.chipfoundryservices.com/blog.php' . ($page > 1 && $isIndexable ? ('?page=' . $page) : '');
+}
+$catDescriptions = [
+    'Fab & Process'              => 'In-depth engineering articles on EUV lithography, wafer fabrication, deposition, etch, CMP, cleanrooms, and semiconductor yield.',
+    'Chip Design & Architecture' => 'Technical guides on FinFET/GAA transistors, RTL, place-and-route, DRC/LVS, power delivery, clocking, and SoC architecture.',
+    'Packaging & Interconnects'  => 'Deep dives into chiplets, UCIe, CoWoS, fan-out packaging, TSVs, hybrid bonding, SerDes, PCIe, CXL, and silicon photonics.',
+    'Memory & Storage'           => 'Engineering notes on HBM3E/HBM4, SRAM, DRAM, NAND flash, SSD controllers, cache coherency, and compute-in-memory.',
+    'AI & Compute'               => 'Practical guides on LLM training and inference, KV cache, quantization, Mixture-of-Experts, systolic arrays, and AI accelerators.',
+    'Industry & Supply Chain'    => 'Analysis of semiconductor foundries, CHIPS Act policy, die cost economics, MPW shuttles, EDA ecosystems, and chip supply chains.',
+];
+$pageTitle = $activeCat !== ''
+    ? htmlspecialchars($activeCat, ENT_QUOTES, 'UTF-8') . ' Articles | Engineering Blog | Chip Foundry Services'
+    : 'Engineering Blog: Semiconductor &amp; AI Insights | Chip Foundry Services';
+$pageDesc = $activeCat !== ''
+    ? htmlspecialchars($catDescriptions[$activeCat] ?? ('Expert ' . $activeCat . ' engineering articles from Chip Foundry Services.'), ENT_QUOTES, 'UTF-8')
+    : 'Expert articles on semiconductor manufacturing, chip design, foundries, LLM training and generative AI.';
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Engineering Blog: Semiconductor &amp; AI Insights | Chip Foundry Services</title>
-<meta name="description" content="Expert articles on semiconductor manufacturing, chip design, foundries, LLM training and generative AI.">
+<title><?= $pageTitle ?></title>
+<meta name="description" content="<?= $pageDesc ?>">
 <meta name="robots" content="<?= $isIndexable ? 'index, follow' : 'noindex, follow' ?>">
 <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8') ?>">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chip Foundry Services">
-<meta property="og:title" content="Engineering Blog: Semiconductor &amp; AI Insights | Chip Foundry Services">
-<meta property="og:description" content="Expert articles on semiconductor manufacturing, chip design, foundries, LLM training and generative AI.">
-<meta property="og:url" content="https://www.chipfoundryservices.com/blog.php">
+<meta property="og:title" content="<?= $pageTitle ?>">
+<meta property="og:description" content="<?= $pageDesc ?>">
+<meta property="og:url" content="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8') ?>">
 <meta property="og:image" content="https://www.chipfoundryservices.com/og-image.png">
 <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <meta name="theme-color" content="#000000">
@@ -157,9 +176,13 @@ $canonicalUrl = 'https://www.chipfoundryservices.com/blog.php' . ($page > 1 && $
   </div>
 </header>
 <section class="page-hero"><div class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Blog</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><?php if ($activeCat !== ''): ?><a href="/blog.php">Blog</a><span aria-hidden="true">/</span><span><?= htmlspecialchars($activeCat, ENT_QUOTES, 'UTF-8') ?></span><?php else: ?><span>Blog</span><?php endif; ?></nav>
   <div class="eyebrow">Technical Articles &amp; Engineering Notes</div>
+  <?php if ($activeCat !== ''): ?>
+  <h1><?= htmlspecialchars($activeCat, ENT_QUOTES, 'UTF-8') ?> <span>Articles</span></h1><p class="sub"><?= $pageDesc ?></p>
+  <?php else: ?>
   <h1>Engineering <span>Blog</span></h1><p class="sub">In-depth articles on semiconductor manufacturing, chip design, foundries and generative AI.</p>
+  <?php endif; ?>
   <a class="btn btn-g" href="/write-blog.php" style="margin-top:16px;display:inline-flex">Write a Post</a>
 </div></section>
 <main class="wrap doc">

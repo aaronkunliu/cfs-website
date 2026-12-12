@@ -3,6 +3,7 @@ require __DIR__ . '/db_app_config.php';
 
 $slug = isset($_GET['slug']) ? preg_replace('/[^a-z0-9\-]/', '', (string)$_GET['slug']) : '';
 $post = null;
+$relatedPosts = [];
 
 if ($slug !== '') {
     try {
@@ -14,6 +15,11 @@ if ($slug !== '') {
         if ($post && !empty($post['custom_url'])) {
             header('Location: ' . (string)$post['custom_url'], true, 301);
             exit;
+        }
+        if ($post) {
+            $relSt = $pdo->prepare('SELECT slug, title, category, excerpt, created_at, custom_url FROM blog_posts WHERE approved = 1 AND category = ? AND slug != ? ORDER BY created_at DESC, id DESC LIMIT 3');
+            $relSt->execute([(string)$post['category'], $slug]);
+            $relatedPosts = $relSt->fetchAll(PDO::FETCH_ASSOC);
         }
     } catch (Throwable $e) {
         $post = null;
@@ -32,7 +38,14 @@ $dateStr     = $post ? htmlspecialchars(date('F Y', strtotime($post['created_at'
 $wordCount   = $post ? str_word_count(strip_tags((string)$post['body'])) : 0;
 $readMin     = max(1, (int)round($wordCount / 200));
 $canonical   = 'https://www.chipfoundryservices.com/blog/' . rawurlencode($slug);
-$ogImage     = 'https://www.chipfoundryservices.com/og-image.png';
+$rawImg      = ($post && !empty($post['featured_image'])) ? trim((string)$post['featured_image']) : '';
+if ($rawImg !== '' && preg_match('/^https?:\/\//i', $rawImg)) {
+    $ogImage = $rawImg;
+} elseif ($rawImg !== '' && $rawImg[0] === '/') {
+    $ogImage = 'https://www.chipfoundryservices.com' . $rawImg;
+} else {
+    $ogImage = 'https://www.chipfoundryservices.com/og-image.png';
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -49,6 +62,10 @@ $ogImage     = 'https://www.chipfoundryservices.com/og-image.png';
 <meta property="og:description" content="<?= $excerpt ?>">
 <meta property="og:url" content="<?= htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8') ?>">
 <meta property="og:image" content="<?= htmlspecialchars($ogImage, ENT_QUOTES, 'UTF-8') ?>">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<?= $title ?> | Chip Foundry Services">
+<meta name="twitter:description" content="<?= $excerpt ?>">
+<meta name="twitter:image" content="<?= htmlspecialchars($ogImage, ENT_QUOTES, 'UTF-8') ?>">
 <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/assets/cfs-favicon.svg" type="image/svg+xml">
@@ -68,21 +85,51 @@ $ogImage     = 'https://www.chipfoundryservices.com/og-image.png';
 .doc pre code{background:none;padding:0}
 .doc blockquote{border-left:3px solid #76b900;background:#141414;margin:16px 0;padding:12px 18px;color:#d6d6d6}
 .doc blockquote p{margin:0}
-.blog-cta-box{margin:32px 0 0;padding:22px 24px;background:#141414;border:1px solid #2a2a2a;border-left:5px solid #76b900;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.blog-cta-box{margin:32px 0 0;padding:22px 24px;background:#141414;border:1px solid #2a2a2a;border-left:5px solid #76b900;display:flex;flex-direction:column;gap:16px}
+.blog-cta-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .blog-cta-box h3{margin:0 0 4px;font-size:18px;color:#fff}
 .blog-cta-box p{margin:0;color:#bbb;font-size:14.5px}
 .blog-cta-actions{display:flex;gap:10px;flex-wrap:wrap}
+.sim-rec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sim-rec-card{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:14px 16px;background:#0b0b0b;border:1px solid #262626;text-decoration:none;transition:border-color .15s}
+.sim-rec-card:hover{border-color:#76b900}
+.sim-rec-card strong{color:#fff;font-size:15px;display:block}
+.sim-rec-card span{color:#aaa;font-size:13px;line-height:1.45}
+.sim-rec-card em{color:#76b900;font-style:normal;font-size:12.5px;font-weight:700}
+.sim-inline-link{color:#8ce000;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.sim-inline-link:hover{color:#a8ff1a;text-decoration-style:solid}
+.blog-toc{margin:0 0 26px;padding:16px 20px;background:#111;border:1px solid #262626;border-left:4px solid #76b900}
+.blog-toc-title{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#76b900;margin:0 0 10px}
+.blog-toc ul{margin:0;padding-left:18px;columns:2;column-gap:24px}
+.blog-toc li{margin:4px 0;font-size:14px;break-inside:avoid}
+.blog-toc a{color:#d8d8d8;text-decoration:none}
+.blog-toc a:hover{color:#76b900;text-decoration:underline}
+.related-posts{margin:40px 0 0;padding-top:28px;border-top:1px solid #222}
+.related-posts h2{margin:0 0 16px;font-size:22px;color:#fff}
+.related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.related-card{display:flex;flex-direction:column;justify-content:space-between;padding:18px;background:#111;border:1px solid #242424;text-decoration:none;transition:border-color .15s}
+.related-card:hover{border-color:#76b900}
+.related-cat{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#76b900;margin-bottom:8px}
+.related-card h3{margin:0 0 8px;font-size:16px;line-height:1.35;color:#fff}
+.related-card p{margin:0 0 12px;font-size:13.5px;line-height:1.5;color:#aaa}
+.related-more{font-size:13px;font-weight:700;color:#76b900}
+@media(max-width:860px){.sim-rec-grid,.related-grid{grid-template-columns:1fr}.blog-toc ul{columns:1}}
 @media(max-width:600px){.blog-cta-box{padding:18px 16px}.blog-cta-actions,.blog-cta-actions .btn{width:100%}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
-<?php if ($post): ?>
+<?php if ($post):
+$authorType = stripos((string)$post['author_name'], 'team') !== false ? 'Organization' : 'Person';
+$dateMod = !empty($post['updated_at']) ? (string)$post['updated_at'] : (string)$post['created_at'];
+?>
 <script type="application/ld+json"><?= json_encode([
     '@context' => 'https://schema.org',
     '@type' => 'Article',
     'headline' => (string)$post['title'],
     'description' => (string)$post['excerpt'],
     'image' => $ogImage,
-    'author' => ['@type' => 'Person', 'name' => (string)$post['author_name']],
+    'articleSection' => (string)$post['category'],
+    'wordCount' => $wordCount,
+    'author' => ['@type' => $authorType, 'name' => (string)$post['author_name']],
     'publisher' => [
         '@type' => 'Organization',
         'name' => 'Chip Foundry Services LLC',
@@ -90,7 +137,18 @@ $ogImage     = 'https://www.chipfoundryservices.com/og-image.png';
         'logo' => ['@type' => 'ImageObject', 'url' => 'https://www.chipfoundryservices.com/static/cfs-logo.png'],
     ],
     'datePublished' => date('c', strtotime((string)$post['created_at'])),
+    'dateModified' => date('c', strtotime($dateMod)),
     'mainEntityOfPage' => $canonical,
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+<script type="application/ld+json"><?= json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'BreadcrumbList',
+    'itemListElement' => [
+        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => 'https://www.chipfoundryservices.com/'],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Blog', 'item' => 'https://www.chipfoundryservices.com/blog.php'],
+        ['@type' => 'ListItem', 'position' => 3, 'name' => (string)$post['category'], 'item' => 'https://www.chipfoundryservices.com/blog.php?cat=' . rawurlencode((string)$post['category'])],
+        ['@type' => 'ListItem', 'position' => 4, 'name' => (string)$post['title'], 'item' => $canonical],
+    ],
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <?php endif; ?>
 </head>
@@ -120,12 +178,12 @@ $ogImage     = 'https://www.chipfoundryservices.com/og-image.png';
 $bodyFormat = isset($post['body_format']) ? (string)$post['body_format'] : 'markdown';
 if ($bodyFormat === 'html'):
     $allowed = '<h2><h3><h4><h5><p><ul><ol><li><blockquote><pre><code><strong><b><em><i><a><table><thead><tbody><tfoot><tr><th><td><figure><figcaption><img><hr><br><span><div><sup><sub>';
-    $cleanHtml = strip_tags((string)$post['body'], $allowed);
-    $cleanHtml = preg_replace('/\s+on[a-z]+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $cleanHtml);
-    $cleanHtml = preg_replace('/\b(href|src)\s*=\s*(["\'])\s*javascript:[^"\']*\2/i', '$1=$2#$2', $cleanHtml);
-    $cleanHtml = preg_replace('/<table\b([^>]*)>([\s\S]*?)<\/table>/i', '<div class="table-scroll"><table$1>$2</table></div>', $cleanHtml);
-    echo $cleanHtml;
+    $articleHtml = strip_tags((string)$post['body'], $allowed);
+    $articleHtml = preg_replace('/\s+on[a-z]+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $articleHtml);
+    $articleHtml = preg_replace('/\b(href|src)\s*=\s*(["\'])\s*javascript:[^"\']*\2/i', '$1=$2#$2', $articleHtml);
+    $articleHtml = preg_replace('/<table\b([^>]*)>([\s\S]*?)<\/table>/i', '<div class="table-scroll"><table$1>$2</table></div>', $articleHtml);
 else:
+ob_start();
 $blogInline = static function (string $t): string {
     $t = htmlspecialchars($t, ENT_QUOTES, 'UTF-8');
     $codes = [];
@@ -202,19 +260,187 @@ for ($i = 0; $i < $nLines; $i++) {
 }
 $flushPara();
 $closeList();
+$articleHtml = ob_get_clean() ?: '';
 endif;
+
+// Auto-generate semantic heading IDs and a Table of Contents for long articles (>= 3 h2s).
+$tocItems = [];
+$usedIds = [];
+$articleHtml = preg_replace_callback('/<(h[23])([^>]*)>([\s\S]*?)<\/\1>/i', static function ($m) use (&$tocItems, &$usedIds) {
+    $tag = strtolower($m[1]);
+    $attrs = $m[2];
+    $inner = $m[3];
+    $plain = trim(html_entity_decode(strip_tags($inner), ENT_QUOTES, 'UTF-8'));
+    if (preg_match('/\bid\s*=\s*["\']([^"\']+)["\']/i', $attrs, $idm)) {
+        $id = $idm[1];
+    } else {
+        $base = trim(preg_replace('/[^a-z0-9]+/', '-', strtolower($plain)), '-');
+        if ($base === '') $base = 'section';
+        $id = $base;
+        $n = 2;
+        while (isset($usedIds[$id])) { $id = $base . '-' . $n++; }
+        $attrs .= ' id="' . htmlspecialchars($id, ENT_QUOTES, 'UTF-8') . '"';
+    }
+    $usedIds[$id] = true;
+    if ($tag === 'h2' && $plain !== '') {
+        $tocItems[] = ['id' => $id, 'title' => $plain];
+    }
+    return "<{$tag}{$attrs}>{$inner}</{$tag}>";
+}, $articleHtml) ?? $articleHtml;
+
+if (count($tocItems) >= 3) {
+    $tocHtml = '<nav class="blog-toc" aria-label="Table of contents"><div class="blog-toc-title">In This Article</div><ul>';
+    foreach ($tocItems as $item) {
+        $tocHtml .= '<li><a href="#' . htmlspecialchars($item['id'], ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8') . '</a></li>';
+    }
+    $tocHtml .= '</ul></nav>' . "\n";
+    $articleHtml = $tocHtml . $articleHtml;
+}
+
+// Contextual auto-linking from blog keywords to the 32 interactive simulators.
+$simCatalog = [
+    ['/lithography', 'EUV Lithography Simulator', 'Explore NA, wavelength, k1 resolution & DOF trade-offs.', '/\b(EUV lithography|lithography|photoresist|immersion lithography|ArFi)\b/i'],
+    ['/deposition', 'Thin-Film Deposition Simulator', 'Simulate ALD, CVD, PVD step coverage and conformality.', '/\b(atomic layer deposition|chemical vapor deposition|deposition|ALD|CVD|PVD)\b/'],
+    ['/cmp', 'CMP Planarization Simulator', 'Model dishing, erosion, and slurry polishing uniformity.', '/\b(chemical mechanical planarization|CMP)\b/'],
+    ['/yield', 'Wafer Yield & Defect Simulator', 'Calculate Poisson, Murphy & negative binomial die yield.', '/\b(defect density|wafer yield|die yield)\b/i'],
+    ['/electromigration', 'Electromigration Lifetime Simulator', 'Predict interconnect MTTF with Black’s equation.', '/\b(electromigration)\b/i'],
+    ['/transistor', 'MOSFET / FinFET / GAA Simulator', 'Sweep gate length, Vth, and subthreshold swing.', '/\b(FinFET|GAAFET|gate-all-around|MOSFET)\b/'],
+    ['/pdn', 'Power Delivery Network (PDN) Simulator', 'Analyze IR drop, decoupling capacitance, and impedance.', '/\b(power delivery network|PDN|IR drop|backside power)\b/i'],
+    ['/thermal', '3D Chip Thermal Simulator', 'Visualize die hotspots, TIM resistance, and heat flux.', '/\b(thermal interface material|hotspot|thermal resistance|self-heating)\b/i'],
+    ['/cooling', 'Datacenter Cooling Simulator', 'Compare air, direct-to-chip liquid, and immersion cooling.', '/\b(immersion cooling|liquid cooling|datacenter cooling)\b/i'],
+    ['/reliability', 'Silicon Reliability & Aging Simulator', 'Explore BTI, HCI, and TDDB wearout mechanisms.', '/\b(NBTI|TDDB|hot carrier injection|wearout)\b/i'],
+    ['/placeroute', 'Place & Route Congestion Simulator', 'Inspect wirelength, congestion, and timing closure.', '/\b(place and route|place-and-route|physical design|standard cell)\b/i'],
+    ['/clocktree', 'Clock Tree Synthesis (CTS) Simulator', 'Balance clock skew, jitter, and buffer power.', '/\b(clock tree|clock skew|clock domain crossing|CTS)\b/i'],
+    ['/noc', 'Network-on-Chip (NoC) Simulator', 'Simulate mesh/torus latency, bandwidth, and deadlock.', '/\b(network-on-chip|NoC)\b/'],
+    ['/chiplet', 'Chiplet & UCIe Partitioning Simulator', 'Compare monolithic vs multi-die cost, yield & UCIe.', '/\b(UCIe|chiplet|chiplets|die-to-die)\b/i'],
+    ['/warpage', 'CoWoS & 2.5D Warpage Simulator', 'Model CTE mismatch, interposer bow, and underfill.', '/\b(CoWoS|warpage|silicon interposer|underfill|hybrid bonding)\b/i'],
+    ['/serdes', 'High-Speed SerDes Eye Simulator', 'Inspect PAM4/NRZ eye diagrams, ISI, and equalization.', '/\b(SerDes|PAM4|PCIe|PCI Express|CXL)\b/'],
+    ['/photonics', 'Silicon Photonics Link Simulator', 'Model waveguide loss, modulators, and optical reach.', '/\b(silicon photonics|co-packaged optics|optical interconnect)\b/i'],
+    ['/interconnect', 'RC Interconnect Delay Simulator', 'Analyze copper resistance, capacitance, and repeaters.', '/\b(interconnects|RC delay|copper interconnect)\b/i'],
+    ['/hbm', 'HBM3E / HBM4 Bandwidth Simulator', 'Calculate stacked DRAM bandwidth, TSVs, and power.', '/\b(HBM|HBM3E|HBM4|high-bandwidth memory)\b/i'],
+    ['/sram', '6T SRAM Bitcell & Cache Simulator', 'Explore SNM, read/write margins, and leakage.', '/\b(SRAM|6T bitcell)\b/'],
+    ['/cache', 'Cache Coherency & Hierarchy Simulator', 'Trace MESI states, hit rates, and miss penalties.', '/\b(cache coherency|MESI|L1 cache|L2 cache|L3 cache)\b/i'],
+    ['/kvcache', 'LLM KV Cache Memory Simulator', 'Size KV cache VRAM for context length, GQA, and batch.', '/\b(KV cache|KV-cache)\b/i'],
+    ['/flashattention', 'FlashAttention Tiling Simulator', 'Visualize SRAM tiling vs HBM I/O reduction.', '/\b(FlashAttention)\b/'],
+    ['/moe', 'Mixture-of-Experts (MoE) Simulator', 'Model expert routing, all-to-all traffic, and FLOPs.', '/\b(Mixture of Experts|Mixture-of-Experts|MoE)\b/'],
+    ['/quantization', 'LLM Quantization Simulator', 'Compare FP16, FP8, INT8, and INT4 accuracy & footprint.', '/\b(quantization|INT4|FP8)\b/i'],
+    ['/specdec', 'Speculative Decoding Simulator', 'Measure draft-target speedup and acceptance rate.', '/\b(speculative decoding)\b/i'],
+    ['/systolic', 'Systolic Array Matrix Simulator', 'Step through weight-stationary & output-stationary dataflow.', '/\b(systolic array|tensor core)\b/i'],
+    ['/training', 'LLM Cluster Training Simulator', 'Estimate GPU cluster MFU, memory, and step time.', '/\b(LLM training|pre-training|RLHF)\b/i'],
+    ['/infer', 'LLM Inference Latency Simulator', 'Analyze TTFT, TPOT, and roofline arithmetic intensity.', '/\b(LLM inference|time to first token|TTFT|TPOT)\b/i'],
+    ['/parallelism', 'Distributed Parallelism Simulator', 'Balance DP, TP, PP, and ZeRO communication overhead.', '/\b(tensor parallelism|pipeline parallelism|data parallelism)\b/i'],
+    ['/power', 'Dynamic & Leakage Power Simulator', 'Sweep CV²f switching power vs subthreshold leakage.', '/\b(dynamic power|leakage power|DVFS)\b/i'],
+    ['/simulate', 'Semiconductor Physics Sandbox', 'Interactive fab, device, and AI chip parameter workbench.', '/\b(tape-out|tapeout|PDK|process design kit)\b/i'],
+];
+
+$matchedSims = [];
+$usedSimRoutes = [];
+$articleHtml = preg_replace_callback('/<(p|li)\b([^>]*)>([\s\S]*?)<\/\1>/i', static function ($bm) use ($simCatalog, &$matchedSims, &$usedSimRoutes) {
+    if (count($usedSimRoutes) >= 4) return $bm[0];
+    $tag = $bm[1];
+    $attrs = $bm[2];
+    $inner = $bm[3];
+    // Protect existing <a>, <code>, <pre>, and KaTeX $...$ spans before keyword matching.
+    $protected = [];
+    $safe = preg_replace_callback('/<a\b[\s\S]*?<\/a>|<code\b[\s\S]*?<\/code>|<pre\b[\s\S]*?<\/pre>|\$\$[\s\S]*?\$\$|\$[^$\n]+\$/i', static function ($pm) use (&$protected) {
+        $k = "\x02P" . count($protected) . "\x02";
+        $protected[$k] = $pm[0];
+        return $k;
+    }, $inner);
+    $parts = preg_split('/(<[^>]+>|\x02P\d+\x02)/', $safe, -1, PREG_SPLIT_DELIM_CAPTURE);
+    if ($parts === false) return $bm[0];
+    foreach ($parts as $idx => $part) {
+        if ($part === '' || $part[0] === '<' || strpos($part, "\x02P") === 0) continue;
+        foreach ($simCatalog as $sim) {
+            if (count($usedSimRoutes) >= 4) break;
+            [$route, $name, $desc, $pat] = $sim;
+            if (isset($usedSimRoutes[$route])) continue;
+            if (preg_match($pat, $part)) {
+                $parts[$idx] = preg_replace_callback($pat, static function ($km) use ($route, $name) {
+                    return '<a class="sim-inline-link" href="' . $route . '" title="Try interactive ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '">' . $km[0] . '</a>';
+                }, $part, 1);
+                $usedSimRoutes[$route] = true;
+                $matchedSims[] = ['route' => $route, 'name' => $name, 'desc' => $desc];
+                $part = $parts[$idx];
+            }
+        }
+    }
+    $rebuilt = implode('', $parts);
+    if (!empty($protected)) {
+        $rebuilt = strtr($rebuilt, $protected);
+    }
+    return "<{$tag}{$attrs}>{$rebuilt}</{$tag}>";
+}, $articleHtml) ?? $articleHtml;
+
+// Fallback simulator recommendations by category so every article shows 3 relevant simulators.
+$catFallbacks = [
+    'Fab & Process'              => ['/lithography', '/deposition', '/yield'],
+    'Chip Design & Architecture' => ['/transistor', '/placeroute', '/pdn'],
+    'Packaging & Interconnects'  => ['/chiplet', '/warpage', '/serdes'],
+    'Memory & Storage'           => ['/hbm', '/sram', '/cache'],
+    'AI & Compute'               => ['/infer', '/kvcache', '/flashattention'],
+    'Industry & Supply Chain'    => ['/yield', '/chiplet', '/lithography'],
+];
+$simByRoute = [];
+foreach ($simCatalog as $s) {
+    $simByRoute[$s[0]] = ['route' => $s[0], 'name' => $s[1], 'desc' => $s[2]];
+}
+$recSims = array_slice($matchedSims, 0, 3);
+if (count($recSims) < 3) {
+    $fbRoutes = $catFallbacks[(string)$post['category']] ?? ['/lithography', '/chiplet', '/infer'];
+    foreach ($fbRoutes as $r) {
+        if (count($recSims) >= 3) break;
+        $already = false;
+        foreach ($recSims as $rs) { if ($rs['route'] === $r) { $already = true; break; } }
+        if (!$already && isset($simByRoute[$r])) {
+            $recSims[] = $simByRoute[$r];
+        }
+    }
+}
+
+echo $articleHtml;
 ?>
 </article>
 <aside class="blog-cta-box" aria-label="Interactive engineering tools">
-  <div>
-    <h3>Explore Interactive Semiconductor &amp; AI Tools</h3>
-    <p>Test these concepts live in our 32 physics &amp; AI simulators or browse 29,774 technical glossary definitions.</p>
+  <div class="blog-cta-head">
+    <div>
+      <h3>Interactive Simulators Related to This Topic</h3>
+      <p>Test these engineering trade-offs live in our browser-based physics &amp; AI chip simulators.</p>
+    </div>
+    <div class="blog-cta-actions">
+      <a class="btn btn-g" href="/simulators/">All 32 Simulators</a>
+      <a class="btn btn-o" href="/glossary.php">Search Glossary</a>
+    </div>
   </div>
-  <div class="blog-cta-actions">
-    <a class="btn btn-g" href="/simulators/">Explore 32 Simulators</a>
-    <a class="btn btn-o" href="/glossary.php">Search Glossary</a>
+  <div class="sim-rec-grid">
+    <?php foreach ($recSims as $rs): ?>
+    <a class="sim-rec-card" href="<?= htmlspecialchars($rs['route'], ENT_QUOTES, 'UTF-8') ?>">
+      <div><strong><?= htmlspecialchars($rs['name'], ENT_QUOTES, 'UTF-8') ?></strong><span><?= htmlspecialchars($rs['desc'], ENT_QUOTES, 'UTF-8') ?></span></div>
+      <em>Launch Simulator &rarr;</em>
+    </a>
+    <?php endforeach; ?>
   </div>
 </aside>
+<?php if (!empty($relatedPosts)): ?>
+<section class="related-posts" aria-label="Related articles">
+  <h2>Related Articles in <?= $category ?></h2>
+  <div class="related-grid">
+    <?php foreach ($relatedPosts as $rp):
+      $rpUrl = !empty($rp['custom_url']) ? (string)$rp['custom_url'] : ('/blog/' . rawurlencode((string)$rp['slug']));
+      $rpExcerpt = mb_strimwidth((string)$rp['excerpt'], 0, 120, '...', 'UTF-8');
+    ?>
+    <a class="related-card" href="<?= htmlspecialchars($rpUrl, ENT_QUOTES, 'UTF-8') ?>">
+      <div>
+        <div class="related-cat"><?= htmlspecialchars((string)$rp['category'], ENT_QUOTES, 'UTF-8') ?></div>
+        <h3><?= htmlspecialchars((string)$rp['title'], ENT_QUOTES, 'UTF-8') ?></h3>
+        <p><?= htmlspecialchars($rpExcerpt, ENT_QUOTES, 'UTF-8') ?></p>
+      </div>
+      <span class="related-more">Read article &rarr;</span>
+    </a>
+    <?php endforeach; ?>
+  </div>
+</section>
+<?php endif; ?>
 <div class="ad-wrap"><!-- cfs-blogpost-responsive --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 </main>
 <?php else: ?>
