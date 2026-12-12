@@ -102,7 +102,7 @@ try {
     if ($blogSt) {
         while ($b = $blogSt->fetch(PDO::FETCH_ASSOC)) {
             if (!empty($b['slug'])) {
-                $emit('/blog-post.php?slug=' . rawurlencode((string)$b['slug']), '0.7', 'monthly');
+                $emit('/blog/' . rawurlencode((string)$b['slug']), '0.7', 'monthly');
             }
         }
     }

@@ -29,9 +29,11 @@ $excerpt     = $post ? htmlspecialchars($post['excerpt'], ENT_QUOTES, 'UTF-8') :
 $category    = $post ? htmlspecialchars($post['category'], ENT_QUOTES, 'UTF-8') : '';
 $author      = $post ? htmlspecialchars($post['author_name'], ENT_QUOTES, 'UTF-8') : '';
 $dateStr     = $post ? htmlspecialchars(date('F Y', strtotime($post['created_at'])), ENT_QUOTES, 'UTF-8') : '';
-$wordCount   = $post ? str_word_count((string)$post['body']) : 0;
+$wordCount   = $post ? str_word_count(strip_tags((string)$post['body'])) : 0;
 $readMin     = max(1, (int)round($wordCount / 200));
-$canonical   = 'https://www.chipfoundryservices.com/blog-post.php?slug=' . rawurlencode($slug);
+$canonical   = 'https://www.chipfoundryservices.com/blog/' . rawurlencode($slug);
+$featImg     = ($post && !empty($post['featured_image'])) ? (string)$post['featured_image'] : '';
+$ogImage     = $featImg ? ('https://www.chipfoundryservices.com' . $featImg) : 'https://www.chipfoundryservices.com/og-image.png';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -47,7 +49,7 @@ $canonical   = 'https://www.chipfoundryservices.com/blog-post.php?slug=' . rawur
 <meta property="og:title" content="<?= $title ?> | Chip Foundry Services">
 <meta property="og:description" content="<?= $excerpt ?>">
 <meta property="og:url" content="<?= htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8') ?>">
-<meta property="og:image" content="https://www.chipfoundryservices.com/og-image.png">
+<meta property="og:image" content="<?= htmlspecialchars($ogImage, ENT_QUOTES, 'UTF-8') ?>">
 <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/assets/cfs-favicon.svg" type="image/svg+xml">
@@ -57,6 +59,18 @@ $canonical   = 'https://www.chipfoundryservices.com/blog-post.php?slug=' . rawur
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/cfs-v2.css?v=11">
+<link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
+<style>
+.blog-cover{margin:0 0 24px;border:1px solid #262626;background:#111;overflow:hidden}
+.blog-cover img{display:block;width:100%;max-height:460px;object-fit:cover;height:auto}
+.blog-cta-box{margin:32px 0 0;padding:22px 24px;background:#141414;border:1px solid #2a2a2a;border-left:5px solid #76b900;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.blog-cta-box h3{margin:0 0 4px;font-size:18px;color:#fff}
+.blog-cta-box p{margin:0;color:#bbb;font-size:14.5px}
+.blog-cta-actions{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){.blog-cta-box{padding:18px 16px}.blog-cta-actions,.blog-cta-actions .btn{width:100%}}
+</style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
 <?php if ($post): ?>
 <script type="application/ld+json"><?= json_encode([
@@ -64,6 +78,7 @@ $canonical   = 'https://www.chipfoundryservices.com/blog-post.php?slug=' . rawur
     '@type' => 'Article',
     'headline' => (string)$post['title'],
     'description' => (string)$post['excerpt'],
+    'image' => $ogImage,
     'author' => ['@type' => 'Person', 'name' => (string)$post['author_name']],
     'publisher' => [
         '@type' => 'Organization',
@@ -98,7 +113,18 @@ $canonical   = 'https://www.chipfoundryservices.com/blog-post.php?slug=' . rawur
 </div></section>
 <main class="wrap narrow doc">
 <article>
+<?php if ($featImg !== ''): ?>
+<figure class="blog-cover"><img src="<?= htmlspecialchars($featImg, ENT_QUOTES, 'UTF-8') ?>" alt="<?= $title ?>"></figure>
+<?php endif; ?>
 <?php
+$bodyFormat = isset($post['body_format']) ? (string)$post['body_format'] : 'markdown';
+if ($bodyFormat === 'html'):
+    $allowed = '<h2><h3><h4><h5><p><ul><ol><li><blockquote><pre><code><strong><b><em><i><a><table><thead><tbody><tfoot><tr><th><td><figure><figcaption><img><hr><br><span><div><sup><sub>';
+    $cleanHtml = strip_tags((string)$post['body'], $allowed);
+    $cleanHtml = preg_replace('/\s+on[a-z]+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $cleanHtml);
+    $cleanHtml = preg_replace('/\b(href|src)\s*=\s*(["\'])\s*javascript:[^"\']*\2/i', '$1=$2#$2', $cleanHtml);
+    echo $cleanHtml;
+else:
 $blogInline = static function (string $t): string {
     $t = htmlspecialchars($t, ENT_QUOTES, 'UTF-8');
     $codes = [];
@@ -175,8 +201,19 @@ for ($i = 0; $i < $nLines; $i++) {
 }
 $flushPara();
 $closeList();
+endif;
 ?>
 </article>
+<aside class="blog-cta-box" aria-label="Interactive engineering tools">
+  <div>
+    <h3>Explore Interactive Semiconductor &amp; AI Tools</h3>
+    <p>Test these concepts live in our 32 physics &amp; AI simulators or browse 29,774 technical glossary definitions.</p>
+  </div>
+  <div class="blog-cta-actions">
+    <a class="btn btn-g" href="/simulators/">Explore 32 Simulators</a>
+    <a class="btn btn-o" href="/glossary.php">Search Glossary</a>
+  </div>
+</aside>
 <div class="ad-wrap"><!-- cfs-blogpost-responsive --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 </main>
 <?php else: ?>
@@ -194,7 +231,7 @@ $closeList();
         <p>Free simulators, demos and lessons for AI chip design and semiconductor engineering.</p></div>
       <div><h4>Platform</h4><ul>
         <li><a href="/simulators/">Live simulators</a></li><li><a href="/device-demos/">Device demos</a></li>
-        <li><a href="/#stack">AI chip stack</a></li><li><a href="/directory/">Course &amp; tool directory</a></li></ul></div>
+        <li><a href="/#stack">AI chip stack</a></li><li><a href="/directory/">Masterclass</a></li></ul></div>
       <div><h4>Learn</h4><ul>
         <li><a href="/glossary.php">Semiconductor glossary</a></li><li><a href="/blog.php">Engineering blog</a></li>
         </ul></div>

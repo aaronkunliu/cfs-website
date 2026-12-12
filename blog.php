@@ -38,24 +38,62 @@ $staticFallbackPosts = [
     ],
 ];
 
+$catFilter = isset($_GET['cat']) ? trim((string)$_GET['cat']) : '';
+$qFilter   = isset($_GET['q']) ? trim((string)$_GET['q']) : '';
+$page      = max(1, (int)($_GET['page'] ?? 1));
+$perPage   = 24;
+$totalPosts = 0;
+$totalPages = 1;
+$catCounts  = [];
 $posts = [];
 try {
     $dsn = sprintf('mysql:host=%s;dbname=%s;charset=utf8mb4', APP_DB_HOST, APP_DB_NAME);
     $pdo = new PDO($dsn, APP_DB_USER, APP_DB_PASS, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
     try {
-        $stmt = $pdo->query('SELECT slug, title, category, excerpt, author_name, created_at, pinned, pin_order, custom_url FROM blog_posts WHERE approved = 1 ORDER BY pinned DESC, pin_order ASC, created_at DESC, id DESC LIMIT 100');
+        foreach ($pdo->query("SELECT category, COUNT(*) AS cnt FROM blog_posts WHERE approved = 1 GROUP BY category ORDER BY cnt DESC")->fetchAll(PDO::FETCH_ASSOC) as $cr) {
+            $catCounts[(string)$cr['category']] = (int)$cr['cnt'];
+        }
+        $where = ['approved = 1'];
+        $params = [];
+        if ($catFilter !== '' && $catFilter !== 'All') {
+            $where[] = 'category = ?';
+            $params[] = $catFilter;
+        }
+        if ($qFilter !== '') {
+            $where[] = '(title LIKE ? OR excerpt LIKE ?)';
+            $like = '%' . $qFilter . '%';
+            $params[] = $like;
+            $params[] = $like;
+        }
+        $whereSql = implode(' AND ', $where);
+        $cntSt = $pdo->prepare("SELECT COUNT(*) FROM blog_posts WHERE {$whereSql}");
+        $cntSt->execute($params);
+        $totalPosts = (int)$cntSt->fetchColumn();
+        $totalPages = max(1, (int)ceil($totalPosts / $perPage));
+        if ($page > $totalPages) $page = $totalPages;
+        $offset = ($page - 1) * $perPage;
+
+        $sql = "SELECT slug, title, category, excerpt, author_name, created_at, pinned, pin_order, custom_url, featured_image FROM blog_posts WHERE {$whereSql} ORDER BY pinned DESC, pin_order ASC, created_at DESC, id DESC LIMIT {$perPage} OFFSET {$offset}";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute($params);
         $posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Throwable $inner) {
-        // Fallback if pinning columns have not yet been migrated.
+        // Fallback if new columns have not yet been migrated.
         $stmt = $pdo->query('SELECT slug, title, category, excerpt, author_name, created_at FROM blog_posts WHERE approved = 1 ORDER BY created_at DESC, id DESC LIMIT 100');
         $posts = array_merge($stmt->fetchAll(PDO::FETCH_ASSOC), $staticFallbackPosts);
+        $totalPosts = count($posts);
     }
-    if (empty($posts)) {
+    if (empty($posts) && $catFilter === '' && $qFilter === '') {
         $posts = $staticFallbackPosts;
+        $totalPosts = count($posts);
     }
 } catch (Throwable $e) {
     $posts = $staticFallbackPosts;
+    $totalPosts = count($posts);
 }
+$allCount = array_sum($catCounts) ?: $totalPosts;
+$isIndexable = ($qFilter === '' && $catFilter === '');
+$canonicalUrl = 'https://www.chipfoundryservices.com/blog.php' . ($page > 1 && $isIndexable ? ('?page=' . $page) : '');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -64,8 +102,8 @@ try {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Engineering Blog: Semiconductor &amp; AI Insights | Chip Foundry Services</title>
 <meta name="description" content="Expert articles on semiconductor manufacturing, chip design, foundries, LLM training and generative AI.">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://www.chipfoundryservices.com/blog.php">
+<meta name="robots" content="<?= $isIndexable ? 'index, follow' : 'noindex, follow' ?>">
+<link rel="canonical" href="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8') ?>">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chip Foundry Services">
 <meta property="og:title" content="Engineering Blog: Semiconductor &amp; AI Insights | Chip Foundry Services">
@@ -83,15 +121,32 @@ try {
 <link rel="stylesheet" href="/assets/cfs-v2.css?v=11">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
 <style>
+.blog-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid var(--l2)}
+.blog-cats{display:flex;gap:8px;flex-wrap:wrap}
+.blog-cat{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border:1px solid var(--l2);background:#141414;color:#d6d6d6;text-decoration:none;font-size:13.5px;font-weight:600}
+.blog-cat:hover{border-color:var(--g);color:#fff}
+.blog-cat.on{background:var(--g);border-color:var(--g);color:#000}
+.blog-search{display:flex;align-items:stretch;background:#141414;border:1px solid var(--l2);width:300px;max-width:100%}
+.blog-search:focus-within{border-color:var(--g)}
+.blog-search input{flex:1;min-width:0;background:transparent;border:0;color:#f0f0f0;font:500 14px var(--f);padding:9px 14px;outline:none}
+.blog-search button{flex:none;width:40px;border:0;background:var(--g);color:#000;cursor:pointer;display:grid;place-items:center}
+.blog-search button svg{width:17px;height:17px}
 .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .post{display:flex;flex-direction:column;border:1px solid var(--l2);padding:20px 22px;text-decoration:none;color:#f0f0f0;background:#141414;position:relative}
 .post:hover{border-color:var(--g)}
 .post:hover h2{color:var(--g2)}
+.post-thumb{margin:-20px -22px 14px;border-bottom:1px solid var(--l2);overflow:hidden;background:#0d0d0d;aspect-ratio:16/9}
+.post-thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .post .post-meta{color:#9a9a9a;margin:0 0 12px}
-.post h2{font-size:22px;line-height:1.25;margin:0 0 10px;letter-spacing:-.01em;border:0;padding:0;display:block}
-.post p{color:#bbb;margin:0 0 18px;font-size:15px}
+.post h2{font-size:20px;line-height:1.25;margin:0 0 10px;letter-spacing:-.01em;border:0;padding:0;display:block}
+.post p{color:#bbb;margin:0 0 18px;font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .post .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--g)}
-@media (max-width:900px){.posts{grid-template-columns:1fr;gap:14px}.post{padding:18px}}
+.blog-pager{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:30px 0 6px}
+.blog-pager a,.blog-pager span{padding:8px 13px;border:1px solid var(--l2);background:#141414;color:#d6d6d6;text-decoration:none;font-size:14px;font-weight:600}
+.blog-pager a:hover{border-color:var(--g);color:#fff}
+.blog-pager .cur{background:var(--g);border-color:var(--g);color:#000}
+@media (max-width:900px){.posts{grid-template-columns:repeat(2,1fr);gap:14px}}
+@media (max-width:600px){.posts{grid-template-columns:1fr;gap:14px}.post{padding:18px}.post-thumb{margin:-18px -18px 12px}.blog-search{width:100%}}
 </style>
 </head>
 <body class="">
@@ -109,14 +164,51 @@ try {
   <h1>Engineering <span>Blog</span></h1><p class="sub">In-depth articles on semiconductor manufacturing, chip design, foundries and generative AI.</p>
   <a class="btn btn-g" href="/write-blog.php" style="margin-top:16px;display:inline-flex">Write a Post</a>
 </div></section>
-<main class="wrap doc"><div class="posts">
+<main class="wrap doc">
+<div class="blog-bar">
+  <div class="blog-cats" role="navigation" aria-label="Blog categories">
+    <a class="blog-cat<?= ($catFilter === '' || $catFilter === 'All') ? ' on' : '' ?>" href="/blog.php<?= $qFilter !== '' ? ('?q=' . rawurlencode($qFilter)) : '' ?>">All (<?= $allCount ?>)</a>
+    <?php foreach ($catCounts as $cName => $cCnt): ?>
+    <a class="blog-cat<?= $catFilter === $cName ? ' on' : '' ?>" href="/blog.php?cat=<?= rawurlencode($cName) ?><?= $qFilter !== '' ? ('&amp;q=' . rawurlencode($qFilter)) : '' ?>"><?= htmlspecialchars($cName, ENT_QUOTES, 'UTF-8') ?> (<?= $cCnt ?>)</a>
+    <?php endforeach; ?>
+  </div>
+  <form class="blog-search" action="/blog.php" method="get" role="search">
+    <?php if ($catFilter !== '' && $catFilter !== 'All'): ?><input type="hidden" name="cat" value="<?= htmlspecialchars($catFilter, ENT_QUOTES, 'UTF-8') ?>"><?php endif; ?>
+    <input type="search" name="q" value="<?= htmlspecialchars($qFilter, ENT_QUOTES, 'UTF-8') ?>" placeholder="Search articles (e.g. EUV, CXL, DRC)…" aria-label="Search blog articles">
+    <button type="submit" aria-label="Search blog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+  </form>
+</div>
+<?php if (empty($posts)): ?>
+<p style="color:#bbb;padding:28px;border:1px solid var(--l2);background:#141414">No articles matched your filter. <a href="/blog.php" style="color:var(--g)">View all articles →</a></p>
+<?php else: ?>
+<div class="posts">
 <?php foreach ($posts as $p):
-  $href = !empty($p['custom_url']) ? (string)$p['custom_url'] : ('/blog-post.php?slug=' . rawurlencode((string)$p['slug']));
+  $href = !empty($p['custom_url']) ? (string)$p['custom_url'] : ('/blog/' . rawurlencode((string)$p['slug']));
   $isPinned = !empty($p['pinned']);
+  $thumb = !empty($p['featured_image']) ? (string)$p['featured_image'] : '';
 ?>
-<a class="post" href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>"><div class="post-meta"><?php if ($isPinned): ?><span class="cat" style="background:rgba(118,185,0,.16);padding:1px 6px;border-radius:3px">Pinned</span><?php endif; ?><span class="cat"><?= htmlspecialchars((string)$p['category'], ENT_QUOTES, 'UTF-8') ?></span><span>By <?= htmlspecialchars((string)$p['author_name'], ENT_QUOTES, 'UTF-8') ?></span><span><?= htmlspecialchars(date('M j, Y', strtotime((string)$p['created_at'])), ENT_QUOTES, 'UTF-8') ?></span></div><h2><?= htmlspecialchars((string)$p['title'], ENT_QUOTES, 'UTF-8') ?></h2><p><?= htmlspecialchars((string)$p['excerpt'], ENT_QUOTES, 'UTF-8') ?></p><span class="go">Read article <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a>
+<a class="post" href="<?= htmlspecialchars($href, ENT_QUOTES, 'UTF-8') ?>"><?php if ($thumb !== ''): ?><div class="post-thumb"><img src="<?= htmlspecialchars($thumb, ENT_QUOTES, 'UTF-8') ?>" alt="" loading="lazy"></div><?php endif; ?><div class="post-meta"><?php if ($isPinned): ?><span class="cat" style="background:rgba(118,185,0,.16);padding:1px 6px;border-radius:3px">Pinned</span><?php endif; ?><span class="cat"><?= htmlspecialchars((string)$p['category'], ENT_QUOTES, 'UTF-8') ?></span><span>By <?= htmlspecialchars((string)$p['author_name'], ENT_QUOTES, 'UTF-8') ?></span><span><?= htmlspecialchars(date('M j, Y', strtotime((string)$p['created_at'])), ENT_QUOTES, 'UTF-8') ?></span></div><h2><?= htmlspecialchars((string)$p['title'], ENT_QUOTES, 'UTF-8') ?></h2><p><?= htmlspecialchars((string)$p['excerpt'], ENT_QUOTES, 'UTF-8') ?></p><span class="go">Read article <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></span></a>
 <?php endforeach; ?>
 </div>
+<?php endif; ?>
+<?php if ($totalPages > 1):
+  $baseQs = [];
+  if ($catFilter !== '' && $catFilter !== 'All') $baseQs[] = 'cat=' . rawurlencode($catFilter);
+  if ($qFilter !== '') $baseQs[] = 'q=' . rawurlencode($qFilter);
+  $mkPageUrl = static function (int $pg) use ($baseQs): string {
+      $qs = $baseQs;
+      if ($pg > 1) $qs[] = 'page=' . $pg;
+      return '/blog.php' . (empty($qs) ? '' : ('?' . implode('&amp;', $qs)));
+  };
+?>
+<nav class="blog-pager" aria-label="Blog pagination">
+  <?php if ($page > 1): ?><a href="<?= $mkPageUrl($page - 1) ?>">← Prev</a><?php endif; ?>
+  <?php for ($pg = 1; $pg <= $totalPages; $pg++): ?>
+    <?php if ($pg === $page): ?><span class="cur"><?= $pg ?></span><?php else: ?><a href="<?= $mkPageUrl($pg) ?>"><?= $pg ?></a><?php endif; ?>
+  <?php endfor; ?>
+  <?php if ($page < $totalPages): ?><a href="<?= $mkPageUrl($page + 1) ?>">Next →</a><?php endif; ?>
+</nav>
+<?php endif; ?>
 <div class="ad-wrap"><!-- cfs-home-responsive blog --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div></main>
 <footer class="ftr">
   <div class="wrap">
@@ -125,7 +217,7 @@ try {
         <p>Free simulators, demos and lessons for AI chip design and semiconductor engineering.</p></div>
       <div><h4>Platform</h4><ul>
         <li><a href="/simulators/">Live simulators</a></li><li><a href="/device-demos/">Device demos</a></li>
-        <li><a href="/#stack">AI chip stack</a></li><li><a href="/directory/">Course &amp; tool directory</a></li></ul></div>
+        <li><a href="/#stack">AI chip stack</a></li><li><a href="/directory/">Masterclass</a></li></ul></div>
       <div><h4>Learn</h4><ul>
         <li><a href="/glossary.php">Semiconductor glossary</a></li><li><a href="/blog.php">Engineering blog</a></li>
         </ul></div>
