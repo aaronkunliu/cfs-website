@@ -568,8 +568,8 @@ document.addEventListener('DOMContentLoaded', function(){
         <a href="/agentplatform.php">Agent Platform Univ</a>
         <a href="/sandstosilicon.php">Sands to Silicon Univ</a>
         <a href="/transistor.php">Transistor Lab</a>
-        <a href="/power.php">Power Sim</a>
-        <a href="/warpage.php">Wafer Warpage</a>
+        <a href="/power">Power Sim</a>
+        <a href="/warpage">Wafer Warpage</a>
         <a href="/request-assessment/" class="cta-header-btn">Request Assessment &rarr;</a>
     </nav>
 </header>
@@ -1482,10 +1482,10 @@ document.addEventListener('DOMContentLoaded', function(){
             <a href="/applications.php" class="sim-btn">&#128241; Applications</a>
             <a href="/agentplatform.php" class="sim-btn">&#129302; Agent Platform</a>
             <a href="/transistor.php" class="sim-btn">&#128300; Transistor Lab</a>
-            <a href="/power.php" class="sim-btn">&#9889; Power MOSFET Sim</a>
-            <a href="/warpage.php" class="sim-btn">&#128080; Wafer Warpage</a>
-            <a href="/yield.php" class="sim-btn">&#127981; Yield &amp; Defects</a>
-            <a href="/interconnect.php" class="sim-btn">&#128421;&#65039; Interconnect SerDes</a>
+            <a href="/power" class="sim-btn">&#9889; Power MOSFET Sim</a>
+            <a href="/warpage" class="sim-btn">&#128080; Wafer Warpage</a>
+            <a href="/yield" class="sim-btn">&#127981; Yield &amp; Defects</a>
+            <a href="/interconnect" class="sim-btn">&#128421;&#65039; Interconnect SerDes</a>
         </div>
     </div>
 

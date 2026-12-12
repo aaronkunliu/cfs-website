@@ -522,8 +522,8 @@ document.addEventListener('DOMContentLoaded', function(){
         <a href="/applications.php">Applications Univ</a>
         <a href="/agentplatform.php">Agent Platform Univ</a>
         <a href="/sandstosilicon.php">Sands to Silicon Univ</a>
-        <a href="/systolic.php">Systolic Arrays</a>
-        <a href="/kvcache.php">KV Cache</a>
+        <a href="/systolic">Systolic Arrays</a>
+        <a href="/kvcache">KV Cache</a>
         <a href="/request-assessment/" class="cta-header-btn">Request Assessment</a>
     </nav>
 </header>
@@ -1754,8 +1754,8 @@ document.addEventListener('DOMContentLoaded', function(){
         <a href="/applications.php">Applications</a> &bull;
         <a href="/agentplatform.php">Agent Platform</a> &bull;
         <a href="/sandstosilicon.php">From Sands to Silicon</a> &bull;
-        <a href="/systolic.php">Systolic Arrays</a> &bull;
-        <a href="/kvcache.php">KV Cache</a> &bull;
+        <a href="/systolic">Systolic Arrays</a> &bull;
+        <a href="/kvcache">KV Cache</a> &bull;
         <a href="/request-assessment/">Assessments</a>
     </div>
     <p>&copy; 2026 ChipFoundryServices.com &bull; Pioneering Full-Stack Semiconductor &amp; AI Silicon Intelligence.</p>

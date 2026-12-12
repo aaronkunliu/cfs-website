@@ -524,8 +524,8 @@ document.addEventListener('DOMContentLoaded', function(){
         <a href="/agentplatform.php">Agent Platform Univ</a>
         <a href="/sandstosilicon.php">Sands to Silicon Univ</a>
         <a href="/transistor.php">Transistor Lab</a>
-        <a href="/power.php">Power Budget</a>
-        <a href="/simulate.php">Fab Simulator</a>
+        <a href="/power">Power Budget</a>
+        <a href="/simulate">Fab Simulator</a>
         <a href="/request-assessment/" class="cta-header-btn">Request Assessment</a>
     </nav>
 </header>
@@ -1407,7 +1407,7 @@ document.addEventListener('DOMContentLoaded', function(){
         <a href="/applications.php">Applications</a> &bull;
         <a href="/agentplatform.php">Agent Platform</a> &bull;
         <a href="/transistor.php">Transistor Simulator</a> &bull;
-        <a href="/power.php">Power Budget</a> &bull;
+        <a href="/power">Power Budget</a> &bull;
         <a href="/glossary.php">Technical Glossary</a> &bull;
         <a href="/request-assessment/">Engineering Assessment</a>
     </div>

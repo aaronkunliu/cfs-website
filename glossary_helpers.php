@@ -604,112 +604,328 @@ function build_term_page_title(string $displayTitle): string {
 function get_contextual_tool_cta(string $slug, string $keywords): array {
     $text = strtolower($slug . ' ' . $keywords);
 
-    if (preg_match('/\b(cost|yield|die-per-wafer|wafer-pricing|mask-set|capex|opex|economics|fab-cost)\b/i', $text)) {
-        return [
+    $rules = [
+        [
+            'pattern' => '/\b(kv-?cache|paged-?attention|prefix-?cach|context-length)\b/i',
+            'badge' => 'AI Memory Simulator',
+            'title' => 'KV Cache & Memory Pressure Simulator',
+            'description' => 'Model KV cache footprint, batch concurrency, and HBM capacity limits across long-context LLM inference.',
+            'button_text' => 'Launch KV Cache Simulator →',
+            'url' => '/kvcache',
+            'icon' => '💾',
+        ],
+        [
+            'pattern' => '/\b(flash-?attention|tiling|softmax|attention-kernel)\b/i',
+            'badge' => 'Kernel Simulator',
+            'title' => 'FlashAttention SRAM Tiling Simulator',
+            'description' => 'Analyze HBM vs SRAM traffic, IO-aware tiling block sizes, and attention kernel speedup.',
+            'button_text' => 'Launch FlashAttention Tool →',
+            'url' => '/flashattention',
+            'icon' => '⚡',
+        ],
+        [
+            'pattern' => '/\b(mixture-of-experts|moe|expert-routing|all-to-all|top-k-gating)\b/i',
+            'badge' => 'AI Architecture Simulator',
+            'title' => 'Mixture-of-Experts (MoE) Routing Simulator',
+            'description' => 'Model MoE expert capacity factors, token drop rates, load balancing, and all-to-all communication.',
+            'button_text' => 'Launch MoE Simulator →',
+            'url' => '/moe',
+            'icon' => '🔀',
+        ],
+        [
+            'pattern' => '/\b(quantization|fp8|fp4|int8|int4|awq|gptq|ptq|qat|bfloat16)\b/i',
+            'badge' => 'AI Precision Simulator',
+            'title' => 'LLM Quantization & Precision Simulator',
+            'description' => 'Evaluate memory savings, bandwidth speedup, and perplexity trade-offs from FP16 to FP8/INT4.',
+            'button_text' => 'Launch Quantization Tool →',
+            'url' => '/quantization',
+            'icon' => '📐',
+        ],
+        [
+            'pattern' => '/\b(speculative-decod|draft-model|medusa|eagle)\b/i',
+            'badge' => 'Inference Acceleration',
+            'title' => 'Speculative Decoding Speedup Simulator',
+            'description' => 'Model draft-token acceptance rates, verification overhead, and end-to-end token latency.',
+            'button_text' => 'Launch SpecDec Simulator →',
+            'url' => '/specdec',
+            'icon' => '🚀',
+        ],
+        [
+            'pattern' => '/\b(hbm|hbm3|hbm3e|hbm4|high-bandwidth-memory|gddr|memory-bandwidth|roofline)\b/i',
+            'badge' => 'Memory Subsystem Simulator',
+            'title' => 'HBM & Memory Bandwidth Simulator',
+            'description' => 'Calculate HBM stack bandwidth, pin counts, roofline ridge points, and AI accelerator memory bounds.',
+            'button_text' => 'Launch HBM Simulator →',
+            'url' => '/hbm',
+            'icon' => '🧱',
+        ],
+        [
+            'pattern' => '/\b(sram|6t-sram|bitcell|static-random-access)\b/i',
+            'badge' => 'Memory Cell Simulator',
+            'title' => '6T SRAM Cell & Stability Simulator',
+            'description' => 'Simulate SRAM static noise margin (SNM), read/write stability, and bitcell leakage scaling.',
+            'button_text' => 'Launch SRAM Simulator →',
+            'url' => '/sram',
+            'icon' => '🧮',
+        ],
+        [
+            'pattern' => '/\b(cache-hierarchy|amat|l1-cache|l2-cache|l3-cache|llc|cache-miss)\b/i',
+            'badge' => 'Architecture Simulator',
+            'title' => 'Cache Hierarchy & AMAT Simulator',
+            'description' => 'Model L1/L2/L3 hit rates, average memory access time (AMAT), and stall CPI bottlenecks.',
+            'button_text' => 'Launch Cache Simulator →',
+            'url' => '/cache',
+            'icon' => '🗂️',
+        ],
+        [
+            'pattern' => '/\b(systolic|tensor-core|matmul|gemm|mac-array|tpu)\b/i',
+            'badge' => 'Compute Array Simulator',
+            'title' => 'Systolic Array & GEMM Simulator',
+            'description' => 'Simulate PE array utilization, dataflow stationary modes, and matrix-multiply throughput.',
+            'button_text' => 'Launch Systolic Simulator →',
+            'url' => '/systolic',
+            'icon' => '🔲',
+        ],
+        [
+            'pattern' => '/\b(parallelism|tensor-parallel|pipeline-parallel|data-parallel|fsdp|zero|megatron|nccl)\b/i',
+            'badge' => 'Distributed AI Simulator',
+            'title' => 'Distributed AI Parallelism Simulator',
+            'description' => 'Model TP/PP/DP communication overhead, bubble ratios, and multi-GPU scaling efficiency.',
+            'button_text' => 'Launch Parallelism Tool →',
+            'url' => '/parallelism',
+            'icon' => '🌐',
+        ],
+        [
+            'pattern' => '/\b(training|pre-training|gradient-accumulation|batch-size|chinchilla|rlhf)\b/i',
+            'badge' => 'Training Compute Simulator',
+            'title' => 'LLM Training Compute & Cluster Simulator',
+            'description' => 'Estimate cluster FLOPs, GPU-hours, memory footprint, and MFU for large-scale LLM training.',
+            'button_text' => 'Launch Training Simulator →',
+            'url' => '/training',
+            'icon' => '🏋️',
+        ],
+        [
+            'pattern' => '/\b(warpage|cte-mismatch|underfill|substrate-bow|package-warpage)\b/i',
+            'badge' => 'Packaging Mechanics',
+            'title' => '2.5D / CoWoS Package Warpage Simulator',
+            'description' => 'Model CTE mismatch, reflow curvature, and mechanical stress across silicon interposers and substrates.',
+            'button_text' => 'Launch Warpage Simulator →',
+            'url' => '/warpage',
+            'icon' => '📏',
+        ],
+        [
+            'pattern' => '/\b(photonic|silicon-photonics|co-packaged-optics|cpo|wdm|optical-interconnect)\b/i',
+            'badge' => 'Optical Link Simulator',
+            'title' => 'Silicon Photonics & CPO Link Budget Simulator',
+            'description' => 'Calculate optical link margin, WDM aggregate bandwidth, laser power, and pJ/bit energy efficiency.',
+            'button_text' => 'Launch Photonics Tool →',
+            'url' => '/photonics',
+            'icon' => '💡',
+        ],
+        [
+            'pattern' => '/\b(serdes|pam4|nrz|eye-diagram|die-to-die|ucie|nvlink)\b/i',
+            'badge' => 'High-Speed I/O Simulator',
+            'title' => 'SerDes & Die-to-Die Link Simulator',
+            'description' => 'Simulate PAM4/NRZ channel insertion loss, equalization, BER, and shoreline bandwidth density.',
+            'button_text' => 'Launch SerDes Simulator →',
+            'url' => '/serdes',
+            'icon' => '📡',
+        ],
+        [
+            'pattern' => '/\b(noc|network-on-chip|mesh-topology|router-arbitration|flit|wormhole)\b/i',
+            'badge' => 'On-Chip Network',
+            'title' => 'Network-on-Chip (NoC) Congestion Simulator',
+            'description' => 'Model 2D mesh hop latency, bisection bandwidth, and virtual-channel congestion under traffic.',
+            'button_text' => 'Launch NoC Simulator →',
+            'url' => '/noc',
+            'icon' => '🕸️',
+        ],
+        [
+            'pattern' => '/\b(thermal|junction-temp|hotspot|tdp|heat-flux|tim|thermal-resistance)\b/i',
+            'badge' => 'Thermal Physics',
+            'title' => 'Chip Thermal & Junction Temperature Simulator',
+            'description' => 'Simulate die hotspot temperature rise, TIM resistance, and cooling budget at high power density.',
+            'button_text' => 'Launch Thermal Simulator →',
+            'url' => '/thermal',
+            'icon' => '🌡️',
+        ],
+        [
+            'pattern' => '/\b(liquid-cooling|cold-plate|immersion-cooling|chiller|heat-exchanger|reynolds)\b/i',
+            'badge' => 'Data Center Cooling',
+            'title' => 'Direct-to-Chip Liquid Cooling Simulator',
+            'description' => 'Model cold-plate thermal resistance, coolant flow rate, pressure drop, and rack heat rejection.',
+            'button_text' => 'Launch Cooling Simulator →',
+            'url' => '/cooling',
+            'icon' => '❄️',
+        ],
+        [
+            'pattern' => '/\b(pdn|ir-drop|power-delivery|decoupling|decap|vrm|backside-power|bspdn)\b/i',
+            'badge' => 'Power Integrity',
+            'title' => 'Power Delivery Network (PDN) & IR-Drop Simulator',
+            'description' => 'Analyze transient di/dt droop, target impedance, decap sizing, and IR drop across metal grids.',
+            'button_text' => 'Launch PDN Simulator →',
+            'url' => '/pdn',
+            'icon' => '🔋',
+        ],
+        [
+            'pattern' => '/\b(electromigration|black-s-equation|blech|voiding|current-density)\b/i',
+            'badge' => 'Reliability Physics',
+            'title' => 'Electromigration & MTTF Simulator',
+            'description' => 'Predict interconnect mean time to failure (MTTF) using Black\'s equation and current density limits.',
+            'button_text' => 'Launch EM Simulator →',
+            'url' => '/electromigration',
+            'icon' => '⏳',
+        ],
+        [
+            'pattern' => '/\b(clock-tree|clock-skew|jitter|pll|cts|h-tree)\b/i',
+            'badge' => 'Timing & Clocking',
+            'title' => 'Clock-Tree Skew, Jitter & Power Simulator',
+            'description' => 'Model clock distribution skew, buffer insertion delay, jitter budget, and dynamic clock power.',
+            'button_text' => 'Launch Clock-Tree Tool →',
+            'url' => '/clocktree',
+            'icon' => '⏱️',
+        ],
+        [
+            'pattern' => '/\b(place-and-route|pnr|congestion|wirelength|routing|floorplan|sta)\b/i',
+            'badge' => 'Physical Design',
+            'title' => 'Place & Route Congestion Simulator',
+            'description' => 'Explore cell utilization, Rent\'s rule wirelength scaling, and routing track congestion.',
+            'button_text' => 'Launch P&R Simulator →',
+            'url' => '/placeroute',
+            'icon' => '🗺️',
+        ],
+        [
+            'pattern' => '/\b(interconnect|rc-delay|elmore|beol|low-k|copper-resistivity)\b/i',
+            'badge' => 'BEOL Physics',
+            'title' => 'BEOL Interconnect RC Delay Simulator',
+            'description' => 'Model wire resistance, parasitic capacitance, repeater insertion, and Elmore delay across nodes.',
+            'button_text' => 'Launch Interconnect Tool →',
+            'url' => '/interconnect',
+            'icon' => '🔌',
+        ],
+        [
+            'pattern' => '/\b(reliability|nbti|pbti|hci|tddb|aging|bathtub)\b/i',
+            'badge' => 'Device Reliability',
+            'title' => 'BTI, HCI & TDDB Reliability Simulator',
+            'description' => 'Simulate transistor threshold-voltage drift, oxide breakdown lifetime, and voltage acceleration.',
+            'button_text' => 'Launch Reliability Tool →',
+            'url' => '/reliability',
+            'icon' => '🛡️',
+        ],
+        [
+            'pattern' => '/\b(dynamic-power|leakage|dvfs|clock-gating|dark-silicon|cv2f)\b/i',
+            'badge' => 'Power Architecture',
+            'title' => 'Chip Power & DVFS Scaling Simulator',
+            'description' => 'Model dynamic CV²f vs subthreshold leakage power across voltage, frequency, and node scaling.',
+            'button_text' => 'Launch Power Simulator →',
+            'url' => '/power',
+            'icon' => '⚡',
+        ],
+        [
+            'pattern' => '/\b(cost|yield|die-per-wafer|wafer-pricing|mask-set|capex|opex|economics|fab-cost)\b/i',
             'badge' => 'Interactive Cost Engine',
             'title' => 'Wafer Yield & Die Cost Engine',
             'description' => 'Model defect density, die per wafer, and manufacturing cost curves across 3nm, 5nm, and 28nm nodes.',
             'button_text' => 'Launch Cost Engine →',
             'url' => '/yield',
-            'icon' => '📊'
-        ];
-    }
-    if (preg_match('/\b(asml|litho|euv|duv|opc|sraf|patterning|pellicle|scanner|reticle|high-na)\b/i', $text)) {
-        return [
+            'icon' => '📊',
+        ],
+        [
+            'pattern' => '/\b(asml|litho|euv|duv|opc|sraf|patterning|pellicle|scanner|reticle|high-na)\b/i',
             'badge' => 'Interactive Simulator',
             'title' => 'Computational Lithography & EUV Simulator',
             'description' => 'Simulate EUV exposure, optical proximity correction (OPC), and sub-20nm patterning resolution limits.',
             'button_text' => 'Launch Litho Simulator →',
             'url' => '/lithography',
-            'icon' => '🔬'
-        ];
-    }
-    if (preg_match('/\b(ald|cvd|deposition|pvd|sputter|sputtering|atomic-layer|pecvd|lpcvd|precursor|epitaxy|barrier)\b/i', $text)) {
-        return [
+            'icon' => '🔬',
+        ],
+        [
+            'pattern' => '/\b(ald|cvd|deposition|pvd|sputter|sputtering|atomic-layer|pecvd|lpcvd|precursor|epitaxy|barrier)\b/i',
             'badge' => 'Deposition Kinetics',
             'title' => 'Thin Film Deposition & ALD Kinetics',
             'description' => 'Simulate atomic layer deposition (ALD) self-limiting kinetics, step coverage, and thin film uniformity.',
             'button_text' => 'Launch Deposition Tool →',
             'url' => '/deposition',
-            'icon' => '🧪'
-        ];
-    }
-    if (preg_match('/\b(nanosheet|gaafet|finfet|mosfet|transistor|gate-all-around|mbcfet|backside-power)\b/i', $text)) {
-        return [
-            'badge' => 'Next-Gen Device Simulator',
+            'icon' => '🧪',
+        ],
+        [
+            'pattern' => '/\b(nanosheet|gaafet|finfet|mosfet|transistor|gate-all-around|mbcfet)\b/i',
+            'badge' => 'Next-Gen Device Demo',
             'title' => 'GAA Nanosheet & Transistor Simulator',
             'description' => 'Explore nanosheet ribbon release, gate-all-around electrostatics, and sub-2nm channel architectures.',
-            'button_text' => 'Simulate GAA Architecture →',
+            'button_text' => 'Explore GAA Architecture →',
             'url' => '/gpu-demo/gaf.html',
-            'icon' => '⚛️'
-        ];
-    }
-    if (preg_match('/\b(etch|arde|harc|rie|drie|plasma|selectivity|aspect-ratio|phosphoric|wet-clean|sc-1|sc-2)\b/i', $text)) {
-        return [
+            'icon' => '⚛️',
+        ],
+        [
+            'pattern' => '/\b(etch|arde|harc|rie|drie|plasma|selectivity|aspect-ratio|phosphoric|wet-clean|sc-1|sc-2)\b/i',
             'badge' => 'Interactive Simulator',
             'title' => 'Plasma Etch & Trench Profile Simulator',
             'description' => 'Simulate ion angular distributions (IADF), aspect-ratio-dependent etching (ARDE), and trench profile evolution.',
             'button_text' => 'Launch Etch Simulator →',
             'url' => '/simulate',
-            'icon' => '⚡'
-        ];
-    }
-    if (preg_match('/\b(bonding|packaging|chiplet|hybrid-bonding|fusion-bonding|tsv|cowos|soic|microbump|copper-pillar|interposer|fan-out|wlcsp|bga)\b/i', $text)) {
-        return [
+            'icon' => '⚡',
+        ],
+        [
+            'pattern' => '/\b(bonding|packaging|chiplet|hybrid-bonding|fusion-bonding|tsv|cowos|soic|microbump|copper-pillar|interposer|fan-out|wlcsp|bga)\b/i',
             'badge' => 'Heterogeneous Integration',
             'title' => 'Chiplet & 3D Packaging Suite',
             'description' => 'Calculate interconnect density, thermal dissipation, hybrid bonding pitch, and 3D stacking yield.',
             'button_text' => 'Launch Chiplet Suite →',
             'url' => '/chiplet',
-            'icon' => '🧩'
-        ];
-    }
-    if (preg_match('/\b(cmp|dishing|erosion|slurry|polishing|pad-conditioning|preston|topography)\b/i', $text)) {
-        return [
+            'icon' => '🧩',
+        ],
+        [
+            'pattern' => '/\b(cmp|dishing|erosion|slurry|polishing|pad-conditioning|preston|topography)\b/i',
             'badge' => 'Interactive Modeler',
             'title' => 'CMP Planarization & Dishing Engine',
             'description' => 'Model oxide and copper dishing, pattern density variations, and planarization step profiles.',
             'button_text' => 'Launch CMP Tool →',
             'url' => '/cmp',
-            'icon' => '🪞'
-        ];
-    }
-    if (preg_match('/\b(diffusion|fick|carrier-transport|drift-diffusion|ambipolar)\b/i', $text)) {
-        return [
+            'icon' => '🪞',
+        ],
+        [
+            'pattern' => '/\b(diffusion|fick|carrier-transport|drift-diffusion|ambipolar)\b/i',
             'badge' => 'Carrier Transport Modeler',
             'title' => 'Carrier Transport & Transistor Engine',
             'description' => 'Model Fickian diffusion, carrier mobility, and concentration profiles across thermal cycles.',
             'button_text' => 'Launch Transistor Modeler →',
             'url' => '/transistor',
-            'icon' => '⚛️'
-        ];
-    }
-    if (preg_match('/\b(metrology|cd-sem|sem|tem|afm|ellipsometry|overlay|inspection)\b/i', $text)) {
-        return [
+            'icon' => '⚛️',
+        ],
+        [
+            'pattern' => '/\b(metrology|cd-sem|sem|tem|afm|ellipsometry|overlay|inspection)\b/i',
             'badge' => 'Metrology & Patterning',
             'title' => 'In-line Metrology & CD-SEM Suite',
             'description' => 'Explore critical dimension scanning electron microscopy (CD-SEM) measurement variance and overlay accuracy.',
             'button_text' => 'Launch Patterning & CD Suite →',
             'url' => '/lithography',
-            'icon' => '🔍'
-        ];
-    }
-    if (preg_match('/\b(sgd|llm|transformer|quantization|inference|attention|moe|training)\b/i', $text)) {
-        return [
+            'icon' => '🔍',
+        ],
+        [
+            'pattern' => '/\b(sgd|llm|transformer|inference|attention)\b/i',
             'badge' => 'AI Compute Benchmark',
             'title' => 'AI Silicon & Inference Engine',
             'description' => 'Benchmark LLM inference memory bandwidth, attention latency, and KV-cache requirements on AI silicon.',
             'button_text' => 'Launch AI Engine →',
             'url' => '/infer',
-            'icon' => '🧠'
-        ];
+            'icon' => '🧠',
+        ],
+    ];
+
+    foreach ($rules as $rule) {
+        if (preg_match($rule['pattern'], $text)) {
+            unset($rule['pattern']);
+            return $rule;
+        }
     }
+
     return [
-        'badge' => 'Interactive Applications',
-        'title' => 'Explore 24+ Interactive Semiconductor Tools',
-        'description' => 'Simulate materials, device physics, manufacturing processes, and AI compute architectures directly in your browser.',
-        'button_text' => 'Browse All Applications →',
-        'url' => '/simulate',
+        'badge' => '32 Live Simulators',
+        'title' => 'Explore 32 Interactive Semiconductor & AI Simulators',
+        'description' => 'Simulate wafer fabs, device physics, advanced packaging, and AI compute architectures directly in your browser.',
+        'button_text' => 'Browse All 32 Simulators →',
+        'url' => '/simulators/',
         'icon' => '⚡'
     ];
 }

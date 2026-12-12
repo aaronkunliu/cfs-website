@@ -493,8 +493,8 @@ document.addEventListener('DOMContentLoaded', function(){
         <a href="/applications.php">Applications Univ</a>
         <a href="/agentplatform.php">Agent Platform Univ</a>
         <a href="/sandstosilicon.php">Sands to Silicon Univ</a>
-        <a href="/placeroute.php">Place &amp; Route</a>
-        <a href="/systolic.php">Systolic Array</a>
+        <a href="/placeroute">Place &amp; Route</a>
+        <a href="/systolic">Systolic Array</a>
         <a href="/request-assessment/" class="cta-header-btn">Request Assessment</a>
     </nav>
 </header>
@@ -1681,8 +1681,8 @@ document.addEventListener('DOMContentLoaded', function(){
         <a href="/llm.php">LLM</a>
         <a href="/applications.php">Applications</a>
         <a href="/agentplatform.php">Agent Platform</a>
-        <a href="/placeroute.php">Place &amp; Route</a>
-        <a href="/systolic.php">Systolic Array</a>
+        <a href="/placeroute">Place &amp; Route</a>
+        <a href="/systolic">Systolic Array</a>
         <a href="/request-assessment/">Feasibility Assessment</a>
     </div>
     <p>&copy; <?php echo date('Y'); ?> ChipFoundryServices. All rights reserved. Advanced semiconductor wafer manufacturing education from Level 1 to Level 7 and megafab operations.</p>
