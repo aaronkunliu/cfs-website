@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Embedded Spin-Transfer Torque MRAM (STT-MRAM) Integration | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass covering perpendicular magnetic tunnel junction (pMTJ) stacks (CoFeB/MgO/CoFeB), vacuum magnetic field anneals, Ion Beam Etching (IBE) without shorting, and infinite write endurance.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotflowembeddedmram.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

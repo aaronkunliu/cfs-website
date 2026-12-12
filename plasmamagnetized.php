@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Magnetized Plasmas | CFS Masterclasses">
     <meta property="og:description" content="Applying magnetic fields confines electrons, enhances ionization efficiency, and modifies transport properties through electron cyclotron motion: r_L = m_e * v_perp / (e * B). Magnetized systems include magnetrons, magnetically enhanced CCP, and cusp-confined chambers.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmamagnetized.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

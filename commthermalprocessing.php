@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Oxidation, Diffusion & Thermal Processing | CFS Masterclasses">
     <meta property="og:description" content="In-depth masterclass exploring thermal kinetics: Deal-Grove oxidation, multi-gate oxide integration (1.2V/3.3V/5V), millisecond laser spike annealing, forming gas passivations, and low-budget III-V anneals.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commthermalprocessing.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

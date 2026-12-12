@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="MEMS Structural Polysilicon Deposition | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in thick structural polysilicon deposition: LPCVD silane pyrolysis, thick epi-poly deposition (2–25 µm), in-situ phosphorus/boron doping, crystallization annealing (900°C–1050°C), residual film stress control, stress gradient minimization, and structural CMP.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowstructurallayer.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

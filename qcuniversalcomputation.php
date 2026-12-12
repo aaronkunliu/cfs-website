@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Universal Quantum Computation | CFS Masterclasses">
     <meta property="og:description" content="A universal quantum gate set approximates any unitary operation to arbitrary accuracy. Common universal sets combine arbitrary or discrete single-qubit gates with at least one entangling two-qubit gate. A canonical fault-tolerant set is {H, S, T, CNOT}.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcuniversalcomputation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

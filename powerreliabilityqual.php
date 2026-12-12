@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Power Reliability Qualification | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass covering AEC-Q101/JEDEC JC-70 matrices, HTRB/HTGB @ 175°C, HV-H3TRB humidity, IOL power cycling bond wire fatigue, and on-die health prognostics.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerreliabilityqual.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

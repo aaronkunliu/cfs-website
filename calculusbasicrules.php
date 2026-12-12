@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Basic Derivative Rules | CFS Masterclasses">
     <meta property="og:description" content="Important rules include the constant rule, power rule, sum rule, product rule, quotient rule, and the chain rule. The chain rule is fundamental to neural networks and composite systems.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculusbasicrules.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="GaN Epitaxy | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring MOCVD precursor kinetics, GaN-on-Si buffer superlattices, in-situ curvature bow control <30µm, 2DEG polarization fields, and native bulk GaN homoepitaxy.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerganepitaxy.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

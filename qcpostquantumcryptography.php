@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Post-Quantum Cryptography | CFS Masterclasses">
     <meta property="og:description" content="Post-Quantum Cryptography (PQC) uses classical algorithms running on classical computers designed to resist attacks from both classical and quantum computers. Primary families include lattice-based cryptography, hash-based signatures, and code-based cryptography.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcpostquantumcryptography.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

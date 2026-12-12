@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Logging and Monitoring | CFS Masterclasses">
     <meta property="og:description" content="Observability infrastructure: systemd-journald, /var/log, auditd, dmesg, Prometheus node_exporter, Grafana dashboards, and diagnostic CLI tools.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/ubuntuloggingmonitoring.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

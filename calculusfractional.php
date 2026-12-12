@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Fractional Calculus | CFS Masterclasses">
     <meta property="og:description" content="Fractional calculus extends differentiation and integration to non-integer orders: d^alpha f/dx^alpha. It models systems with memory, anomalous diffusion, viscoelasticity, and non-local dynamics.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculusfractional.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

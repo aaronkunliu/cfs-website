@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Sensor Wafer Bonding | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring direct hydrophilic/hydrophobic fusion bonding, silicon-to-glass anodic bonding, Al-Ge and Au-Si metal eutectic bonding, glass frit, and sub-micron alignment.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorwaferbonding.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

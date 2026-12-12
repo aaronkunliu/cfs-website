@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Calculus in Plasma Science | CFS Masterclasses">
     <meta property="og:description" content="Plasma calculus connects electric and magnetic fields, particle distributions, collision operators, fluid transport, sheath potentials, reaction rates, and surface fluxes.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculusplasma.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

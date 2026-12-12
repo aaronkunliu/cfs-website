@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Computing | CFS Masterclasses">
     <meta property="og:description" content="Quantum computing covers computation performed with quantum-mechanical systems. It uses superposition, interference, entanglement, and measurement to process information in ways that fundamentally differ from classical computers.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qc.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

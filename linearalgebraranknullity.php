@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Rank–Nullity Theorem | CFS Masterclasses">
     <meta property="og:description" content="For a linear map from R^n to R^m, the Rank-Nullity Theorem states: rank(A) + nullity(A) = n. This accounts for how many input dimensions are preserved into the output and how many are collapsed to zero.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebraranknullity.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

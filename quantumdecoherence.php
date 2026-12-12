@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Decoherence | CFS Masterclasses">
     <meta property="og:description" content="Decoherence occurs when a quantum system becomes entangled with its surrounding environment, causing observable phase interference to diminish: $\rho_{ij}(t) = \rho_{ij}(0)e^{-t/\tau_{\text{dec}}}$. It explains the quantum-to-classical transition and is the primary obstacle in quantum computing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumdecoherence.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

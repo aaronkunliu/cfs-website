@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Born Rule | CFS Masterclasses">
     <meta property="og:description" content="The Born rule converts complex quantum amplitudes into real physical probabilities: $P(a) = |\langle a|\psi\rangle|^2$. Gleason's theorem proves the Born rule is the unique mathematically consistent measure on Hilbert spaces of dimension 3 or higher.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumbornrule.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

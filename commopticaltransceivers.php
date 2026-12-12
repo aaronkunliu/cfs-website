@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Optical Transceivers Applications | CFS Masterclasses">
     <meta property="og:description" content="Engineering masterclass on high-speed optical transceivers: 400G/800G/1.6T modules, Co-Packaged Optics (CPO), coherent DP-16QAM engines, TIAs, and Linear Pluggable Optics (LPO).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commopticaltransceivers.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

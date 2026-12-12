@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Graphics and Media | CFS Masterclasses">
     <meta property="og:description" content="Metal compute and graphics, Core Graphics, Core Animation, Core Image, AVFoundation, VideoToolbox, Audio Units (AUv3), and ColorSync.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/macosgraphicsmedia.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

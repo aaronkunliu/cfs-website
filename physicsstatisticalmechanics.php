@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Statistical Mechanics | CFS Masterclasses">
     <meta property="og:description" content="Statistical mechanics: connecting microscopic particle microstates to macroscopic thermodynamic observables; ensembles, partition functions, and quantum statistics.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/physicsstatisticalmechanics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

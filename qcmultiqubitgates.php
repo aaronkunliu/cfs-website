@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Multi-Qubit Gates | CFS Masterclasses">
     <meta property="og:description" content="Multi-qubit operations introduce conditional quantum logic: CNOT, Controlled-Z (CZ), SWAP, Toffoli (CCNOT), and parameterized Controlled-Rotations. For example, CNOT|a,b> = |a, a^b>. A Hadamard followed by a CNOT synthesizes maximally entangled Bell states.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcmultiqubitgates.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

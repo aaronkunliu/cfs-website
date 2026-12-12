@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Angular Momentum | CFS Masterclasses">
     <meta property="og:description" content="Quantum angular momentum is strictly quantized: $L^2 = \hbar^2 l(l+1)$ and $L_z = m_l\hbar$. Governed by SO(3) Lie algebra, angular momentum determines atomic electron orbitals, magnetic dipole moments, spectroscopic selection rules, and rotational symmetry.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumangularmomentum.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

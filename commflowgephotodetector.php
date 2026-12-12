@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Germanium Photodetector Integration | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in selective epitaxial growth of Germanium on silicon waveguide recesses, cyclic thermal annealing to reduce threading dislocations, p-i-n junction contacts, delivering >0.9 A/W responsivity at 1310nm and 1550nm.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowgephotodetector.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

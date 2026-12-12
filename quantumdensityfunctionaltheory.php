@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Density-Functional Theory | CFS Masterclasses">
     <meta property="og:description" content="DFT establishes that ground-state properties are uniquely determined by electron density $n(\mathbf{r})$ rather than the 3N-dimensional wavefunction. The Kohn-Sham equations map interacting electrons onto an auxiliary non-interacting system with exchange-correlation $V_{\text{xc}}$.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumdensityfunctionaltheory.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

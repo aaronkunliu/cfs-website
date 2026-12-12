@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Wet Clean & Surface Preparation | CFS Masterclasses">
     <meta property="og:description" content="The physical chemistry and surface preparation engineering for IoT, MEMS, and sensor devices: RCA SC-1 (organic/particle removal) and SC-2 (metal desorption), dilute HF oxide etching with atomic hydrogen termination ($\text{Si-H}$), megasonic bubble cavitation tuning to clean fragile suspended micro-cantilevers without mechanical fracture, and Marangoni / supercritical $\text{CO}_2$ drying to eliminate capillary stiction.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotwetclean.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

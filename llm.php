@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Large Language Models (LLM) | CFS Masterclasses">
     <meta property="og:description" content="Interactive masterclasses covering transformer theory and specialized LLM silicon acceleration from elementary word legos to PhD FlashAttention tiling, speculative verification, and 16k GPU 3D parallel clusters.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/llm.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')    renderMath();
     window.addEventListener('load', renderMath);

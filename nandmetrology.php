@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Metrology and Inspection | CFS Masterclasses">
     <meta property="og:description" content="Advanced semiconductor metrology and defect inspection masterclass for 3D NAND: high-voltage critical-dimension scanning electron microscopy (CD-SEM), small-angle X-ray scattering (CD-SAXS), optical scatterometry (OCD / RCWA), cross-sectional STEM-EELS, broadband darkfield optical defect inspection, and statistical process control ($C_{pk} \ge 1.67$).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandmetrology.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

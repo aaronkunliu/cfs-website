@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Incoming Sensor Wafer Qualification | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in sensor lot incoming qualification: lot genealogy registration, SEMI E142 barcode tracking, FOUP automated handling, unpatterned laser particle inspection, capacitive thickness/bow/warp mapping, and bonded-interface defect scanning.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowincominginspection.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

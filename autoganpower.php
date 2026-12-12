@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="GaN Power Devices | CFS Masterclasses">
     <meta property="og:description" content="7-level rigorous curriculum detailing AlGaN/GaN 2DEG physics, p-GaN E-mode gates, dynamic Rdson trapping mitigation, high-frequency OBCs, and monolithic half-bridge integration.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoganpower.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

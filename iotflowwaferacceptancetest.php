@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Wafer Acceptance Testing (WAT) & Electrical PCM Screening | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring scribe-line Process Control Monitor (PCM) parametric testing: Vth, Ion/Ioff, gate oxide leakage, Kelvin contact resistance, sheet resistance, ring oscillators, and Cpk statistical sign-off.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotflowwaferacceptancetest.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Josephson Effect | CFS Masterclasses">
     <meta property="og:description" content="A Josephson junction consists of two superconductors separated by an ultra-thin insulator (SIS). Phase difference $\phi$ drives a dissipationless supercurrent: $I = I_c \sin\phi$ (DC effect) and evolves as $d\phi/dt = (2e/\hbar)V$ (AC effect), enabling SQUIDs and transmon qubits.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumjosephsoneffect.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

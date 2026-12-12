@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="N+ Source Implantation & Anneal | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in source junction formation: heavy arsenic/phosphorus ion implantation (>10¹⁵ ions/cm²), self-aligned mask patterning, rapid thermal anneal (RTA) defect recovery, source resistance minimization, and junction depth metrology.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerflowsourceimplantation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

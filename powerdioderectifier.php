@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Silicon Diode and Rectifier Applications | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass detailing P-i-N/MPS rectifiers, reverse recovery softness factor S, localized helium lifetime profiling, 10x IFSM surge withstand, and 500kW freewheeling modules.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerdioderectifier.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

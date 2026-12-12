@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Embedded Phase-Change Memory (PCM) | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in embedded chalcogenide phase-change memory: Ge2Sb2Te5 (GST) thin-film sputtering, sub-lithographic heater plug engineering, amorphous-to-crystalline phase transitions, and solder-reflow-resilient memory retention.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowembeddedpcm.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Cross-Attention | CFS Masterclasses">
     <meta property="og:description" content="Queries come from one source, while keys and values come from another (e.g., text-to-image, decoder-to-encoder, audio-to-video).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/crossattention.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

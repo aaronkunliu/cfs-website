@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Metal-Line Damascene Trench Patterning | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring damascene metal-line trench photolithography, line/space scaling, anisotropic trench reactive ion etching (RIE), time-modeled trench depth control, profile verticality, and organic residue cleaning for 3D NAND multi-level interconnects.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowmetallinepatterning.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

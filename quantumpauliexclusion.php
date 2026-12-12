@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Pauli Exclusion Principle | CFS Masterclasses">
     <meta property="og:description" content="Identical fermions cannot occupy the same quantum state simultaneously. For electrons, Pauli exclusion dictates atomic shell structure, the periodic table, Fermi energy levels, electronic band filling, degenerate carrier gas pressures, and the physical stability of matter.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumpauliexclusion.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

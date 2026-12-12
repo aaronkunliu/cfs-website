@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Pure and Applied Mathematics | CFS Masterclasses">
     <meta property="og:description" content="Pure and applied mathematics: the continuum between abstract structures, axiomatic proofs, mathematical modeling, numerical computation, and engineering prediction.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/mathpureapplied.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

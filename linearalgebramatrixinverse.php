@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Matrix Inverse | CFS Masterclasses">
     <meta property="og:description" content="For an invertible square matrix, $A^{-1}A = AA^{-1} = I$, yielding $x = A^{-1}b$. However, numerical systems should not explicitly compute $A^{-1}$ to solve linear equations; factorization-based solvers are much faster and numerically stable.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebramatrixinverse.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

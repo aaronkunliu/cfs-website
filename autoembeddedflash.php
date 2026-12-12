@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automotive Embedded Flash and EEPROM | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring SG-MONOS split-gate cells, Fowler-Nordheim erase physics, >15-year data retention @ 150°C, 100k+ cycle endurance, and AEC-Q100 Grade 0 qualification.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoembeddedflash.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

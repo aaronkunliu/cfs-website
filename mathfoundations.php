@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Foundations of Mathematics | CFS Masterclasses">
     <meta property="og:description" content="Foundations of mathematics: logic, set theory, proof theory, model theory, computability, type theory, category theory, and the philosophy of mathematical truth.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/mathfoundations.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Electrical Test, Reliability & Yield | CFS Masterclasses">
     <meta property="og:description" content="The measurement science, test algorithms, and qualification standards for edge IoT silicon: high-parallelism multi-site wafer sort probing, sub-picoampere leakage testing on sleep transistors, RF s-parameter probing at multi-GHz frequencies, physical environmental stimulus for integrated MEMS and optical sensors, accelerated lifetime stress testing (HTOL), and AEC-Q100 Grade 0 (-40°C to +150°C) automotive zero-defect reliability.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotelectricaltest.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

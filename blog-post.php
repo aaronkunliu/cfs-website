@@ -58,12 +58,16 @@ $ogImage     = 'https://www.chipfoundryservices.com/og-image.png';
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/cfs-v2.css?v=11">
-<link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+<link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
 <script defer src="/assets/katex/katex.min.js"></script>
 <script defer src="/assets/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
 <style>
 .blog-cover{margin:0 0 24px;border:1px solid #262626;background:#111;overflow:hidden}
 .blog-cover img{display:block;width:100%;max-height:460px;object-fit:cover;height:auto}
+.doc pre{background:#111;border:1px solid #262626;padding:14px 16px;overflow-x:auto;max-width:100%;font-size:13.5px;line-height:1.55;margin:18px 0}
+.doc pre code{background:none;padding:0}
+.doc blockquote{border-left:3px solid #76b900;background:#141414;margin:16px 0;padding:12px 18px;color:#d6d6d6}
+.doc blockquote p{margin:0}
 .blog-cta-box{margin:32px 0 0;padding:22px 24px;background:#141414;border:1px solid #2a2a2a;border-left:5px solid #76b900;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .blog-cta-box h3{margin:0 0 4px;font-size:18px;color:#fff}
 .blog-cta-box p{margin:0;color:#bbb;font-size:14.5px}
@@ -119,6 +123,7 @@ if ($bodyFormat === 'html'):
     $cleanHtml = strip_tags((string)$post['body'], $allowed);
     $cleanHtml = preg_replace('/\s+on[a-z]+\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $cleanHtml);
     $cleanHtml = preg_replace('/\b(href|src)\s*=\s*(["\'])\s*javascript:[^"\']*\2/i', '$1=$2#$2', $cleanHtml);
+    $cleanHtml = preg_replace('/<table\b([^>]*)>([\s\S]*?)<\/table>/i', '<div class="table-scroll"><table$1>$2</table></div>', $cleanHtml);
     echo $cleanHtml;
 else:
 $blogInline = static function (string $t): string {

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Initial Surface Preparation Clean & Native Oxide Strip | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass covering SC-1 particle stripping, dilute HF native oxide removal, SC-2 trace metal desorption, megasonic agitation, and Marangoni surface-tension drying.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotflowinitialclean.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

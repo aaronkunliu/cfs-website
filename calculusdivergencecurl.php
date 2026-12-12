@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Divergence and Curl | CFS Masterclasses">
     <meta property="og:description" content="Divergence measures local source or sink behavior (nabla . F). Curl measures local rotational circulation (nabla x F). The Laplacian nabla^2 f appears in heat, diffusion, potential, and wave physics.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculusdivergencecurl.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

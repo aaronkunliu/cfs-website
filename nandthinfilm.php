@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Thin-Film Deposition Families | CFS Masterclasses">
     <meta property="og:description" content="The comprehensive unit operations masterclass on Thin-Film Deposition across 3D NAND: physics and chemical mechanisms of atomic layer deposition (ALD), plasma-enhanced chemical vapor deposition (PECVD), low-pressure CVD (LPCVD), physical vapor deposition (PVD), and flowable CVD (FCVD), covering step coverage, film stress, precursor kinetics, and particle control.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandthinfilm.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

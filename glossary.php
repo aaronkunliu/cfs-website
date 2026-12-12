@@ -347,7 +347,7 @@ body{background:#0a0a0a;color:#d6d6d6}
 </style>
     <script type="application/ld+json"><?= $definedTermJsonLd ?></script>
     <script type="application/ld+json"><?= $breadcrumbJsonLd ?></script>
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script defer src="/assets/katex/katex.min.js"></script>
     <script defer src="/assets/katex/contrib/auto-render.min.js"></script>
 </head>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Metal-Line Damascene Trench Patterning | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring metal line damascene trench lithography, trench-first vs via-first integration schemes, time-modeled trench plasma etching through low-k dielectric, trench bottom depth uniformity, residue-free strip, critical dimension control, and line-edge roughness minimization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowmetallinepatterning.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

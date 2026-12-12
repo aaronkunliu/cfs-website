@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Sensing & Actuation Electrode Formation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in sensor electrode metallization: high-conductivity electrode deposition (doped poly, Al, TiN, Au, Pt), lift-off and dry plasma patterning, fixed/movable capacitive sense plates, electrostatic actuator combs, and low-parasitic routing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowsensorelectrodes.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

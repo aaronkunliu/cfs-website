@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="MOL Contact Dielectric and Tungsten Plugs | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in contact etch-stop layer (CESL SiN), TEOS/BPSG interlayer dielectric fill, high-flatness ILD CMP, high-aspect-ratio contact hole reactive ion etch, Ti/TiN ALD liner, CVD tungsten superfill, and W-CMP.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowcontactformation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

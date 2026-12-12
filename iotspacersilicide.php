@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Spacer, Junction & Silicide Applications | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on spacer dielectric formation, source/drain junctions, and self-aligned silicides (salicide) for IoT and mixed-signal semiconductors: low-k dielectric spacers (SiBCN, SiOCN) to slash parasitic gate-to-drain overlap capacitance ($C_{gd}$), nickel-platinum alloy silicide ($\text{Ni}_{1-x}\text{Pt}_x\text{Si}$) for low sheet resistance and thermal stability up to 750°C, and contact resistivity minimization ($\rho_c < 10^{-8}\,\Omega\cdot\text{cm}^2$).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotspacersilicide.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

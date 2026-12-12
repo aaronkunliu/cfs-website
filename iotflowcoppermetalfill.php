@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Barrier, Copper Seed & Electroplating Superfill | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass detailing PVD Ta/TaN diffusion barrier sputtering, copper seed deposition, electrochemical deposition (ECD) with organic suppressors/accelerators, and bottom-up superfilling.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotflowcoppermetalfill.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

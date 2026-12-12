@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Replacement-Gate Dielectric and Barrier | CFS Masterclasses">
     <meta property="og:description" content="Advanced materials and process integration masterclass on replacement-gate dielectric and barrier liners: atomic layer deposition (ALD) of aluminum oxide ($\text{Al}_2\text{O}_3$) high-k blocking layer and titanium nitride (TiN) metal adhesion barrier inside narrow ($< 25\,\text{nm}$) lateral gate cavities across thousands of memory strings.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandgatedielectric.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

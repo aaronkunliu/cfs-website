@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Analysis of Variance in R | CFS Masterclasses">
     <meta property="og:description" content="Analysis of variance in R: one-way, two-way, repeated measures ANOVA, MANOVA, ANCOVA, post-hoc tests (Tukey, Scheffé, Dunnett), and effect size estimation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/ranalysisofvariance.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

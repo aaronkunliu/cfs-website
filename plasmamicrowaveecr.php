@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Microwave and Electron-Cyclotron Plasmas | CFS Masterclasses">
     <meta property="og:description" content="Microwave and electron-cyclotron resonance (ECR) plasmas couple 2.45 GHz microwave power with static magnetic fields satisfying the resonance condition: omega_ce = e * B / m_e = omega_rf (875 Gauss), yielding exceptional ionization efficiency at ultra-low pressures (0.1 to 10 mTorr).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmamicrowaveecr.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

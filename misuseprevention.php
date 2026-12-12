@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Misuse prevention | CFS Masterclasses">
     <meta property="og:description" content="Reducing the use of AI for fraud, cyberattacks, surveillance abuse, weapons, deception, or other harmful activities.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/misuseprevention.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

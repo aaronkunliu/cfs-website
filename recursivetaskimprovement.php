@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Recursive task improvement | CFS Masterclasses">
     <meta property="og:description" content="Improving the process used to improve processes: better planning, better experiments, better evaluation, and better governance.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/recursivetaskimprovement.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Spacer, Source/Drain & Silicide Applications | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass exploring low-k spacers (SiBCN), dual-spacer offset engineering, raised source/drain epitaxy, NiPtSi salicides, and sub-0.15 Ohm*mm GaN/GaAs ohmic contacts.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commspacersilicide.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

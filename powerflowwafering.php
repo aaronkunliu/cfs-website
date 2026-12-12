@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Power Bare Wafer Manufacturing | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in bare wafer preparation: ingot wire-saw slicing, edge beveling, double-sided planetary lapping, thermal donor annihilation, chemical etch damage removal, backside polish, double-side CMP, and nanotopography inspection for power epitaxy.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerflowwafering.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

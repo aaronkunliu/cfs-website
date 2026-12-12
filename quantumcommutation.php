@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Commutation | CFS Masterclasses">
     <meta property="og:description" content="The commutator is $[\hat{A},\hat{B}] = \hat{A}\hat{B} - \hat{B}\hat{A}$. Canonical commutation $[\hat{x},\hat{p}] = i\hbar$ implies position and momentum cannot have simultaneous definite values. Commuting operators share a complete common eigenbasis.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumcommutation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

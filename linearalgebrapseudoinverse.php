@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Pseudoinverse | CFS Masterclasses">
     <meta property="og:description" content="The Moore-Penrose pseudoinverse $A^+$ provides minimum-norm least-squares solutions when A is rectangular or singular: $\hat{\mathbf{x}} = A^+ \mathbf{b}$. It resolves rank deficiency without eliminating the need to examine physical identifiability.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebrapseudoinverse.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

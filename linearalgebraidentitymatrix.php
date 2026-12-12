@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Identity Matrix | CFS Masterclasses">
     <meta property="og:description" content="The identity matrix acts like the number 1 in matrix algebra: $I\mathbf{x} = \mathbf{x}$ and $AI = IA = A$. It contains ones on the main diagonal and zeros elsewhere, anchoring matrix inverses and spectral shifts.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebraidentitymatrix.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

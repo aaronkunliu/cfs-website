@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Endpoint Detection & Process Control | CFS Masterclasses">
     <meta property="og:description" content="The sensor physics, real-time algorithms, and equipment automation of endpoint detection (EPD) and advanced process control (APC) in IoT semiconductor manufacturing: Optical Emission Spectroscopy (OES) radical tracking, multi-wavelength laser interferometry (IEP) for variable-thickness etch stops, RF harmonic signature monitoring, multivariate principal component analysis (PCA) for anomalous endpoint detection, and run-to-run (R2R) closed-loop feedback.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotendpointdetection.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

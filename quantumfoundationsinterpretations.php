@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Foundations and Interpretations | CFS Masterclasses">
     <meta property="og:description" content="Quantum foundations explores the physical and philosophical meaning of quantum formalism: Copenhagen, Many-Worlds (Everett), Bohmian Pilot Waves, Objective Collapse (GRW/Penrose), and QBism. In ordinary engineering regimes, all reproduce identical laboratory predictions.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumfoundationsinterpretations.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

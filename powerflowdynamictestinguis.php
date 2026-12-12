@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Dynamic Switching & UIS Robustness | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in dynamic wafer-level power testing: double-pulse switching loss characterization (Eon, Eoff), body diode reverse recovery (Qrr, trr), unclamped inductive switching (UIS) avalanche energy (EAS) sampling, and safe-operating-area (SOA) verification.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerflowdynamictestinguis.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

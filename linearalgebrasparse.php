@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Sparse Linear Algebra | CFS Masterclasses">
     <meta property="og:description" content="A sparse matrix contains mostly zeros. Sparse systems arise in circuit networks, finite-element simulation, plasma models, graphs, and large optimization. Sparse storage formats (CSR, CSC, COO) avoid wasting computation on zero entries.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebrasparse.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

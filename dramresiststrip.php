@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Photoresist Strip and Plasma Ash | CFS Masterclasses">
     <meta property="og:description" content="The chemical and plasma science of photoresist stripping and plasma ashing in DRAM: downstream microwave oxygen plasma ashing ($O(^3P)$ radicals), removal of heavily ion-implanted and fluorocarbon-hardened crusts ($CF_4/O_2$ mixtures), zero silicon and gate oxide loss, and sulfuric-peroxide SPM piranha wet cleans.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramresiststrip.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

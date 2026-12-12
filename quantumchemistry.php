@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Chemistry | CFS Masterclasses">
     <meta property="og:description" content="Quantum chemistry applies quantum mechanics to multi-electron molecular structures, catalysts, and surface reactions. Core ab initio methods include Hartree-Fock, Configuration Interaction (CI), Coupled-Cluster (CCSD(T)), and Møller-Plesset perturbation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumchemistry.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

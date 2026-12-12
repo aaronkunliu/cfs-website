@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Electrical Test, Reliability and Yield | CFS Masterclasses">
     <meta property="og:description" content="The definitive electrical test, reliability and yield science masterclass for 3D NAND: wafer sort probing using micro-cantilever probe cards, Incremental Step Pulse Programming (ISPP) algorithms, TLC/QLC threshold voltage ($V_{th}$) distribution verification, read/program disturb characterization, high-temperature data retention, endurance cycling, Low-Density Parity-Check (LDPC) error correction, and fuse repair.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandelectricaltest.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

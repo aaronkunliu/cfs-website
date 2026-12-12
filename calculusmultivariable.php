@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Multivariable Calculus | CFS Masterclasses">
     <meta property="og:description" content="Multivariable calculus studies functions of several variables: z = f(x,y) or w = f(x_1, ..., x_n). It includes partial derivatives, directional derivatives, gradients, multiple integrals, and vector fields.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculusmultivariable.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Intermetal Dielectric (IMD) & Low-k Deposition | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring intermetal dielectric (IMD) deposition, organosilicate glass (SiCOH, k ≈ 2.5), ultraviolet (UV) thermal curing, moisture degassing, dielectric capping layers (SiCN/SiC), and stress balance for multi-level 3D NAND interconnects.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowintermetaldielectric.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

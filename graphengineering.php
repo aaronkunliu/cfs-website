@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Graph Engineering | CFS Masterclasses">
     <meta property="og:description" content="The rigorous mathematical science and software systems of relational network topologies: graph traversal algorithms, spectral PageRank mechanics, enterprise RDF/SPARQL knowledge graphs, Message-Passing Graph Neural Networks (GNNs), hierarchical GraphRAG community detection, and VLSI circuit hypergraph placement.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/graphengineering.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

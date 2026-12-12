@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Plasma-Induced Damage | CFS Masterclasses">
     <meta property="og:description" content="Plasma exposure causes structural and electrical damage to sensitive semiconductor nanostructures: plasma-induced charging damage (PID / antenna effect), vacuum ultraviolet (VUV) radiation trap generation, physical ion displacement amorphization, and halogen surface contamination.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmainduceddamage.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

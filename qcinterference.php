@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Interference | CFS Masterclasses">
     <meta property="og:description" content="Quantum algorithms manipulate complex probability amplitudes rather than classical probabilities. Amplitudes can reinforce constructively or cancel destructively, redirecting probability toward useful solutions. This is the primary computational engine of quantum speedups.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcinterference.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="BEOL Via Lithography & High-Aspect-Ratio Via Etch | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring DUV/immersion via photolithography, dual-damascene via etch, stopping reliably on dielectric caps, bottom polymer pre-clean, and via chain resistance.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotflowviapatterning.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

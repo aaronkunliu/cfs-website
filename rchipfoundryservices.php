@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Application to Chip Service and Foundry Services in R | CFS Masterclasses">
     <meta property="og:description" content="Application of R statistics in chip design, semiconductor manufacturing, foundry operations, yield engineering, equipment maintenance, and supply chain optimization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/rchipfoundryservices.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

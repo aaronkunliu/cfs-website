@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Indefinite Integrals | CFS Masterclasses">
     <meta property="og:description" content="An indefinite integral represents a family of antiderivatives: int f(x)dx = F(x) + C, where F'(x) = f(x). The constant C represents the infinite family of functions sharing the same derivative.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculusindefiniteintegrals.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

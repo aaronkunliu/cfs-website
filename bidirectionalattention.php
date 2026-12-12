@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Bidirectional Attention | CFS Masterclasses">
     <meta property="og:description" content="Tokens may attend to both earlier and later tokens, enabling deep semantic understanding of complete inputs.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/bidirectionalattention.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Power and Taylor Series | CFS Masterclasses">
     <meta property="og:description" content="A power series has the form sum c_n(x-a)^n. The Taylor series of f(x) around a represents the function locally, while its Lagrange remainder estimates approximation error.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculustaylorseries.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

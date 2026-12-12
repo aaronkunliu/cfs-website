@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Transpose | CFS Masterclasses">
     <meta property="og:description" content="The transpose exchanges rows and columns: $(A^T)_{ij} = A_{ji}$. For vectors, it converts column vectors to row vectors. A symmetric matrix satisfies $A = A^T$, which plays a central role throughout physics and optimization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebratranspose.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

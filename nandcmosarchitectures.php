@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Peripheral CMOS Architectures | CFS Masterclasses">
     <meta property="og:description" content="The comprehensive systems masterclass on 3D NAND peripheral CMOS integration: CMOS beside the memory array (COP/Beside), CMOS Under Array (CuA / Peri-Under-Cell / CUA), and wafer-to-wafer bonded CMOS-to-Array architectures (such as Xtacking). Covers thermal budget decoupling, silicon real-estate efficiency ($>90\%$ array efficiency), and high-speed I/O scaling.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandcmosarchitectures.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Projection | CFS Masterclasses">
     <meta property="og:description" content="The projection of b onto a is proj_a(b) = ((a^T b) / (a^T a)) a. Projection is central to least squares, regression, signal decomposition, dimensionality reduction, numerical methods, and geometric shadow analysis.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebraprojection.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

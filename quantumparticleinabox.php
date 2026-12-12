@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Particle in a Box | CFS Masterclasses">
     <meta property="og:description" content="For a particle confined to a 1D infinite square well of width $L$, allowed energies are $E_n = n^2\pi^2\hbar^2 / (2mL^2)$. Confinement creates discrete energy levels, standing matter waves, zero-point energy, and subband shifts scaling as $1/L^2$.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumparticleinabox.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

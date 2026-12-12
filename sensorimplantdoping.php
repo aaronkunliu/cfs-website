@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Sensor Implantation and Doping | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring piezoresistive gauge doping, CMOS well and threshold implants, high-energy deep isolation wells, photodetection p-n junction profiling, and tilt channeling control.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorimplantdoping.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

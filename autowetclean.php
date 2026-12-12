@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automotive Wet Clean and Surface Preparation | CFS Masterclasses">
     <meta property="og:description" content="7-level comprehensive curriculum covering RCA clean mechanics, megasonic cavitation, Marangoni IPA drying, <10⁸ atoms/cm² trace metal extraction, and Cpk > 2.0 wet processing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autowetclean.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

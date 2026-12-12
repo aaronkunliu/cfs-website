@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Embedded Flash & EEPROM Applications | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on embedded Flash (eFlash) and EEPROM memory integration for industrial and automotive IoT microcontrollers: split-gate SuperFlash (ESF3) bitcells, high-efficiency source-side channel injection (SSI), Fowler-Nordheim erase tunneling, on-chip high-voltage charge pump drivers ($> 12\,\text{V}$), oxide charge-trapping degradation, 100k+ write/erase endurance, and 20-year data retention at 125°C.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotembeddedflash.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Peripheral STI Isolation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring pad oxide/nitride stacks, active-area lithography, anisotropic silicon trench plasma etching, trench corner rounding, high-density gap-fill oxide (FCVD/HARP), chemical mechanical planarization (CMP), and reverse tone mask planarization for 3D NAND periphery.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowsti.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Neutral-Atom Systems | CFS Masterclasses">
     <meta property="og:description" content="Neutral-atom quantum computers trap individual atoms in programmable optical tweezer arrays and couple them via highly excited Rydberg states. Rydberg blockade enables fast two-qubit entangling gates across reconfigurable 2D and 3D architectures.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcneutralatomsystems.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

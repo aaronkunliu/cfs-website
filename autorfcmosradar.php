@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automotive RF-CMOS Radar | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring 77GHz CMOS transceivers, low-phase-noise VCOs, on-chip FFT processors, Antenna-in-Package (AiP), and cascaded 4D imaging radar.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autorfcmosradar.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

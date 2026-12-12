@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Metal Chemical Mechanical Planarization (CMP) & Cap | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring multi-platen Cu bulk, soft-landing, and barrier removal CMP, corrosion-inhibiting BTA chemistry, dishing/erosion metrology, and SiCN/SiOC barrier capping.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotflowmetalcmp.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

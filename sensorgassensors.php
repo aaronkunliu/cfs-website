@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Gas and Environmental Sensors | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass covering SnO2, WO3, and ZnO chemoresistive films, micro-hotplate MEMS membranes, Non-Dispersive Infrared (NDIR) optical gas cells, catalytic pellistors, and selectivity.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorgassensors.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

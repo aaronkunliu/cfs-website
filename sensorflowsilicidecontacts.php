@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Low-Noise Silicide & Tungsten Contacts | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in low-resistance contacts for sensor electronics: self-aligned nickel silicide (NiSi), contact etch-stop layer (CESL), interlayer dielectric (ILD BPSG/TEOS) deposition and CMP, sub-micron contact hole plasma etching, Ti/TiN barrier, and CVD tungsten plug fill.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowsilicidecontacts.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

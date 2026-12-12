@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Wordline Cavity High-k Dielectric & TiN Barrier | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring atomic layer deposition (ALD) of high-k gate dielectric (Al2O3 / ZrO2) and titanium nitride (TiN) metal barrier layers inside thousands of horizontal wordline cavities through slit trenches, 100% lateral step coverage, work-function control, and cavity pinch-off prevention for 3D NAND.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowwordlinegatedielectric.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

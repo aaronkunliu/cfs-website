@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Central Problem ($A\mathbf{x}=\mathbf{b}$) | CFS Masterclasses">
     <meta property="og:description" content="The central problem of linear algebra is solving $A\mathbf{x}=\mathbf{b}$, where $A$ represents a system or transformation, $\mathbf{x}$ contains unknown physical quantities, and $\mathbf{b}$ contains observed or desired results across semiconductor simulations and data science.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebracentralproblem.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

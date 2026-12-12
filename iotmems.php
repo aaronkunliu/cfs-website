@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="MEMS Sensors & Actuators Architecture | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on Micro-Electro-Mechanical Systems (MEMS) sensors and actuators for IoT environments: capacitive inertial sensing (accelerometers, gyroscopes), resonant piezoelectric timing devices, piezoresistive pressure sensors, micro-machined ultrasonic transducers (PMUT/CMUT), comb-drive electrostatic actuation, vacuum hermetic cavity sealing, and CMOS-MEMS integration topologies.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotmems.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

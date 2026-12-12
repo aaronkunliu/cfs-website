@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="DMOS Drift Region & RESURF Technology | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in extended drift region implantation, high-temperature drive-in diffusion, Reduced Surface Field (RESURF) engineering, field-limiting rings, and high-voltage junction termination for 40V–120V automotive switches.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowdmosdrift.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

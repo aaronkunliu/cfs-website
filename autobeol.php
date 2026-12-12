@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automotive BEOL Interconnect | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring dual damascene copper superfilling, thick power metallization, electromigration MTTF > 20 years @ 150°C, low-k packaging shear, and ruthenium interconnects.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autobeol.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

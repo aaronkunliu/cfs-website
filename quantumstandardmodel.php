@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Standard Model | CFS Masterclasses">
     <meta property="og:description" content="The Standard Model describes elementary particles and three fundamental forces: electromagnetic, weak, and strong interactions based on $SU(3)_C \times SU(2)_L \times U(1)_Y$ gauge symmetry. It includes quarks, leptons, gauge bosons, and the Brout-Englert-Higgs boson.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumstandardmodel.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

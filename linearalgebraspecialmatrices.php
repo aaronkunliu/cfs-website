@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Special Matrices | CFS Masterclasses">
     <meta property="og:description" content="Important matrix types include diagonal, triangular, symmetric, orthogonal, Hermitian, unitary, sparse, positive-definite, permutation, and stochastic matrices. Each structure enables specialized mathematics and faster computation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebraspecialmatrices.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

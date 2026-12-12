@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Digital Baseband Processors | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive 7-level masterclass exploring vector DSP cores, hardware LDPC/polar decoders, DFE/DPD processing, FinFET/GAA CMOS scaling, and terabit baseband modems.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commbaseband.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="3D DRAM Architecture | CFS Masterclasses">
     <meta property="og:description" content="The comprehensive frontier science of 3D DRAM: monolithic multi-tier stacking of active bitcells, horizontal channel array transistors, stair-step wordline decoding, capacitive charge sharing in 3D parasitic environments, thermal dissipation, and 2T0C oxide semiconductor gain cells.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dram3d.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Plasma Composition | CFS Masterclasses">
     <meta property="og:description" content="Processing plasmas contain complex populations: free electrons, positive ions, negative ions, neutral molecules, radicals, excited states, metastables, molecular fragments, photons, and nanoparticles.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmacomposition.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

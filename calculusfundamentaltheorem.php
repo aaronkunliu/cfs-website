@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Fundamental Theorem of Calculus | CFS Masterclasses">
     <meta property="og:description" content="The Fundamental Theorem connects differentiation and integration. Part 1: d/dx int_a^x f(t)dt = f(x). Part 2: int_a^b f(x)dx = F(b) - F(a), where F is an antiderivative of f.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculusfundamentaltheorem.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

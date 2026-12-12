@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Bitline Conductor Stack, Patterning & Air Gaps | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring bitline barrier deposition, tungsten/ruthenium metal stack deposition, silicon nitride bitline hardmask, ultra-fine pitch lithography, high-selectivity metal plasma etching, low-k spacer encapsulation, and sacrificial bitline air-gap integration to minimize bitline RC delay.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowbitlineformation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

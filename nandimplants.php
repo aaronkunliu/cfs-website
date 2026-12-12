@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Well, Junction and Channel Implantation | CFS Masterclasses">
     <meta property="og:description" content="In-depth science of ion implantation for 3D NAND: deep N-well and triple-well array isolation, peripheral CMOS threshold voltage ($V_{th}$) adjustments, common-source line (CSL) heavy donor doping, cryogenic beamline implantation, stopping and range of ions in matter (SRIM), and lattice damage recovery.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandimplants.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

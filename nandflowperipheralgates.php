@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Peripheral Transistor Gates | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring dual gate oxide formation (thin 1.2V core logic vs thick 25V high-voltage transistors), gate dielectric nitridation, doped polysilicon deposition, gate hardmask lithography, anisotropic gate plasma etch, and profile verticality for 3D NAND periphery.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowperipheralgates.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

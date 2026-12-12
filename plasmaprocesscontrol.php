@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Plasma Process Control | CFS Masterclasses">
     <meta property="og:description" content="Plasma process control governs high-volume fab manufacturing stability. Implementing hierarchical control: Advanced Process Control (APC), Run-to-Run (R2R) exponentially weighted moving average algorithms, Fault Detection and Classification (FDC), and virtual metrology.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmaprocesscontrol.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

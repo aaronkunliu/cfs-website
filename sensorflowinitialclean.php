@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Sensor Pre-Diffusion Chemical Clean | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in chemical surface conditioning for sensors: RCA SC-1 organic/particle removal with megasonics, dilute HF oxide strip, RCA SC-2 metallic decontamination, ozonated water passivation, and Marangoni stiction-free drying.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowinitialclean.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

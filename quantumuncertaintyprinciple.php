@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Uncertainty Principle | CFS Masterclasses">
     <meta property="og:description" content="For noncommuting observables, $\Delta A \Delta B \ge (1/2)|\langle[\hat{A},\hat{B}]\rangle|$. For position and momentum, $\Delta x \Delta p \ge \hbar/2$. Uncertainty arises from the non-commutative geometry of Hilbert space, not instrument imperfection.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumuncertaintyprinciple.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

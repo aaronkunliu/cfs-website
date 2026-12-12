@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Staircase Formation | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on 3D NAND Staircase Formation: cyclic photoresist trim-and-etch processes, chop lithography, stepped wordline landing pad etching, terrace slope and step-width control, oxide fill planarization, and contact pad punch-through prevention across 200+ layer stacks.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandstaircase.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

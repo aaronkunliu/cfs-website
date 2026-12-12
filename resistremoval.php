@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Resist Removal | CFS Masterclasses">
     <meta property="og:description" content="The chemical physics, radical reactions, and atomic surface cleaning of post-lithography and post-etch resist removal: downstream microwave oxygen ashing, high-dose implant crust stripping, piranha (SPM) oxidation, solvent dissolution, low-damage radical stripping for porous low-k dielectrics, and sub-2nm GAA nanosheet selective cleaning.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/resistremoval.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

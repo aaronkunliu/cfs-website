@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Data Cleaning & Transformation | CFS Masterclasses">
     <meta property="og:description" content="Tidy-data principles, dplyr verbs, tidyr reshaping, stringr, lubridate, and ultra-high-speed data.table processing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/rdatacleaningtransform.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

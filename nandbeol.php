@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="BEOL Interconnect | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive engineering science of Back-End-of-Line (BEOL) interconnects for 3D NAND: multi-level copper dual-damascene metallization, ultra-low-k intermetal dielectrics (IMD), high-speed bitline buses, heavy power distribution grids ($V_{DD}, V_{SS}, V_{PP}$), electromigration mitigation, and packaging pad redistribution layers (RDL).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandbeol.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

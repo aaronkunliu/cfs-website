@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Source/Drain Extension & Halo Implantation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in ultra-shallow source/drain extension (SDE) implants (B/BF2 for pMOS, As/P for nMOS), offset spacer integration, and tilted quad halo implants to suppress drain-induced barrier lowering (DIBL) and maximize RF cutoff frequency.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowextensionjunctions.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

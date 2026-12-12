@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="AlGaN/GaN 2DEG Channel and Ohmic Contacts | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in spontaneous and piezoelectric polarization sheet charge formation generating 2D electron gas (2DEG), mobility > 2,000 cm2/V-s, and rapid thermal alloying of Ti/Al/Ni/Au or gold-free (Ta/Al/TiN) ohmic contacts.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowgan2degohmic.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Domain of Windows Operating System | CFS Masterclasses">
     <meta property="og:description" content="The holistic Windows domain: operating system architecture, graphical environment, application platforms, security, administration, and engineering tools.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/windowsdomain.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

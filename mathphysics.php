@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Mathematical Physics | CFS Masterclasses">
     <meta property="og:description" content="Mathematical physics: Lagrangian and Hamiltonian mechanics, Maxwell's equations, thermodynamics, statistical mechanics, Schrödinger equation, and relativity tensors.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/mathphysics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

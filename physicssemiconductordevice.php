@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Semiconductor Device Physics | CFS Masterclasses">
     <meta property="og:description" content="Semiconductor device physics: operational physics of diodes, MOSFETs, FinFETs, GAA nanosheets, short-channel effects, quantum confinement, and hot carrier degradation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/physicssemiconductordevice.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

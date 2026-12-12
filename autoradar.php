@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="CMOS and SiGe Automotive Radar | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring 77–81 GHz FMCW radar, RF-CMOS and SiGe BiCMOS front-ends, MIMO virtual arrays, antenna-on-package, and 4D high-resolution imaging radar.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoradar.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="CIS Backside Illumination (BSI) Thinning, Color Filters & Microlenses | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass detailing carrier wafer bonding, silicon substrate backgrinding to 2-3µm, backside passivation, anti-reflective coating, Bayer color filter arrays, and reflowed polymer microlenses.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotflowbsiillumination.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

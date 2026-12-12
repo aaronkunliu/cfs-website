@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="High-Voltage Drift & Power Epitaxy | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in high-voltage silicon epitaxial growth: in-situ hydrogen pre-bake, thick drift layer deposition (5 to 50µm), precise uniform n-type/p-type doping, buried power layers, edge-bead clean, and stacking fault suppression.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowstartingepitaxy.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

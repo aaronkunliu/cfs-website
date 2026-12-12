@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Wafer-Level Packaging | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on wafer-level packaging (WLP) unit processes for IoT: electroplated copper redistribution layers (RDL), polyimide (PI) and polybenzoxazole (PBO) photosensitive dielectric passivation, Under-Bump Metallurgy (UBM), lead-free solder ball drop and reflow ($245^\circ\text{C}$), hermetic wafer-to-wafer glass frit and eutectic bonding for sensor cavities, laser grooving, and stealth dicing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotwaferlevelpackaging.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Kernel Architecture | CFS Masterclasses">
     <meta property="og:description" content="The foundational core of system software engineering: kernel space vs user space privileges, hardware privilege rings, monolithic architectures, IPC-driven microkernels, capability security proofs, exokernel library OS design, and hyper-lean unikernels.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/kernelarchitecture.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

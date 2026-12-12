@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Buried Layers & Drive-In Diffusion | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in high-dose antimony/arsenic N+ buried layer (NBL) and buried P-layer (PBL) lithography, ion implantation, high-temperature drive-in anneal, and forming low-resistance sub-collector paths to eliminate CMOS latchup.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowburiedlayers.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

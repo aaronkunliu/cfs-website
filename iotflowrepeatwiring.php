@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Multilevel Hierarchical BEOL Wiring Integration | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass covering iterative M1-M6+ integration, wire sizing hierarchy, low-IR power/ground grids, high-frequency clock distribution, analog/RF shielding, and stress balance across 300mm wafers.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotflowrepeatwiring.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

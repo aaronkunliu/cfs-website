@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Reliability and Fault Management | CFS Masterclasses">
     <meta property="og:description" content="The definitive masterclass in operating system resilience and fault tolerance: machine check exceptions (MCE), hardware watchdogs, kernel panics and oops analysis, kdump and crash dumps, heartbeat protocols, failover clustering, RAID and ZFS scrubbing, fault isolation, microreboots, checkpoint-restart, chaos engineering, and autonomous self-healing kernels.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/reliabilityfaultmanagement.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Shallow Trench Isolation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring pad oxide and Si3N4 polish stop deposition, anisotropic shallow trench dry etching, trench corner rounding, thermal liner oxidation, HDP-CVD/Flowable-CVD void-free fill, and STI CMP planarization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/flowshallowtrenchisolation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

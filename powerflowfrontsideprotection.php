@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Frontside Protection & Carrier Mount | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in temporary frontside protection: UV-curable and thermal-release backgrinding tapes, spin-on polymeric adhesives, glass/perforated silicon temporary carrier bonding, vacuum lamination, and bubble-free acoustic microscopy inspection.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerflowfrontsideprotection.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

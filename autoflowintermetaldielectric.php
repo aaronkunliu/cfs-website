@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Intermetal Dielectric & Stress Hardening | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in PECVD organosilicate glass (SiCOH) low-k dielectric deposition, UV thermal curing, mechanical stress hardening to survive thermal shock (-40°C to +150°C), and dielectric cap integration.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowintermetaldielectric.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Least-Squares Problems | CFS Masterclasses">
     <meta property="og:description" content="When Ax = b has no exact solution, least squares finds xhat minimizing ||Ax - b||_2^2. The residual is orthogonal to the column space, yielding normal equations A^T A xhat = A^T b. QR and SVD methods provide numerical stability.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebraleastsquares.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

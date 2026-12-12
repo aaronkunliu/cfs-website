@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Optimization | CFS Masterclasses">
     <meta property="og:description" content="Quantum optimization explores combinatorial problems: scheduling, vehicle routing, portfolio optimization, circuit placement, and fab lot dispatching. Paradigms include Quantum Approximate Optimization Algorithm (QAOA), adiabatic computing, annealing, and quantum-inspired classical heuristics.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcoptimization.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

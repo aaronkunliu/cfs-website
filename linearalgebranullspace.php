@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Null Space | CFS Masterclasses">
     <meta property="og:description" content="The null space is N(A) = {x : Ax = 0}. It describes inputs that a transformation maps to zero. In engineering, null-space directions represent unobservable states, redundant parameters, or variations that do not affect outputs.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebranullspace.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

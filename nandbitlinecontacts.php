@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Bitline and Channel Contacts | CFS Masterclasses">
     <meta property="og:description" content="Advanced process engineering masterclass on 3D NAND Bitline and Channel Contacts: direct contact via etching landing on vertical channel drain plugs, ultra-dense sub-40nm bitline pitch patterning, self-aligned contact (SAC) integration, copper dual-damascene bitline routing, and contact resistance minimization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandbitlinecontacts.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

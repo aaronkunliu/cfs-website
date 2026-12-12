@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Ballistic and Coherent Transport | CFS Masterclasses">
     <meta property="og:description" content="Ballistic transport occurs when carriers transit without momentum scattering ($L \ll l_m$). Coherent transport requires phase preservation ($L \ll l_\phi$). A channel can be ballistic while losing phase coherence, establishing distinct mesoscopic transport regimes.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumballisticcoherenttransport.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

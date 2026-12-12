@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Error Correction | CFS Masterclasses">
     <meta property="og:description" content="Quantum error correction protects quantum information by entangling logical qubits across multi-qubit code spaces, detecting continuous errors via discrete stabilizer syndrome measurements without collapsing logical superpositions. Key codes include Shor, Steane, and CSS codes.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcerrorcorrection.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Bare-Wafer Manufacturing & Specialized IoT Substrates | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass from diamond wire saw wafering to double-side polishing, chemical etching, and advanced IoT substrates: FD-SOI, RF-SOI, GaN-on-Si, and piezoelectrics.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotflowwafering.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

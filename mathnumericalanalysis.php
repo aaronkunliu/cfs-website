@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Numerical Analysis | CFS Masterclasses">
     <meta property="og:description" content="Numerical analysis: floating-point error, condition numbers, root finding, numerical integration, numerical linear algebra, Runge-Kutta, and PDE discretization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/mathnumericalanalysis.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

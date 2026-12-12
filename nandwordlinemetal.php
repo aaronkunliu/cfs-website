@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Wordline Metal Fill | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on 3D NAND Wordline Metal Fill: atomic layer deposition (ALD) and chemical vapor deposition (CVD) of tungsten (W) into narrow lateral gate cavities, precursor chemistry ($\text{WF}_6, \text{SiH}_4, \text{B}_2\text{H}_6, \text{H}_2$), seam-free fill, tensile-to-compressive stress inversion, and next-generation low-resistivity molybdenum (Mo) replacement.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandwordlinemetal.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

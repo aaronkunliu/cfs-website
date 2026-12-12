@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Power Engineering | CFS Masterclasses">
     <meta property="og:description" content="Architecting energy-efficient silicon across milliwatt edge sensors to megawatt AI accelerators: dynamic switching capacitance, subthreshold and gate tunneling leakage physics, clock gating efficiency, multi-threshold CMOS (MTCMOS), power shut-off (PSO), dynamic voltage and frequency scaling (DVFS), and on-chip power distribution network (PDN) integrity.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerengineering.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

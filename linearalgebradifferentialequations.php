@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Linear Algebra in Differential Equations | CFS Masterclasses">
     <meta property="og:description" content="A system of differential equations is written as $d\mathbf{x}/dt = A\mathbf{x}$, with solution $\mathbf{x}(t) = e^{At}\mathbf{x}(0)$. Eigenvalues of A determine stability and natural modes. Discretized PDEs become massive linear systems.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebradifferentialequations.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

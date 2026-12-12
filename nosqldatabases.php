@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="NoSQL Databases | CFS Masterclasses">
     <meta property="og:description" content="Non-relational systems optimized for flexibility, scale, or specialized access patterns: Document, Key-value, Wide-column, Graph, Time-series.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nosqldatabases.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

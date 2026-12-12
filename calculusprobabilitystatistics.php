@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Calculus in Probability and Statistics | CFS Masterclasses">
     <meta property="og:description" content="Calculus supports probability density functions, cumulative distributions, expected values, maximum-likelihood estimation, Bayesian inference, regression, optimization, and error propagation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculusprobabilitystatistics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

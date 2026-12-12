@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Peripheral Wells & Drive-In | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring deep N-well isolation, high-voltage wells for programming charge pumps (>25V), low-voltage CMOS logic wells, MeV high-energy ion implantation, retrograde profiles, channel stop doping, and thermal drive-in activation for 3D NAND periphery.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowwellformation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Dual Damascene Via & Trench Patterning | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring dual damascene schemes (via-first vs trench-first), spin-on carbon (SOC) and BARC planarization underlayers, EUV via and metal line patterning, low-k anisotropic dry etching, and post-etch residue strip.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/flowdamascenepatterning.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

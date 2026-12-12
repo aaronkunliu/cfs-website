@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Outgoing Wafer Map Disposition and Release | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in cleanroom final visual inspection, SEMI E142 digital wafer map sign-off, protective tape lamination, dry nitrogen FOUP packing, quality Certificate of Conformance (CoC), and shipping the completed wafer to packaging operations.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowoutgoingrelease.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

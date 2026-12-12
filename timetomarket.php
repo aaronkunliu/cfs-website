@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Time to Market Strategy | CFS Masterclasses">
     <meta property="og:description" content="Architecting hyper-velocity semiconductor execution from concept to revenue: market window economics, pre-verified third-party IP qualification, shift-left hardware emulation, continuous physical verification, Tape-Out Review (TOR) sign-off, and rapid first-silicon bring-up.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/timetomarket.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

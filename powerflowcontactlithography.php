@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Power Contact Lithography | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in power contact patterning: high-transmittance DUV photoresist, spin-on BARC coating over topography, contact hole and trench stripe exposure, focus-exposure matrix (FEM) optimization, and overlay alignment to underlying silicon mesas.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerflowcontactlithography.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

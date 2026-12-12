@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Infrared and Thermal Sensors | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring vanadium oxide (VOx) and amorphous silicon (a-Si) microbolometers, suspended thermal isolation bridges, vacuum packaging <0.01 mbar, NETD < 30mK, and thermopiles.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorinfraredthermal.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

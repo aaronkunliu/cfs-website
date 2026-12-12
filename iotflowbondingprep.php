@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="3D Wafer Bonding Interface Preparation & Cu-Cu Polish | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring direct bonding dielectric deposition, sub-nanometer RMS roughness CMP, copper contact pad dishing control (2-5nm), and plasma surface activation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotflowbondingprep.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

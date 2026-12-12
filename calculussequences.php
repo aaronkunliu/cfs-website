@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Sequences | CFS Masterclasses">
     <meta property="og:description" content="A sequence is an ordered list: a_1, a_2, a_3, ... Calculus examines whether lim a_n exists. Sequences may be convergent, divergent, monotonic, bounded, oscillatory, or recursively defined.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculussequences.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

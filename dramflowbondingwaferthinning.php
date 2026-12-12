@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Temporary Carrier Bonding & Wafer Thinning | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring frontside protection adhesive spin-coating, temporary glass/silicon carrier wafer bonding, thermal/laser-release adhesives, coarse & fine mechanical backgrinding to <30-50µm, chemical stress relief etching, backside CMP, and Through-Silicon Via (TSV) tip reveal.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowbondingwaferthinning.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Capacitor Sacrificial Mold Stack & Hardmask | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring thick sacrificial dielectric mold deposition (SiO2, BPSG, PSG >2µm), intermediate silicon nitride mechanical support layers, mold densification annealing, stress balancing to prevent wafer bow, thick amorphous carbon layer (ACL) hardmask deposition, and antireflective coating engineering.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowcapacitormoldstack.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

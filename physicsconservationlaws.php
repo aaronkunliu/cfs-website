@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Conservation Laws and Symmetry | CFS Masterclasses">
     <meta property="og:description" content="Conservation laws and symmetry: Noether's theorem connecting continuous symmetries to conserved quantities; time, space, rotation, gauge, and discrete CPT symmetries.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/physicsconservationlaws.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

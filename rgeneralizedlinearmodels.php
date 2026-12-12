@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Generalized Linear Models in R | CFS Masterclasses">
     <meta property="og:description" content="Generalized linear models in R: exponential dispersion families, link functions, logistic, Poisson, negative binomial, Gamma, quasi-likelihood, and deviance analysis.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/rgeneralizedlinearmodels.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

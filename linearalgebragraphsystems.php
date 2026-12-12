@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Linear Algebra in Graph Systems | CFS Masterclasses">
     <meta property="og:description" content="A graph can be represented by adjacency, incidence, degree, and Laplacian matrices. The graph Laplacian $L = D - A$ reveals connectivity, clusters, diffusion, network stability, and partitioning across chip netlists and supply chains.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebragraphsystems.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

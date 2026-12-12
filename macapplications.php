@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Mac Applications | CFS Masterclasses">
     <meta property="og:description" content="Structure of macOS software, application bundles, Mach-O binaries, dynamic linking, signing, and universal distribution.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/macapplications.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

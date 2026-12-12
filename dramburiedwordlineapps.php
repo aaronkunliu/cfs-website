@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Buried Wordline Applications | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive process execution masterclass on Buried Wordline (b-WL) technology: deep silicon trench etching with profile control, atomic layer deposition of conformal titanium nitride barrier, selective chemical vapor deposition of tungsten metal gate fill, precision wet/dry recess control, and void-free silicon nitride capping.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramburiedwordlineapps.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

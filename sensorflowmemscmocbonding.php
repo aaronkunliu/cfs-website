@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Direct MEMS-to-CMOS Heterogeneous Bonding | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in direct wafer-to-wafer MEMS-to-CMOS bonding: sub-micron alignment (<0.5 um), copper grain growth across bonding interfaces, low-temperature thermal budget management (<350°C to preserve CMOS FEOL/BEOL), and parasitic capacitance minimization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowmemscmocbonding.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

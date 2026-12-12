@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="BEOL Interconnect Applications | CFS Masterclasses">
     <meta property="og:description" content="Complete masterclass on BEOL metallization: dual-damascene Cu, ultra-thick top metal (> 3-5 um), Black's electromigration modeling, low-loss mmWave transmission lines, air-gap dielectrics, and subtractive Ru.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commbeol.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

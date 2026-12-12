@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Common Quantum-Physics Misconceptions | CFS Masterclasses">
     <meta property="og:description" content="Widespread misconceptions undermine engineering rigor: believing observation requires human consciousness, entanglement enables faster-than-light signaling, tunneling violates energy conservation, or quantum computers magically solve all NP-complete problems.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantummisconceptions.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

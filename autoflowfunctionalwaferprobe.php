@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Tri-Temperature Functional Wafer Probe | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in automated tri-temperature wafer sort probing (-40°C, +25°C, +150°C): digital scan/BIST, lockstep safety islands, SRAM/eNVM test, on-chip laser/eFuse trimming, and electronic wafer map generation.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowfunctionalwaferprobe.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

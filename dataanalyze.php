@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Data Analyze | CFS Masterclasses">
     <meta property="og:description" content="Analytical computation: exploratory data analysis, quantile estimation, multi-dimensional aggregations, and window functions.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dataanalyze.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

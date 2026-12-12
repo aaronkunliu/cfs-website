@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Physical Chemistry | CFS Masterclasses">
     <meta property="og:description" content="Physical chemistry uses physics and mathematics to explain chemical systems: thermodynamics, kinetics, quantum chemistry, statistical mechanics, spectroscopy, electrochemistry, surface science, transport, phase behavior.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/chemistryphysical.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

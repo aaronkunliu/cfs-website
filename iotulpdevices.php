@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Ultra-Low-Power CMOS Transistors | CFS Masterclasses">
     <meta property="og:description" content="The device physics and device engineering of ultra-low-power CMOS transistors for edge IoT applications: multi-threshold voltage ($V_t$) libraries (Standard $V_t$, High $V_t$, Extra-High $V_t$), sub-threshold swing optimization ($S \to 60\,\text{mV/dec}$), gate-induced drain leakage (GIDL) elimination, junction band-to-band tunneling suppression, forward and reverse body-biasing, and achieving sub-femtoampere standby leakage per micron of transistor width.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotulpdevices.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

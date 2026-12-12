@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Virtualization and Containers | CFS Masterclasses">
     <meta property="og:description" content="The comprehensive masterclass in virtualization and containerization: trap-and-emulate, hardware-assisted virtualization (VT-x, AMD-V, VMCS, EPT, SLAT), para-virtualization (virtio), Linux namespaces (PID, NET, MNT, IPC, UTS, USER, CGROUP), cgroups v1 vs v2, OCI runc container runtimes, overlayfs, microVMs (Firecracker, Cloud-Hypervisor), and confidential computing VMs (AMD SEV-SNP, Intel TDX).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/virtualizationcontainers.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

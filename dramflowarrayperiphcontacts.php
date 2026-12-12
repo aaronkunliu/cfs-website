@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Array & Peripheral Contact Plugs (MOL) | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring middle-of-line (MOL) dual-depth contact hole lithography, simultaneous high-aspect-ratio etching to deep peripheral gates/drains and shallow capacitor top plates, titanium/cobalt silicide interfaces, tungsten/cobalt plug fill, and contact CMP planarization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowarrayperiphcontacts.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

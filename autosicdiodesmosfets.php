@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="SiC MOSFETs and Diodes | CFS Masterclasses">
     <meta property="og:description" content="7-level comprehensive curriculum spanning 4H-SiC epitaxy, high-temperature ion implantation, trench-gate oxide reliability, silver sintering, and 800V EV traction inverters.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autosicdiodesmosfets.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

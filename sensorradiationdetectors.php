@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="UV, X-Ray and Radiation Sensors | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring silicon drift detectors (SDD), CdZnTe (CZT) and high-Z semiconductors, scintillators (CsI:Tl), solar-blind AlGaN/SiC UV photodetectors, and radiation hardness.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorradiationdetectors.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Precision Backside Thinning & CMP | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in precision wafer backside thinning: coarse and fine diamond wheel grinding, temporary carrier tape mounting, chemical mechanical planarization (CMP) stress relief, wafer bow and total thickness variation (TTV < 1 um) control, and ultra-thin wafer handling down to 50 um.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowbacksidethinning.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Infinite Series | CFS Masterclasses">
     <meta property="og:description" content="An infinite series is sum a_n. Convergence tests include comparison, limit comparison, ratio, root, integral, alternating series, and absolute convergence. Series provide exact representations.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculusinfiniteseries.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

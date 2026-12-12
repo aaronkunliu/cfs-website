@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Linear Transformations | CFS Masterclasses">
     <meta property="og:description" content="A transformation T is linear if T(u+v) = T(u)+T(v) and T(cv) = cT(v). Linear transformations include rotation, reflection, scaling, projection, shearing, and coordinate changes. Every finite-dimensional linear map is represented by a matrix.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebralineartransformations.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Computing | CFS Masterclasses">
     <meta property="og:description" content="Quantum computing exploits superposition, entanglement, and interference to achieve exponential computational speedups for specialized problems. Hardware platforms include superconducting circuits, trapped ions, neutral atoms, photonics, and semiconductor silicon spin qubits.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumcomputing.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

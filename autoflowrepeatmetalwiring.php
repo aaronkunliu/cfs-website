@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Multilevel Automotive Interconnect & Power Buses | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in hierarchical interconnect repetition for automotive SoCs: MCU logic, SRAM, analog interfaces, in-vehicle networking (CAN-FD, LIN, Automotive Ethernet), safety islands, and heavy power buses.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowrepeatmetalwiring.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

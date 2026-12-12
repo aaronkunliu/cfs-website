@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Dynamical Systems and Chaos | CFS Masterclasses">
     <meta property="og:description" content="Dynamical systems and chaos: phase space, equilibria, Lyapunov stability, attractors, bifurcations, Poincaré sections, Lorenz equations, and deterministic chaos.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/mathdynamicalsystemschaos.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

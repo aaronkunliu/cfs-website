@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="DMOS Gate and Field Plate Integration | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in thick thermal gate oxide (25-50nm), stepped polysilicon/metal field plates, self-aligned body/source contacts, lateral DMOS (LDMOS) and vertical DMOS (VDMOS) cell arrays, and rugged switching qualification.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowdmosgate.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

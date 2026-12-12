@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Final Passivation & Pad Open | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring final wafer passivation, high-density silicon oxide/silicon nitride multi-layer moisture barriers, photosensitive polyimide (PSPI) stress buffer coatings, bond pad lithography, plasma opening of bond pad windows, thermal curing, and final cleanroom qualification.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowfinalpassivation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

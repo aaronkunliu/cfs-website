@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Vertical-Channel Transistor (VCT) DRAM | CFS Masterclasses">
     <meta property="og:description" content="The definitive masterclass on Vertical-Channel Transistor (VCT) DRAM: breaking below the $6F^2$ area barrier to achieve true $4F^2$ cell density, cylindrical gate-all-around (GAA) electrostatics, bottom bitline integration, top storage-node landing, and oxide semiconductor alternatives.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramverticalchannel.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Metrology | CFS Masterclasses">
     <meta property="og:description" content="The quantum measurement science, optical diffraction physics, and statistical analytics of semiconductor nanometrology: critical dimension scanning electron microscopy (CD-SEM), spectroscopic ellipsometry (Ψ, Δ), optical critical dimension (OCD) scatterometry with RCWA, high-throughput multi-beam e-beam defect inspection, HAADF-STEM atomic imaging, and hybrid run-to-run APC yield engineering for sub-2nm logic.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/metrology.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automotive TSV and 3D Integration | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass covering via-middle DRIE, void-free copper superfilling, copper pumping mitigation, Keep-Out Zone (KOZ) physics, via reveal, and AEC-Q100 3D thermal cycling.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autotsv3d.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

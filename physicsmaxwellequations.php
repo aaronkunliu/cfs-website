@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Maxwell’s Equations | CFS Masterclasses">
     <meta property="og:description" content="Maxwell's equations: the unification of electricity, magnetism, and light; displacement current, electromagnetic waves, Poynting vector, and RF reactor physics.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/physicsmaxwellequations.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

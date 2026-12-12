@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Deep Reactive-Ion Etch (Bosch DRIE) | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in deep anisotropic silicon micromachining: pulsed time-multiplexed Bosch DRIE (SF6 etch / C4F8 passivate), sidewall scallop reduction (<30 nm), vertical profile control (90° ± 0.2°), microtrenching and footing/notching suppression, and mechanical release hole etching.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowdeepstructuraletch.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

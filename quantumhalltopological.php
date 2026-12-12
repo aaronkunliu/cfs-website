@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Hall and Topological Physics | CFS Masterclasses">
     <meta property="og:description" content="Quantum Hall systems exhibit exactly quantized transverse Hall resistance $R_H = h / (e^2 \nu)$, independent of microscopic impurities or geometry. The quantization integer $\nu$ is the first Chern number, a topological invariant protecting edge states.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumhalltopological.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

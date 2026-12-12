@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Repeated Staircase Trim & Etch | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring cyclic photoresist lateral trimming (O2 plasma), anisotropic oxide/nitride pair dry etching, step height/width precision control, multi-reticle chop splits, multi-deck terrace joining, and landing pad formation for 3D NAND wordlines.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandflowstaircasetrimetch.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

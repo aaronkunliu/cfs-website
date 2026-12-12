@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Power Bare Wafer and Wafer Preparation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring MCZ and FZ crystals, Neutron Transmutation Doping (NTD), Voronkov v/G defect dynamics, diamond wire slicing, and 300mm power substrate scaling.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerbarewafer.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

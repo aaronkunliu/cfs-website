@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Generation and Recombination | CFS Masterclasses">
     <meta property="og:description" content="Carrier generation and recombination govern optoelectronic devices, junction leakage, and bipolar transistor gain. Quantum mechanisms include radiative band-to-band transitions, Shockley-Read-Hall (SRH) trap-assisted recombination, Auger three-carrier recombination, and impact ionization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumgenerationrecombination.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

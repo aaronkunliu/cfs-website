@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="MEMS Vapor HF Sacrificial Release & Anti-Stiction | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring anhydrous vapor-phase HF (VHF) etching of sacrificial oxide, elimination of capillary stiction, self-assembled monolayer (SAM) anti-stiction coating, and resonance testing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotflowmemsrelease.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

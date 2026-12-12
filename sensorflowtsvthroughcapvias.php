@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Through-Silicon & Through-Cap Vias (TSV) | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in 3D vertical interconnects for sensor integration: high-aspect-ratio Bosch DRIE via etching (>10:1), conformal low-temperature PECVD/ALD oxide insulation, Ti/Cu seed sputtering, bottom-up electroplating void-free copper filling, and backside via reveal CMP.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowtsvthroughcapvias.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Windows Graphics, Gaming & Media | CFS Masterclasses">
     <meta property="og:description" content="DirectX 12 Ultimate, Direct3D, DirectCompute, WDDM 3.x, Hardware-accelerated GPU Scheduling, DirectStorage, and HDR.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/windowsgraphicsgamingmedia.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Cross Product | CFS Masterclasses">
     <meta property="og:description" content="For vectors in three dimensions, $u \times v$ produces a vector perpendicular to both. Applications include torque, angular momentum, magnetic force, surface normal orientation, and three-dimensional TCAD geometry.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebracrossproduct.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

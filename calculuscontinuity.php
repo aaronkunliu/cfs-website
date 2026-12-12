@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Continuity | CFS Masterclasses">
     <meta property="og:description" content="A function is continuous at x=a when the limit equals the function value. Types of discontinuity include removable, jump, infinite, and oscillatory. Continuity supports core calculus theorems.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculuscontinuity.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

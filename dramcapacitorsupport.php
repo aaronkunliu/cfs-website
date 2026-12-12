@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Capacitor Mold Removal and Structural Support | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on DRAM capacitor wet mold stripping and structural support: chemical dissolution of 2 $\mu\text{m}$ thick oxide molds in vapor HF/buffered oxide etch (BOE) with infinite selectivity to SiN, mechanical cantilever stiction prevention, multi-tier support latching design, and supercritical $\text{CO}_2$ drying.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramcapacitorsupport.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

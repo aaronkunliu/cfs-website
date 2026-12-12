@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="STI Hardmask & Active Lithography | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in thermal pad oxide growth, LPCVD silicon nitride polish-stop deposition, BARC spin coating, DUV 193nm lithography, and dry etch hardmask open for active area device definition.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowstihardmask.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

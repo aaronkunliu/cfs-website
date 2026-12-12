@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Computational Quantum Physics | CFS Masterclasses">
     <meta property="og:description" content="Computational quantum physics develops numerical algorithms for many-body systems on classical and quantum supercomputers: Exact Diagonalization (Lanczos), Quantum Monte Carlo (QMC), Density Matrix Renormalization Group (DMRG), and Tensor Networks (MPS/PEPS).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumcomputationalphysics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Main Spacer Formation and Dielectrics | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in multi-layer low-k spacer deposition (SiOCN / SiBCN / SiN), conformal PECVD/ALD film kinetics, anisotropic reactive ion etching with extreme selectivity to silicon, and minimizing parasitic gate-to-contact capacitance.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowmainspacers.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

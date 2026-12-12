@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Precision Passive Components (MIM, Poly Resistors, Varactors) | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass detailing thin-film TaN/SiCr resistors (<0.1% matching), Metal-Insulator-Metal (MIM) capacitors (5-10 fF/µm²) with Al2O3/HfO2, MOS varactors, and deep trench capacitors.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotflowprecisionpassives.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

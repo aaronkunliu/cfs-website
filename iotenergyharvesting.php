@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Energy-Harvesting & Power Interface | CFS Masterclasses">
     <meta property="og:description" content="The engineering science of ambient energy harvesting and self-powered IoT architectures: micro-photovoltaic cells, thin-film thermoelectric generators (TEG, Seebeck effect), vibrational piezoelectric micro-generators (PZT, AlN), ambient RF electromagnetic energy harvesting, cold-start boosting circuits from sub-50mV inputs, and sub-microwatt Maximum Power Point Tracking (MPPT).">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotenergyharvesting.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

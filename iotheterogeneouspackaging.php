@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Wafer-Level & Heterogeneous Packaging Architecture | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on wafer-level packaging (WLP) and heterogeneous System-in-Package (SiP) integration for IoT endpoints: Wafer-Level Chip-Scale Packaging (WLCSP), Fan-Out Wafer-Level Packaging (FOWLP), sub-40μm micro-bumping, redistribution layers (RDL), integrated passive devices (IPD), molded underfill (MUF), and multi-die heterogeneous integration combining logic, RF, MEMS, and power dies in sub-millimeter profiles.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotheterogeneouspackaging.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

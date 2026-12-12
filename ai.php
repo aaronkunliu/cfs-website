@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Artificial Intelligence (AI) | CFS Masterclasses">
     <meta property="og:description" content="Interactive masterclasses covering deep learning theory and specialized AI silicon acceleration from elementary robot puppies to PhD FlashAttention kernel tiling and trillion-parameter 3D parallel clusters.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/ai.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')    renderMath();
     window.addEventListener('load', renderMath);

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Sensor Wet Clean and Surface Preparation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring RCA-1/RCA-2 cleaning, SPM piranha organics stripping, dilute HF native oxide removal, megasonic acoustic cavitation, and Marangoni stiction-free drying.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorwetclean.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

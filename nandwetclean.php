@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Wet Clean and Surface Preparation | CFS Masterclasses">
     <meta property="og:description" content="Advanced wet clean and surface preparation masterclass for 3D NAND fab flows: RCA Standard Cleans (SC-1/SC-2), dilute HF native oxide removal, ozone-water surface passivation, megasonic particle detachment, and isopropyl alcohol (IPA) Marangoni surface-tension gradient drying to prevent collapse of high-aspect structures.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandwetclean.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Derivatives of Common Functions | CFS Masterclasses">
     <meta property="og:description" content="Derivatives of common functions include d/dx e^x = e^x, d/dx ln x = 1/x, d/dx sin x = cos x, d/dx cos x = -sin x, and d/dx tan x = sec^2 x. These appear throughout engineering.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculuscommonderivatives.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

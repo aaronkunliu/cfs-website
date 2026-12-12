@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Multiple Integrals | CFS Masterclasses">
     <meta property="og:description" content="Double and triple integrals calculate accumulation over areas and volumes: iint f(x,y)dA and iiint f(x,y,z)dV. Applications include mass, charge, energy, heat, probability, and particle density.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculusmultipleintegrals.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

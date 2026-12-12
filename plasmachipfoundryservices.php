@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Application to Chip Foundry Services | CFS Masterclasses">
     <meta property="og:description" content="How plasma science applies across the Chip Foundry Services enterprise: customer recipe adaptation, chamber matching across a 200+ tool fleet, yield engineering, cost-of-ownership optimization, and smooth recipe transition from R&D into 300mm high-volume manufacturing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmachipfoundryservices.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

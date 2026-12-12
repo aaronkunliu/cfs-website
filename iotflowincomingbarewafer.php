@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Incoming Bare-Wafer Qualification & FOUP Automation | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring automated FOUP pod docking, optical laser defect scanning, nanotopography interferometry, TXRF metallic contamination check, and MES lot genealogy.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotflowincomingbarewafer.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

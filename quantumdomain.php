@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Domain of Quantum Physics | CFS Masterclasses">
     <meta property="og:description" content="The domain of quantum physics spans matter, radiation, energy, and information from subatomic scales (femtometers) to atomic lattices and nanometer-scale transistors, bridging microscopic wavefunctions with macroscopic semiconductor devices.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumdomain.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

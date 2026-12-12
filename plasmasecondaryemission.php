@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Secondary-Electron Emission | CFS Masterclasses">
     <meta property="og:description" content="Surfaces bombarded by ions, electrons, or metastables emit secondary electrons (gamma process). Accelerated back into the plasma across the sheath, these energetic electrons play a critical role in sustaining DC and RF discharges in the high-voltage gamma-mode.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmasecondaryemission.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

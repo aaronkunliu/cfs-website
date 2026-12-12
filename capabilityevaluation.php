@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Capability evaluation | CFS Masterclasses">
     <meta property="og:description" content="Testing whether an apparent improvement generalizes rather than merely optimizing for a particular benchmark.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/capabilityevaluation.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

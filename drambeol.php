@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="BEOL Metal Interconnect | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on Back-End-of-Line (BEOL) metal interconnects in DRAM: multi-level copper dual-damascene and aluminum routing, low-k intermetal dielectrics (IMD), dense array power distribution grids, low RC delay signal paths for 6400+ MT/s I/O, and electromigration reliability.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/drambeol.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

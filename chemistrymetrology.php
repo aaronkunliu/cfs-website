@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Chemical Metrology | CFS Masterclasses">
     <meta property="og:description" content="Chemical metrology ensures measurements are traceable and comparable: reference materials, calibration curves, blank measurements, recovery, accuracy, precision, measurement uncertainty, detection limits.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/chemistrymetrology.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

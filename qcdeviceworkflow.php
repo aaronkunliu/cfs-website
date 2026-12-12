@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="A Suitable Chip Quantum and Foundry Quantum-Computing Workflow | CFS Masterclasses">
     <meta property="og:description" content="The industrial quantum computing workflow: Define the business problem -> establish best classical baseline -> identify quantum formulation -> select hardware assumptions -> estimate logical resources -> translate to physical qubits and runtime -> assess fab feasibility -> verify value.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qcdeviceworkflow.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

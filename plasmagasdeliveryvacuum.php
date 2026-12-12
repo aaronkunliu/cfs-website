@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Gas Delivery and Vacuum | CFS Masterclasses">
     <meta property="og:description" content="Vacuum and gas delivery systems control precursor flow and chamber pressure with extreme precision. Mass flow controllers (MFCs), multi-zone gas distribution, turbomolecular pumps, dry roughing pumps, pendulum throttle valves, and conductance networks establish reproducible processing environments.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmagasdeliveryvacuum.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

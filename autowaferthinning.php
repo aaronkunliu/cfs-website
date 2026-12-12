@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automotive Wafer Thinning and Backside Processing | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring <50µm grinding, stress relief etching, temporary wafer bonding, Taiko edge-ring processing, backside laser annealing, and BSPDN power delivery.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autowaferthinning.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Vector Spaces | CFS Masterclasses">
     <meta property="og:description" content="A vector space is a collection of objects that can be added and scaled while satisfying defined axioms. Examples include coordinate vectors, polynomials, matrices, continuous functions, signals, and differential equation solutions.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/linearalgebravectorspaces.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

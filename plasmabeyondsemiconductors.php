@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Plasma Applications Beyond Semiconductors | CFS Masterclasses">
     <meta property="og:description" content="Plasma physics extends far beyond microelectronics into magnetic and inertial confinement fusion energy, space plasma propulsion (Hall and ion thrusters), industrial thermal coatings, aerospace re-entry shields, environmental PFAS remediation, plasma medicine, and astrophysics.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmabeyondsemiconductors.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

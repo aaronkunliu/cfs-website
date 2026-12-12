@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Cryogenic Engineering | CFS Masterclasses">
     <meta property="og:description" content="Cryogenic systems cool quantum processors to 10 mK using helium dilution refrigeration ($^3\text{He}/^4\text{He}$). Engineering constraints include stage thermal budgets, coaxial microwave wiring attenuation, superconducting filters, magnetic shielding, and cryo-CMOS heat loads.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/qccryogenicengineering.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

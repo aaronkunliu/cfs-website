@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Advanced FinFET and GAA Gate Route | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in 3D multi-gate transistor manufacturing: fin formation via self-aligned spacer patterning (SADP/SAQP), fin cut etch, dummy gate deposition, and nanosheet channel release for multi-gigabit 5G/6G modem DSP acceleration.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowfinfetgate.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

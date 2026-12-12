@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Embedded Flash (eFlash) & EEPROM Integration | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring split-gate and floating-gate eFlash, ultra-reliable tunnel oxides (8-10nm), inter-poly ONO dielectrics, on-chip high-voltage charge pumps, and 100k-cycle endurance.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotflowembeddedflash.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

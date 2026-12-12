@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Scattering | CFS Masterclasses">
     <meta property="og:description" content="Quantum scattering dictates carrier mobility, channel resistance, and Joule heating. Governed by Fermi's Golden Rule $\Gamma = (2\pi/\hbar)|\langle f|\hat{H}'|i\rangle|^2 \delta(E_f - E_i)$, mechanisms include acoustic/optical phonons, ionized impurities, surface roughness, and alloy disorder.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumscattering.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

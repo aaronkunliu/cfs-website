@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="SiGe Graded-Base Heteroepitaxy | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in ultra-high-vacuum CVD (UHV-CVD) and RPCVD selective epitaxy of nanometer-scale SiGe:C base with graded Germanium content (0% to 25%), creating an internal drift electric field accelerating electrons for fT/fmax > 350 GHz.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commflowsigebaseepi.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

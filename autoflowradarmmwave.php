@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="76–81 GHz Automotive Radar Modules | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in 76–81 GHz automotive radar fabrication: mmWave RF-CMOS and SiGe HBTs, low-noise amplifiers (LNA), mixers, FMCW chirp PLLs, power amplifiers, high-Q passives, and radar chirp linearity testing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowradarmmwave.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

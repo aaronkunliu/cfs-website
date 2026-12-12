@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="CMOS Protection & Via Interconnect Studs | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in CMOS passivation capping and MEMS-to-ASIC vertical interconnects: hermetic Si3N4/Al2O3 barrier layers, thermal isolation films for bolometers, contact via patterning, tungsten/metal interconnect studs, and CMP planarization.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/sensorflowcmosprotection.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

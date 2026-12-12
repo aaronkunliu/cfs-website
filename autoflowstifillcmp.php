@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="STI Gap Fill, Densification & CMP | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass in high-density plasma (HDP-CVD) and flowable CVD (FCVD) void-free oxide gap fill, steam densification anneal, selective ceria CMP planarization, hot phosphoric acid nitride strip, and defect review.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autoflowstifillcmp.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Survival and Reliability Analysis in R | CFS Masterclasses">
     <meta property="og:description" content="Survival and reliability analysis in R: Kaplan-Meier curves, Cox proportional hazards, parametric models, censoring schemes, Weibull failure analysis, and accelerated life testing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/rsurvivalreliability.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

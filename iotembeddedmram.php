@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Embedded MRAM Applications | CFS Masterclasses">
     <meta property="og:description" content="The physical principles and foundry integration of embedded Magnetoresistive RAM (eMRAM): Spin-Transfer Torque (STT-MRAM) and Spin-Orbit Torque (SOT-MRAM), nanoscale Magnetic Tunnel Junction (MTJ) pillars ($< 40\,\text{nm}$), CoFeB/MgO/CoFeB tunnel barrier spintronics, perpendicular magnetic anisotropy (PMA), BEOL integration below 400°C thermal budget, sub-10ns read/write latency, and infinite read endurance.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotembeddedmram.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

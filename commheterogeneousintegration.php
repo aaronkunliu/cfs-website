@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Semiconductor Platforms & Heterogeneous Integration | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive comparative masterclass evaluating Bulk CMOS, FinFET, FD-SOI, RF-SOI, SiGe BiCMOS, GaAs, GaN, InP, and heterogeneous multi-die 3D packaging for next-gen RF systems.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/commheterogeneousintegration.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

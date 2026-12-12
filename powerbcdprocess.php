@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="BCD Applications | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring BCD mixed-voltage architectures, LDMOS RESURF scaling, SOI deep trench isolation, negative flyback protection, and embedded MRAM smart PMICs.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/powerbcdprocess.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

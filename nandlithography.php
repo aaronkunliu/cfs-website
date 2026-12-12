@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Photolithography and Patterning | CFS Masterclasses">
     <meta property="og:description" content="Masterclass on photolithography and multi-patterning for 3D NAND: 193nm immersion (ArFi) lithography, extreme ultraviolet (EUV) patterning, self-aligned double patterning (SADP) and quadruple patterning (SAQP) for slits and bitlines, thick-film photoresist exposure ($> 5\,\mu\text{m}$), and overlay compensation through thick dielectric stacks.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandlithography.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

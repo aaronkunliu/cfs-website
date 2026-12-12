@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Customer Requirements | CFS Masterclasses">
     <meta property="og:description" content="Attending to customer power-performance-area-cost (PPAC) specs, AEC-Q100 automotive reliability criteria, design rule checks (DRC), and tape-out sign-off milestones.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/customerrequirements.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

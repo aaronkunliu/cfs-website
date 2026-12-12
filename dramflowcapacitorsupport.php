@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Capacitor Support Structure & Bracing | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass exploring multi-tier silicon nitride support patterning, support hole lithography, selective dry etching of support openings, mechanical brace formation, cross-cylinder lattice stability, and elimination of cylinder toppling/leaning before sacrificial mold removal.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/dramflowcapacitorsupport.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

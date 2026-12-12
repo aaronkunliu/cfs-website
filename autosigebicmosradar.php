@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Automotive SiGe BiCMOS Radar | CFS Masterclasses">
     <meta property="og:description" content="7-level masterclass covering SiGe HBT physics, fT/fmax > 400 GHz, Johnson's limit, high-power 77GHz radar PAs (Pout > +17 dBm), low noise figures, and 300m long-range sensing.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/autosigebicmosradar.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

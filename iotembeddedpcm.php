@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Embedded Phase-Change Memory Applications | CFS Masterclasses">
     <meta property="og:description" content="The material physics and process integration of embedded Phase-Change Memory (ePCM): rapid phase transitions in chalcogenide alloys ($\text{Ge}_2\text{Sb}_2\text{Te}_5$), sub-100ns molten-quench amorphization (RESET) and crystallization (SET), sub-micron heater electrode metallurgy (TiN, TaN), thermal cross-talk isolation between adjacent bitcells, resistance drift stabilization, and 28nm/18nm FD-SOI automotive microcontroller integration.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/iotembeddedpcm.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

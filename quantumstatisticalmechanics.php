@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Quantum Statistical Mechanics | CFS Masterclasses">
     <meta property="og:description" content="Quantum statistical mechanics connects microscopic quantum eigenvalues with macroscopic thermodynamics. The canonical partition function is $Z = \operatorname{Tr}(e^{-\beta\hat{H}})$, giving rise to Fermi-Dirac and Bose-Einstein distributions for indistinguishable particles.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/quantumstatisticalmechanics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

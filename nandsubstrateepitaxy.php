@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Starting Substrate and Epitaxy | CFS Masterclasses">
     <meta property="og:description" content="Comprehensive masterclass on epitaxy for 3D NAND: starting substrate epitaxial buffers, Selective Epitaxial Growth (SEG) for bottom channel plugs, dichlorosilane/silane CVD chemistry, hydrochloric acid (HCl) in-situ etch selectivity, and crystalline defect minimization at channel-to-substrate junctions.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/nandsubstrateepitaxy.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

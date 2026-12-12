@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Astrophysics and Cosmology | CFS Masterclasses">
     <meta property="og:description" content="Astrophysics and cosmology: physics of stars, galaxies, and the expanding universe; stellar nucleosynthesis, black holes, gravitational radiation, and aerospace chip hardening.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/physicsastrophysics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

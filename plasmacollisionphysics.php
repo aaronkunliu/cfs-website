@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Collision Physics | CFS Masterclasses">
     <meta property="og:description" content="Collision physics underpins all plasma phenomena. Spans elastic scattering, electronic excitation, ionization, dissociative attachment, charge exchange, and recombination, quantified by energy-dependent cross sections sigma(E) and rate coefficients.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/plasmacollisionphysics.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>

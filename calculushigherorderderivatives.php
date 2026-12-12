@@ -17,7 +17,7 @@ declare(strict_types=1);
     <meta property="og:title" content="Higher-Order Derivatives | CFS Masterclasses">
     <meta property="og:description" content="The second derivative f''(x) = d^2f/dx^2 describes the rate of change of the first derivative. Higher derivatives represent acceleration, jerk, snap, curvature, and system response dynamics.">
     <meta property="og:url" content="https://www.chipfoundryservices.com/calculushigherorderderivatives.php">
-    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=2">
+    <link rel="stylesheet" href="/assets/katex/katex.min.css?v=3">
     <script src="/assets/katex/katex.min.js"></script>
     <script src="/assets/katex/contrib/auto-render.min.js" onload="if(typeof renderMath==='function')renderMath();"></script>
     <style>
