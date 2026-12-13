@@ -89,9 +89,15 @@ if ($source === 'db' && !$mdContent) {
                 $row = $stmt->fetch(PDO::FETCH_ASSOC);
             }
         }
-        // 5) Fast FULLTEXT keyword match (replaces slow full-table LIKE scan)
+        // 5) Strip trailing numeric ID (e.g. /topic/expert-parallelism-moe-13771) or fast FULLTEXT keyword match
+        if (!$row && preg_match('/^(.+)-\d{2,}$/', $slug, $tm) && strlen($tm[1]) >= 4) {
+            $stmt = $pdo->prepare("SELECT slug FROM qa_responses WHERE slug = ? LIMIT 1");
+            $stmt->execute([$tm[1]]);
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        }
         if (!$row) {
-            $qWords = trim(str_replace('-', ' ', $slug));
+            $cleanSlug = preg_replace('/-\d{2,}$/', '', $slug);
+            $qWords = trim(str_replace('-', ' ', $cleanSlug));
             if ($qWords !== '') {
                 $stmt = $pdo->prepare("SELECT slug FROM qa_responses WHERE MATCH(keywords) AGAINST(? IN NATURAL LANGUAGE MODE) AND slug IS NOT NULL AND slug <> '' LIMIT 1");
                 $stmt->execute([$qWords]);

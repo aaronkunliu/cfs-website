@@ -85,7 +85,7 @@ if ($term !== null) {
     // Normalize trailing hyphens for fallback lookups (e.g. stripped parens).
     $term = rtrim($rawTerm, '-');
     if ($term === '') {
-        render_404($conn, '');
+        header('Location: https://www.chipfoundryservices.com/glossary.php', true, 301);
         exit;
     }
     if ($term !== $rawTerm && strlen($term) <= 255) {
@@ -138,10 +138,13 @@ if ($term !== null) {
         }
     }
 
-    // 5) Closest existing entry via fast resolver (also retries without trailing -2/-3).
+    // 5) Closest existing entry via fast resolver (also retries without trailing -2/-3 or leading <id>-<id>-).
     $best = resolve_best_slug($conn, $term);
     if ($best === null && preg_match('/^(.+)-[0-9]{1,2}$/', $term, $nm) && strlen($nm[1]) >= 4) {
         $best = resolve_best_slug($conn, $nm[1]);
+    }
+    if ($best === null && preg_match('/^\d+(?:-\d+)*-(.+)$/', $term, $dm) && strlen($dm[1]) >= 4) {
+        $best = resolve_best_slug($conn, $dm[1]);
     }
     if ($best !== null) {
         cfs_redirect_to_term($best, $rawTerm);
