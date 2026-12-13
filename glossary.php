@@ -179,7 +179,7 @@ function render_term_page(array $row, string $slug, mysqli $conn): void {
     // Canonical URL (points exact-duplicate rows to their primary canonical slug)
     $canonSlug = CFS_GLOSSARY_DUP_CANON[$slug] ?? $slug;
     $canonicalUrl = 'https://www.chipfoundryservices.com/glossary.php?term=' . htmlspecialchars(cfs_encode_slug($canonSlug), ENT_QUOTES, 'UTF-8');
-    $isThinRow = isset(CFS_GLOSSARY_THIN_SLUGS[$slug]) || mb_strlen(trim((string)$response), 'UTF-8') < 600;
+    $isThinRow = isset(CFS_GLOSSARY_THIN_SLUGS[$slug]) || mb_strlen(trim((string)$response), 'UTF-8') < 25000;
     $isOfftopicTerm = cfs_is_offtopic_glossary_slug($slug);
     $isNonIndexable = $isThinRow || $isOfftopicTerm;
     if ($isOfftopicTerm) {

@@ -48,7 +48,7 @@ echo "    <changefreq>weekly</changefreq>\n";
 echo "    <priority>0.8</priority>\n";
 echo "  </url>\n";
 
-$result = $conn->query("SELECT slug, created_at FROM qa_responses WHERE slug IS NOT NULL AND slug <> '' ORDER BY id");
+$result = $conn->query("SELECT slug, created_at FROM qa_responses WHERE slug IS NOT NULL AND slug <> '' AND CHAR_LENGTH(response) >= 25000 ORDER BY id");
 if ($result) {
     while ($row = $result->fetch_assoc()) {
         $rawSlug = (string)$row['slug'];
