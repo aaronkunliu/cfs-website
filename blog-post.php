@@ -86,6 +86,11 @@ if ($rawImg !== '' && preg_match('/^https?:\/\//i', $rawImg)) {
 .doc blockquote{border-left:3px solid #76b900;background:#141414;margin:16px 0;padding:12px 18px;color:#d6d6d6}
 .doc blockquote p{margin:0}
 .blog-cta-box{margin:32px 0 0;padding:22px 24px;background:#141414;border:1px solid #2a2a2a;border-left:5px solid #76b900;display:flex;flex-direction:column;gap:16px}
+.author-box{margin:30px 0 0;padding:18px 22px;background:#111;border:1px solid #242424;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.author-box-info{max-width:780px}
+.author-box-eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#76b900;margin-bottom:4px}
+.author-box h3{margin:0 0 6px;font-size:17px;color:#fff}
+.author-box p{margin:0;color:#bbb;font-size:14px;line-height:1.55}
 .blog-cta-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .blog-cta-box h3{margin:0 0 4px;font-size:18px;color:#fff}
 .blog-cta-box p{margin:0;color:#bbb;font-size:14.5px}
@@ -401,6 +406,21 @@ if (count($recSims) < 3) {
 echo $articleHtml;
 ?>
 </article>
+<?php
+$authorBioMap = [
+    'Kun Liu'      => 'Semiconductor manufacturing and process integration engineer focusing on EUV lithography, wafer fabrication, foundry economics, and yield modeling.',
+    'Michael Qiao' => 'AI hardware and systems architect covering LLM cluster training, inference optimization, memory hierarchy, and accelerator microarchitecture.',
+];
+$authorBio = $authorBioMap[(string)$post['author_name']] ?? 'Semiconductor process, chip design, and AI systems engineering editorial team at Chip Foundry Services LLC. Articles are technically reviewed for physical and architectural accuracy prior to publication.';
+?>
+<aside class="author-box" aria-label="About the author">
+  <div class="author-box-info">
+    <div class="author-box-eyebrow">Author &amp; Technical Review</div>
+    <h3><?= $author ?></h3>
+    <p><?= htmlspecialchars($authorBio, ENT_QUOTES, 'UTF-8') ?></p>
+  </div>
+  <a class="btn btn-o" href="/about/">Editorial Standards</a>
+</aside>
 <aside class="blog-cta-box" aria-label="Interactive engineering tools">
   <div class="blog-cta-head">
     <div>
