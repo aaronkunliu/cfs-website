@@ -57,10 +57,23 @@ function cfs_redirect_to_term(string $targetSlug, string $currentTerm): void {
 
 $term = isset($_GET['term']) ? $_GET['term'] : null;
 
+// Pages taken offline on purpose: answer 410 Gone instead of redirecting to a look-alike term.
+$cfsGone = ['applied-materials-applied-materials-semiconductor-equipment-amat-equipment-endura-pvd-producer-cvd-reflexion-cmp'];
+if (is_string($term) && in_array(rtrim(strtolower(trim($term)), '-'), $cfsGone, true)) {
+    http_response_code(410);
+    header('X-Robots-Tag: noindex');
+    echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page removed | Chip Foundry Services</title></head><body style="background:#0a0a0a;color:#fff;font-family:sans-serif;padding:4rem;text-align:center;"><h1>This page has been removed</h1><p><a href="/glossary.php" style="color:#76b900;">Browse the glossary</a></p></body></html>';
+    exit;
+}
+
 if ($term !== null) {
     // ─── TERM PAGE PATH ──────────────────────────────────────────────────────
     $rawTerm = trim((string)$term);
-    if ($rawTerm === '' || preg_match('/[\x00-\x1F\x7F]/', $rawTerm)) {
+    if ($rawTerm === '') {
+        header('Location: https://www.chipfoundryservices.com/glossary.php', true, 301);
+        exit;
+    }
+    if (preg_match('/[\x00-\x1F\x7F]/', $rawTerm)) {
         render_404($conn, '');
         exit;
     }
@@ -69,7 +82,7 @@ if ($term !== null) {
     //    without ever triggering a self-redirect loop).
     $row = null;
     if (strlen($rawTerm) <= 255) {
-        $stmt = $conn->prepare("SELECT id, slug, keywords, response FROM qa_responses WHERE slug = ? LIMIT 1");
+        $stmt = $conn->prepare("SELECT id, slug, keywords, response, created_at, last_updated FROM qa_responses WHERE slug = ? LIMIT 1");
         $stmt->bind_param('s', $rawTerm);
         $stmt->execute();
         $row = $stmt->get_result()->fetch_assoc();
@@ -77,7 +90,9 @@ if ($term !== null) {
     }
 
     if ($row) {
-        render_term_page($row, $row['slug'], $conn);
+        $exactSlug = (string)$row['slug'];
+        // cfs-noredirect-20261226: every existing slug shows its own content
+        render_term_page($row, $exactSlug, $conn);
         $conn->close();
         exit;
     }
@@ -180,18 +195,34 @@ function render_term_page(array $row, string $slug, mysqli $conn): void {
     $title = build_term_page_title($displayTitle);
 
     // Canonical URL (points exact-duplicate rows to their primary canonical slug)
-    $canonSlug = CFS_GLOSSARY_DUP_CANON[$slug] ?? $slug;
+    $canonSlug = in_array($slug, ['mixed-precision-2'], true) ? $slug : (CFS_GLOSSARY_DUP_CANON[$slug] ?? $slug);
     $canonicalUrl = 'https://www.chipfoundryservices.com/glossary.php?term=' . htmlspecialchars(cfs_encode_slug($canonSlug), ENT_QUOTES, 'UTF-8');
-    $isThinRow = isset(CFS_GLOSSARY_THIN_SLUGS[$slug]) || mb_strlen(trim((string)$response), 'UTF-8') < 25000;
+    $isThinRow = isset(CFS_GLOSSARY_THIN_SLUGS[$slug]) || mb_strlen(trim((string)$response), 'UTF-8') < 25000 || cfs_is_keyword_stuffed_glossary_slug($slug) || cfs_glossary_prose_words((string)$response) < 500;
     $isOfftopicTerm = cfs_is_offtopic_glossary_slug($slug);
     $isNonIndexable = $isThinRow || $isOfftopicTerm;
-    if ($isOfftopicTerm) {
+    if ($isNonIndexable) {
         header('X-Robots-Tag: noindex, nofollow');
     }
 
     // JSON-LD
     $definedTermJsonLd = emit_defined_term_jsonld($row, $slug);
     $breadcrumbJsonLd = emit_breadcrumb_jsonld($termName, $slug);
+
+    // Byline + dates (real DB values only; never fabricated)
+    $cfsValidDate = function($v) { $v = trim((string)$v); if ($v === '' || strpos($v, '0000') === 0) return null; $t = strtotime($v); return ($t && $t > 946684800) ? $t : null; };
+    $cfsPub = $cfsValidDate($row['created_at'] ?? '');
+    $cfsMod = $cfsValidDate($row['last_updated'] ?? '');
+    if ($cfsPub && $cfsMod && $cfsMod < $cfsPub) { $cfsMod = $cfsPub; }
+    $articleLd = [
+        '@context' => 'https://schema.org', '@type' => 'TechArticle',
+        'headline' => mb_substr(trim(strip_tags((string)$termName)), 0, 110, 'UTF-8'),
+        'mainEntityOfPage' => $canonicalUrl,
+        'author' => ['@type' => 'Person', 'name' => 'Kun Liu', 'url' => 'https://www.chipfoundryservices.com/about/#kun-liu', 'jobTitle' => 'Chief Executive Officer', 'alumniOf' => 'Harbin University of Science and Technology'],
+        'publisher' => ['@type' => 'Organization', 'name' => 'Chip Foundry Services LLC', 'url' => 'https://www.chipfoundryservices.com/'],
+    ];
+    if ($cfsPub) $articleLd['datePublished'] = date('Y-m-d', $cfsPub);
+    if ($cfsMod) $articleLd['dateModified'] = date('Y-m-d', $cfsMod);
+    $articleJsonLd = json_encode($articleLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
     // Related terms — internal links for crawl depth + topical clustering
     $relatedHtml = render_related_terms($conn, (int)$row['id'], $keywords, $slug);
@@ -210,7 +241,7 @@ function render_term_page(array $row, string $slug, mysqli $conn): void {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $titleAttr ?></title>
     <meta name="description" content="<?= $metaDescAttr ?>">
-    <?= cfs_robots($isOfftopicTerm ? 'noindex, nofollow' : ($isThinRow ? 'noindex, follow' : 'index, follow')) ?>
+    <?= cfs_robots($isNonIndexable ? 'noindex, nofollow' : 'index, follow') ?>
     <meta property="og:title" content="<?= $titleAttr ?>">
     <meta property="og:description" content="<?= $metaDescAttr ?>">
     <meta property="og:url" content="<?= $canonicalUrl ?>">
@@ -341,15 +372,43 @@ body{background:#0a0a0a;color:#d6d6d6}
 .definition .flow-node-sub{color:#9a9a9a}
 .definition .flow-arrow{color:#777}
 .definition .flow-loop{color:#76b900}
+.cfs-authorbox{font-size:.9rem;color:#aaa;border-top:1px solid #2a2a2a;margin:2rem 0 1rem;padding-top:1rem}.cfs-authorbox a{color:#ddd;text-decoration:underline}
+.cfs-byline{font-size:.88rem;color:#9a9a9a;margin:0 0 1.2rem}.cfs-byline a{color:#bbb;text-decoration:underline}
 .tool-cta{background:#141414;border-color:#2a2a2a}
 .tool-cta p{color:#bbb}
 .tool-cta h2{color:#f2f2f2}
 .cta-band{background:#000}
 @media (max-width:768px){.definition table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}.definition .math-block{padding:.85rem .9rem;font-size:.95rem}}
 @media (max-width:600px){.g-search input{height:48px}.g-search button{width:48px}.definition{font-size:16px}}
+/* cfs-flow-art-20261221: chip-art flowchart skin */
+.definition figure.kb-flowdiagram{counter-reset:cfsstep;position:relative;gap:2px;padding:20px 18px 22px;border-radius:24px;border:1px solid rgba(118,185,0,.28);background:radial-gradient(120% 80% at 50% 0%,rgba(118,185,0,.10),rgba(118,185,0,0) 60%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/28px 28px,#070b0a;box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.03),inset 0 0 60px rgba(118,185,0,.05);overflow:hidden}
+.definition figure.kb-flowdiagram::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,#76b900 20%,#4ade80 50%,#76b900 80%,transparent);opacity:.85}
+.definition .flow-group{counter-increment:cfsstep;position:relative;border-radius:20px;padding:16px 16px 18px;background:linear-gradient(155deg,#241c58 0%,#31287a 55%,#1f1a4d 100%);border:1px solid rgba(170,150,255,.38);box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 40px rgba(120,100,255,.10)}
+.definition .flow-group-head{margin-bottom:14px}
+.definition .flow-group-head::before{content:"STEP " counter(cfsstep,decimal-leading-zero);display:inline-block;margin-bottom:6px;padding:2px 11px;border-radius:999px;font:700 .68rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.16em;color:#0b1200;background:linear-gradient(90deg,#76b900,#a3e635);box-shadow:0 0 14px rgba(118,185,0,.55)}
+.definition .flow-group-title{font-size:1.12rem;letter-spacing:.01em;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.definition .flow-group-note{color:#cfcaf7}
+.definition .flow-node{position:relative;border:1px solid rgba(255,255,255,.10);border-left:4px solid #76b900;border-radius:14px;background:linear-gradient(180deg,#151a22,#0d1117);box-shadow:0 4px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07)}
+.definition .flow-node::after{content:"";position:absolute;right:10px;top:10px;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.9;box-shadow:0 0 10px currentColor}
+.definition .flow-node{color:#76b900}
+.definition .flow-node.flow-tone-green{color:#34d399;border-left-color:#34d399;background:linear-gradient(180deg,#134a38,#0c2f24)}
+.definition .flow-node.flow-tone-orange{color:#fb923c;border-left-color:#fb923c;background:linear-gradient(180deg,#593514,#3a2209)}
+.definition .flow-node.flow-tone-blue{color:#60a5fa;border-left-color:#60a5fa;background:linear-gradient(180deg,#14335c,#0c2140)}
+.definition .flow-node.flow-tone-red{color:#f87171;border-left-color:#f87171;background:linear-gradient(180deg,#5a1b1b,#3a0f0f)}
+.definition .flow-node.flow-tone-purple{color:#c084fc;border-left-color:#c084fc;background:linear-gradient(180deg,#3a2760,#241640)}
+.definition .flow-node-title{color:#f4f6f8;letter-spacing:.005em}
+.definition .flow-node-sub{color:#aeb7c2}
+.definition .flow-node.flow-tone-green .flow-node-title{color:#8cf0c6}.definition .flow-node.flow-tone-orange .flow-node-title{color:#fdc48e}.definition .flow-node.flow-tone-blue .flow-node-title{color:#a8cdfd}.definition .flow-node.flow-tone-red .flow-node-title{color:#fdb0b0}.definition .flow-node.flow-tone-purple .flow-node-title{color:#dfc0fe}
+.definition .flow-arrow{position:relative;color:#76b900;margin:0;padding:3px 0;filter:drop-shadow(0 0 5px rgba(118,185,0,.75))}
+.definition .flow-arrow svg{width:26px;height:26px;stroke-width:2.2}
+.definition .flow-group-cycle{counter-increment:cfsstep;background:linear-gradient(155deg,#241c58,#31287a 55%,#1f1a4d);border:1px solid rgba(170,150,255,.38);box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14)}
+.definition .flow-group-cycle .flow-group-head::before{content:"STEP " counter(cfsstep,decimal-leading-zero);display:inline-block;margin-bottom:6px;padding:2px 11px;border-radius:999px;font:700 .68rem/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.16em;color:#0b1200;background:linear-gradient(90deg,#76b900,#a3e635);box-shadow:0 0 14px rgba(118,185,0,.55)}
+.definition figure.kb-figure svg{border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.55),0 0 0 1px rgba(118,185,0,.22)}
+.definition .katex svg,.definition figure.kb-figure .katex svg{display:block;position:absolute;width:100%;height:inherit;max-width:none;border-radius:0;box-shadow:none}
 </style>
     <script type="application/ld+json"><?= $definedTermJsonLd ?></script>
     <script type="application/ld+json"><?= $breadcrumbJsonLd ?></script>
+    <script type="application/ld+json"><?= $articleJsonLd ?></script>
     <link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
     <script defer src="/assets/katex/katex.min.js"></script>
     <script defer src="/assets/katex/contrib/auto-render.min.js"></script>
@@ -373,7 +432,9 @@ $heroTitleHtml = strpos(trim($displayTitleHtml), ' ') !== false
 </div></section>
 <main class="wrap narrow doc">
     <article>
+        <p class="cfs-byline">By <a href="/about/#kun-liu">Kun Liu</a><?php if ($cfsPub): ?> &middot; Published <time datetime="<?= date('Y-m-d', $cfsPub) ?>"><?= date('F j, Y', $cfsPub) ?></time><?php endif; ?><?php if ($cfsMod && (!$cfsPub || date('Y-m-d',$cfsMod) !== date('Y-m-d',$cfsPub))): ?> &middot; Updated <time datetime="<?= date('Y-m-d', $cfsMod) ?>"><?= date('F j, Y', $cfsMod) ?></time><?php endif; ?> &middot; <a href="/contact/">Report a correction</a></p>
         <div class="definition"><?= md_to_html($response) ?></div>
+        <aside class="cfs-authorbox" aria-label="About the author"><strong>About the author:</strong> <a href="/about/#kun-liu">Kun Liu</a> is the CEO of Chip Foundry Services LLC. He holds a bachelor's degree in Automation from Harbin University of Science and Technology and has more than 22 years of semiconductor industry experience (2004&ndash;2026).</aside>
     </article>
     <?php if (!$isNonIndexable): ?><?= cfs_ad() ?><?php endif; ?>
     <?php $toolCta = get_contextual_tool_cta($slug, $keywords); ?>
@@ -441,40 +502,31 @@ function fetch_related_terms(mysqli $conn, int $id, string $keywords, string $se
     $collect = function ($res) use (&$out, $limit, $selfSlug) {
         while ($res && ($x = $res->fetch_assoc())) {
             if (count($out) >= $limit) break;
-            $s = $x['slug'];
+            $s = (string)$x['slug'];
             if ($s === '' || $s === $selfSlug || isset($out[$s])) continue;
-            $pk = trim(explode(',', $x['keywords'])[0]);
-            if ($pk === '') $pk = $x['keywords'];
+            if (isset(CFS_GLOSSARY_DUP_CANON[$s]) || isset(CFS_GLOSSARY_THIN_SLUGS[$s])) continue;
+            if (cfs_is_low_value_glossary_row($s, (string)($x['response'] ?? ''))) continue;
+            $pk = trim(explode(',', (string)$x['keywords'])[0]);
+            if ($pk === '') $pk = (string)$x['keywords'];
             $out[$s] = $pk;
         }
     };
 
-    // Tier 1 — relevance ranked
-    if ($stmt = $conn->prepare(
-        "SELECT slug, keywords FROM qa_responses
-         WHERE id <> ? AND slug IS NOT NULL AND slug NOT LIKE 'tmpslug-%'
-           AND MATCH(keywords) AGAINST(? IN NATURAL LANGUAGE MODE) LIMIT 12")) {
-        $stmt->bind_param('is', $id, $keywords);
-        $stmt->execute();
-        $collect($stmt->get_result());
-        $stmt->close();
+    // Fast in-memory match over cached curated flagship entries (avoids 350MB BLOB scan)
+    $terms = array_filter(array_map('trim', preg_split('/[\s,]+/', strtolower($keywords)) ?: []), fn($w) => strlen($w) >= 3);
+    $scored = [];
+    foreach (cfs_get_curated_glossary_entries($conn) as $item) {
+        $s = (string)($item['slug'] ?? '');
+        if ($s === '' || $s === $selfSlug || (int)($item['id'] ?? 0) === $id) continue;
+        $hay = strtolower($s . ' ' . (string)($item['keywords'] ?? ''));
+        $score = 0;
+        foreach ($terms as $t) { if (strpos($hay, $t) !== false) $score++; }
+        if ($score > 0) $scored[] = [$score, $s, (string)($item['keywords'] ?? '')];
     }
-
-    // Tier 2 — prefix fallback
-    if (count($out) < $limit) {
-        $primary = trim(explode(',', $keywords)[0]);
-        if ($primary !== '') {
-            $like = $primary . ',%';
-            if ($stmt = $conn->prepare(
-                "SELECT slug, keywords FROM qa_responses
-                 WHERE id <> ? AND slug IS NOT NULL AND slug NOT LIKE 'tmpslug-%'
-                   AND keywords LIKE ? LIMIT 20")) {
-                $stmt->bind_param('is', $id, $like);
-                $stmt->execute();
-                $collect($stmt->get_result());
-                $stmt->close();
-            }
-        }
+    usort($scored, fn($a, $b) => $b[0] <=> $a[0]);
+    foreach (array_slice($scored, 0, $limit) as $row) {
+        $pk = trim(explode(',', $row[2])[0]) ?: $row[2];
+        $out[$row[1]] = $pk;
     }
     return $out;
 }
@@ -538,6 +590,51 @@ function cfs_i18n_block(): string {
 HTML;
 }
 
+/**
+ * Return the curated, high-depth, indexable flagship glossary entries
+ * (exact same quality gate as glossary-sitemap.php), cached on disk.
+ */
+function cfs_get_curated_glossary_entries(mysqli $conn): array {
+    $cacheFile = __DIR__ . '/inc/glossary_curated_cache.json';
+    if (is_file($cacheFile) && filesize($cacheFile) > 500) {
+        $decoded = json_decode((string)@file_get_contents($cacheFile), true);
+        if (is_array($decoded) && !empty($decoded)) {
+            return $decoded;
+        }
+    }
+    $items = [];
+    $res = $conn->query(
+        "SELECT id, slug, keywords, response FROM qa_responses
+         WHERE slug IS NOT NULL AND slug <> '' AND CHAR_LENGTH(slug) <= 95 AND CHAR_LENGTH(response) >= 25000
+         ORDER BY slug ASC"
+    );
+    if ($res) {
+        while ($r = $res->fetch_assoc()) {
+            $s = (string)$r['slug'];
+            $resp = (string)$r['response'];
+            if ($s === '' || isset(CFS_GLOSSARY_DUP_CANON[$s]) || isset(CFS_GLOSSARY_THIN_SLUGS[$s])) continue;
+            if (cfs_is_low_value_glossary_row($s, $resp)) continue;
+            $items[] = [
+                'id' => (int)$r['id'],
+                'slug' => $s,
+                'keywords' => (string)$r['keywords'],
+                'snippet' => make_snippet($resp),
+            ];
+        }
+        $res->free();
+    }
+    if (!empty($items)) {
+        $json = json_encode($items, JSON_UNESCAPED_UNICODE);
+        if ($json !== false) {
+            $tmpFile = $cacheFile . '.tmp.' . getmypid();
+            @file_put_contents($tmpFile, $json);
+            @chmod($tmpFile, 0644);
+            @rename($tmpFile, $cacheFile);
+        }
+    }
+    return $items;
+}
+
 function render_index_page(mysqli $conn): void {
     $domain = isset($_GET['domain']) ? $_GET['domain'] : '';
     $letter = isset($_GET['letter']) ? strtoupper($_GET['letter']) : '';
@@ -548,75 +645,52 @@ function render_index_page(mysqli $conn): void {
     $rawPageParam = isset($_GET['page']) ? intval($_GET['page']) : 1;
     $page = max(1, $rawPageParam);
     $perPage = 50;
-    $offset = ($page - 1) * $perPage;
 
-    // Build query
-    $where = [];
-    $params = [];
-    $types = '';
+    // Browse ONLY curated, high-depth, indexable flagship engineering guides
+    // (full term database remains directly searchable via ?term=).
+    $allCurated = cfs_get_curated_glossary_entries($conn);
+    $semiTerms = ['semiconductor', 'lithography', 'wafer', 'chip', 'fabrication', 'etch', 'deposition', 'metrology', 'packaging', 'foundry', 'cmos', 'finfet', 'gaa', 'cvd', 'ald', 'pvd', 'cmp', 'silicon', 'epitaxy', 'transistor', 'photonic', 'spintronic', 'plasma', 'hall', 'quantum'];
+    $aiTerms = ['ai', 'machine learning', 'neural', 'transformer', 'llm', 'training', 'model', 'diffusion', 'attention', 'lora', 'reinforcement', 'gradient', 'clustering', 'privacy', 'fine-tuning', 'rag', 'hallucination', 'jailbreak', 'embedding', 'bandit', 'markov'];
 
-    // Only index rows with a valid, non-empty slug to guarantee all links are resolvable
-    $where[] = "slug IS NOT NULL AND slug <> ''";
-
-    if ($domain === 'semiconductor') {
-        $where[] = "(keywords LIKE '%semiconductor%' OR keywords LIKE '%lithography%' OR keywords LIKE '%wafer%' OR keywords LIKE '%chip%' OR keywords LIKE '%fabrication%' OR keywords LIKE '%etching%' OR keywords LIKE '%deposition%' OR keywords LIKE '%metrology%' OR keywords LIKE '%packaging%' OR keywords LIKE '%foundry%')";
-    } elseif ($domain === 'ai') {
-        $where[] = "(keywords LIKE '%ai%' OR keywords LIKE '%machine learning%' OR keywords LIKE '%neural%' OR keywords LIKE '%transformer%' OR keywords LIKE '%llm%' OR keywords LIKE '%training%' OR keywords LIKE '%model%' OR keywords LIKE '%diffusion%')";
+    $filtered = [];
+    foreach ($allCurated as $item) {
+        $hay = strtolower($item['keywords'] . ' ' . str_replace('-', ' ', $item['slug']));
+        if ($domain === 'semiconductor') {
+            $ok = false;
+            foreach ($semiTerms as $kw) {
+                if (strpos($hay, $kw) !== false) { $ok = true; break; }
+            }
+            if (!$ok) continue;
+        } elseif ($domain === 'ai') {
+            $ok = false;
+            foreach ($aiTerms as $kw) {
+                if (strpos($hay, $kw) !== false) { $ok = true; break; }
+            }
+            if (!$ok) continue;
+        }
+        if ($letter && strlen($letter) === 1) {
+            $firstChar = strtoupper(substr(ltrim($item['keywords']), 0, 1));
+            if ($firstChar !== $letter) continue;
+        }
+        $filtered[] = $item;
     }
 
-    if ($letter && strlen($letter) === 1) {
-        $where[] = "keywords LIKE ?";
-        $params[] = strtolower($letter) . '%';
-        $types .= 's';
-    }
-
-    $whereClause = count($where) > 0 ? 'WHERE ' . implode(' AND ', $where) : '';
-
-    // Get total count
-    $countSql = "SELECT COUNT(*) as total FROM qa_responses $whereClause";
-    $countStmt = $conn->prepare($countSql);
-    if ($types) {
-        $countStmt->bind_param($types, ...$params);
-    }
-    $countStmt->execute();
-    $totalRows = $countStmt->get_result()->fetch_assoc()['total'];
-    $totalPages = ceil($totalRows / $perPage);
-    $countStmt->close();
-    $isOutOfRange = ($rawPageParam < 1) || ($totalPages > 0 && $page > (int)$totalPages) || ($totalRows == 0);
+    $totalRows = count($filtered);
+    $totalPages = max(1, (int)ceil($totalRows / $perPage));
+    $isOutOfRange = ($rawPageParam < 1) || ($totalRows > 0 && $page > $totalPages) || ($totalRows === 0);
     if ($isOutOfRange) {
         http_response_code(404);
     }
-    $page = min($page, max(1, (int)$totalPages));
+    $page = min($page, $totalPages);
     $offset = ($page - 1) * $perPage;
-
-    // Get entries — page the ordering keys ONLY (no response) so the
-    // ORDER BY/LIMIT sort never carries the large response column, then
-    // fetch response for just this page's rows via the primary key. (Looking
-    // this up by `slug` instead would miss the ~40% of rows whose slug
-    // column is still NULL pending backfill, leaving their preview blank.)
-    $sql = "SELECT id, keywords, slug FROM qa_responses $whereClause ORDER BY slug LIMIT ?, ?";
-    $stmt = $conn->prepare($sql);
-    $allParams = array_merge($params, [$offset, $perPage]);
-    $allTypes = $types . 'ii';
-    $stmt->bind_param($allTypes, ...$allParams);
-    $stmt->execute();
-    $pageRes  = $stmt->get_result();
-    $pageRows = [];
-    $pageIds = [];
-    while ($pr = $pageRes->fetch_assoc()) {
-        $pageRows[] = $pr;
-        $pageIds[] = (int)$pr['id'];
-    }
-    $stmt->close();
+    $pageRows = array_slice($filtered, $offset, $perPage);
     $respById = [];
-    if (!empty($pageIds)) {
-        $ph = implode(',', array_fill(0, count($pageIds), '?'));
-        $rstmt = $conn->prepare("SELECT id, response FROM qa_responses WHERE id IN ($ph)");
-        $rstmt->bind_param(str_repeat('i', count($pageIds)), ...$pageIds);
-        $rstmt->execute();
-        $rres = $rstmt->get_result();
-        while ($x = $rres->fetch_assoc()) { $respById[(int)$x['id']] = $x['response']; }
-        $rstmt->close();
+    foreach ($pageRows as $pr) {
+        $respById[(int)$pr['id']] = $pr['snippet'];
+    }
+    $isFacetedOrPaginatedEarly = ($domain !== '' || $letter !== '' || $page > 1 || $isOutOfRange);
+    if ($isFacetedOrPaginatedEarly) {
+        header('X-Robots-Tag: noindex, follow');
     }
 
     $domainTitle = $domain ? ucfirst($domain) : 'All Topics';
@@ -653,7 +727,7 @@ function render_index_page(mysqli $conn): void {
     };
     ?>
     <link rel="canonical" href="<?= htmlspecialchars($canonUrl, ENT_QUOTES, 'UTF-8') ?>">
-    <?= cfs_head_common(!$isOutOfRange) ?>
+    <?= cfs_head_common(!$isFacetedOrPaginated && !$isOutOfRange) ?>
     <style>
 .g-search{display:flex;max-width:none;width:100%;margin-top:18px;background:#141414;border:2px solid #333;transition:border-color .15s}
 .g-search:focus-within{border-color:var(--g)}
@@ -729,7 +803,7 @@ body{background:#0a0a0a;color:#d6d6d6}
         <?php endforeach; ?>
         <a href="<?= htmlspecialchars(CFS_G . ($domain ? "?domain=$domain" : ''), ENT_QUOTES, 'UTF-8') ?>" class="<?= !$letter ? 'active' : '' ?>">All</a>
     </nav>
-    <div class="gstats">Page <?= $page ?> of <?= $totalPages ?> &middot; <?= number_format($totalRows) ?> entries</div>
+    <div class="gstats">Showing <?= count($pageRows) ?> of <?= $totalRows ?> curated engineering guides &middot; Page <?= $page ?> of <?= $totalPages ?></div>
     <div class="entries">
         <?php foreach ($pageRows as $i => $row):
             $entrySlug = !empty($row['slug']) ? $row['slug'] : null;
@@ -745,9 +819,9 @@ body{background:#0a0a0a;color:#d6d6d6}
                     <h3><?= htmlspecialchars(format_term_display_title($primaryKw)) ?></h3>
                 <?php endif; ?>
                 <?php if ($restKw !== ''): ?><p class="kw"><?= htmlspecialchars($restKw) ?></p><?php endif; ?>
-                <p><?= htmlspecialchars(make_snippet($row['response'])) ?></p>
+                <p><?= htmlspecialchars((string)($row['snippet'] ?? make_snippet((string)($row['response'] ?? '')))) ?></p>
             </article>
-            <?php if ($i === 9 && !$isOutOfRange): ?></div><?= cfs_ad() ?><div class="entries"><?php endif; ?>
+            <?php if ($i === 9 && !$isFacetedOrPaginated && !$isOutOfRange): ?></div><?= cfs_ad() ?><div class="entries"><?php endif; ?>
         <?php endforeach; ?>
     </div>
     <?php if ($totalPages > 1): ?>
@@ -861,21 +935,19 @@ function resolve_best_slug(mysqli $conn, string $term): ?string {
 
 function render_404(mysqli $conn, ?string $term = null): void {
     http_response_code(404);
+    header('X-Robots-Tag: noindex, follow');
     $suggestions = [];
     if ($term !== null && strlen($term) >= 2) {
-        // Find up to 6 plausible alternatives for a helpful "did you mean".
-        $escLike = addcslashes($conn->real_escape_string($term), '%_');
-        $stmt = $conn->prepare("SELECT slug, keywords FROM qa_responses WHERE (slug LIKE ? OR keywords LIKE ?) AND slug IS NOT NULL AND slug <> '' ORDER BY LENGTH(slug) ASC, slug ASC LIMIT 6");
-        $like = '%' . $escLike . '%';
-        $stmt->bind_param('ss', $like, $like);
-        $stmt->execute();
-        $res = $stmt->get_result();
-        while ($r = $res->fetch_assoc()) {
-            if (!empty($r['slug'])) {
-                $suggestions[] = $r;
+        // Fast in-memory suggestion lookup over cached curated entries
+        $needle = strtolower($term);
+        foreach (cfs_get_curated_glossary_entries($conn) as $item) {
+            if (count($suggestions) >= 6) break;
+            $s = (string)($item['slug'] ?? '');
+            $kw = (string)($item['keywords'] ?? '');
+            if ($s !== '' && (stripos($s, $needle) !== false || stripos($kw, $needle) !== false)) {
+                $suggestions[] = ['slug' => $s, 'keywords' => $kw];
             }
         }
-        $stmt->close();
     }
     $isSearch = preg_match('/\s/u', (string)$term)
         || (!preg_match('/^[a-z0-9()]([a-z0-9()\-]{0,198}[a-z0-9()])?$/', (string)$term) && !empty($suggestions));
