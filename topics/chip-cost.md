@@ -238,7 +238,7 @@ $$
 
 **Parameters:**
 
-- Node: TSMC 5nm
+- Node: Foundry B 5nm
 - Die size: 600mm²
 - Wafer cost: $17,000
 - Defect density: $D_0 = 0.12$ /cm²
@@ -363,7 +363,7 @@ $$
 \text{Revenue Required} \approx \frac{\$15B + \$5B}{0.40} = \$50B+ \text{ annually}
 $$
 
-Only TSMC, Samsung, and Intel can sustain this investment level.
+Only Foundry B, Samsung, and Intel can sustain this investment level.
 
 **Foundry Model Economics**
 

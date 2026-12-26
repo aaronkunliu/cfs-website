@@ -81,7 +81,7 @@
 
 **Industry Development:**
 - **Research Phase**: universities (Stanford, Berkeley, Purdue, Notre Dame) and imec; fundamental research; physics understanding
-- **Early Development**: Intel, TSMC, Samsung researching; 5-10 year timeline; NC-FET for ultra-low-power logic
+- **Early Development**: Intel, Foundry B, Samsung researching; 5-10 year timeline; NC-FET for ultra-low-power logic
 - **Equipment**: Applied Materials, Lam Research developing ALD tools for HfZrO₂; KLA developing ferroelectric metrology
 - **Standardization**: IEEE working group on steep-slope devices; modeling standards; measurement protocols; ecosystem development
 

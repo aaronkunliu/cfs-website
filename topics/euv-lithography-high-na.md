@@ -55,14 +55,14 @@
 - **ROI**: for 2nm/1nm production, High-NA essential; no viable alternative; cost justified by market demand for leading-edge chips; foundries committed
 
 **Deployment Timeline:**
-- **2023**: first High-NA systems delivered to Intel, TSMC, Samsung; installation and qualification; initial process development
+- **2023**: first High-NA systems delivered to Intel, Foundry B, Samsung; installation and qualification; initial process development
 - **2024**: process development and yield ramp; resist and materials optimization; first test wafers; learning phase
 - **2025**: pilot production for 2nm node; limited volume; yield improvement; supply chain ramp
 - **2026+**: high-volume manufacturing for 2nm and beyond; multiple fabs; industry-wide adoption; mature technology
 
 **Vendor and Industry Ecosystem:**
 - **ASML**: sole supplier of High-NA EUV systems (EXE:5000 series); $5B+ development investment; 10+ years development; first systems shipping
-- **Foundries**: Intel, TSMC, Samsung committed; multi-billion dollar investments; new fabs designed for High-NA; competitive advantage
+- **Foundries**: Intel, Foundry B, Samsung committed; multi-billion dollar investments; new fabs designed for High-NA; competitive advantage
 - **Materials**: JSR, Tokyo Ohka, Shin-Etsu developing High-NA resists; improved resolution and sensitivity; critical for success
 - **Metrology**: KLA, Applied Materials, Onto Innovation providing High-NA metrology; overlay, CD, defect inspection; essential for yield
 

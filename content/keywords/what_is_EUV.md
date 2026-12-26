@@ -199,11 +199,11 @@ Technology Node Progression
 
 Timeline of EUV Adoption:
 ─────────────────────────────────────────────────────────────
-2019    │ 7nm (N7+)     │ TSMC, Samsung    │ Single EUV layer
-2020    │ 5nm (N5)      │ TSMC, Samsung    │ ~14 EUV layers
-2022    │ 3nm (N3)      │ TSMC, Samsung    │ ~20+ EUV layers
-2024    │ 2nm (N2)      │ Intel, TSMC      │ High-NA EUV
-2025+   │ A14/1.4nm     │ TSMC             │ High-NA EUV
+2019    │ 7nm (N7+)     │ Foundry B, Samsung    │ Single EUV layer
+2020    │ 5nm (N5)      │ Foundry B, Samsung    │ ~14 EUV layers
+2022    │ 3nm (N3)      │ Foundry B, Samsung    │ ~20+ EUV layers
+2024    │ 2nm (N2)      │ Intel, Foundry B      │ High-NA EUV
+2025+   │ A14/1.4nm     │ Foundry B             │ High-NA EUV
 ─────────────────────────────────────────────────────────────
 
 

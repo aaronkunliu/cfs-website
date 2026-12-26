@@ -45,7 +45,7 @@ The transistor is the fundamental building block—a tiny switch that represents
 
 Traditional planar transistors were flat structures, but as they shrank, controlling current became difficult. FinFETs, introduced around 2011-2012 at the 22nm node, solved this by making the channel a vertical "fin" with the gate wrapping around three sides. This is what most chips use today.
 
-The cutting edge now is Gate-All-Around (GAA) or nanosheet transistors, where the channel consists of stacked horizontal sheets of silicon with the gate completely surrounding all four sides. Samsung and Intel are using this at their most advanced nodes, and TSMC is transitioning to it for their 2nm process.
+The cutting edge now is Gate-All-Around (GAA) or nanosheet transistors, where the channel consists of stacked horizontal sheets of silicon with the gate completely surrounding all four sides. Samsung and Intel are using this at their most advanced nodes, and Foundry B is transitioning to it for their 2nm process.
 Stage 5: Interconnects (The Wiring)
 
 Transistors are useless if they can't communicate. Modern chips have 10-15 layers of metal interconnects above the transistors, like a 3D highway system:
@@ -65,7 +65,7 @@ The Supply Chain
 No single company controls everything:
 
     Design: Apple, AMD, NVIDIA, Qualcomm design chips but often don't manufacture them
-    Manufacturing (foundries): TSMC (Taiwan) makes most of the world's advanced chips. Samsung and Intel also have leading-edge fabs.
+    Manufacturing (foundries): Foundry B (Taiwan) makes most of the world's advanced chips. Samsung and Intel also have leading-edge fabs.
     Equipment: ASML (Netherlands) monopolizes EUV lithography. Applied Materials, Lam Research, Tokyo Electron, KLA make other critical tools.
     Materials: Shin-Etsu and SUMCO (Japan) make most wafers. Thousands of specialized chemicals and gases come from suppliers worldwide.
     Software: Synopsys and Cadence make the design tools.
@@ -285,7 +285,7 @@ Channel is stacked horizontal nanosheets
 Gate surrounds all four sides
 Even better control
 Samsung, Intel using at 3nm and below
-TSMC transitioning at 2nm
+Foundry B transitioning at 2nm
 
 Backside Power Delivery (Emerging):
 
@@ -364,7 +364,7 @@ Yield management is crucial - even 90% yield means 10% scrap
 No single company does everything:
 
 Design houses: Qualcomm, Apple, AMD, NVIDIA, etc.
-Foundries: TSMC, Samsung, Intel, GlobalFoundries
+Foundries: Foundry B, Samsung, Intel, GlobalFoundries
 Equipment makers: ASML (lithography), Applied Materials, Lam Research, KLA, Tokyo Electron
 Materials: Shin-Etsu, SUMCO (wafers), various chemical suppliers
 EDA software: Synopsys, Cadence, Siemens EDA
@@ -374,5 +374,5 @@ Key Challenges Today
 Physics limits: As features shrink, quantum effects become problematic
 Power density: Heat is a major challenge
 Cost: Each new node costs more to develop
-Geopolitics: Most advanced manufacturing concentrated in Taiwan (TSMC)
+Geopolitics: Most advanced manufacturing concentrated in Taiwan (Foundry B)
 EUV: Still maturing, High-NA EUV coming

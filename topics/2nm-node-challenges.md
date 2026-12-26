@@ -91,7 +91,7 @@
 - **Etch Tools**: Lam Research, Applied Materials; anisotropic etch for contacts, vias, trenches; selectivity >20:1 required
 
 **Industry Readiness:**
-- **TSMC**: N2 node production 2025; GAA nanosheets; conservative approach; proven reliability focus; largest volume
+- **Foundry B**: N2 node production 2025; GAA nanosheets; conservative approach; proven reliability focus; largest volume
 - **Samsung**: 2nm production 2025-2026; forksheet transistors; aggressive roadmap; early adopter; smaller volume
 - **Intel**: Intel 20A (2nm-class) production 2024; GAA + backside PDN; very aggressive; high risk; foundry business
 - **China**: SMIC 5-10 years behind; limited by equipment access; geopolitical constraints; domestic market focus
@@ -116,7 +116,7 @@
 
 **Timeline and Milestones:**
 - **2024**: Intel 20A production start; first 2nm-class node; high risk; limited volume
-- **2025**: TSMC N2 production start; Samsung 2nm production start; volume ramp begins
+- **2025**: Foundry B N2 production start; Samsung 2nm production start; volume ramp begins
 - **2026**: volume production at all three; yield improvement; cost reduction; broader adoption
 - **2027**: mature 2nm; >95% yield; cost parity with 3nm on per-transistor basis; mainstream adoption
 

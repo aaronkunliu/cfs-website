@@ -59,12 +59,13 @@ $buf .= "    <changefreq>weekly</changefreq>\n";
 $buf .= "    <priority>0.8</priority>\n";
 $buf .= "  </url>\n";
 
-$cachedItems = json_decode((string)@file_get_contents(__DIR__ . '/inc/glossary_curated_cache.json'), true);
-if (is_array($cachedItems) && !empty($cachedItems)) {
-    foreach ($cachedItems as $row) {
+// cfs-sitemap-db-20261226: read rows from the database (the curated list has no page text)
+$res = $conn->query("SELECT slug, response, created_at FROM qa_responses WHERE slug IS NOT NULL AND slug <> '' AND CHAR_LENGTH(response) >= 25000", MYSQLI_USE_RESULT);
+if ($res) {
+    while ($row = $res->fetch_assoc()) {
         $rawSlug = (string)$row['slug'];
         if ($rawSlug === '') continue;
-        if (isset(CFS_GLOSSARY_DUP_CANON[$rawSlug])) continue;
+        if (isset(CFS_GLOSSARY_DUP_CANON[$rawSlug]) && $rawSlug !== 'mixed-precision-2') continue;
         if (isset(CFS_GLOSSARY_THIN_SLUGS[$rawSlug])) continue;
         if (cfs_is_low_value_glossary_row($rawSlug, (string)($row['response'] ?? ''))) continue;
 

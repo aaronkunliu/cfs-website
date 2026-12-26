@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Security and Access Control | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Security and Access Control: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. The complete discipline of operating system security: DAC vs MAC, Bell-LaPadula multilevel security, SELinux Type Enforcement, W^X/NX bit, ASLR, KPTI speculative side-channel mitigations, POSIX capabilities, seccomp-bpf, TPM 2.0, Secure Boot, LUKS, Intel SGX/SEV confidential computing, and CHERI hardware capabilities.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/securityaccesscontrol.php">

@@ -74,7 +74,7 @@
 
 **Industry Implementation:**
 - **Intel**: strain engineering at all nodes; Ge channel for pMOS at Intel 18A (1.8nm); exploring III-V for nMOS; aggressive roadmap
-- **TSMC**: strain engineering at N5, N3, N2; conservative on alternative materials; focusing on strain optimization and interface engineering
+- **Foundry B**: strain engineering at N5, N3, N2; conservative on alternative materials; focusing on strain optimization and interface engineering
 - **Samsung**: strain engineering at 3nm GAA; researching Ge and III-V for future nodes; balanced approach
 - **imec**: pioneering alternative channel materials; demonstrated Ge, III-V, 2D materials; industry collaboration for future nodes
 

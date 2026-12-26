@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Vector Databases | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Vector Databases: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Vector databases for AI embeddings and semantic search: dense indexing, HNSW, IVF-PQ, and hybrid search.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/vectordatabases.php">

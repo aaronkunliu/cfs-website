@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-adsense-account" content="ca-pub-9945226907839992">
+<meta name="robots" content="noindex, nofollow">
     <title>Time to Market Strategy | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Time to Market Strategy: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Architecting hyper-velocity semiconductor execution from concept to revenue: market window economics, pre-verified third-party IP qualification, shift-left hardware emulation, continuous physical verification, Tape-Out Review (TOR) sign-off, and rapid first-silicon bring-up.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/timetomarket.php">
@@ -637,7 +637,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:600px){.cfs2-ad{padding:0 16px}.cfs2-in{padding:0 16px}.cfs2-brand{font-size:15.5px}.cfs2-brand img{width:30px;height:30px}.cfs2-top{grid-template-columns:1fr 1fr}}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
-</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+</style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -888,7 +888,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 2.3</div>
                 <h3>IP Qualification & Foundry PDK Matching</h3>
-                <p>You cannot simply take an IP block designed for TSMC 7nm and drop it into an Intel 3nm chip. Transistor physics, layer thicknesses, and design rules are completely different!</p>
+                <p>You cannot simply take an IP block designed for Foundry B 7nm and drop it into an Intel 3nm chip. Transistor physics, layer thicknesses, and design rules are completely different!</p>
                 <p>Engineers must verify that the IP is <strong>Silicon-Proven</strong> on the exact foundry process node and metal stack being used. Using unproven IP is the number one cause of silicon respins.</p>
                 <ul>
                     <li><strong>PDK Alignment:</strong> Process Design Kit version matching between IP vendor and target foundry.</li><li><strong>Test Chip Silicon Proven:</strong> Demanding lab test reports showing the IP running on real test wafers.</li>
@@ -1346,7 +1346,7 @@ html,body{overflow-x:clip}
                 <div class="ro-val" id="ttm5_sha256">VERIFIED (SHA-256 Match)</div>
             </div>            <div class="readout-item">
                 <div class="ro-label">Foundry Dispatch Action</div>
-                <div class="ro-val" id="ttm5_action">Transmit OASIS to TSMC CyberShuttle</div>
+                <div class="ro-val" id="ttm5_action">Transmit OASIS to Foundry B CyberShuttle</div>
             </div>
                 </div>
             </div>
@@ -2125,7 +2125,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
-<div class="cfs2-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><footer class="cfs2-ftr">
+<footer class="cfs2-ftr">
   <div class="cfs2-in">
     <div class="cfs2-top">
       <div class="cfs2-about"><a class="cfs2-brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>

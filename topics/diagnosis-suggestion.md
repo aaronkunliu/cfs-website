@@ -84,7 +84,7 @@
 
 **Synthesis Planning**:
 - **Task**: Design chemical synthesis routes for drug candidates.
-- **Method**: Retrosynthesis AI (IBM RXN, Synthia).
+- **Method**: Retrosynthesis AI (Company C RXN, Synthia).
 - **Benefit**: Faster, more efficient synthesis pathways.
 
 **AI Techniques**

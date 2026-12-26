@@ -50,7 +50,7 @@
 
 **Industry Adoption:**
 - **DRAM**: SK Hynix, Samsung, Micron use DSA for 18nm and below; high-volume production; proven technology; cost-effective
-- **Logic**: Intel explored DSA for fin patterning; TSMC evaluated for via layers; limited adoption due to defectivity concerns; niche applications
+- **Logic**: Intel explored DSA for fin patterning; Foundry B evaluated for via layers; limited adoption due to defectivity concerns; niche applications
 - **3D NAND**: potential for word line patterning; under development; challenges in thick film patterning; future opportunity
 - **Future Outlook**: DSA niche technology for cost-sensitive applications; EUV adoption reduces DSA need for logic; DRAM remains strong application
 

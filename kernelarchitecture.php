@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Kernel Architecture | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Kernel Architecture: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. The foundational core of system software engineering: kernel space vs user space privileges, hardware privilege rings, monolithic architectures, IPC-driven microkernels, capability security proofs, exokernel library OS design, and hyper-lean unikernels.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/kernelarchitecture.php">

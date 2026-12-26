@@ -85,7 +85,7 @@
 - **Variability**: process variation affects reliability; ML must model statistical behavior
 
 **Commercial Adoption:**
-- **Leading-Edge**: Intel, TSMC, Samsung using ML for reliability; internal tools; competitive advantage
+- **Leading-Edge**: Intel, Foundry B, Samsung using ML for reliability; internal tools; competitive advantage
 - **Automotive**: reliability critical; ML for lifetime prediction; 15-20 year targets; growing adoption
 - **EDA Vendors**: Synopsys, Cadence, Ansys integrating ML; production-ready; growing adoption
 - **Startups**: several startups developing ML-reliability solutions; niche market

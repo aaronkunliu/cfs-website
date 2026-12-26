@@ -7,7 +7,7 @@ $staticFallbackPosts = [
         'slug'        => 'what-is-euv-lithography',
         'title'       => 'What is EUV Lithography? Complete Guide',
         'category'    => 'Fab & Process',
-        'excerpt'     => 'Learn how Extreme Ultraviolet (EUV) lithography works, why ASML is the only manufacturer, and how it enables 3nm and 2nm chips at TSMC, Intel, and Samsung.',
+        'excerpt'     => 'Learn how Extreme Ultraviolet (EUV) lithography works, why ASML is the only manufacturer, and how it enables 3nm and 2nm chips at Foundry B, Intel, and Samsung.',
         'author_name' => 'Kun Liu',
         'created_at'  => '2026-12-03 10:00:00',
         'pinned'      => 0,
@@ -24,17 +24,6 @@ $staticFallbackPosts = [
         'pinned'      => 0,
         'pin_order'   => 0,
         'custom_url'  => '/blog/how-to-train-llm.php',
-    ],
-    [
-        'slug'        => 'tsmc-vs-intel-vs-samsung',
-        'title'       => 'TSMC vs Intel vs Samsung: Foundry Comparison',
-        'category'    => 'Industry & Supply Chain',
-        'excerpt'     => 'Compare the top 3 semiconductor foundries: TSMC, Intel, and Samsung. Process nodes, technology, customers, market share, and the 2nm transition.',
-        'author_name' => 'Kun Liu',
-        'created_at'  => '2026-12-02 10:00:00',
-        'pinned'      => 0,
-        'pin_order'   => 0,
-        'custom_url'  => '/blog/tsmc-vs-intel-vs-samsung.php',
     ],
 ];
 
@@ -129,7 +118,7 @@ $pageDesc = $activeCat !== ''
 <meta property="og:description" content="<?= $pageDesc ?>">
 <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8') ?>">
 <meta property="og:image" content="https://www.chipfoundryservices.com/og-image.png">
-<meta name="google-adsense-account" content="ca-pub-9945226907839992">
+<?php if ($isIndexable): ?><meta name="google-adsense-account" content="ca-pub-9945226907839992"><?php endif; ?>
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/assets/cfs-favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/cfs-icon-32.png" sizes="32x32" type="image/png">
@@ -138,7 +127,7 @@ $pageDesc = $activeCat !== ''
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/cfs-v2.css?v=11">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
+<?php if ($isIndexable): ?><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><?php endif; ?>
 <style>
 .blog-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid var(--l2)}
 .blog-cats{display:flex;gap:8px;flex-wrap:wrap}
@@ -229,7 +218,7 @@ $pageDesc = $activeCat !== ''
   <?php if ($page < $totalPages): ?><a href="<?= $mkPageUrl($page + 1) ?>">Next →</a><?php endif; ?>
 </nav>
 <?php endif; ?>
-<div class="ad-wrap"><!-- cfs-home-responsive blog --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div></main>
+<?php if ($isIndexable): ?><div class="ad-wrap"><!-- cfs-home-responsive blog --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><?php endif; ?></main>
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr-top">

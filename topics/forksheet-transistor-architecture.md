@@ -56,7 +56,7 @@
 **Industry Development:**
 - **imec Leadership**: imec demonstrated first forksheet devices in 2019; continues development for 2nm and beyond; industry collaboration
 - **Samsung**: announced forksheet for 2nm node (2025-2026 production); follows GAA at 3nm; aggressive roadmap
-- **TSMC**: evaluating forksheet for future nodes; currently focused on standard GAA for 2nm; may adopt for 1nm or beyond
+- **Foundry B**: evaluating forksheet for future nodes; currently focused on standard GAA for 2nm; may adopt for 1nm or beyond
 - **Intel**: exploring forksheet as part of RibbonFET evolution; potential for Intel 18A (1.8nm) or beyond
 
 **Cost and Economics:**

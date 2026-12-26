@@ -1,6 +1,6 @@
 # Fan-Out Wafer-Level Packaging (FOWLP)
 
-**Keywords**: fan out wafer level packaging,fowlp technology,embedded wafer level,info package tsmc,fan out process flow
+**Keywords**: fan out wafer level packaging,fowlp technology,embedded wafer level,info package foundry b,fan out process flow
 
 ---
 
@@ -14,7 +14,7 @@
 
 **Technology Variants:**
 - **eWLB (Infineon/STATS ChipPAC)**: first-generation FOWLP; single die per package; 2-3 RDL layers; 40μm line/space; used for power management ICs and RF transceivers; production since 2009
-- **InFO (TSMC Integrated Fan-Out)**: advanced FOWLP with 2-10μm line/space; 4-5 RDL layers; supports multiple dies (logic + memory) and passive components; used in Apple A-series and M-series processors; production since 2016
+- **InFO (Foundry B Integrated Fan-Out)**: advanced FOWLP with 2-10μm line/space; 4-5 RDL layers; supports multiple dies (logic + memory) and passive components; used in Apple A-series and M-series processors; production since 2016
 - **InFO-PoP (Package-on-Package)**: InFO base package with memory package stacked on top; combines fan-out logic with high-density memory; total package height <1mm; used in iPhone and iPad processors
 - **FOPLP (Fan-Out Panel-Level Package)**: fan-out on 510×515mm or 600×600mm panels instead of wafers; 4-9× larger area enables cost reduction; pilot production by ASE, Deca Technologies, and Nepes
 

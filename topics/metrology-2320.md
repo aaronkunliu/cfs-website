@@ -234,9 +234,7 @@ $$
 
 And the optical admittance:
 
-$$
-\eta_j = \begin{cases} \tilde{n}_j \cos\theta_j & \text{(s-pol)} \\ \frac{\tilde{n}_j}{\cos\theta_j} & \text{(p-pol)} \end{cases}
-$$
+$$\eta_j^{(s)} = \tilde{n}_j \cos\theta_j \quad \text{(s-pol)}, \qquad \eta_j^{(p)} = \frac{\tilde{n}_j}{\cos\theta_j} \quad \text{(p-pol)}$$
 
 **Total system matrix:**
 
@@ -260,9 +258,7 @@ $$
 
 **Tauc-Lorentz Model (for amorphous semiconductors):**
 
-$$
-\varepsilon_2(E) = \begin{cases} \frac{A E_0 C (E - E_g)^2}{(E^2 - E_0^2)^2 + C^2 E^2} \cdot \frac{1}{E} & E > E_g \\ 0 & E \leq E_g \end{cases}
-$$
+$$\varepsilon_2(E) = \frac{A E_0 C (E - E_g)^2}{(E^2 - E_0^2)^2 + C^2 E^2} \cdot \frac{1}{E} \quad (E > E_g), \qquad \varepsilon_2(E) = 0 \quad (E \leq E_g)$$
 
 With $\varepsilon_1$ obtained via Kramers-Kronig relations:
 

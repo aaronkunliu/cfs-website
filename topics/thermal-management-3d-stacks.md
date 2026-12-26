@@ -28,7 +28,7 @@
 - **Concept**: microchannels (50-200μm width, 100-500μm depth) etched in Si; coolant (water, dielectric fluid) flows through channels; direct liquid cooling removes >500 W/cm² heat flux
 - **Channel Design**: parallel channels with inlet/outlet manifolds; channel width optimized for pressure drop vs heat transfer; aspect ratio 2:1 to 5:1 (depth:width) maximizes heat transfer
 - **Integration**: channels etched in backside of each die or in interposer; TSVs route signals and power around channels; requires hermetic sealing to prevent leakage
-- **Performance**: water cooling achieves 0.01-0.05 K·cm²/W thermal resistance; 10-100× better than air cooling; enables >100 W per die in 3D stacks; demonstrated by IBM, EPFL, and Georgia Tech
+- **Performance**: water cooling achieves 0.01-0.05 K·cm²/W thermal resistance; 10-100× better than air cooling; enables >100 W per die in 3D stacks; demonstrated by Company C, EPFL, and Georgia Tech
 
 **Floorplanning and Design:**
 - **Thermal-Aware Floorplanning**: place high-power blocks (CPU cores, GPU shaders) on bottom die closest to heat sink; place low-power blocks (SRAM, I/O) on top dies; reduces peak temperature by 20-40°C

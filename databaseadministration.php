@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Database Administration | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Database Administration: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Installation, configuration, monitoring, backup, recovery, migration, capacity planning, and performance tuning.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/databaseadministration.php">

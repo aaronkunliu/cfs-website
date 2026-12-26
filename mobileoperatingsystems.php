@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Mobile Operating Systems | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Mobile Operating Systems: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. The definitive masterclass in mobile operating system engineering: Android (AOSP, Linux kernel modifications, Binder IPC, Android Runtime ART, Zygote, SurfaceFlinger, Project Treble, Low-Memory Killer Daemon LMKD) and iOS/iPadOS (XNU/Darwin microkernel, Mach IPC, Cocoa Touch, Metal, SpringBoard, Jetsam, Secure Enclave Processor SEP), touch latency optimization, thermal budgeting, background execution limits, and biometric security.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/mobileoperatingsystems.php">

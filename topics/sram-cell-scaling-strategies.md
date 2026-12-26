@@ -98,8 +98,8 @@
 
 **Industry Implementations:**
 - **Intel**: aggressive SRAM scaling; buried power rails at Intel 4; 8T cells for critical caches; read/write assist circuits
-- **TSMC**: conservative SRAM scaling; proven reliability; 6T cells with assist; N3 and N2 use buried power rails
-- **Samsung**: similar to TSMC; 3nm GAA enables smaller cells; forksheet at 2nm for further scaling
+- **Foundry B**: conservative SRAM scaling; proven reliability; 6T cells with assist; N3 and N2 use buried power rails
+- **Samsung**: similar to Foundry B; 3nm GAA enables smaller cells; forksheet at 2nm for further scaling
 - **ARM**: SRAM IP with multiple configurations; optimized for different applications; includes assist circuits and redundancy
 
 **Application-Specific Strategies:**

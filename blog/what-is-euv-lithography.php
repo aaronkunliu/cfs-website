@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What is EUV Lithography? Complete Guide | Chip Foundry Services</title>
-<meta name="description" content="Learn how Extreme Ultraviolet (EUV) lithography works, why ASML is the only manufacturer, and how it enables 3nm and 2nm chips at TSMC, Intel, and Samsung.">
+<meta name="description" content="Learn how Extreme Ultraviolet (EUV) lithography works, why ASML is the only manufacturer, and how it enables 3nm and 2nm chips at Foundry B, Intel, and Samsung.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.chipfoundryservices.com/blog/what-is-euv-lithography.php">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Chip Foundry Services">
 <meta property="og:title" content="What is EUV Lithography? Complete Guide | Chip Foundry Services">
-<meta property="og:description" content="Learn how Extreme Ultraviolet (EUV) lithography works, why ASML is the only manufacturer, and how it enables 3nm and 2nm chips at TSMC, Intel, and Samsung.">
+<meta property="og:description" content="Learn how Extreme Ultraviolet (EUV) lithography works, why ASML is the only manufacturer, and how it enables 3nm and 2nm chips at Foundry B, Intel, and Samsung.">
 <meta property="og:url" content="https://www.chipfoundryservices.com/blog/what-is-euv-lithography.php">
 <meta property="og:image" content="https://www.chipfoundryservices.com/og-image.png">
 <meta name="google-adsense-account" content="ca-pub-9945226907839992">
@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/cfs-v2.css?v=11">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
-<meta name="keywords" content="EUV lithography, extreme ultraviolet, ASML, semiconductor manufacturing, photolithography, 3nm, 2nm, TSMC, Intel, Samsung">
+<meta name="keywords" content="EUV lithography, extreme ultraviolet, ASML, semiconductor manufacturing, photolithography, 3nm, 2nm, Foundry B, Intel, Samsung">
 <meta property="article:published_time" content="">
 <script type="application/ld+json">{
         "@context": "https://schema.org",
@@ -141,7 +141,7 @@
             
             <p>Only three companies have EUV capability:</p>
             
-            <h3>1. TSMC (Taiwan)</h3>
+            <h3>1. Foundry B (Taiwan)</h3>
             <p>The world leader, manufacturing chips for Apple, NVIDIA, AMD, and Qualcomm. Uses EUV extensively for 5nm and 3nm, with N2 (2nm-class) now in volume production.</p>
             
             <h3>2. Samsung (South Korea)</h3>
@@ -160,7 +160,7 @@
                 <li>Cost: <span class="highlight">$380 million per machine</span></li>
             </ul>
             
-            <p>Intel received the first High-NA EUV machine in late 2023 for R&D. TSMC and Samsung are following.</p>
+            <p>Intel received the first High-NA EUV machine in late 2023 for R&D. Foundry B and Samsung are following.</p>
             
             <h2>Geopolitical Implications</h2>
             
@@ -194,7 +194,6 @@
             <div class="related">
                 <h3>Related Articles</h3>
                 <div class="related-links">
-                    <a href="/blog/tsmc-vs-intel-vs-samsung.php">TSMC vs Intel vs Samsung: Foundry Comparison</a>
                     <a href="/glossary.php?letter=E">Glossary: Terms starting with E</a>
                 </div>
             </div>
@@ -203,7 +202,7 @@
 <div class="ad-wrap"><!-- cfs-home-responsive article --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 <aside class="cta-band"><div><h3>Explore 29,000+ technical terms</h3><p>Definitions for chip manufacturing, devices and AI, with diagrams and equations.</p></div>
 <div class="acts"><a class="btn btn-g" href="/glossary.php?domain=semiconductor">Open the glossary <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a></div></aside>
-<nav class="related" aria-label="More articles"><div class="related-title">More articles</div><div class="chips-l"><a href="/blog/how-to-train-llm.php">How to Train an LLM: Step-by-Step Guide</a><a href="/blog/tsmc-vs-intel-vs-samsung.php">TSMC vs Intel vs Samsung: Foundry Comparison</a></div></nav>
+<nav class="related" aria-label="More articles"><div class="related-title">More articles</div><div class="chips-l"><a href="/blog/how-to-train-llm.php">How to Train an LLM: Step-by-Step Guide</a></div></nav>
 </main>
 <footer class="ftr">
   <div class="wrap">

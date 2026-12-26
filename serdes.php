@@ -1,6 +1,6 @@
 <?php
 // SerDes / die-to-die link-budget simulator — customer-facing page.
-// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs
+// Heavy lifting runs on the Chip Foundry Services server: this page POSTs
 // the per-lane data rate, the modulation (NRZ / PAM4), the channel class
 // (on-package interposer / organic substrate / long-reach PCB) and reach, the
 // number of lanes, the bump pitch and shoreline, the TX swing, the FEC choice,
@@ -22,7 +22,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>SerDes &amp; Die-to-Die Link-Budget Simulator — NRZ vs PAM4, Channel Insertion Loss, Eye/Q/BER, FEC Coding Gain, pJ/bit &amp; Beachfront Bandwidth | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/serdes">
-<meta name="description" content="Run a high-speed SerDes link-budget simulation in your browser — computed on the Chip Foundry Services compute pool. Close (or fail to close) a die-to-die or board lane: a rate R with b bits/symbol runs at baud R/b and Nyquist baud/2; channel insertion loss IL=reach*(k_skin*sqrt(f)+k_diel*f) shrinks the received swing; the eye is swing/(levels-1); noise is the RSS of crosstalk, residual ISI and a thermal floor; Q=half-eye/noise gives raw BER=erfc(Q/√2), and RS-FEC (KP4) buys coding gain down to 1e-15. Model NRZ vs PAM4, on-package interposer / organic / long-reach PCB channels, link margin in dB, pJ/bit and lane power, the beachfront lane fit at a given bump pitch, and the fastest rate a channel can carry — the signal-integrity trade-offs behind UCIe/BoW chiplet links, 112G/224G PAM4 and OIF-CEI, at Intel, TSMC, AMD, Nvidia, Marvell, Broadcom and Synopsys.">
+<meta name="description" content="Run a high-speed SerDes link-budget simulation in your browser — computed on the Chip Foundry Services server. Close (or fail to close) a die-to-die or board lane: a rate R with b bits/symbol runs at baud R/b and Nyquist baud/2; channel insertion loss IL=reach*(k_skin*sqrt(f)+k_diel*f) shrinks the received swing; the eye is swing/(levels-1); noise is the RSS of crosstalk, residual ISI and a thermal floor; Q=half-eye/noise gives raw BER=erfc(Q/√2), and RS-FEC (KP4) buys coding gain down to 1e-15. Model NRZ vs PAM4, on-package interposer / organic / long-reach PCB channels, link margin in dB, pJ/bit and lane power, the beachfront lane fit at a given bump pitch, and the fastest rate a channel can carry — the signal-integrity trade-offs behind UCIe/BoW chiplet links, 112G/224G PAM4 and OIF-CEI, at Intel, Foundry B, AMD, Nvidia, Marvell, Broadcom and Synopsys.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -312,6 +312,20 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:600px){.cfs2-ad{padding:0 16px}.cfs2-in{padding:0 16px}.cfs2-brand{font-size:15.5px}.cfs2-brand img{width:30px;height:30px}.cfs2-top{grid-template-columns:1fr 1fr}}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/assets/cfs-sim-dark.css?v=4"><script src="/assets/cfs-md.js?v=3"></script>
+<style>
+  .guide{ margin-top:20px; line-height:1.65; font-size:15px; }
+  .guide h2{ font-size:19px; margin:26px 0 8px; } .guide h2:first-child{ margin-top:0; }
+  .guide h3{ font-size:15px; margin:16px 0 4px; }
+  .guide a{ color:#76b900; }
+  .guide .katex-display{ overflow-x:auto; overflow-y:hidden; padding:4px 0; }
+  .guide .tbl{ overflow-x:auto; } .guide .tbl table{ min-width:520px; margin-top:6px; }
+  .guide summary{ cursor:pointer; font-weight:600; margin:8px 0; }
+  .guide .chart svg{ display:block; width:100%; max-width:680px; margin:0 auto; }
+  .guide .ax{ font-size:12px; color:inherit; line-height:22px; }
+  .guide .byline{ font-size:12.5px; color:#a3a3a3; }
+
+.kb-tablewrap{ overflow-x:auto; max-width:100%; position:relative; }
+</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -325,21 +339,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 <div class="wrap">
   <h1>SerDes &amp; Die-to-Die Link-Budget Simulator</h1>
   <p class="lede">
-    Model <b>whether a high-speed serial lane closes its link budget &mdash; and how fast you can push it</b>
-    &mdash; then run it: the simulation executes on the Chip Foundry Services compute pool. A lane at rate
-    <code>R</code> with <code>b</code> bits/symbol runs at baud <code>R/b</code>, Nyquist <code>baud/2</code>;
-    <b>PAM4</b> (b=2) halves that frequency vs <b>NRZ</b> &mdash; less channel loss &mdash; but splits the swing
-    into 3 sub-eyes a third the height. <b>Channel insertion loss</b>
-    <code>IL = reach&middot;(k<sub>skin</sub>&radic;f + k<sub>diel</sub>f)</code> shrinks the received swing to
-    <code>V<sub>tx</sub>&middot;10<sup>-IL/20</sup></code>; the vertical eye is <code>swing/(levels-1)</code>.
-    <b>Noise</b> is the RSS of <b>crosstalk</b> (worse at tight bump pitch), <b>residual ISI</b> that
-    equalization cannot cancel, and a <b>thermal floor</b>. <code>Q = half-eye / noise</code> gives raw
-    <code>BER = &frac12;&thinsp;erfc(Q/&radic;2)</code>, and <b>RS-FEC (KP4)</b> corrects a raw BER up to
-    ~2.4e-4 down to 1e-15 &mdash; a <b>coding gain</b> that lowers the required Q. <b>Link margin</b> =
-    <code>20&middot;log<sub>10</sub>(Q / Q<sub>req</sub>)</code> dB; &ge;0 means the link closes. The node
-    returns the insertion loss, eye and Q, the raw and post-FEC BER, the <b>margin</b>, the <b>pJ/bit</b> and
-    lane power, the <b>beachfront lane fit</b>, the <b>fastest rate the channel carries</b>, and the operating
-    <b>regime</b>. Reduced-order educational model. See also the
+    Chips send data to each other one bit after another down very fast wires. The faster and farther you send, the weaker the signal gets. This simulator shows whether a link still works, how much energy it uses and how fast it could go. It is a simplified teaching model. See also the
     <a href="/chiplet">chiplet packaging</a>,
     <a href="/specdec">speculative-decoding</a>, <a href="/moe">Mixture-of-Experts</a>,
     <a href="/flashattention">FlashAttention</a>, <a href="/quantization">quantization</a>,
@@ -348,7 +348,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
     <a href="/power">power &amp; thermal</a>, <a href="/transistor">transistor I-V</a>,
     <a href="/thermal">thermal</a>, <a href="/yield">die-yield</a> and
     <a href="/lithography">lithography</a> simulators and the
-    <a href="/edge/">compute-pool status</a>.
+    <a href="/edge/">server status</a>.
   </p>
 
   <div class="grid">
@@ -370,8 +370,8 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
       <label>Channel <span class="val" id="v_ch">On-package interposer</span></label>
       <input type="range" id="channel_type" min="1" max="3" step="1" value="1">
 
-      <label>Channel reach <span class="val" id="v_reach">20 mm</span></label>
-      <input type="range" id="reach_mm" min="1" max="300" step="1" value="20">
+      <label>Channel reach <span class="val" id="v_reach">5 mm</span></label>
+      <input type="range" id="reach_mm" min="1" max="300" step="1" value="5">
 
       <label>Number of lanes <span class="val" id="v_lanes">16</span></label>
       <input type="range" id="num_lanes" min="1" max="512" step="1" value="16">
@@ -394,9 +394,9 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
     <!-- ============ results ============ -->
     <div class="card">
       <div class="viz" id="viz1"><svg viewBox="0 0 600 360" id="svg1"></svg></div>
-      <div class="vizcap"><b>Link margin vs lane data rate.</b> Each bar is the closing margin (dB) at a standard rate on your channel: it shrinks as higher rates raise the Nyquist frequency and insertion loss, and goes <b>negative</b> once the eye closes. The dashed line marks <b>0 dB</b> (break-even) and &#9647; marks your rate; bars are green where the link closes, red where it fails &mdash; the fastest green bar is near the <b>optimal rate</b></div>
+      <div class="vizcap"><b>Link margin vs lane data rate.</b> Each bar is the closing margin (dB) at a standard rate on your channel: it shrinks as higher rates raise the Nyquist frequency and insertion loss, and goes <b>negative</b> once the eye closes. The dashed line marks <b>0 dB</b> (break-even) and the outlined bar is your rate; bars are green where the link closes, red where it fails &mdash; the fastest green bar is near the <b>optimal rate</b></div>
       <div class="viz" id="viz2"><svg viewBox="0 0 600 240" id="svg2"></svg></div>
-      <div class="vizcap">Left: <b>insertion loss vs channel reach</b> &mdash; loss climbs with length until it crosses the dashed <b>loss budget</b> where margin hits zero (&#9647; marks your reach). Right: the <b>eye &amp; noise budget</b> &mdash; how open the received eye is, the crosstalk and ISI share of the noise, and the <b>shoreline lane utilization</b></div>
+      <div class="vizcap">Left: <b>insertion loss vs channel reach</b> &mdash; loss climbs with length until it crosses the dashed <b>loss budget</b> where margin hits zero (the dot marks your reach). Right: the <b>eye &amp; noise budget</b> &mdash; how much signal reaches the receiver, the crosstalk and ISI share of the noise, and the <b>shoreline lane utilization</b></div>
       <div id="err" class="err" style="display:none"></div>
       <div id="verdict" class="verdict" style="display:none"></div>
       <table id="metrics"><tbody></tbody></table>
@@ -407,7 +407,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <!-- ============ knowledge-base explanation ============ -->
   <div class="card kb" id="kb" style="display:none">
     <h2>What these results mean</h2>
-    <p class="src">Explanatory text pulled live from the <a href="/glossary.php">CFS knowledge base</a>.</p>
+    <p class="src">Kun Liu, Chief Executive Officer, Chip Foundry Services LLC.</p>
     <div class="kb-body" id="kbBody"></div>
   </div>
 
@@ -415,7 +415,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
     <b>Developer API</b> — same simulation over HTTP (load-balanced across the pool):
     <pre>curl -X POST https://www.chipfoundryservices.com/edge/serdes \
   -H "Content-Type: application/json" \
-  -d '{"data_rate_gbps":112,"modulation":2,"channel_type":1,"reach_mm":20,
+  -d '{"data_rate_gbps":112,"modulation":2,"channel_type":1,"reach_mm":5,
        "num_lanes":16,"lane_pitch_um":45,"shoreline_mm":8,"tx_swing_mvppd":800,
        "fec":1,"crosstalk_coeff":0.02,"noise_floor_mv":1.5}'</pre>
     Returns JSON with <code>outputs</code> (format, modulation, channel, baud_gbd, nyquist_ghz,
@@ -474,6 +474,15 @@ document.querySelectorAll(".preset").forEach(el=>{
 syncLabels();
 
 function fmt(n, d=1){ return Number(n).toLocaleString(undefined,{maximumFractionDigits:d}); }
+function errLong(x){
+  if(x<=1.01e-15) return "fewer than 1 in a quadrillion bits";
+  const n=1/x, f=(v,u)=>"1 in "+Number(v.toPrecision(2)).toLocaleString()+u+" bits";
+  return n>=1e12 ? f(n/1e12," trillion") : n>=1e9 ? f(n/1e9," billion") : n>=1e6 ? f(n/1e6," million") : f(n,"");
+}
+function errShort(x){
+  if(x<=1.01e-15) return "almost none";
+  const n=1/x; return "1 in "+(n>=1e12?Math.round(n/1e12)+"T":n>=1e9?Math.round(n/1e9)+"B":n>=1e6?Math.round(n/1e6)+"M":Number(n.toPrecision(2)).toLocaleString());
+}
 function fmtSig(n){
   const a = Math.abs(n);
   if(a===0) return "0";
@@ -534,7 +543,7 @@ function drawRouting(r){
   kv("margin (your rate)", fmt(o.margin_db,1)+" dB", o.link_closes ? "#0a7a43" : "#c0392b");
   kv("Q  vs required", fmt(o.q_factor,1)+" / "+fmt(o.q_required,1), o.q_factor>=o.q_required ? "#0a7a43" : "#c0392b");
   kv("insertion loss", fmt(o.insertion_loss_db,1)+" dB", "#16181d");
-  kv("post-FEC BER", o.post_fec_ber.toExponential(0), o.link_closes ? "#0a7a43" : "#c0392b");
+  kv("errors left", errShort(o.post_fec_ber), o.link_closes ? "#0a7a43" : "#c0392b");
   kv("fastest rate", fmt(o.optimal_rate_gbps,0)+" Gb/s", "#0a7a43");
   kv("shoreline use", fmt(o.shoreline_use_percent,0)+"%", o.beachfront_limited ? "#9a6b00" : "#0a7a43");
   parts.push(`<text x="${((padL+VW-padR)/2).toFixed(1)}" y="${(VH-4).toFixed(1)}" fill="#6b7280" font-size="11" text-anchor="middle">lane data rate (Gb/s) &mdash; ${o.modulation} on ${o.channel}</text>`);
@@ -660,14 +669,14 @@ function drawBudget(r){
   parts.push(`<text x="${gap}" y="18" fill="#6b7280" font-size="10">dB</text>`);
   // right: eye / noise-split / shoreline budget bars
   const rx = gap*2+w;
-  parts.push(`<text x="${(rx+w/2).toFixed(1)}" y="${(y0-4).toFixed(1)}" fill="#16181d" font-size="11" font-weight="600" text-anchor="middle">Eye, noise split &amp; shoreline</text>`);
+  parts.push(`<text x="${(rx+w/2).toFixed(1)}" y="${(y0-4).toFixed(1)}" fill="#16181d" font-size="11" font-weight="600" text-anchor="middle">Signal, noise and chip edge</text>`);
   budgetBars(parts, {x0:rx, y0:y0+6, w:w, h:h-6})([
-    {k:"Eye opening",        v:o.eye_open_percent,       color:o.eye_open_percent<20 ? "#c0392b" : "#07C160"},
+    {k:"Signal received",       v:o.eye_open_percent,       color:o.eye_open_percent<20 ? "#c0392b" : "#07C160"},
     {k:"Crosstalk share",    v:p.xt_share,               color:"#e0821a"},
     {k:"ISI share",          v:p.isi_share,              color:"#8a63d2"},
     {k:"Shoreline use",      v:o.shoreline_use_percent,  color:o.beachfront_limited ? "#c0392b" : "#3f78c4"},
   ]);
-  parts.push(`<text x="${(rx+w/2).toFixed(1)}" y="${(y0+h+24).toFixed(1)}" fill="#6b7280" font-size="10" text-anchor="middle">eye opening, noise variance split &amp; beachfront use</text>`);
+  parts.push(`<text x="${(rx+w/2).toFixed(1)}" y="${(y0+h+24).toFixed(1)}" fill="#6b7280" font-size="10" text-anchor="middle">signal received, noise sources, edge use</text>`);
   $("viz2").innerHTML = '<svg viewBox="0 0 '+VW+' '+VH+'" width="100%" xmlns="http://www.w3.org/2000/svg" id="svg2">'+parts.join("")+'</svg>';
 }
 // ================= end replaced block =================
@@ -683,8 +692,8 @@ function showMetrics(r){
     ["Eye height (per sub-eye)", fmt(o.eye_height_mv,1)+" mV"],
     ["Crosstalk / ISI / noise rms", fmt(o.crosstalk_rms_mv,2)+" / "+fmt(o.isi_rms_mv,2)+" / "+fmt(o.noise_rms_mv,2)+" mV"],
     ["Q factor vs required", fmt(o.q_factor,2)+" / "+fmt(o.q_required,2)],
-    ["Raw BER (pre-FEC)", o.raw_ber.toExponential(1)],
-    ["Post-FEC BER", o.post_fec_ber.toExponential(1)+(o.fec_coding_gain_db>0?"  (+"+fmt(o.fec_coding_gain_db,1)+" dB coding gain)":"")],
+    ["Errors before correction", errLong(o.raw_ber)],
+    ["Errors after correction", errLong(o.post_fec_ber)+(o.fec_coding_gain_db>0?"  (+"+fmt(o.fec_coding_gain_db,1)+" dB coding gain)":"")],
     ["Link margin", fmt(o.margin_db,1)+" dB"+(o.link_closes?" (closes)":" (fails)")],
     ["Loss budget (IL + margin)", fmt(o.loss_budget_db,1)+" dB"],
     ["Energy per bit", fmt(o.pj_per_bit,2)+" pJ/bit"],
@@ -701,12 +710,17 @@ function showMetrics(r){
 
   const v = $("verdict");
   v.style.display = "block";
-  v.textContent = "Result: " + o.verdict;
-  if(/^link-closes/.test(o.verdict)){ v.style.background="#e7f7ee"; v.style.color="#0a7a43"; }
-  else if(/^link-fails/.test(o.verdict)){ v.style.background="#fdecea"; v.style.color="#c0392b"; }
+  const good = o.link_closes && !o.beachfront_limited && o.total_power_w <= 20 && o.margin_db >= 2;
+  const head = !o.link_closes ? "The link does not work." : o.beachfront_limited ? "Too many lanes for the chip edge."
+    : o.total_power_w > 20 ? "Works, but uses a lot of power." : o.margin_db < 2 ? "Works, with little to spare." : "Works with room to spare.";
+  v.textContent = "Result: " + head + " The margin is " + fmt(o.margin_db,1) + " dB (zero or more works). The wire loses " + fmt(o.insertion_loss_db,1) + " dB. "
+    + (o.beachfront_limited ? "Only " + o.max_lanes_shoreline + " lanes fit along the edge. " : "")
+    + "Total power is " + fmt(o.total_power_w,1) + " W. " + (o.optimal_rate_gbps>0 ? "The fastest lane speed that works here is " + fmt(o.optimal_rate_gbps,0) + " Gb/s." : "No lane speed works here.");
+  if(good){ v.style.background="#e7f7ee"; v.style.color="#0a7a43"; }
+  else if(!o.link_closes){ v.style.background="#fdecea"; v.style.color="#c0392b"; }
   else { v.style.background="#fff6e6"; v.style.color="#9a6b00"; }
 
-  $("nodeline").innerHTML = `Computed on <b>professional Chip Foundry Services</b> compute in ${fmt(r.compute_ms,0)} ms &middot; ${r.steps} sweep steps &middot; <span style="opacity:.8">${r.model}</span>`;
+  $("nodeline").innerHTML = `Computed on <b>professional Chip Foundry Services</b> compute in ${fmt(r.compute_ms,0)} ms &middot; ${r.steps} sweep steps &middot; <span style="opacity:.8">${String(r.model).replace(/-/g," ")}</span>`;
 }
 
 // ---- professional flowchart renderer (ported from the site's chat) ----
@@ -850,7 +864,7 @@ async function loadKB(r){
 }
 
 async function run(){
-  const btn = $("run"); btn.disabled = true; btn.textContent = "Running on pool…";
+  const btn = $("run"); btn.disabled = true; btn.textContent = "Running…";
   $("err").style.display = "none";
   const body = {};
   for(const f of fields) body[f] = parseFloat($(f).value);
@@ -863,7 +877,7 @@ async function run(){
     loadKB(r);
   }catch(e){
     $("err").style.display = "block";
-    $("err").textContent = "Simulation failed: " + e.message + " (the compute pool may be temporarily unavailable — try again).";
+    $("err").textContent = "Simulation failed: " + e.message + " (the server may be temporarily unavailable — try again).";
   }finally{
     btn.disabled = false; btn.textContent = "Run simulation";
   }
@@ -871,6 +885,81 @@ async function run(){
 $("run").onclick = run;
 run();   // run once on load with defaults
 </script>
+
+<section class="card guide" id="guide">
+    <h2>What the simulator calculates</h2>
+    <p>A <b>SerDes</b> link sends data between chips one bit after another down a pair of wires, very fast. The wire weakens the signal and the receiver hears some noise. The link works if the signal is still clearly larger than the noise.</p>
+    <h3>1. How fast the signal changes</h3>
+    $$\text{baud}=\frac{\text{data rate}}{b} \qquad f=\frac{\text{baud}}{2}$$
+    <p>\(b\) is the number of bits in each symbol: 1 for <b>NRZ</b> (two voltage levels) and 2 for <b>PAM4</b> (four levels). \(f\) is the main signal frequency.</p>
+    <h3>2. What the wire takes away</h3>
+    $$\mathrm{IL}=\ell\,(k_{s}\sqrt{f}+k_{d}\,f) \qquad V_{\mathrm{rx}}=V_{\mathrm{tx}}\times10^{-\mathrm{IL}/20}$$
+    <p>\(\mathrm{IL}\) is the loss in decibels (dB), \(\ell\) the wire length, and \(k_s\) and \(k_d\) describe the material. \(V_{\mathrm{tx}}\) is the voltage sent and \(V_{\mathrm{rx}}\) the voltage received.</p>
+    <h3>3. Signal against noise</h3>
+    $$Q=\frac{V_{\mathrm{rx}}/\big(2(L-1)\big)}{\sqrt{n_{x}^2+n_{i}^2+n_{0}^2}} \qquad \text{margin}=20\log_{10}\frac{Q}{Q_{\mathrm{needed}}}$$
+    <p>\(L\) is the number of voltage levels. The three noise parts are \(n_x\) from neighbouring wires, \(n_i\) from echoes of earlier bits and \(n_0\) from electronics. A margin of zero or more means the link works.</p>
+    <h3>4. Energy</h3>
+    $$\text{power}=\text{lanes}\times\text{data rate}\times\text{energy per bit}$$
+
+    <h2>Worked example: the page's starting settings</h2>
+    <p>16 lanes of 112 Gb/s PAM4 over 5 mm of wire on a silicon interposer, with error correction.</p>
+    <ol>
+      <li>Frequency: \(112/2/2=28\) GHz.</li>
+      <li>Loss: 2.82 dB, so 800 mV sent arrives as 578 mV.</li>
+      <li>Noise: 16.6 mV in total, of which 16 mV comes from neighbouring wires.</li>
+      <li>\(Q=5.82\) against 3.60 needed, a margin of 4.2 dB.</li>
+      <li>Power: \(16\times112\ \mathrm{Gb/s}\times0.856\ \mathrm{pJ}=1.53\) W for 1.79 Tb/s.</li>
+    </ol>
+
+    <h2>How fast against how far</h2>
+    <p>This chart uses the circuit board preset and changes only the wire length and the signalling method. NRZ comes out slightly ahead at long distances in this simple model. Real hardware at these speeds mostly uses PAM4, so treat that comparison with care.</p>
+    <div class="chart"><svg viewBox="0 0 640 350" role="img" aria-label="The fastest working lane speed falls as the board wire gets longer, for both signalling methods."><line x1="58" x2="616" y1="298.0" y2="298.0" stroke="#333333"/><text x="50" y="302.0" text-anchor="end" font-size="11" fill="#a3a3a3">0</text><line x1="58" x2="616" y1="249.2" y2="249.2" stroke="#333333"/><text x="50" y="253.2" text-anchor="end" font-size="11" fill="#a3a3a3">100</text><line x1="58" x2="616" y1="200.4" y2="200.4" stroke="#333333"/><text x="50" y="204.4" text-anchor="end" font-size="11" fill="#a3a3a3">200</text><line x1="58" x2="616" y1="151.6" y2="151.6" stroke="#333333"/><text x="50" y="155.6" text-anchor="end" font-size="11" fill="#a3a3a3">300</text><line x1="58" x2="616" y1="102.8" y2="102.8" stroke="#333333"/><text x="50" y="106.8" text-anchor="end" font-size="11" fill="#a3a3a3">400</text><line x1="58" x2="616" y1="54.0" y2="54.0" stroke="#333333"/><text x="50" y="58.0" text-anchor="end" font-size="11" fill="#a3a3a3">500</text><text x="58.0" y="316" text-anchor="middle" font-size="11" fill="#a3a3a3">0</text><text x="151.0" y="316" text-anchor="middle" font-size="11" fill="#a3a3a3">50</text><text x="244.0" y="316" text-anchor="middle" font-size="11" fill="#a3a3a3">100</text><text x="337.0" y="316" text-anchor="middle" font-size="11" fill="#a3a3a3">150</text><text x="430.0" y="316" text-anchor="middle" font-size="11" fill="#a3a3a3">200</text><text x="523.0" y="316" text-anchor="middle" font-size="11" fill="#a3a3a3">250</text><text x="616.0" y="316" text-anchor="middle" font-size="11" fill="#a3a3a3">300</text><polyline fill="none" stroke="#3987e5" stroke-width="2" points="59.9,79.4 67.3,79.4 76.6,79.4 85.9,79.4 95.2,79.4 104.5,79.4 113.8,79.4 123.1,79.4 132.4,79.4 141.7,79.4 151.0,79.4 160.3,99.9 169.6,117.4 178.9,133.1 188.2,146.7 197.5,157.5 206.8,168.2 216.1,176.0 225.4,183.8 234.7,190.6 244.0,197.5 253.3,202.4 262.6,207.2 271.9,212.1 281.2,216.0 290.5,219.9 299.8,223.8 309.1,226.8 318.4,229.7 327.7,232.6 337.0,235.5 346.3,237.5 355.6,239.4 364.9,242.4 374.2,244.3 383.5,246.3 392.8,247.2 402.1,249.2 411.4,251.2 420.7,252.1 430.0,254.1 439.3,255.1 448.6,256.0 457.9,257.0 467.2,259.0 476.5,259.9 485.8,260.9 495.1,261.9 504.4,262.9 513.7,263.8 523.0,263.8 532.3,264.8 541.6,265.8 550.9,266.8 560.2,267.7 569.5,267.7 578.8,268.7 588.1,269.7 597.4,269.7 606.7,270.7 616.0,271.6"/><line x1="58" x2="74" y1="18" y2="18" stroke="#3987e5" stroke-width="3"/><text x="79" y="22" font-size="12" fill="#a3a3a3">PAM4 (four levels)</text><polyline fill="none" stroke="#d95926" stroke-width="2" points="59.9,79.4 67.3,79.4 76.6,79.4 85.9,79.4 95.2,79.4 104.5,79.4 113.8,79.4 123.1,79.4 132.4,79.4 141.7,79.4 151.0,79.4 160.3,87.2 169.6,106.7 178.9,122.3 188.2,136.0 197.5,147.7 206.8,158.4 216.1,167.2 225.4,175.0 234.7,181.9 244.0,188.7 253.3,194.5 262.6,199.4 271.9,204.3 281.2,209.2 290.5,213.1 299.8,216.0 309.1,219.9 318.4,222.8 327.7,225.8 337.0,228.7 346.3,231.6 355.6,233.6 364.9,235.5 374.2,237.5 383.5,239.4 392.8,241.4 402.1,243.3 411.4,245.3 420.7,246.3 430.0,248.2 439.3,249.2 448.6,251.2 457.9,252.1 467.2,253.1 476.5,254.1 485.8,256.0 495.1,257.0 504.4,258.0 513.7,259.0 523.0,259.9 532.3,260.9 541.6,260.9 550.9,261.9 560.2,262.9 569.5,263.8 578.8,264.8 588.1,264.8 597.4,265.8 606.7,266.8 616.0,266.8"/><line x1="238" x2="254" y1="18" y2="18" stroke="#d95926" stroke-width="3"/><text x="259" y="22" font-size="12" fill="#a3a3a3">NRZ (two levels)</text><text x="337.0" y="342" text-anchor="middle" font-size="12" fill="#a3a3a3">Wire length on the circuit board (mm)</text><text transform="translate(16 176.0) rotate(-90)" text-anchor="middle" font-size="12" fill="#a3a3a3">Fastest lane speed (Gb/s)</text></svg></div>
+    <details><summary>Show the chart values</summary><div class="tbl"><table><thead><tr><th>Wire length</th><th>PAM4</th><th>NRZ</th></tr></thead><tbody><tr><td>10 mm</td><td>448 Gb/s</td><td>448 Gb/s</td></tr><tr><td>50 mm</td><td>448 Gb/s</td><td>448 Gb/s</td></tr><tr><td>100 mm</td><td>206 Gb/s</td><td>224 Gb/s</td></tr><tr><td>150 mm</td><td>128 Gb/s</td><td>142 Gb/s</td></tr><tr><td>200 mm</td><td>90 Gb/s</td><td>102 Gb/s</td></tr><tr><td>300 mm</td><td>54 Gb/s</td><td>64 Gb/s</td></tr></tbody></table></div></details>
+
+    <h2>The four presets compared</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Preset</th><th>Lane speed</th><th>Wire length</th><th>Loss</th><th>Margin</th><th>Energy per bit</th><th>Result</th></tr></thead>
+      <tbody>
+<tr><td>UCIe die-to-die</td><td>32 Gb/s</td><td>2 mm</td><td>0.8 dB</td><td>9.0 dB</td><td>0.32 pJ</td><td>Works</td></tr>
+<tr><td>32G NRZ short</td><td>32 Gb/s</td><td>25 mm</td><td>1.8 dB</td><td>9.6 dB</td><td>0.65 pJ</td><td>Works</td></tr>
+<tr><td>112G PAM4 PCB</td><td>112 Gb/s</td><td>150 mm</td><td>9.9 dB</td><td>1.2 dB</td><td>4.49 pJ</td><td>Little to spare</td></tr>
+<tr><td>224G long-reach</td><td>224 Gb/s</td><td>200 mm</td><td>23.9 dB</td><td>-9.9 dB</td><td>5.89 pJ</td><td>Fails</td></tr>
+      </tbody>
+    </table></div>
+    <p>The 224 Gb/s preset fails here. Real transceivers at these speeds use much stronger signal processing than this simple model, so they cope with far more loss.</p>
+
+    <h2>What changes the answer</h2>
+    <p>Each line changes one thing from the starting settings, which give a margin of 4.2 dB.</p>
+    <ul>
+      <li><b>Wires twice as far apart</b> (90 micrometres): 9.4 dB. Less noise from neighbours is the biggest gain.</li>
+      <li><b>Wires closer together</b> (25 micrometres): -0.7 dB, so the link fails.</li>
+      <li><b>No error correction</b>: -2.8 dB, so the link fails.</li>
+      <li><b>NRZ instead of PAM4</b>: 12.2 dB, although the signal frequency doubles.</li>
+      <li><b>Longer wire</b> (10 mm): 1.1 dB. At 20 mm it is -4.6 dB, so the link fails.</li>
+      <li><b>Half the transmit voltage</b> (400 mV): 4.1 dB. Little changes, because the noise from neighbours shrinks with it.</li>
+    </ul>
+
+    <h2>Limits of this model</h2>
+    <ul>
+      <li>It is much stricter than real long-reach hardware. For example, 112 Gb/s board transceivers are specified for roughly 28 dB of loss.</li>
+      <li>The very fine wires on a silicon interposer lose far more per millimetre than organic substrate wires, so they suit only very short links. The model uses one round loss figure for each, so compare your own channel data before choosing.</li>
+      <li>Loss, noise and energy values are round teaching figures, not data for a product.</li>
+      <li>It does not model reflections, clock jitter or temperature.</li>
+      <li>The loss limit drawn on the second diagram is approximate.</li>
+    </ul>
+
+    <h2>Questions</h2>
+    <details><summary>What is a decibel?</summary><p>A way to write a ratio. A loss of 6 dB leaves about half the voltage.</p></details>
+    <details><summary>Why use four levels?</summary><p>PAM4 carries two bits at once, so the frequency is halved. The price is that the levels sit three times closer together.</p></details>
+    <details><summary>What does error correction do?</summary><p>Extra bits let the receiver repair some mistakes, so the link can tolerate a noisier signal.</p></details>
+    <p>Related simulators: <a href="/chiplet">chiplet packaging</a>, <a href="/pdn">power delivery</a> and <a href="/hbm">HBM bandwidth</a>.</p>
+    <p class="byline">Published by Chip Foundry Services LLC. Figures are this simulator's own outputs on 23 December 2026. Found an error? <a href="/contact/">Contact us</a>.</p>
+    <h2>About the Author</h2>
+    <p><b>Kun Liu</b>, Chief Executive Officer, Chip Foundry Services LLC. He earned a four-year bachelor's degree in Automation from Harbin University of Science and Technology and has worked in the semiconductor industry for more than 22 years, from 2004 to 2026.</p>
+    <p>Kun Liu writes and oversees the technical content on this site, drawing on more than two decades of hands-on work in the semiconductor industry.</p>
+  </section>
+<script>document.addEventListener("DOMContentLoaded",function(){if(window.renderMathInElement)for(const el of document.querySelectorAll("#guide, .lede, .vizcap"))renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});});</script>
+
 <div class="cfs2-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>window.addEventListener("load",function(){(adsbygoogle = window.adsbygoogle || []).push({});});</script></div><footer class="cfs2-ftr">
   <div class="cfs2-in">
     <div class="cfs2-top">
@@ -900,5 +989,236 @@ run();   // run once on load with defaults
 </footer>
 <script src="/assets/cfs-v2.js?v=4" defer></script><script>(function(){var h=document.getElementById('cfs2Hdr'),b=document.getElementById('cfs2Menu');if(h&&b)b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
 document.querySelectorAll('[data-privacy-settings]').forEach(function(x){x.addEventListener('click',function(){window.googlefc=window.googlefc||{};window.googlefc.callbackQueue=window.googlefc.callbackQueue||[];window.googlefc.callbackQueue.push(function(){if(typeof window.googlefc.showRevocationMessage==='function')window.googlefc.showRevocationMessage();});if(!window.googlefc.showRevocationMessage)location.href='/privacy/#consent';});});})();</script>
+<script id="cfs-math">
+/* cfs-math: show formulas and variables as KaTeX, including SVG labels and text added after load */
+(function(){
+const R = String.raw;
+const MORE = {
+ "MRR = kp × P × V": R`\mathrm{MRR}=k_p\times P\times V`,
+ "kp = Preston coefficient (Pa⁻¹)": R`k_p=\text{Preston coefficient }(\mathrm{Pa^{-1}})`,
+ "P = contact pressure (Pa)": R`P=\text{contact pressure (Pa)}`,
+ "V = relative velocity (m/s)": R`V=\text{relative velocity (m/s)}`,
+ "Dishing ∝ trench width × pad compliance": R`\text{Dishing}\propto\text{trench width}\times\text{pad compliance}`,
+ "Erosion ∝ effective pattern density": R`\text{Erosion}\propto\text{effective pattern density}`,
+ "AI = 295 ops/byte": R`AI=295\ \text{ops/byte}`,
+ "ridge point: 990T / 3.35T = 295 ops/byte": R`\text{ridge point: }990\,\mathrm{T}/3.35\,\mathrm{T}=295\ \text{ops/byte}`,
+ "5. Compute O = softmax(S) × V": R`\text{5. Compute }O=\mathrm{softmax}(S)\times V`,
+ "dynamic power ∝ capacitance × voltage² × frequency × activity": R`\text{dynamic power}\propto\text{capacitance}\times\text{voltage}^2\times\text{frequency}\times\text{activity}`,
+ "AI = useful FLOPs / bytes from DRAM": R`AI=\text{useful FLOPs}/\text{bytes from DRAM}`,
+ "ridge = 20 FLOP/B": R`\text{ridge}=20\ \text{FLOP/B}`,
+ "1. Drive BL=1, BL̄=0 (or inverse)": R`\text{1. Drive }BL=1,\ \overline{BL}=0\text{ (or inverse)}`
+};
+/* whole strings (formula boxes and labels) */
+const FULL = {
+ "H(cov) = cov1-locality": R`H(\mathrm{cov})=\mathrm{cov}^{\,1-\mathrm{locality}}`,
+ "cov = capacity / working set": R`\mathrm{cov}=\text{capacity}/\text{working set}`,
+ "= tL1 + (1-H1)·tL2 + (1-H2)·tL3 + (1-H3)·tmem": R`=t_{L1}+(1-H_1)\,t_{L2}+(1-H_2)\,t_{L3}+(1-H_3)\,t_{\mathrm{mem}}`,
+ "(1-H3)·API": R`(1-H_3)\cdot\mathrm{API}`,
+ "= API·(Average Memory Access Timecyc-tL1)/MLP": R`=\mathrm{API}\cdot(\mathrm{AMAT}_{\mathrm{cyc}}-t_{L1})/\mathrm{MLP}`,
+ "clock·API·(1-H3)·line": R`\text{clock}\cdot\mathrm{API}\cdot(1-H_3)\cdot\text{line}`,
+ "tL1": R`t_{L1}`, "(1-H1)·tL2": R`(1-H_1)\,t_{L2}`, "(1-H2)·tL3": R`(1-H_2)\,t_{L3}`, "(1-H3)·tmem": R`(1-H_3)\,t_{\mathrm{mem}}`,
+ "W": "W", "N": "N", "S": "S", "B": "B", "J": "J", "Q": "Q", "R": "R", "D": "D",
+ "W/line": R`W/\text{line}`,
+ "D0": "D_0",
+ "Y = (1 + A·D0/alpha)-alpha": R`Y=(1+AD_0/\alpha)^{-\alpha}`,
+ "Y = (1 + A · D0 / α)-α": R`Y=(1+AD_0/\alpha)^{-\alpha}`,
+ "Y = exp(-A · D0)": R`Y=\exp(-AD_0)`,
+ "σ": R`\sigma`, "√(2D)·σ": R`\sqrt{2D}\,\sigma`, "√(2·ln N)·σ": R`\sqrt{2\ln N}\,\sigma`, "√D": R`\sqrt{D}`, "√(2D)": R`\sqrt{2D}`,
+ "≈ 14.07·rms + DJ": R`\approx 14.07\cdot\mathrm{rms}+\mathrm{DJ}`,
+ "skew + jitter": R`\text{skew}+\text{jitter}`,
+ "TIM1": R`\text{TIM1}`, "TIM2": R`\text{TIM2}`,
+ "theta_JA": R`\theta_{JA}`, "θ_JA": R`\theta_{JA}`,
+ "Tj = coolant_inlet + Q·theta_JA": R`T_j=T_{\mathrm{inlet}}+Q\,\theta_{JA}`,
+ "Tj = T_ambient + P·θ_JA": R`T_j=T_{\mathrm{amb}}+P\,\theta_{JA}`,
+ "Tj = ambient + θJA × Ptotal": R`T_j=T_{\mathrm{amb}}+\theta_{JA}P_{\mathrm{total}}`,
+ "Tj = Tamb + P · (Rjc + RTIM1 + Rlid + RTIM2 + Rsink)": R`T_j=T_{\mathrm{amb}}+P\,(R_{jc}+R_{\mathrm{TIM1}}+R_{\mathrm{lid}}+R_{\mathrm{TIM2}}+R_{\mathrm{sink}})`,
+ "Tj": "T_j", "Tj_max": R`T_{j,\max}`,
+ "J = I / (w·t)": R`J=I/(wt)`,
+ "MTTF = A·J−n·exp(Ea/kT)": R`\mathrm{MTTF}=A\,J^{-n}\exp(E_a/kT)`,
+ "J·L": R`J\cdot L`, "Jmax(T)": R`J_{\max}(T)`, "J−n": R`J^{-n}`,
+ "S×S": R`S\times S`, "naive / FA": R`\text{naive}/\text{FA}`,
+ "S / (2·head_dim)": R`S/(2\,d_{\mathrm{head}})`,
+ "4·B·head_dim·bytes": R`4\,B\,d_{\mathrm{head}}\cdot\text{bytes}`,
+ "Bytes = 2 × L × Nkv × dhead × S × B × belem": R`\text{Bytes}=2\times L\times N_{kv}\times d_{\mathrm{head}}\times S\times B\times b_{\mathrm{elem}}`,
+ "Nkv": R`N_{kv}`,
+ "R = k1 · λ / NA": R`R=k_1\lambda/\mathrm{NA}`, "DOF = k2 · λ / NA2": R`\mathrm{DOF}=k_2\lambda/\mathrm{NA}^2`,
+ "k / N": R`k/N`, "N / (capacity·k)": R`N/(\text{capacity}\cdot k)`,
+ "capacity = capacity_factor · tokens·k / N": R`\text{capacity}=\text{capacity factor}\cdot\text{tokens}\cdot k/N`,
+ "num_gpus = TP × PP × DP": R`\text{GPUs}=TP\times PP\times DP`,
+ "(PP−1)/(micro-batches+PP−1)": R`(PP-1)/(\text{micro-batches}+PP-1)`,
+ "6 × params × tokens": R`6\times\text{params}\times\text{tokens}`,
+ "pJ/bit": R`\text{pJ/bit}`,
+ "⟨L⟩ ∝ N(p−0.5)": R`\langle L\rangle\propto N^{\,p-0.5}`,
+ "supply ∝ (core area / pitch) × signal layers": R`\text{supply}\propto(\text{core area}/\text{pitch})\times\text{signal layers}`,
+ "activity × C × V² × f": R`\text{activity}\times C\times V^2\times f`,
+ "Pdyn = α · Ceff · Vdd2 · f": R`P_{\mathrm{dyn}}=\alpha\,C_{\mathrm{eff}}V_{dd}^2 f`,
+ "Vth": R`V_{th}`, "Isub ∝ exp(-q Vth / n kB T)": R`I_{\mathrm{sub}}\propto\exp(-qV_{th}/nk_BT)`,
+ "16 / group_size": R`16/\text{group size}`,
+ "SQNR ≈ 6.02·bits + 1.76 − 20·log₁₀(crest)": R`\mathrm{SQNR}\approx 6.02\cdot\text{bits}+1.76-20\log_{10}(\text{crest})`,
+ "ΔVth ∝ t0.16": R`\Delta V_{th}\propto t^{0.16}`, "(Vov/tox)": R`(V_{ov}/t_{ox})`,
+ "√(activity × frequency × time)": R`\sqrt{\text{activity}\times\text{frequency}\times\text{time}}`,
+ "Vds4": R`V_{ds}^4`, "MTTF ∝ Eox−40": R`\mathrm{MTTF}\propto E_{ox}^{-40}`,
+ "R/b": R`R/b`, "baud/2": R`\text{baud}/2`,
+ "IL = reach·(kskin√f + kdielf)": R`IL=\text{reach}\cdot(k_{\mathrm{skin}}\sqrt{f}+k_{\mathrm{diel}}f)`,
+ "Vtx·10-IL/20": R`V_{tx}\cdot10^{-IL/20}`, "swing/(levels-1)": R`\text{swing}/(\text{levels}-1)`,
+ "Q = half-eye / noise": R`Q=\text{half-eye}/\text{noise}`,
+ "BER = ½ erfc(Q/√2)": R`\mathrm{BER}=\tfrac12\,\mathrm{erfc}(Q/\sqrt2)`,
+ "20·log10(Q / Qreq)": R`20\log_{10}(Q/Q_{\mathrm{req}})`,
+ "gamma+1": R`\gamma+1`, "E = (1 - alphagamma+1) / (1 - alpha)": R`E=(1-\alpha^{\gamma+1})/(1-\alpha)`, "1/(1-alpha)": R`1/(1-\alpha)`,
+ "Vmin": R`V_{\min}`, "β = IPD / IPG": R`\beta=I_{PD}/I_{PG}`,
+ "params×bytes / GPUs": R`\text{params}\times\text{bytes}/\text{GPUs}`,
+ "C = A × B": R`C=A\times B`,
+ /* diagram and knowledge-base labels */
+ "MRR = Kp · P · V removal rate": R`\mathrm{MRR}=K_p\,P\,V\ \text{removal rate}`,
+ "Oxide kp ≈ 1–5 × 10⁻¹³ Pa⁻¹": R`\text{Oxide }k_p\approx 1\text{–}5\times10^{-13}\ \mathrm{Pa^{-1}}`,
+ "Cu kp ≈ 1–5 × 10⁻¹² Pa⁻¹ (10× higher)": R`\text{Cu }k_p\approx 1\text{–}5\times10^{-12}\ \mathrm{Pa^{-1}}\ (10\times\text{ higher})`,
+ "Sommerfeld number (ηV/P)": R`\text{Sommerfeld number }(\eta V/P)`,
+ "Real contact area ∝ P / (E* × σ_asperity)": R`\text{Real contact area}\propto P/(E^*\sigma_{\mathrm{asperity}})`,
+ "Δt ≈ ΔV / (dV/dt at threshold)": R`\Delta t\approx\Delta V/(dV/dt\text{ at threshold})`,
+ "stack yield Y_stack →": R`\text{stack yield }Y_{\mathrm{stack}}\rightarrow`,
+ "Y_stack = Y_die^N — untested dies make this curve the plan; KGD screening is how you avoid living on it": R`Y_{\mathrm{stack}}=Y_{\mathrm{die}}^{N}\text{: untested dies make this curve the plan; KGD screening avoids it}`,
+ "T_avg = T_hit + (1−h) × T_miss — temporal locality (data reused) + spatial locality (sequential access)": R`T_{\mathrm{avg}}=T_{\mathrm{hit}}+(1-h)\,T_{\mathrm{miss}}\text{: temporal locality (data reused) and spatial locality (sequential access)}`,
+ "4n²d / (4n²d + 8nd²)": R`4n^2d/(4n^2d+8nd^2)`,
+ "Ystack ≈ Ybase × Ybond × Ytest × (Ycore)ᴺ": R`Y_{\mathrm{stack}}\approx Y_{\mathrm{base}}Y_{\mathrm{bond}}Y_{\mathrm{test}}\,(Y_{\mathrm{core}})^N`,
+ "gate W_g·x": R`\text{gate }W_g\cdot x`,
+ "y = g2·E2(x) + g5·E5(x)": R`y=g_2E_2(x)+g_5E_5(x)`,
+ "L_aux = N · Σ_e f_e·P_e": R`L_{\mathrm{aux}}=N\sum_e f_eP_e`,
+ "f_e = token fraction routed to e, P_e = mean gate prob": R`f_e=\text{token fraction routed to }e,\ P_e=\text{mean gate probability}`,
+ "capacity C = capacity_factor · (tokens/batch)/N": R`\text{capacity }C=\text{capacity factor}\cdot(\text{tokens/batch})/N`,
+ "Resolution: CD = k₁ · ( λ / NA )": R`\text{Resolution: }CD=k_1(\lambda/\mathrm{NA})`,
+ "where NA = n · sin(θ) [n = fluid refractive index]": R`\text{where }\mathrm{NA}=n\sin\theta\ (n=\text{fluid refractive index})`,
+ "Optical gain: NA = n·sin θ. Manufacturing cost: a tightly controlled dynamic liquid boundary at every exposure field.": R`\text{Optical gain: }\mathrm{NA}=n\sin\theta\text{. Cost: a controlled liquid boundary at every exposure field.}`,
+ "Y ≈ e^(−D₀A)": R`Y\approx e^{-D_0A}`,
+ "D₀ = defects / cm²": R`D_0=\text{defects}/\mathrm{cm^2}`,
+ "arithmetic intensity · FLOP/byte": R`\text{arithmetic intensity, FLOP/byte}`
+};
+MORE["Pdyn = α Cclk V² f"] = String.raw`P_{\mathrm{dyn}}=\alpha\,C_{\mathrm{clk}}V^2 f`;
+MORE['Y_stack = Y_die^N'] = String.raw`Y_{\mathrm{stack}}=Y_{\mathrm{die}}^{\,N}`;
+MORE['ΔV_stack ≈ I·ΣR_nTSV,k'] = String.raw`\Delta V_{\mathrm{stack}}\approx I\cdot\sum_k R_{\mathrm{nTSV},k}`;
+MORE['T_avg = T_hit + (1−h) × T_miss'] = String.raw`T_{\mathrm{avg}}=T_{\mathrm{hit}}+(1-h)\times T_{\mathrm{miss}}`;
+MORE['Y_stack ≈ Y_base × Y_bond × Y_test × (Y_core)^N'] = String.raw`Y_{\mathrm{stack}}\approx Y_{\mathrm{base}}\,Y_{\mathrm{bond}}\,Y_{\mathrm{test}}\,(Y_{\mathrm{core}})^N`;
+MORE['ΔV = I·R_grid falls 5 to 10×'] = String.raw`\Delta V=I\cdot R_{\mathrm{grid}}\ \text{falls 5 to 10}\times`;
+MORE['Vg > Vth (ON)'] = String.raw`V_g>V_{th}\ \text{(ON)}`;
+MORE['CD = k₁ λ / NA'] = String.raw`CD=k_1\,\lambda/\mathrm{NA}`;
+MORE['NA = n sin θ, where n is the refractive index of the fluid'] = String.raw`\mathrm{NA}=n\sin\theta,\ \text{where } n \text{ is the refractive index of the fluid}`;
+MORE['NA = n sin θ. The price is a tightly controlled liquid boundary at every exposure field.'] = String.raw`\mathrm{NA}=n\sin\theta\text{. The price is a tightly controlled liquid boundary at every exposure field.}`;
+MORE['C = εA / d'] = String.raw`C=\varepsilon A/d`;
+MORE['E = ½CV²'] = String.raw`E=\tfrac{1}{2}CV^2`;
+MORE['y = g2·E2(x) + g5·E5(x)'] = String.raw`y=g_2E_2(x)+g_5E_5(x)`;
+MORE['L_aux = N · Σ_e f_e·P_e'] = String.raw`L_{\mathrm{aux}}=N\sum_e f_e\,P_e`;
+MORE['each clock: sum += W × a'] = String.raw`\text{each clock: sum} \mathrel{+}= W\times a`;
+Object.assign(FULL, MORE);
+/* plain words for internal identifiers */
+const WORDS = {clock_tree_skew_jitter:"Clock-tree skew and jitter model", datacenter_cooling_loop:"Data-center cooling model", silicon_photonics_link_budget:"Silicon photonics link budget model", package_thermal_warpage:"Package thermal and warpage model", capacity_factor:"capacity factor", seq_len:"sequence length"};
+const G = {"α":"\\alpha","β":"\\beta","γ":"\\gamma","ζ":"\\zeta","η":"\\eta","θ":"\\theta","κ":"\\kappa","λ":"\\lambda","μ":"\\mu","ρ":"\\rho","σ":"\\sigma","τ":"\\tau","φ":"\\phi"};
+/* tokens inside running text: [pattern, tex] ; first match at the earliest position wins */
+const T = [
+ [/\bR = ([\d.]+) °C\/W/, m=>`R=${m[1]}\\ {}^{\\circ}\\mathrm{C/W}`], [/\bs = (\d[\d.]*\d|\d)(?![\d])/, m=>`s=${m[1]}`], [/dose-to-clear = ([\d.]*\d)/, m=>`\\text{dose-to-clear}=${m[1]}`],
+ [/MTTF = t_ref\*\(J_ref\/J\)\^n\*exp\(\(Ea\/k\)\(1\/T-1\/T_ref\)\)/, R`\mathrm{MTTF}=t_{\mathrm{ref}}(J_{\mathrm{ref}}/J)^n\exp\!\left[(E_a/k)(1/T-1/T_{\mathrm{ref}})\right]`],
+ [/E\[tokens\]=\(1-a\^\(g\+1\)\)\/\(1-a\)/, R`E[\text{tokens}]=(1-a^{g+1})/(1-a)`],
+ [/1\/\(jωC\)/, R`1/(j\omega C)`], [/CV²\/2/, R`CV^2/2`], [/Q = C × V/, R`Q=C\times V`], [/CD = k_1 · lambda \/ NA/, R`CD=k_1\lambda/\mathrm{NA}`],
+ [/k1·λ\/NA/, R`k_1\lambda/\mathrm{NA}`], [/ρ_IO ∝ 1\/p²/, R`\rho_{IO}\propto 1/p^2`], [/ρ ?\/ ?ρ₀/, R`\rho/\rho_0`],
+ [/\(1-H([123])\)·t_(L2|L3|mem)/, m=>`(1-H_${m[1]})\\,t_{\\mathrm{${m[2]}}}`],
+ [/\bt_(L[123]|mem|ref|hit|miss)\b/, m=>`t_{\\mathrm{${m[1]}}}`],
+ [/\bd_(model|ff|k|head)\b/, m=>`d_{\\mathrm{${m[1]}}}`],
+ [/(?:θ_JA|theta_JA|θJA)/, R`\theta_{JA}`],
+ [/Tj[_,]?max\b/, R`T_{j,\max}`], [/\bTj\b/, "T_j"], [/\bf_max\b/, R`f_{\max}`],
+ [/ΔVth\b/, R`\Delta V_{th}`], [/ΔCTE/, R`\Delta\mathrm{CTE}`], [/Δ([VTIt])\b/, m=>`\\Delta ${m[1]}`], [/Δ(?=\s?[\d.]|\s?threshold)/, R`\Delta`],
+ [/\bId-(Vgs|Vds)\b/, m=>`I_d\\text{-}V_{${m[1].slice(1)}}`], [/\bIon\/Ioff\b/, R`I_{\mathrm{on}}/I_{\mathrm{off}}`],
+ [/\b([VE])(th0|th|dd|gs|ds|tn|tp|t0|ox|min)\b/, m=>({th0:`V_{th0}`,min:`${m[1]}_{\\min}`}[m[2]]||`${m[1]}_{${m[2]}}`)],
+ [/\bEa\b/, "E_a"], [/\bLg\b/, "L_g"], [/\bVg = 0(?![\d.])/, "V_g=0"], [/\bD[₀0](?![\w])/, "D_0"], [/R₂₀/, R`R_{\theta JA}`],
+ [/\blog([₁][₀]|[₂])/, m=>m[1]==="₂"?R`\log_2`:R`\log_{10}`],
+ [/10\^(-?\d+)/, m=>`10^{${m[1]}}`],
+ [/\bO\((√?)([A-Za-z]+)(²|\^2)?\)/, m=>`O(${m[1]?"\\sqrt{":""}${m[2].length>1?"\\text{"+m[2]+"}":m[2]}${m[1]?"}":""}${m[3]?"^2":""})`],
+ [/√cycles/, R`\sqrt{\text{cycles}}`],
+ [/\bN\s?[x×]\s?N\b/, R`N\times N`], [/\bN(?:²|\^2)/, "N^2"], [/12·d²·L/, R`12\,d^2L`], [/6·N·20N/, R`6\cdot N\cdot 20N`], [/Q·Kᵀ/, R`QK^{T}`], [/Q × K\^T/, R`Q\times K^{T}`],
+ [/(?<![A-Za-z])V²/, "V^2"],
+ [/P_dyn ~ V\^2/, R`P_{\mathrm{dyn}}\sim V^2`], [/e\^0\b/, "e^0"], [/gamma=(\d+) alpha=([\d.]+)/, m=>`\\gamma=${m[1]},\\ \\alpha=${m[2]}`],
+ [/\b([BbkQnSγsg])\s?(=|≈|≥)\s?(-?\d[\d.,]*(?:e-?\d+)?)/, m=>`${G[m[1]]||m[1]}${m[2]==="="?"=":m[2]==="≈"?"\\approx ":"\\ge "}${m[3].replace(/[.,]$/,"").replace(/e(-?\d+)/,(q,e)=>"\\times10^{"+Number(e)+"}")}${/[.,]$/.test(m[3])?m[3].slice(-1):""}`],
+ [/(\d+(?:\.\d+)?)\s?σ/, m=>`${m[1]}\\sigma`], [/J·L\b/, R`J\cdot L`],
+ [/[αβγζηθκλμρστφ](?![A-Za-zΩ])/, m=>G[m[0]]]
+];
+const SKIP = "script,style,pre,textarea,input,select,option,.katex,[data-cm],.api,#guide,header,nav,footer,title";
+const norm = s => s.replace(/\s+/g," ").trim();
+function parts(s){
+  const out=[]; let rest=s, hit=false;
+  for(let i=0;i<60 && rest;i++){
+    let best=null;
+    for(const [re,tex] of T){ const m=re.exec(rest); if(m && (!best || m.index<best.m.index)) best={m,tex}; }
+    if(!best) break;
+    hit=true;
+    if(best.m.index) out.push({t:rest.slice(0,best.m.index)});
+    out.push({x: typeof best.tex==="function" ? best.tex(best.m) : best.tex, raw:best.m[0]});
+    rest=rest.slice(best.m.index+best.m[0].length);
+  }
+  if(rest) out.push({t:rest});
+  return hit?out:null;
+}
+function span(tex){ const s=document.createElement("span"); s.setAttribute("data-cm",""); katex.render(tex,s,{throwOnError:false,output:"html",strict:"ignore"}); return s; }
+const esc = s => s.replace(/\\/g,"").replace(/([#$%&_{}])/g,"\\$1").replace(/\^/g,"\\^{}").replace(/~/g,"\\~{}");
+function svgText(t){
+  if(t.closest("[data-cm]") || t.id) return;
+  const s=norm(t.textContent); if(!s) return;
+  let tex=FULL[s];
+  if(!tex){ const p=parts(s); if(!p) return; tex=p.map(q=>q.x!==undefined?q.x:"\\text{"+esc(q.t)+"}").join(""); }
+  const cs=getComputedStyle(t), a=cs.textAnchor, size=parseFloat(cs.fontSize)||11;
+  const x=t.x.baseVal.length?t.x.baseVal[0].value:0, y=t.y.baseVal.length?t.y.baseVal[0].value:0, w=900;
+  const fit=()=>{ const n=d.firstChild && d.firstChild.offsetWidth; if(!n) return; const v=Math.ceil(n)+2; f.setAttribute("width",v); f.setAttribute("x", a==="end"?x-v:a==="middle"?x-v/2:x); };
+  const NS="http://www.w3.org/2000/svg";
+  const g=document.createElementNS(NS,"g"); g.setAttribute("data-cm","");
+  if(t.getAttribute("transform")) g.setAttribute("transform",t.getAttribute("transform"));
+  const f=document.createElementNS(NS,"foreignObject");
+  f.setAttribute("x", a==="end"?x-w:a==="middle"?x-w/2:x); f.setAttribute("y", y-size*1.2);
+  f.setAttribute("width",w); f.setAttribute("height",size*2); f.style.overflow="visible"; f.style.pointerEvents="none";
+  const d=document.createElement("div");
+  d.style.cssText=`white-space:nowrap;line-height:1.35;font-size:${size}px;font-weight:${cs.fontWeight};color:${cs.fill};text-align:${a==="end"?"right":a==="middle"?"center":"left"}`;
+  const k=span(tex); k.firstChild && (k.firstChild.style.fontSize="1em");
+  d.appendChild(k); f.appendChild(d); g.appendChild(f);
+  t.replaceWith(g);
+  d.firstChild.style.display="inline-block"; fit(); document.fonts && document.fonts.ready.then(fit);
+}
+function textNode(n){
+  const e=n.parentElement; if(!e || e.closest(SKIP) || e.closest("svg") || e.closest("code")) return;
+  let s=n.nodeValue; if(!s.trim()) return;
+  for(const k in WORDS) if(s.includes(k)) s=s.split(k).join(WORDS[k]);
+  const full=FULL[norm(s)];
+  if(full && norm(s).length>2){ n.replaceWith(span(full)); return; }
+  const p=parts(s);
+  if(!p){ if(s!==n.nodeValue) n.nodeValue=s; return; }
+  const frag=document.createDocumentFragment();
+  p.forEach(q=>frag.appendChild(q.x!==undefined?span(q.x):document.createTextNode(q.t)));
+  /* keep flex and grid rows from splitting one sentence into columns */
+  const wrap=document.createElement("span"); wrap.setAttribute("data-cm",""); wrap.appendChild(frag);
+  n.replaceWith(wrap);
+}
+function run(root){
+  if(!root.isConnected) return;
+  if(root.nodeType===3){ textNode(root); return; }
+  if(root.nodeType!==1 || root.closest(SKIP)) return;
+  const pick=sel=>[...(root.matches(sel)?[root]:[]),...root.querySelectorAll(sel)];
+  pick("code").forEach(c=>{ if(c.closest(SKIP)) return; const s=norm(c.textContent), tex=FULL[s]; if(tex) c.replaceWith(span(tex)); else if(WORDS[s]) c.textContent=WORDS[s]; });
+  root.querySelectorAll("sub,sup").forEach(x=>{ const h=x.parentElement; if(!h||!h.isConnected||h.closest(SKIP)||h.closest("code")) return; const tex=FULL[norm(h.textContent)]; if(tex) h.replaceChildren(span(tex)); });
+  pick("sub,sup").forEach(x=>{ if(!x.isConnected||x.closest(SKIP)||x.closest("code,svg")) return; const p=x.previousSibling; if(!p||p.nodeType!==3) return; const m=p.nodeValue.match(/([A-Za-zα-ωΔ]{1,4})$/); if(!m) return; const v=x.textContent.trim(); if(!v||v.length>10||!/^[\w.,+\-−]+$/.test(v)) return; const base=[...m[1]].map(c=>G[c]?G[c]+" ":c==="Δ"?"\\Delta ":c).join(""); const sup=x.tagName==="SUP"; const sub=v.length>1&&!/^[-−+]?[\d.]+$/.test(v)?"\\mathrm{"+v+"}":v.replace("−","-"); p.nodeValue=p.nodeValue.slice(0,-m[1].length); x.replaceWith(span(base+(sup?"^{":"_{")+sub+"}")); });
+  pick("svg text").forEach(t=>{ if(!t.closest("script,style,.katex,#guide,header,nav,footer")) svgText(t); });
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), list=[]; let n; while(n=w.nextNode()) list.push(n);
+  list.forEach(n=>{ if(n.isConnected) textNode(n); });
+}
+function start(){
+  if(!window.katex) return;
+  const css=document.createElement("style");
+  css.textContent="#kbBody svg{overflow:hidden}.kb-tablewrap{overflow-x:auto;max-width:100%;position:relative}#kbBody .katex-display{overflow-x:auto;overflow-y:hidden;position:relative}#kbBody{min-width:0;max-width:100%}#kbBody .katex{position:relative}";
+  document.head.appendChild(css);
+  const opts={childList:true,subtree:true,characterData:true};
+  let queue=new Set(), waiting=false;
+  const ob=new MutationObserver(ms=>{
+    ms.forEach(m=>{ if(m.type==="characterData") queue.add(m.target); else m.addedNodes.forEach(n=>queue.add(n)); });
+    if(!waiting){ waiting=true; setTimeout(flush,30); }
+  });
+  function flush(){ ob.disconnect(); const q=[...queue]; queue.clear(); waiting=false; q.forEach(n=>{ try{run(n)}catch(e){console.warn("cfs-math",e)} }); ob.observe(document.body,opts); }
+  run(document.body); ob.observe(document.body,opts);
+}
+if(document.readyState==="complete") start(); else window.addEventListener("load",start);
+})();
+</script>
 </body>
 </html>

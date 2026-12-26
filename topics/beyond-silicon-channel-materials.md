@@ -10,7 +10,7 @@
 - **Mobility Advantage**: hole mobility 1900 cm²/V·s vs 450 cm²/V·s for Si; 4× improvement; enables 2-3× higher drive current
 - **Band Structure**: smaller bandgap (0.66 eV vs 1.12 eV for Si); lower effective mass; better for holes; but higher leakage
 - **Integration Approaches**: Ge-on-Si by wafer bonding, selective epitaxial growth, or graded buffer; lattice mismatch 4.2%; defect management critical
-- **Production Status**: Intel announced Ge pMOS for Intel 18A (1.8nm, 2024-2025); first production use; TSMC and Samsung researching
+- **Production Status**: Intel announced Ge pMOS for Intel 18A (1.8nm, 2024-2025); first production use; Foundry B and Samsung researching
 
 **III-V Compounds for nMOS:**
 - **InGaAs**: In₀.₅₃Ga₀.₄₇As lattice-matched to InP; electron mobility 2000-4000 cm²/V·s; 5-10× better than Si; excellent for nMOS
@@ -86,8 +86,8 @@
 
 **Industry Development:**
 - **Intel**: Ge pMOS for Intel 18A (2024-2025); first production; wafer bonding approach; high risk, high reward
-- **TSMC**: researching Ge and III-V for post-2nm; conservative approach; waiting for Intel results; production 2027-2030
-- **Samsung**: researching alternative materials; similar timeline to TSMC; smaller volume; niche applications
+- **Foundry B**: researching Ge and III-V for post-2nm; conservative approach; waiting for Intel results; production 2027-2030
+- **Samsung**: researching alternative materials; similar timeline to Foundry B; smaller volume; niche applications
 - **imec**: pioneering research; demonstrated Ge, III-V, 2D materials; industry collaboration; technology development
 
 **Application Priorities:**

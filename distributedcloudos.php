@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Distributed and Cloud Operating Systems | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Distributed and Cloud Operating Systems: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. The definitive masterclass in distributed and cloud-scale operating systems: Remote Procedure Calls (RPC, gRPC), logical time and vector clocks, distributed shared memory, consensus protocols (Paxos, Raft), distributed filesystems (NFS, Ceph, GFS), cluster scheduling (Kubernetes, Borg), distributed locks (Chubby, ZooKeeper, etcd), RDMA fabrics, and planet-scale autonomous cloud operating systems.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/distributedcloudos.php">

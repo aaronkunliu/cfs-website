@@ -38,7 +38,7 @@
 
 **Substrate Engineering:**
 - **Silicon-on-Insulator (SOI)**: thin silicon layer on buried oxide eliminates substrate junction capacitance; enables undoped channels; 20-30% mobility improvement vs bulk
-- **Strained SOI**: strained silicon on insulator combines SOI benefits with strain; 60-100% electron mobility improvement; used in high-performance IBM processors
+- **Strained SOI**: strained silicon on insulator combines SOI benefits with strain; 60-100% electron mobility improvement; used in high-performance Company C processors
 - **Ge and III-V Channels**: germanium (2× higher hole mobility) and III-V materials (3-5× higher electron mobility) replace silicon; research stage for future nodes
 - **2D Materials**: MoS₂, WSe₂ provide high mobility in ultra-thin channels; interface engineering challenges limit current implementation
 

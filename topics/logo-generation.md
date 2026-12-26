@@ -11,7 +11,7 @@
 - **Definition**: Visual symbol representing a brand or organization.
 - **Types**:
   - **Wordmark**: Text-only (Google, Coca-Cola).
-  - **Lettermark**: Initials/acronym (IBM, HBO, CNN).
+  - **Lettermark**: Initials/acronym (Company C, HBO, CNN).
   - **Icon/Symbol**: Graphic symbol (Apple, Twitter bird, Nike swoosh).
   - **Combination Mark**: Icon + text (Adidas, Burger King).
   - **Emblem**: Text inside symbol (Starbucks, Harley-Davidson).

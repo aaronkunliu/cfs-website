@@ -309,6 +309,20 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:600px){.cfs2-ad{padding:0 16px}.cfs2-in{padding:0 16px}.cfs2-brand{font-size:15.5px}.cfs2-brand img{width:30px;height:30px}.cfs2-top{grid-template-columns:1fr 1fr}}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/assets/cfs-sim-dark.css?v=4"><script src="/assets/cfs-md.js?v=3"></script>
+<style>
+  .guide{ margin-top:20px; line-height:1.65; font-size:15px; }
+  .guide h2{ font-size:19px; margin:26px 0 8px; } .guide h2:first-child{ margin-top:0; }
+  .guide h3{ font-size:15px; margin:16px 0 4px; }
+  .guide a{ color:#76b900; }
+  .guide .katex-display{ overflow-x:auto; overflow-y:hidden; padding:4px 0; }
+  .guide .tbl{ overflow-x:auto; } .guide .tbl table{ min-width:520px; margin-top:6px; }
+  .guide summary{ cursor:pointer; font-weight:600; margin:8px 0; }
+  .guide .chart svg{ display:block; width:100%; max-width:680px; margin:0 auto; }
+  .guide .ax{ font-size:12px; color:inherit; line-height:22px; }
+  .guide .byline{ font-size:12.5px; color:#a3a3a3; }
+
+.kb-tablewrap{ overflow-x:auto; max-width:100%; position:relative; }
+</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -322,18 +336,11 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 <div class="wrap">
   <h1>6T SRAM Bit-Cell Stability Simulator</h1>
   <p class="lede">
-    Set a bit-cell operating point &mdash; supply, threshold, cell ratio, pull-up ratio, mismatch and array
-    size &mdash; then run it: the simulation executes on the Chip Foundry Services distributed compute pool. It
-    solves the two cross-coupled inverters node-by-node to trace the butterfly curve, extracts the hold and
-    read Static Noise Margin from the largest nested square (Seevinck 45&deg; method), sweeps the word-line to
-    find the write margin, and rolls a statistical local-Vth-mismatch model up to the array <b>Vmin</b> &mdash;
-    the lowest supply at which the worst cell in a multi-megabit array still holds its bit. Read stability and
-    writeability pull in opposite directions, and on-die cache is often what sets the floor voltage of an AI
-    accelerator. Reduced-order educational model. See also the
+    Processors keep their fastest memory in small six-transistor cells called SRAM. This simulator shows how easily a cell can be upset, how easily it can be written and how low the voltage can go. It is a simplified teaching model. See also the
     <a href="/transistor">transistor I-V</a>, <a href="/thermal">thermal</a>,
     <a href="/interconnect">interconnect RC</a>, <a href="/yield">die-yield</a>,
     <a href="/cmp">CMP planarization</a> and <a href="/lithography">lithography</a> simulators and the
-    <a href="/edge/">compute-pool status</a>.
+    <a href="/edge/">server status</a>.
   </p>
 
   <div class="grid">
@@ -372,9 +379,9 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
     <!-- ============ results ============ -->
     <div class="card">
       <div class="viz" id="viz1"><svg viewBox="0 0 600 360" id="svg1"></svg></div>
-      <div class="vizcap">Butterfly curve &mdash; the two cross-coupled inverter VTCs; SNM is the side of the largest square nested in a lobe. Read (dashed) collapses the eye vs. hold (solid)</div>
+      <div class="vizcap">The butterfly curve. Solid lines are the idle cell and dashed lines the cell being read. The side of each shaded square is the noise margin.</div>
       <div class="viz" id="viz2"><svg viewBox="0 0 600 240" id="svg2"></svg></div>
-      <div class="vizcap">Left: read SNM vs cell ratio (bigger pull-down &rarr; more stable). Right: write margin vs pull-up ratio (weaker pull-up &rarr; easier write). Markers are your cell</div>
+      <div class="vizcap">Left: read margin against cell ratio. Right: write margin against pull-up ratio. The dots are your setting.</div>
       <div id="err" class="err" style="display:none"></div>
       <div id="verdict" class="verdict" style="display:none"></div>
       <table id="metrics"><tbody></tbody></table>
@@ -385,7 +392,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <!-- ============ knowledge-base explanation ============ -->
   <div class="card kb" id="kb" style="display:none">
     <h2>What these results mean</h2>
-    <p class="src">Explanatory text pulled live from the <a href="/glossary.php">CFS knowledge base</a>.</p>
+    <p class="src">Kun Liu, Chief Executive Officer, Chip Foundry Services LLC.</p>
     <div class="kb-body" id="kbBody"></div>
   </div>
 
@@ -443,7 +450,7 @@ function fmtSig(n){
   if(a>=1000) return fmt(n,0);
   if(a>=1) return fmt(n,1);
   if(a>=0.01) return fmt(n,3);
-  return n.toExponential(1);
+  return Number(n).toLocaleString(undefined,{maximumSignificantDigits:2});
 }
 
 // ---- inscribed axis-aligned square in a butterfly lobe (visual SNM box) ----
@@ -451,35 +458,21 @@ function fmtSig(n){
 // curveB: mirror, i.e. points (out,in) of the same VTC (high branch on the right lobe)
 // We scan the sample grid for the widest vertical gap in the target lobe and
 // place a square of side = the analytic SNM there.
-function snmBox(vtc, side, lobe){
-  // vtc: [[in,out],...] ascending in `in`. Build interpolators.
-  const xs = vtc.map(p=>p[0]), ys = vtc.map(p=>p[1]);
-  const at = (arrX, arrY, x) => {
-    if(x<=arrX[0]) return arrY[0];
-    if(x>=arrX[arrX.length-1]) return arrY[arrY.length-1];
-    let i=1; while(arrX[i] < x) i++;
-    const t = (x-arrX[i-1])/(arrX[i]-arrX[i-1]);
-    return arrY[i-1] + t*(arrY[i]-arrY[i-1]);
-  };
-  const vdd = xs[xs.length-1];
-  // right lobe: in in [vm, vdd]; direct VTC is the LOW curve, mirror is the HIGH curve
-  // left lobe:  in in [0, vm];   direct VTC is the HIGH curve, mirror is the LOW curve
-  let bestX=null, bestGap=-1;
-  const lo = lobe==="right" ? 0.5*vdd : 0.02*vdd;
-  const hi = lobe==="right" ? 0.98*vdd : 0.5*vdd;
-  for(let x=lo; x<=hi; x+=vdd/240){
-    const yDirect = at(xs, ys, x);        // out of the direct VTC at input x
-    // mirror curve value at input x: the input for which direct-out == x, read off inverse
-    const yMirror = at(ys, xs, x);        // inverse interpolation (out->in swapped arrays)
-    const gap = Math.abs(yMirror - yDirect);
-    if(gap > bestGap){ bestGap = gap; bestX = x; }
+function snmBox(vtc){
+  // largest square in the upper-left lobe: bottom-left on the mirrored curve, top-right on the direct curve
+  const top = vtc[vtc.length-1][0], step = top/(vtc.length-1);
+  const f = x => { if(x <= 0) return vtc[0][1]; if(x >= top) return vtc[vtc.length-1][1];
+    const i = Math.min(Math.floor(x/step), vtc.length-2), a = vtc[i], b = vtc[i+1];
+    return a[1] + (b[1]-a[1])*(x-a[0])/(b[0]-a[0]); };
+  let best = {x:0, y:0, s:0};
+  for(let k=0;k<=1200;k++){
+    const y = top*k/1200, x = f(y);
+    if(f(x) - y <= 0) continue;
+    let lo = 0, hi = top;
+    for(let n=0;n<30;n++){ const m=(lo+hi)/2; if(f(x+m)-y-m > 0) lo=m; else hi=m; }
+    if(lo > best.s) best = {x:x, y:y, s:lo};
   }
-  if(bestX===null) return null;
-  const yD = at(xs, ys, bestX), yM = at(ys, xs, bestX);
-  const yLo = Math.min(yD, yM), yHi = Math.max(yD, yM);
-  // square anchored at the low curve, extending toward the high curve, clamped to the gap
-  const s = Math.min(side, yHi - yLo);
-  return {x: bestX, y: yLo, s: s};
+  return best;
 }
 
 // ---- viz 1: butterfly curve — hold + read VTCs with SNM box ----
@@ -611,13 +604,18 @@ function showMetrics(r){
 
   const v = $("verdict");
   v.style.display = "block";
-  v.textContent = "Result: " + o.verdict;
-  if(/healthy/.test(o.verdict)){ v.style.background="#e7f7ee"; v.style.color="#0a7a43"; }
-  else if(/read-unstable|below Vmin/.test(o.verdict)){ v.style.background="#fdecea"; v.style.color="#c0392b"; }
-  else if(/write-limited/.test(o.verdict)){ v.style.background="#fbe9e0"; v.style.color="#b4531a"; }
+  const unstable = o.snm_read_mv < 20, stuck = !o.writable || o.write_margin_mv < 50, weak = o.snm_read_worstcase_mv <= 0;
+  const good = !unstable && !stuck && !weak && o.snm_read_mv > 120 && o.write_margin_mv > 120;
+  v.textContent = "Result: " + (unstable ? "Reading is likely to flip the bit. Raise the cell ratio or the voltage."
+    : stuck ? "The cell is hard to write. Lower the pull-up ratio."
+    : weak ? "The weakest cell in this memory fails. Raise the voltage, reduce the variation or use a smaller memory."
+    : good ? "The cell reads and writes with comfortable margins." : "The cell works, but with little margin to spare.")
+    + " Read margin " + fmt(o.snm_read_mv,0) + " mV, write margin " + fmt(o.write_margin_mv,0) + " mV, weakest cell " + fmt(o.snm_read_worstcase_mv,0) + " mV.";
+  if(good){ v.style.background="#e7f7ee"; v.style.color="#0a7a43"; }
+  else if(unstable || weak){ v.style.background="#fdecea"; v.style.color="#c0392b"; }
   else { v.style.background="#fff6e6"; v.style.color="#9a6b00"; }
 
-  $("nodeline").innerHTML = `Computed on <b>professional Chip Foundry Services</b> compute in ${fmt(r.compute_ms,0)} ms &middot; ${r.steps} solver steps &middot; <span style="opacity:.8">${r.model}</span>`;
+  $("nodeline").textContent = "Computed on a Chip Foundry Services server in " + fmt(r.compute_ms,0) + " ms.";
 }
 
 // ---- professional flowchart renderer (ported from the site's chat) ----
@@ -762,7 +760,7 @@ async function loadKB(r){
 }
 
 async function run(){
-  const btn = $("run"); btn.disabled = true; btn.textContent = "Running on pool…";
+  const btn = $("run"); btn.disabled = true; btn.textContent = "Running…";
   $("err").style.display = "none";
   const body = {};
   for(const f of fields) body[f] = parseFloat($(f).value);
@@ -775,7 +773,7 @@ async function run(){
     loadKB(r);
   }catch(e){
     $("err").style.display = "block";
-    $("err").textContent = "Simulation failed: " + e.message + " (the compute pool may be temporarily unavailable — try again).";
+    $("err").textContent = "Simulation failed: " + e.message + " (the server may be temporarily unavailable — try again).";
   }finally{
     btn.disabled = false; btn.textContent = "Run simulation";
   }
@@ -783,6 +781,80 @@ async function run(){
 $("run").onclick = run;
 run();   // run once on load with defaults
 </script>
+
+
+<section class="card guide" id="guide">
+    <h2>What the simulator calculates</h2>
+    <p><b>SRAM</b> is the fast memory built into a processor. Each bit is stored in a cell of six transistors: two small loops that hold each other in place, and two gates that connect the cell to the outside. This simulator asks how easily that cell can be upset.</p>
+    <h3>1. Noise margin</h3>
+    $$\mathrm{SNM}=\frac{\text{longest diagonal in a lobe}}{\sqrt{2}}$$
+    <p>Plotting each half of the cell against the other draws two loops, called the <b>butterfly curve</b>. The <b>static noise margin</b> (SNM) is the side of the largest square that fits inside a loop. A larger square means more electrical noise is needed to flip the bit. It is measured while the cell is idle (hold) and while it is read.</p>
+    <h3>2. Transistor strength</h3>
+    $$\mathrm{CR}=\frac{(W/L)_{\mathrm{pull\ down}}}{(W/L)_{\mathrm{access}}} \qquad \mathrm{PR}=\frac{(W/L)_{\mathrm{pull\ up}}}{(W/L)_{\mathrm{access}}}$$
+    <p>\(W/L\) is a transistor's width divided by its length. A high cell ratio CR makes reading safer. A low pull-up ratio PR makes writing easier.</p>
+    <h3>3. The weakest cell</h3>
+    $$\mathrm{SNM}_{\mathrm{worst}}=\mathrm{SNM}_{\mathrm{read}}-n\,\sigma_{\mathrm{SNM}}$$
+    <p>No two transistors are exactly alike. \(\sigma_{\mathrm{SNM}}\) is the typical spread in read margin that this causes, and \(n\) is larger for a bigger memory, because more cells give more chances of a bad one. The <b>lowest working voltage</b>, Vmin, is where the worst cell's margin first rises above zero.</p>
+
+    <h2>Worked example: the page's starting settings</h2>
+    <p>0.80 V, transistor threshold 0.30 V, cell ratio 1.5, pull-up ratio 1.0, 30 mV of variation and 32 Mbit of memory.</p>
+    <ol>
+      <li>Hold margin: 340.7 mV.</li>
+      <li>Read margin: 172.6 mV, about half the hold margin.</li>
+      <li>Write margin: 160 mV.</li>
+      <li>For 32 Mbit, \(n=5.42\). The spread is 22.8 mV.</li>
+      <li>Worst cell: \(172.6-5.42\times22.8=49\) mV.</li>
+      <li>Vmin: 0.50 V.</li>
+    </ol>
+
+    <h2>Variation between cells sets the floor</h2>
+    <div class="chart"><svg viewBox="0 0 640 350" role="img" aria-label="Worst cell read margin against supply voltage. More variation between cells lowers the margin, and below zero the cell fails."><line x1="70" x2="616" y1="298.0" y2="298.0" stroke="#333333"/><text x="62" y="302.0" text-anchor="end" font-size="11" fill="#a3a3a3">-100 mV</text><line x1="70" x2="616" y1="237.0" y2="237.0" stroke="#333333"/><text x="62" y="241.0" text-anchor="end" font-size="11" fill="#a3a3a3">-50 mV</text><line x1="70" x2="616" y1="176.0" y2="176.0" stroke="#333333"/><text x="62" y="180.0" text-anchor="end" font-size="11" fill="#a3a3a3">0 mV</text><line x1="70" x2="616" y1="115.0" y2="115.0" stroke="#333333"/><text x="62" y="119.0" text-anchor="end" font-size="11" fill="#a3a3a3">50 mV</text><line x1="70" x2="616" y1="54.0" y2="54.0" stroke="#333333"/><text x="62" y="58.0" text-anchor="end" font-size="11" fill="#a3a3a3">100 mV</text><text x="70.0" y="316" text-anchor="middle" font-size="11" fill="#a3a3a3">0.4</text><text x="138.2" y="316" text-anchor="middle" font-size="11" fill="#a3a3a3">0.5</text><text x="206.5" y="316" text-anchor="middle" font-size="11" fill="#a3a3a3">0.6</text><text x="274.7" y="316" text-anchor="middle" font-size="11" fill="#a3a3a3">0.7</text><text x="343.0" y="316" text-anchor="middle" font-size="11" fill="#a3a3a3">0.8</text><text x="411.2" y="316" text-anchor="middle" font-size="11" fill="#a3a3a3">0.9</text><text x="479.5" y="316" text-anchor="middle" font-size="11" fill="#a3a3a3">1.0</text><text x="547.8" y="316" text-anchor="middle" font-size="11" fill="#a3a3a3">1.1</text><text x="616.0" y="316" text-anchor="middle" font-size="11" fill="#a3a3a3">1.2</text><line x1="70" x2="616" y1="176.0" y2="176.0" stroke="#e5e5e5" stroke-dasharray="5 4"/><text x="612" y="191.0" text-anchor="end" font-size="11" fill="#e5e5e5">below this line the cell fails</text><polyline fill="none" stroke="#199e70" stroke-width="2" points="70.0,158.3 138.2,124.9 206.5,97.6 274.7,76.8 343.0,66.0 411.2,62.1 479.5,57.7 547.8,54.1 616.0,54.0"/><line x1="70" x2="86" y1="18" y2="18" stroke="#199e70" stroke-width="3"/><text x="91" y="22" font-size="12" fill="#a3a3a3">20 mV variation</text><polyline fill="none" stroke="#3987e5" stroke-width="2" points="70.0,209.1 138.2,174.9 206.5,148.8 274.7,127.2 343.0,116.3 411.2,113.3 479.5,108.5 547.8,104.5 616.0,105.2"/><line x1="240" x2="256" y1="18" y2="18" stroke="#3987e5" stroke-width="3"/><text x="261" y="22" font-size="12" fill="#a3a3a3">30 mV variation</text><polyline fill="none" stroke="#d95926" stroke-width="2" points="70.0,259.9 138.2,225.0 206.5,200.2 274.7,177.7 343.0,166.6 411.2,164.5 479.5,159.4 547.8,154.9 616.0,156.4"/><line x1="410" x2="426" y1="18" y2="18" stroke="#d95926" stroke-width="3"/><text x="431" y="22" font-size="12" fill="#a3a3a3">40 mV variation</text><text x="343.0" y="342" text-anchor="middle" font-size="12" fill="#a3a3a3">Supply voltage (V)</text><text transform="translate(12 176.0) rotate(-90)" text-anchor="middle" font-size="12" fill="#a3a3a3">Worst cell margin</text></svg></div>
+    <details><summary>Show the chart values</summary><div class="tbl"><table><thead><tr><th>Voltage</th><th>20 mV</th><th>30 mV</th><th>40 mV</th></tr></thead><tbody><tr><td>0.4 V</td><td>14 mV</td><td>-27 mV</td><td>-69 mV</td></tr><tr><td>0.5 V</td><td>42 mV</td><td>1 mV</td><td>-40 mV</td></tr><tr><td>0.6 V</td><td>64 mV</td><td>22 mV</td><td>-20 mV</td></tr><tr><td>0.7 V</td><td>81 mV</td><td>40 mV</td><td>-1 mV</td></tr><tr><td>0.8 V</td><td>90 mV</td><td>49 mV</td><td>8 mV</td></tr><tr><td>0.9 V</td><td>93 mV</td><td>51 mV</td><td>9 mV</td></tr><tr><td>1.0 V</td><td>97 mV</td><td>55 mV</td><td>14 mV</td></tr><tr><td>1.1 V</td><td>100 mV</td><td>59 mV</td><td>17 mV</td></tr><tr><td>1.2 V</td><td>100 mV</td><td>58 mV</td><td>16 mV</td></tr></tbody></table></div></details>
+
+    <h2>The three presets compared</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Preset</th><th>Voltage</th><th>Hold</th><th>Read</th><th>Write</th><th>Worst cell</th><th>Vmin</th></tr></thead>
+      <tbody>
+<tr><td>HD 6T (foundry)</td><td>0.80 V</td><td>362 mV</td><td>192 mV</td><td>140 mV</td><td>36 mV</td><td>0.600 V</td></tr>
+<tr><td>HP 6T (logic)</td><td>1.00 V</td><td>361 mV</td><td>178 mV</td><td>188 mV</td><td>73 mV</td><td>0.425 V</td></tr>
+<tr><td>Low-Vdd cache</td><td>0.60 V</td><td>274 mV</td><td>163 mV</td><td>120 mV</td><td>2 mV</td><td>0.600 V</td></tr>
+      </tbody>
+    </table></div>
+    <p>The presets differ in several settings at once, including memory size and variation.</p>
+
+    <h2>What changes the answer</h2>
+    <p>Each line changes one thing from the starting settings, which give a read margin of 173 mV, a worst cell of 49 mV and a write margin of 160 mV.</p>
+    <ul>
+      <li><b>Cell ratio 1.0</b>: read margin 152 mV, worst cell 23 mV, write margin 160 mV.</li>
+      <li><b>Cell ratio 2.5</b>: read margin 198 mV, worst cell 78 mV, write margin 160 mV.</li>
+      <li><b>Pull-up ratio 2.0</b>: read margin 186 mV, worst cell 63 mV, write margin 20 mV.</li>
+      <li><b>Variation of 50 mV</b>: read margin 173 mV, worst cell -34 mV, write margin 160 mV.</li>
+      <li><b>Memory of 256 Mbit</b>: read margin 173 mV, worst cell 41 mV, write margin 160 mV.</li>
+      <li><b>Supply of 0.50 V</b>: read margin 124 mV, worst cell 1 mV, write margin 62 mV.</li>
+    </ul>
+
+    <h2>Limits of this model</h2>
+    <ul>
+      <li>It uses a simple transistor equation at one temperature. Real designs are checked with detailed transistor models.</li>
+      <li>The worst-cell figure assumes that margin varies in a regular bell-curve way and in step with each transistor.</li>
+      <li>Vmin considers only reading. Writing can set a higher limit.</li>
+      <li>Vmin is found in steps of 0.025 V.</li>
+      <li>The preset values are teaching figures, not the data of a product.</li>
+    </ul>
+
+    <h2>Questions</h2>
+    <details><summary>Why six transistors?</summary><p>Four make the two loops that hold the bit, and two let it be read and written.</p></details>
+    <details><summary>Why is reading risky?</summary><p>Opening the gates to read lets the outside wires pull on the stored value, which shrinks the margin.</p></details>
+    <details><summary>What can lower Vmin?</summary><p>Larger transistors, less variation, or extra circuits that help during reading and writing. Some designs use eight transistors in a cell.</p></details>
+    <p>Related pages: <a href="/transistor">transistor simulator</a> and <a href="/yield">die yield simulator</a>.</p>
+    <p class="byline">Published by Chip Foundry Services LLC. Figures are this simulator's own outputs on 23 December 2026. Found an error? <a href="/contact/">Contact us</a>.</p>
+    <h2>About the Author</h2>
+    <p><b>Kun Liu</b>, Chief Executive Officer, Chip Foundry Services LLC. He earned a four-year bachelor's degree in Automation from Harbin University of Science and Technology and has worked in the semiconductor industry for more than 22 years, from 2004 to 2026.</p>
+    <p>Kun Liu writes and oversees the technical content on this site, drawing on more than two decades of hands-on work in the semiconductor industry.</p>
+  </section>
+<script>document.addEventListener("DOMContentLoaded",function(){if(window.renderMathInElement)renderMathInElement(document.getElementById("guide"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});});</script>
+<script>window.addEventListener("load",function(){for(const el of document.querySelectorAll("#guide, .lede, .vizcap"))renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});});</script>
+
 <div class="cfs2-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>window.addEventListener("load",function(){(adsbygoogle = window.adsbygoogle || []).push({});});</script></div><footer class="cfs2-ftr">
   <div class="cfs2-in">
     <div class="cfs2-top">
@@ -812,5 +884,236 @@ run();   // run once on load with defaults
 </footer>
 <script src="/assets/cfs-v2.js?v=4" defer></script><script>(function(){var h=document.getElementById('cfs2Hdr'),b=document.getElementById('cfs2Menu');if(h&&b)b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
 document.querySelectorAll('[data-privacy-settings]').forEach(function(x){x.addEventListener('click',function(){window.googlefc=window.googlefc||{};window.googlefc.callbackQueue=window.googlefc.callbackQueue||[];window.googlefc.callbackQueue.push(function(){if(typeof window.googlefc.showRevocationMessage==='function')window.googlefc.showRevocationMessage();});if(!window.googlefc.showRevocationMessage)location.href='/privacy/#consent';});});})();</script>
+<script id="cfs-math">
+/* cfs-math: show formulas and variables as KaTeX, including SVG labels and text added after load */
+(function(){
+const R = String.raw;
+const MORE = {
+ "MRR = kp × P × V": R`\mathrm{MRR}=k_p\times P\times V`,
+ "kp = Preston coefficient (Pa⁻¹)": R`k_p=\text{Preston coefficient }(\mathrm{Pa^{-1}})`,
+ "P = contact pressure (Pa)": R`P=\text{contact pressure (Pa)}`,
+ "V = relative velocity (m/s)": R`V=\text{relative velocity (m/s)}`,
+ "Dishing ∝ trench width × pad compliance": R`\text{Dishing}\propto\text{trench width}\times\text{pad compliance}`,
+ "Erosion ∝ effective pattern density": R`\text{Erosion}\propto\text{effective pattern density}`,
+ "AI = 295 ops/byte": R`AI=295\ \text{ops/byte}`,
+ "ridge point: 990T / 3.35T = 295 ops/byte": R`\text{ridge point: }990\,\mathrm{T}/3.35\,\mathrm{T}=295\ \text{ops/byte}`,
+ "5. Compute O = softmax(S) × V": R`\text{5. Compute }O=\mathrm{softmax}(S)\times V`,
+ "dynamic power ∝ capacitance × voltage² × frequency × activity": R`\text{dynamic power}\propto\text{capacitance}\times\text{voltage}^2\times\text{frequency}\times\text{activity}`,
+ "AI = useful FLOPs / bytes from DRAM": R`AI=\text{useful FLOPs}/\text{bytes from DRAM}`,
+ "ridge = 20 FLOP/B": R`\text{ridge}=20\ \text{FLOP/B}`,
+ "1. Drive BL=1, BL̄=0 (or inverse)": R`\text{1. Drive }BL=1,\ \overline{BL}=0\text{ (or inverse)}`
+};
+/* whole strings (formula boxes and labels) */
+const FULL = {
+ "H(cov) = cov1-locality": R`H(\mathrm{cov})=\mathrm{cov}^{\,1-\mathrm{locality}}`,
+ "cov = capacity / working set": R`\mathrm{cov}=\text{capacity}/\text{working set}`,
+ "= tL1 + (1-H1)·tL2 + (1-H2)·tL3 + (1-H3)·tmem": R`=t_{L1}+(1-H_1)\,t_{L2}+(1-H_2)\,t_{L3}+(1-H_3)\,t_{\mathrm{mem}}`,
+ "(1-H3)·API": R`(1-H_3)\cdot\mathrm{API}`,
+ "= API·(Average Memory Access Timecyc-tL1)/MLP": R`=\mathrm{API}\cdot(\mathrm{AMAT}_{\mathrm{cyc}}-t_{L1})/\mathrm{MLP}`,
+ "clock·API·(1-H3)·line": R`\text{clock}\cdot\mathrm{API}\cdot(1-H_3)\cdot\text{line}`,
+ "tL1": R`t_{L1}`, "(1-H1)·tL2": R`(1-H_1)\,t_{L2}`, "(1-H2)·tL3": R`(1-H_2)\,t_{L3}`, "(1-H3)·tmem": R`(1-H_3)\,t_{\mathrm{mem}}`,
+ "W": "W", "N": "N", "S": "S", "B": "B", "J": "J", "Q": "Q", "R": "R", "D": "D",
+ "W/line": R`W/\text{line}`,
+ "D0": "D_0",
+ "Y = (1 + A·D0/alpha)-alpha": R`Y=(1+AD_0/\alpha)^{-\alpha}`,
+ "Y = (1 + A · D0 / α)-α": R`Y=(1+AD_0/\alpha)^{-\alpha}`,
+ "Y = exp(-A · D0)": R`Y=\exp(-AD_0)`,
+ "σ": R`\sigma`, "√(2D)·σ": R`\sqrt{2D}\,\sigma`, "√(2·ln N)·σ": R`\sqrt{2\ln N}\,\sigma`, "√D": R`\sqrt{D}`, "√(2D)": R`\sqrt{2D}`,
+ "≈ 14.07·rms + DJ": R`\approx 14.07\cdot\mathrm{rms}+\mathrm{DJ}`,
+ "skew + jitter": R`\text{skew}+\text{jitter}`,
+ "TIM1": R`\text{TIM1}`, "TIM2": R`\text{TIM2}`,
+ "theta_JA": R`\theta_{JA}`, "θ_JA": R`\theta_{JA}`,
+ "Tj = coolant_inlet + Q·theta_JA": R`T_j=T_{\mathrm{inlet}}+Q\,\theta_{JA}`,
+ "Tj = T_ambient + P·θ_JA": R`T_j=T_{\mathrm{amb}}+P\,\theta_{JA}`,
+ "Tj = ambient + θJA × Ptotal": R`T_j=T_{\mathrm{amb}}+\theta_{JA}P_{\mathrm{total}}`,
+ "Tj = Tamb + P · (Rjc + RTIM1 + Rlid + RTIM2 + Rsink)": R`T_j=T_{\mathrm{amb}}+P\,(R_{jc}+R_{\mathrm{TIM1}}+R_{\mathrm{lid}}+R_{\mathrm{TIM2}}+R_{\mathrm{sink}})`,
+ "Tj": "T_j", "Tj_max": R`T_{j,\max}`,
+ "J = I / (w·t)": R`J=I/(wt)`,
+ "MTTF = A·J−n·exp(Ea/kT)": R`\mathrm{MTTF}=A\,J^{-n}\exp(E_a/kT)`,
+ "J·L": R`J\cdot L`, "Jmax(T)": R`J_{\max}(T)`, "J−n": R`J^{-n}`,
+ "S×S": R`S\times S`, "naive / FA": R`\text{naive}/\text{FA}`,
+ "S / (2·head_dim)": R`S/(2\,d_{\mathrm{head}})`,
+ "4·B·head_dim·bytes": R`4\,B\,d_{\mathrm{head}}\cdot\text{bytes}`,
+ "Bytes = 2 × L × Nkv × dhead × S × B × belem": R`\text{Bytes}=2\times L\times N_{kv}\times d_{\mathrm{head}}\times S\times B\times b_{\mathrm{elem}}`,
+ "Nkv": R`N_{kv}`,
+ "R = k1 · λ / NA": R`R=k_1\lambda/\mathrm{NA}`, "DOF = k2 · λ / NA2": R`\mathrm{DOF}=k_2\lambda/\mathrm{NA}^2`,
+ "k / N": R`k/N`, "N / (capacity·k)": R`N/(\text{capacity}\cdot k)`,
+ "capacity = capacity_factor · tokens·k / N": R`\text{capacity}=\text{capacity factor}\cdot\text{tokens}\cdot k/N`,
+ "num_gpus = TP × PP × DP": R`\text{GPUs}=TP\times PP\times DP`,
+ "(PP−1)/(micro-batches+PP−1)": R`(PP-1)/(\text{micro-batches}+PP-1)`,
+ "6 × params × tokens": R`6\times\text{params}\times\text{tokens}`,
+ "pJ/bit": R`\text{pJ/bit}`,
+ "⟨L⟩ ∝ N(p−0.5)": R`\langle L\rangle\propto N^{\,p-0.5}`,
+ "supply ∝ (core area / pitch) × signal layers": R`\text{supply}\propto(\text{core area}/\text{pitch})\times\text{signal layers}`,
+ "activity × C × V² × f": R`\text{activity}\times C\times V^2\times f`,
+ "Pdyn = α · Ceff · Vdd2 · f": R`P_{\mathrm{dyn}}=\alpha\,C_{\mathrm{eff}}V_{dd}^2 f`,
+ "Vth": R`V_{th}`, "Isub ∝ exp(-q Vth / n kB T)": R`I_{\mathrm{sub}}\propto\exp(-qV_{th}/nk_BT)`,
+ "16 / group_size": R`16/\text{group size}`,
+ "SQNR ≈ 6.02·bits + 1.76 − 20·log₁₀(crest)": R`\mathrm{SQNR}\approx 6.02\cdot\text{bits}+1.76-20\log_{10}(\text{crest})`,
+ "ΔVth ∝ t0.16": R`\Delta V_{th}\propto t^{0.16}`, "(Vov/tox)": R`(V_{ov}/t_{ox})`,
+ "√(activity × frequency × time)": R`\sqrt{\text{activity}\times\text{frequency}\times\text{time}}`,
+ "Vds4": R`V_{ds}^4`, "MTTF ∝ Eox−40": R`\mathrm{MTTF}\propto E_{ox}^{-40}`,
+ "R/b": R`R/b`, "baud/2": R`\text{baud}/2`,
+ "IL = reach·(kskin√f + kdielf)": R`IL=\text{reach}\cdot(k_{\mathrm{skin}}\sqrt{f}+k_{\mathrm{diel}}f)`,
+ "Vtx·10-IL/20": R`V_{tx}\cdot10^{-IL/20}`, "swing/(levels-1)": R`\text{swing}/(\text{levels}-1)`,
+ "Q = half-eye / noise": R`Q=\text{half-eye}/\text{noise}`,
+ "BER = ½ erfc(Q/√2)": R`\mathrm{BER}=\tfrac12\,\mathrm{erfc}(Q/\sqrt2)`,
+ "20·log10(Q / Qreq)": R`20\log_{10}(Q/Q_{\mathrm{req}})`,
+ "gamma+1": R`\gamma+1`, "E = (1 - alphagamma+1) / (1 - alpha)": R`E=(1-\alpha^{\gamma+1})/(1-\alpha)`, "1/(1-alpha)": R`1/(1-\alpha)`,
+ "Vmin": R`V_{\min}`, "β = IPD / IPG": R`\beta=I_{PD}/I_{PG}`,
+ "params×bytes / GPUs": R`\text{params}\times\text{bytes}/\text{GPUs}`,
+ "C = A × B": R`C=A\times B`,
+ /* diagram and knowledge-base labels */
+ "MRR = Kp · P · V removal rate": R`\mathrm{MRR}=K_p\,P\,V\ \text{removal rate}`,
+ "Oxide kp ≈ 1–5 × 10⁻¹³ Pa⁻¹": R`\text{Oxide }k_p\approx 1\text{–}5\times10^{-13}\ \mathrm{Pa^{-1}}`,
+ "Cu kp ≈ 1–5 × 10⁻¹² Pa⁻¹ (10× higher)": R`\text{Cu }k_p\approx 1\text{–}5\times10^{-12}\ \mathrm{Pa^{-1}}\ (10\times\text{ higher})`,
+ "Sommerfeld number (ηV/P)": R`\text{Sommerfeld number }(\eta V/P)`,
+ "Real contact area ∝ P / (E* × σ_asperity)": R`\text{Real contact area}\propto P/(E^*\sigma_{\mathrm{asperity}})`,
+ "Δt ≈ ΔV / (dV/dt at threshold)": R`\Delta t\approx\Delta V/(dV/dt\text{ at threshold})`,
+ "stack yield Y_stack →": R`\text{stack yield }Y_{\mathrm{stack}}\rightarrow`,
+ "Y_stack = Y_die^N — untested dies make this curve the plan; KGD screening is how you avoid living on it": R`Y_{\mathrm{stack}}=Y_{\mathrm{die}}^{N}\text{: untested dies make this curve the plan; KGD screening avoids it}`,
+ "T_avg = T_hit + (1−h) × T_miss — temporal locality (data reused) + spatial locality (sequential access)": R`T_{\mathrm{avg}}=T_{\mathrm{hit}}+(1-h)\,T_{\mathrm{miss}}\text{: temporal locality (data reused) and spatial locality (sequential access)}`,
+ "4n²d / (4n²d + 8nd²)": R`4n^2d/(4n^2d+8nd^2)`,
+ "Ystack ≈ Ybase × Ybond × Ytest × (Ycore)ᴺ": R`Y_{\mathrm{stack}}\approx Y_{\mathrm{base}}Y_{\mathrm{bond}}Y_{\mathrm{test}}\,(Y_{\mathrm{core}})^N`,
+ "gate W_g·x": R`\text{gate }W_g\cdot x`,
+ "y = g2·E2(x) + g5·E5(x)": R`y=g_2E_2(x)+g_5E_5(x)`,
+ "L_aux = N · Σ_e f_e·P_e": R`L_{\mathrm{aux}}=N\sum_e f_eP_e`,
+ "f_e = token fraction routed to e, P_e = mean gate prob": R`f_e=\text{token fraction routed to }e,\ P_e=\text{mean gate probability}`,
+ "capacity C = capacity_factor · (tokens/batch)/N": R`\text{capacity }C=\text{capacity factor}\cdot(\text{tokens/batch})/N`,
+ "Resolution: CD = k₁ · ( λ / NA )": R`\text{Resolution: }CD=k_1(\lambda/\mathrm{NA})`,
+ "where NA = n · sin(θ) [n = fluid refractive index]": R`\text{where }\mathrm{NA}=n\sin\theta\ (n=\text{fluid refractive index})`,
+ "Optical gain: NA = n·sin θ. Manufacturing cost: a tightly controlled dynamic liquid boundary at every exposure field.": R`\text{Optical gain: }\mathrm{NA}=n\sin\theta\text{. Cost: a controlled liquid boundary at every exposure field.}`,
+ "Y ≈ e^(−D₀A)": R`Y\approx e^{-D_0A}`,
+ "D₀ = defects / cm²": R`D_0=\text{defects}/\mathrm{cm^2}`,
+ "arithmetic intensity · FLOP/byte": R`\text{arithmetic intensity, FLOP/byte}`
+};
+MORE["Pdyn = α Cclk V² f"] = String.raw`P_{\mathrm{dyn}}=\alpha\,C_{\mathrm{clk}}V^2 f`;
+MORE['Y_stack = Y_die^N'] = String.raw`Y_{\mathrm{stack}}=Y_{\mathrm{die}}^{\,N}`;
+MORE['ΔV_stack ≈ I·ΣR_nTSV,k'] = String.raw`\Delta V_{\mathrm{stack}}\approx I\cdot\sum_k R_{\mathrm{nTSV},k}`;
+MORE['T_avg = T_hit + (1−h) × T_miss'] = String.raw`T_{\mathrm{avg}}=T_{\mathrm{hit}}+(1-h)\times T_{\mathrm{miss}}`;
+MORE['Y_stack ≈ Y_base × Y_bond × Y_test × (Y_core)^N'] = String.raw`Y_{\mathrm{stack}}\approx Y_{\mathrm{base}}\,Y_{\mathrm{bond}}\,Y_{\mathrm{test}}\,(Y_{\mathrm{core}})^N`;
+MORE['ΔV = I·R_grid falls 5 to 10×'] = String.raw`\Delta V=I\cdot R_{\mathrm{grid}}\ \text{falls 5 to 10}\times`;
+MORE['Vg > Vth (ON)'] = String.raw`V_g>V_{th}\ \text{(ON)}`;
+MORE['CD = k₁ λ / NA'] = String.raw`CD=k_1\,\lambda/\mathrm{NA}`;
+MORE['NA = n sin θ, where n is the refractive index of the fluid'] = String.raw`\mathrm{NA}=n\sin\theta,\ \text{where } n \text{ is the refractive index of the fluid}`;
+MORE['NA = n sin θ. The price is a tightly controlled liquid boundary at every exposure field.'] = String.raw`\mathrm{NA}=n\sin\theta\text{. The price is a tightly controlled liquid boundary at every exposure field.}`;
+MORE['C = εA / d'] = String.raw`C=\varepsilon A/d`;
+MORE['E = ½CV²'] = String.raw`E=\tfrac{1}{2}CV^2`;
+MORE['y = g2·E2(x) + g5·E5(x)'] = String.raw`y=g_2E_2(x)+g_5E_5(x)`;
+MORE['L_aux = N · Σ_e f_e·P_e'] = String.raw`L_{\mathrm{aux}}=N\sum_e f_e\,P_e`;
+MORE['each clock: sum += W × a'] = String.raw`\text{each clock: sum} \mathrel{+}= W\times a`;
+Object.assign(FULL, MORE);
+/* plain words for internal identifiers */
+const WORDS = {clock_tree_skew_jitter:"Clock-tree skew and jitter model", datacenter_cooling_loop:"Data-center cooling model", silicon_photonics_link_budget:"Silicon photonics link budget model", package_thermal_warpage:"Package thermal and warpage model", capacity_factor:"capacity factor", seq_len:"sequence length"};
+const G = {"α":"\\alpha","β":"\\beta","γ":"\\gamma","ζ":"\\zeta","η":"\\eta","θ":"\\theta","κ":"\\kappa","λ":"\\lambda","μ":"\\mu","ρ":"\\rho","σ":"\\sigma","τ":"\\tau","φ":"\\phi"};
+/* tokens inside running text: [pattern, tex] ; first match at the earliest position wins */
+const T = [
+ [/\bR = ([\d.]+) °C\/W/, m=>`R=${m[1]}\\ {}^{\\circ}\\mathrm{C/W}`], [/\bs = (\d[\d.]*\d|\d)(?![\d])/, m=>`s=${m[1]}`], [/dose-to-clear = ([\d.]*\d)/, m=>`\\text{dose-to-clear}=${m[1]}`],
+ [/MTTF = t_ref\*\(J_ref\/J\)\^n\*exp\(\(Ea\/k\)\(1\/T-1\/T_ref\)\)/, R`\mathrm{MTTF}=t_{\mathrm{ref}}(J_{\mathrm{ref}}/J)^n\exp\!\left[(E_a/k)(1/T-1/T_{\mathrm{ref}})\right]`],
+ [/E\[tokens\]=\(1-a\^\(g\+1\)\)\/\(1-a\)/, R`E[\text{tokens}]=(1-a^{g+1})/(1-a)`],
+ [/1\/\(jωC\)/, R`1/(j\omega C)`], [/CV²\/2/, R`CV^2/2`], [/Q = C × V/, R`Q=C\times V`], [/CD = k_1 · lambda \/ NA/, R`CD=k_1\lambda/\mathrm{NA}`],
+ [/k1·λ\/NA/, R`k_1\lambda/\mathrm{NA}`], [/ρ_IO ∝ 1\/p²/, R`\rho_{IO}\propto 1/p^2`], [/ρ ?\/ ?ρ₀/, R`\rho/\rho_0`],
+ [/\(1-H([123])\)·t_(L2|L3|mem)/, m=>`(1-H_${m[1]})\\,t_{\\mathrm{${m[2]}}}`],
+ [/\bt_(L[123]|mem|ref|hit|miss)\b/, m=>`t_{\\mathrm{${m[1]}}}`],
+ [/\bd_(model|ff|k|head)\b/, m=>`d_{\\mathrm{${m[1]}}}`],
+ [/(?:θ_JA|theta_JA|θJA)/, R`\theta_{JA}`],
+ [/Tj[_,]?max\b/, R`T_{j,\max}`], [/\bTj\b/, "T_j"], [/\bf_max\b/, R`f_{\max}`],
+ [/ΔVth\b/, R`\Delta V_{th}`], [/ΔCTE/, R`\Delta\mathrm{CTE}`], [/Δ([VTIt])\b/, m=>`\\Delta ${m[1]}`], [/Δ(?=\s?[\d.]|\s?threshold)/, R`\Delta`],
+ [/\bId-(Vgs|Vds)\b/, m=>`I_d\\text{-}V_{${m[1].slice(1)}}`], [/\bIon\/Ioff\b/, R`I_{\mathrm{on}}/I_{\mathrm{off}}`],
+ [/\b([VE])(th0|th|dd|gs|ds|tn|tp|t0|ox|min)\b/, m=>({th0:`V_{th0}`,min:`${m[1]}_{\\min}`}[m[2]]||`${m[1]}_{${m[2]}}`)],
+ [/\bEa\b/, "E_a"], [/\bLg\b/, "L_g"], [/\bVg = 0(?![\d.])/, "V_g=0"], [/\bD[₀0](?![\w])/, "D_0"], [/R₂₀/, R`R_{\theta JA}`],
+ [/\blog([₁][₀]|[₂])/, m=>m[1]==="₂"?R`\log_2`:R`\log_{10}`],
+ [/10\^(-?\d+)/, m=>`10^{${m[1]}}`],
+ [/\bO\((√?)([A-Za-z]+)(²|\^2)?\)/, m=>`O(${m[1]?"\\sqrt{":""}${m[2].length>1?"\\text{"+m[2]+"}":m[2]}${m[1]?"}":""}${m[3]?"^2":""})`],
+ [/√cycles/, R`\sqrt{\text{cycles}}`],
+ [/\bN\s?[x×]\s?N\b/, R`N\times N`], [/\bN(?:²|\^2)/, "N^2"], [/12·d²·L/, R`12\,d^2L`], [/6·N·20N/, R`6\cdot N\cdot 20N`], [/Q·Kᵀ/, R`QK^{T}`], [/Q × K\^T/, R`Q\times K^{T}`],
+ [/(?<![A-Za-z])V²/, "V^2"],
+ [/P_dyn ~ V\^2/, R`P_{\mathrm{dyn}}\sim V^2`], [/e\^0\b/, "e^0"], [/gamma=(\d+) alpha=([\d.]+)/, m=>`\\gamma=${m[1]},\\ \\alpha=${m[2]}`],
+ [/\b([BbkQnSγsg])\s?(=|≈|≥)\s?(-?\d[\d.,]*(?:e-?\d+)?)/, m=>`${G[m[1]]||m[1]}${m[2]==="="?"=":m[2]==="≈"?"\\approx ":"\\ge "}${m[3].replace(/[.,]$/,"").replace(/e(-?\d+)/,(q,e)=>"\\times10^{"+Number(e)+"}")}${/[.,]$/.test(m[3])?m[3].slice(-1):""}`],
+ [/(\d+(?:\.\d+)?)\s?σ/, m=>`${m[1]}\\sigma`], [/J·L\b/, R`J\cdot L`],
+ [/[αβγζηθκλμρστφ](?![A-Za-zΩ])/, m=>G[m[0]]]
+];
+const SKIP = "script,style,pre,textarea,input,select,option,.katex,[data-cm],.api,#guide,header,nav,footer,title";
+const norm = s => s.replace(/\s+/g," ").trim();
+function parts(s){
+  const out=[]; let rest=s, hit=false;
+  for(let i=0;i<60 && rest;i++){
+    let best=null;
+    for(const [re,tex] of T){ const m=re.exec(rest); if(m && (!best || m.index<best.m.index)) best={m,tex}; }
+    if(!best) break;
+    hit=true;
+    if(best.m.index) out.push({t:rest.slice(0,best.m.index)});
+    out.push({x: typeof best.tex==="function" ? best.tex(best.m) : best.tex, raw:best.m[0]});
+    rest=rest.slice(best.m.index+best.m[0].length);
+  }
+  if(rest) out.push({t:rest});
+  return hit?out:null;
+}
+function span(tex){ const s=document.createElement("span"); s.setAttribute("data-cm",""); katex.render(tex,s,{throwOnError:false,output:"html",strict:"ignore"}); return s; }
+const esc = s => s.replace(/\\/g,"").replace(/([#$%&_{}])/g,"\\$1").replace(/\^/g,"\\^{}").replace(/~/g,"\\~{}");
+function svgText(t){
+  if(t.closest("[data-cm]") || t.id) return;
+  const s=norm(t.textContent); if(!s) return;
+  let tex=FULL[s];
+  if(!tex){ const p=parts(s); if(!p) return; tex=p.map(q=>q.x!==undefined?q.x:"\\text{"+esc(q.t)+"}").join(""); }
+  const cs=getComputedStyle(t), a=cs.textAnchor, size=parseFloat(cs.fontSize)||11;
+  const x=t.x.baseVal.length?t.x.baseVal[0].value:0, y=t.y.baseVal.length?t.y.baseVal[0].value:0, w=900;
+  const fit=()=>{ const n=d.firstChild && d.firstChild.offsetWidth; if(!n) return; const v=Math.ceil(n)+2; f.setAttribute("width",v); f.setAttribute("x", a==="end"?x-v:a==="middle"?x-v/2:x); };
+  const NS="http://www.w3.org/2000/svg";
+  const g=document.createElementNS(NS,"g"); g.setAttribute("data-cm","");
+  if(t.getAttribute("transform")) g.setAttribute("transform",t.getAttribute("transform"));
+  const f=document.createElementNS(NS,"foreignObject");
+  f.setAttribute("x", a==="end"?x-w:a==="middle"?x-w/2:x); f.setAttribute("y", y-size*1.2);
+  f.setAttribute("width",w); f.setAttribute("height",size*2); f.style.overflow="visible"; f.style.pointerEvents="none";
+  const d=document.createElement("div");
+  d.style.cssText=`white-space:nowrap;line-height:1.35;font-size:${size}px;font-weight:${cs.fontWeight};color:${cs.fill};text-align:${a==="end"?"right":a==="middle"?"center":"left"}`;
+  const k=span(tex); k.firstChild && (k.firstChild.style.fontSize="1em");
+  d.appendChild(k); f.appendChild(d); g.appendChild(f);
+  t.replaceWith(g);
+  d.firstChild.style.display="inline-block"; fit(); document.fonts && document.fonts.ready.then(fit);
+}
+function textNode(n){
+  const e=n.parentElement; if(!e || e.closest(SKIP) || e.closest("svg") || e.closest("code")) return;
+  let s=n.nodeValue; if(!s.trim()) return;
+  for(const k in WORDS) if(s.includes(k)) s=s.split(k).join(WORDS[k]);
+  const full=FULL[norm(s)];
+  if(full && norm(s).length>2){ n.replaceWith(span(full)); return; }
+  const p=parts(s);
+  if(!p){ if(s!==n.nodeValue) n.nodeValue=s; return; }
+  const frag=document.createDocumentFragment();
+  p.forEach(q=>frag.appendChild(q.x!==undefined?span(q.x):document.createTextNode(q.t)));
+  /* keep flex and grid rows from splitting one sentence into columns */
+  const wrap=document.createElement("span"); wrap.setAttribute("data-cm",""); wrap.appendChild(frag);
+  n.replaceWith(wrap);
+}
+function run(root){
+  if(!root.isConnected) return;
+  if(root.nodeType===3){ textNode(root); return; }
+  if(root.nodeType!==1 || root.closest(SKIP)) return;
+  const pick=sel=>[...(root.matches(sel)?[root]:[]),...root.querySelectorAll(sel)];
+  pick("code").forEach(c=>{ if(c.closest(SKIP)) return; const s=norm(c.textContent), tex=FULL[s]; if(tex) c.replaceWith(span(tex)); else if(WORDS[s]) c.textContent=WORDS[s]; });
+  root.querySelectorAll("sub,sup").forEach(x=>{ const h=x.parentElement; if(!h||!h.isConnected||h.closest(SKIP)||h.closest("code")) return; const tex=FULL[norm(h.textContent)]; if(tex) h.replaceChildren(span(tex)); });
+  pick("sub,sup").forEach(x=>{ if(!x.isConnected||x.closest(SKIP)||x.closest("code,svg")) return; const p=x.previousSibling; if(!p||p.nodeType!==3) return; const m=p.nodeValue.match(/([A-Za-zα-ωΔ]{1,4})$/); if(!m) return; const v=x.textContent.trim(); if(!v||v.length>10||!/^[\w.,+\-−]+$/.test(v)) return; const base=[...m[1]].map(c=>G[c]?G[c]+" ":c==="Δ"?"\\Delta ":c).join(""); const sup=x.tagName==="SUP"; const sub=v.length>1&&!/^[-−+]?[\d.]+$/.test(v)?"\\mathrm{"+v+"}":v.replace("−","-"); p.nodeValue=p.nodeValue.slice(0,-m[1].length); x.replaceWith(span(base+(sup?"^{":"_{")+sub+"}")); });
+  pick("svg text").forEach(t=>{ if(!t.closest("script,style,.katex,#guide,header,nav,footer")) svgText(t); });
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), list=[]; let n; while(n=w.nextNode()) list.push(n);
+  list.forEach(n=>{ if(n.isConnected) textNode(n); });
+}
+function start(){
+  if(!window.katex) return;
+  const css=document.createElement("style");
+  css.textContent="#kbBody svg{overflow:hidden}.kb-tablewrap{overflow-x:auto;max-width:100%;position:relative}#kbBody .katex-display{overflow-x:auto;overflow-y:hidden;position:relative}#kbBody{min-width:0;max-width:100%}#kbBody .katex{position:relative}";
+  document.head.appendChild(css);
+  const opts={childList:true,subtree:true,characterData:true};
+  let queue=new Set(), waiting=false;
+  const ob=new MutationObserver(ms=>{
+    ms.forEach(m=>{ if(m.type==="characterData") queue.add(m.target); else m.addedNodes.forEach(n=>queue.add(n)); });
+    if(!waiting){ waiting=true; setTimeout(flush,30); }
+  });
+  function flush(){ ob.disconnect(); const q=[...queue]; queue.clear(); waiting=false; q.forEach(n=>{ try{run(n)}catch(e){console.warn("cfs-math",e)} }); ob.observe(document.body,opts); }
+  run(document.body); ob.observe(document.body,opts);
+}
+if(document.readyState==="complete") start(); else window.addEventListener("load",start);
+})();
+</script>
 </body>
 </html>

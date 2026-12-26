@@ -10,7 +10,7 @@
 
 In AI and semiconductor industries specifically, mentorship provides advantages that formal education cannot:
 
-- **Tacit knowledge transfer**: How to actually run a tape-out, which process PDK quirks matter, how to structure a paper for NeurIPS vs. ICLR, how to present to TSMC engineering teams — none of this is written down
+- **Tacit knowledge transfer**: How to actually run a tape-out, which process PDK quirks matter, how to structure a paper for NeurIPS vs. ICLR, how to present to Foundry B engineering teams — none of this is written down
 - **Network amplification**: A senior NVIDIA architect's LinkedIn recommendation reaches different decision-makers than a resume alone
 - **Career failure prevention**: Mentors catch career-limiting moves before they happen — the wrong job change, the wrong technical decision in a critical project, the wrong conference venue for your paper
 - **Lab/industry translation**: Academia-trained researchers need mentors who understand production constraints; industry engineers joining research labs need academic norms explained
@@ -62,7 +62,7 @@ Senior engineers quickly identify whether a mentee relationship will be producti
 - **Mistake to avoid**: Staying too long in a role that stopped challenging you; at 5 years you should be either promoted into architecture/staff track or changing context
 
 **Senior Career (10+ years)**:
-- **Priority**: Thought leadership and talent development. The most respected senior engineers at NVIDIA, TSMC, Google DeepMind, and Apple are known for papers they wrote, standards they championed, and engineers they developed
+- **Priority**: Thought leadership and talent development. The most respected senior engineers at NVIDIA, Foundry B, Google DeepMind, and Apple are known for papers they wrote, standards they championed, and engineers they developed
 - **Giving back**: Start mentoring formally. The return on investment is asymmetric — your hour creates far more value than the hour costs at this career stage
 
 **Building a Professional Reputation in AI/Semiconductor**

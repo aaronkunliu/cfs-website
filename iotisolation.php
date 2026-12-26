@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-adsense-account" content="ca-pub-9945226907839992">
+<meta name="robots" content="noindex, nofollow">
     <title>Shallow & Deep Trench Isolation | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Shallow & Deep Trench Isolation: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Comprehensive masterclass on device isolation engineering for smart IoT, high-voltage BCD, and RF microchips: Shallow Trench Isolation (STI) for dense sub-micron core CMOS, void-free Flowable Chemical Vapor Deposition (FCVD) oxide gapfill, high-voltage Deep Trench Isolation (DTI, $10\text{–}30\,\mu\text{m}$) with polysilicon and oxide linings, suppression of parasitic substrate currents, and latch-up immunity under extreme electrical inductive transients.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/iotisolation.php">
@@ -637,7 +637,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:600px){.cfs2-ad{padding:0 16px}.cfs2-in{padding:0 16px}.cfs2-brand{font-size:15.5px}.cfs2-brand img{width:30px;height:30px}.cfs2-top{grid-template-columns:1fr 1fr}}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
-</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+</style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -2077,7 +2077,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
-<div class="cfs2-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><footer class="cfs2-ftr">
+<footer class="cfs2-ftr">
   <div class="cfs2-in">
     <div class="cfs2-top">
       <div class="cfs2-about"><a class="cfs2-brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>

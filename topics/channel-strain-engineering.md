@@ -74,7 +74,7 @@
 
 **Industry Implementation:**
 - **Intel**: pioneered strain engineering at 90nm node (2003); continued through 14nm, 10nm, 7nm; SiGe S/D for pMOS, Si:C for nMOS, dual stress liners
-- **TSMC**: implemented strain at 65nm node; optimized for each node; N5 and N3 use advanced strain techniques; SiGe with 40-50% Ge content
+- **Foundry B**: implemented strain at 65nm node; optimized for each node; N5 and N3 use advanced strain techniques; SiGe with 40-50% Ge content
 - **Samsung**: similar strain techniques; 3nm GAA uses strain in nanosheet channels; optimized S/D epitaxy and stress liners
 - **imec**: researching advanced strain techniques for future nodes; exploring alternative materials and geometries
 

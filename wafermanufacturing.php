@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-adsense-account" content="ca-pub-9945226907839992">
+<meta name="robots" content="noindex, nofollow">
     <title>Wafer Manufacturing | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Wafer Manufacturing: comprehensive masterclasses & interactive fab simulators from Level 1 to Level 7 and megafab operations. Czochralski crystal growth, photolithography, Deal-Grove oxidation, CVD/PVD/ALD, CMP, EUV lithography, atomic layer etching, and fab yield modeling.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/wafermanufacturing.php">
@@ -431,7 +431,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:600px){.cfs2-ad{padding:0 16px}.cfs2-in{padding:0 16px}.cfs2-brand{font-size:15.5px}.cfs2-brand img{width:30px;height:30px}.cfs2-top{grid-template-columns:1fr 1fr}}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
-</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+</style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -1372,7 +1372,7 @@ document.addEventListener('DOMContentLoaded', function(){
                 </ul>
 
                 <h3>2. Backside Power Delivery (BSPDN) &amp; Hybrid Bonding</h3>
-                <p>Leading-edge 2nm and sub-2nm nodes decouple power delivery from signal routing through <strong>Backside Power Delivery Networks (BSPDN)</strong> (Intel PowerVia, TSMC A16):</p>
+                <p>Leading-edge 2nm and sub-2nm nodes decouple power delivery from signal routing through <strong>Backside Power Delivery Networks (BSPDN)</strong> (Intel PowerVia, Foundry B A16):</p>
                 <ul>
                     <li><strong>Process Flow:</strong> FEOL transistors and signal BEOL metal layers are fabricated on wafer #1.</li>
                     <li><strong>Carrier Wafer Bonding:</strong> Wafer #1 is flipped and molecularly bonded to a blank silicon carrier wafer.</li>

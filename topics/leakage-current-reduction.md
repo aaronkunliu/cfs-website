@@ -74,8 +74,8 @@
 
 **Industry Approaches:**
 - **Intel**: aggressive multi-Vt (4-5 options); power gating; body biasing; optimized for server and client processors
-- **TSMC**: 3-4 Vt options; high-k metal gate; conservative approach; proven reliability; optimized for mobile and HPC
-- **Samsung**: similar to TSMC; 3-4 Vt options; GAA transistors improve electrostatic control; reduces leakage at 3nm
+- **Foundry B**: 3-4 Vt options; high-k metal gate; conservative approach; proven reliability; optimized for mobile and HPC
+- **Samsung**: similar to Foundry B; 3-4 Vt options; GAA transistors improve electrostatic control; reduces leakage at 3nm
 - **ARM**: leakage-optimized IP; multi-Vt libraries; power gating; retention registers; optimized for mobile and IoT
 
 **Application-Specific Strategies:**

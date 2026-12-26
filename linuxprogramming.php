@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Linux Programming | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Linux Programming: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. The deep engineering of Linux systems programming: POSIX APIs, file descriptors, fork/exec process trees, Virtual File System (VFS), memory-mapped I/O (mmap), asynchronous multiplexing (epoll), pthreads, inter-process communication (IPC), and eBPF kernel instrumentation.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/linuxprogramming.php">

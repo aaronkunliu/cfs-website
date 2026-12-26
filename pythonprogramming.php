@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Python Programming | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Python Programming: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. The master engineering of modern Python: object internals and PyObject, dunder protocols, generator pipelines, closures and decorator metaprogramming, concurrent asyncio event loops, metaclasses, CPython bytecode/AST, and high-performance Cython/PyO3 extensions.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/pythonprogramming.php">

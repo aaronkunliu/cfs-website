@@ -64,7 +64,7 @@
 **Industry Adoption:**
 - **OSAT Leaders**: Amkor, ASE, JCET, SPIL offer WLP services; combined capacity >100 billion units/year; continuous expansion
 - **IDMs**: Intel, TI, STMicroelectronics have in-house WLP; vertical integration for cost and control
-- **Foundries**: TSMC, UMC offer integrated WLP (InFO, FOWLP); one-stop solution for fabless customers
+- **Foundries**: Foundry B, Foundry A offer integrated WLP (InFO, FOWLP); one-stop solution for fabless customers
 - **Market Size**: $5-7B annually; growing 8-10% per year; driven by mobile, IoT, automotive electronics
 
 Wafer-Level Packaging is **the cost-effective solution that revolutionized semiconductor packaging** — by eliminating the substrate and performing all processes at wafer level, WLP achieves chip-scale packages at 30-50% lower cost, enabling the $1-5 chips that power billions of mobile devices, IoT sensors, and consumer electronics worldwide.

@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Users and Administrators | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Users and Administrators: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. User management, directory services, administrative authority, Open Directory, MDM configurations, and enterprise policies.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/macosusersadmins.php">

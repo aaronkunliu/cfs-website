@@ -190,12 +190,7 @@ $$
 
 **3.3.3 Tauc-Lorentz Model (Amorphous Semiconductors)**
 
-$$
-\varepsilon_2(E) = \begin{cases} 
-\dfrac{A E_0 C (E - E_g)^2}{(E^2 - E_0^2)^2 + C^2 E^2} \cdot \dfrac{1}{E} & E > E_g \\[10pt]
-0 & E \leq E_g
-\end{cases}
-$$
+$$\varepsilon_2(E) = \dfrac{A E_0 C (E - E_g)^2}{(E^2 - E_0^2)^2 + C^2 E^2} \cdot \dfrac{1}{E} \quad (E > E_g), \qquad \varepsilon_2(E) = 0 \quad (E \leq E_g)$$
 
 with $\varepsilon_1$ derived via Kramers-Kronig relations:
 

@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Display and Graphics Stack | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Display and Graphics Stack: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Linux graphics stack: Direct Rendering Manager (DRM/KMS), Mesa 3D, OpenGL, Vulkan, NVIDIA proprietary drivers, DKMS, and CUDA compute.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/ubuntudisplaygraphicsstack.php">

@@ -79,7 +79,7 @@
 - **Resistance Modeling**: accurate contact resistance models in SPICE; affects timing and power analysis; extraction from test structures
 
 **Industry Approaches:**
-- **TSMC**: NiSi silicide with W contacts at N5 and N3; exploring Ru contacts for N2; conservative approach; proven reliability
+- **Foundry B**: NiSi silicide with W contacts at N5 and N3; exploring Ru contacts for N2; conservative approach; proven reliability
 - **Samsung**: Co silicide with W contacts at 3nm GAA; optimized doping and annealing; aggressive contact scaling
 - **Intel**: NiSi with selective Ru contacts at Intel 4 and Intel 3; exploring dopant segregation for Intel 18A; innovative approaches
 - **imec**: researching graphene interlayers, semimetal contacts, and selective deposition; industry collaboration for future nodes

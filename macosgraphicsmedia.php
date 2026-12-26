@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Graphics and Media | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Graphics and Media: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Metal compute and graphics, Core Graphics, Core Animation, Core Image, AVFoundation, VideoToolbox, Audio Units (AUv3), and ColorSync.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/macosgraphicsmedia.php">

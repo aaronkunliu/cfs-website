@@ -463,7 +463,7 @@ function format_term_display_title(string $term): string {
 
         // Foundries, Equipment Titans & Consortia
         'asml' => 'ASML',
-        'tsmc' => 'TSMC',
+        'tsmc' => 'Foundry B',
         'kla' => 'KLA',
         'imec' => 'IMEC',
         'samsung' => 'Samsung',
@@ -472,7 +472,6 @@ function format_term_display_title(string $term): string {
         'nvidia' => 'NVIDIA',
         'amd' => 'AMD',
         'smic' => 'SMIC',
-        'umc' => 'UMC',
 
         // Device Architectures & Advanced Packaging
         'opc' => 'OPC',
@@ -669,7 +668,7 @@ function get_contextual_tool_cta(string $slug, string $keywords): array {
             'icon' => '🧮',
         ],
         [
-            'pattern' => '/\b(cache-hierarchy|amat|l1-cache|l2-cache|l3-cache|llc|cache-miss)\b/i',
+            'pattern' => '/^(?!.*applied[ -]materials).*?\b(cache-hierarchy|amat|l1-cache|l2-cache|l3-cache|llc|cache-miss)\b/is',
             'badge' => 'Architecture Simulator',
             'title' => 'Cache Hierarchy & AMAT Simulator',
             'description' => 'Model L1/L2/L3 hit rates, average memory access time (AMAT), and stall CPI bottlenecks.',

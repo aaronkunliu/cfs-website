@@ -87,7 +87,7 @@
 
 **Industry Development:**
 - **Research Phase**: universities and research labs; imec, MIT, Stanford, Berkeley; fundamental research; device demonstrations
-- **Early Development**: TSMC, Samsung, Intel researching; 10-15 year timeline to production; high risk; long-term investment
+- **Early Development**: Foundry B, Samsung, Intel researching; 10-15 year timeline to production; high risk; long-term investment
 - **Equipment Vendors**: Applied Materials, Lam Research developing CVD tools; ASML, KLA developing metrology; early stage
 - **Startups**: several startups (Paragraf, Cardea Bio) developing 2D material technologies; niche applications; not CMOS yet
 

@@ -292,8 +292,12 @@ if (is_dir($topicsDir)) {
     }
 }
 // Highlight-safe headers and metadata
+$isLowValueTopic = cfs_is_low_value_topic($slug, $mdContent, __DIR__ . '/topics');
+$isNonIndexableTopic = $isOfftopicTopic || $isLowValueTopic;
 if ($isOfftopicTopic) {
     header('X-Robots-Tag: noindex, nofollow');
+} elseif ($isLowValueTopic) {
+    header('X-Robots-Tag: noindex, follow');
 }
 ?>
 <!DOCTYPE html>
@@ -303,6 +307,8 @@ if ($isOfftopicTopic) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <?php if ($isOfftopicTopic): ?>
 <meta name="robots" content="noindex, nofollow">
+<?php elseif ($isLowValueTopic): ?>
+<meta name="robots" content="noindex, follow">
 <?php else: ?>
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <?php endif; ?>
@@ -419,7 +425,7 @@ tr:hover td{background:var(--bg2)}
 .cfs2-ad{max-width:1240px;margin:36px auto 0;padding:0 24px}
 ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:600px){.cfs2-ad{padding:0 16px}.cfs2-in{padding:0 16px}.cfs2-brand{font-size:15.5px}.cfs2-brand img{width:30px;height:30px}.cfs2-top{grid-template-columns:1fr 1fr}}
-</style><?php if (!$isOfftopicTopic): ?><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><?php endif; ?><style id="cfs2-hide">body>nav{display:none!important}.cfs2-nav a{background:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;margin:0!important}.cfs2-nav a[aria-current="page"]{border-bottom-color:#76b900!important}</style>
+</style><?php if (!$isNonIndexableTopic): ?><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><?php endif; ?><style id="cfs2-hide">body>nav{display:none!important}.cfs2-nav a{background:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;margin:0!important}.cfs2-nav a[aria-current="page"]{border-bottom-color:#76b900!important}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -483,7 +489,7 @@ document.querySelectorAll('article h2,article h3').forEach(h=>obs.observe(h));
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"TechArticle","headline":<?=json_encode($title)?>,"description":<?=json_encode($metaDescText)?>,"url":<?=json_encode($canonical)?>,"mainEntityOfPage":<?=json_encode($canonical)?>,"image":"https://www.chipfoundryservices.com/og-image.png","publisher":{"@type":"Organization","name":"ChipFoundryServices LLC","url":"https://www.chipfoundryservices.com/"},"keywords":<?=json_encode($keywordList)?>}
 </script>
-<?php if (!$isOfftopicTopic): ?><div class="cfs2-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><?php endif; ?><footer class="cfs2-ftr">
+<?php if (!$isNonIndexableTopic): ?><div class="cfs2-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><?php endif; ?><footer class="cfs2-ftr">
   <div class="cfs2-in">
     <div class="cfs2-top">
       <div class="cfs2-about"><a class="cfs2-brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>

@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-adsense-account" content="ca-pub-9945226907839992">
+<meta name="robots" content="noindex, nofollow">
     <title>Transistor Devices | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Transistor Devices: comprehensive masterclasses & interactive physics labs from Level 1 to Level 7 and principal device physicists. Carrier transport equations, drift-diffusion, Poisson-Schrödinger electrostatics, channel inversion, velocity saturation, subthreshold swing, DIBL, quantum ballistic transport, and TCAD compact modeling.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/transistordevices.php">
@@ -621,7 +621,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:600px){.cfs2-ad{padding:0 16px}.cfs2-in{padding:0 16px}.cfs2-brand{font-size:15.5px}.cfs2-brand img{width:30px;height:30px}.cfs2-top{grid-template-columns:1fr 1fr}}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
-</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+</style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -1670,7 +1670,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 7.1</div>
                 <h3>Industry-Standard Compact Models: BSIM-CMG, BSIM-BULK &amp; PSP</h3>
-                <p>Commercial foundries (TSMC, Samsung, Intel) cannot deliver TCAD numerical solvers to circuit designers because simulating 50 billion transistors with finite-element PDE solvers would take 1,000 years per clock cycle. Instead, device physicists develop <strong>Compact SPICE Models</strong>:</p>
+                <p>Commercial foundries (Foundry B, Samsung, Intel) cannot deliver TCAD numerical solvers to circuit designers because simulating 50 billion transistors with finite-element PDE solvers would take 1,000 years per clock cycle. Instead, device physicists develop <strong>Compact SPICE Models</strong>:</p>
                 <p>The internationally standardized compact model for FinFET and GAA nanosheet architectures is <strong>BSIM-CMG (Compact Multi-Gate)</strong>, developed at UC Berkeley. BSIM-CMG utilizes a core surface-potential formulation solved analytically from Poisson's equation, guaranteeing zero mathematical singularities in charge, transconductance ($g_m$), and transcapacitance ($C_{ij}$) matrices across all operating corners.</p>
                 <ul>
                     <li><strong>Continuous Across Regimes:</strong> Smooth unified transitions from subthreshold diffusion to strong-inversion velocity saturation.</li>
@@ -1768,7 +1768,7 @@ html,body{overflow-x:clip}
         </div>
 
         <div class="quiz-q-wrap" id="q-pro1">
-            <div class="quiz-q-text">1. Why is the BSIM-CMG surface-potential based compact model universally mandated by foundries (TSMC, Intel, Samsung) for SPICE circuit simulations?</div>
+            <div class="quiz-q-text">1. Why is the BSIM-CMG surface-potential based compact model universally mandated by foundries (Foundry B, Intel, Samsung) for SPICE circuit simulations?</div>
             <div class="quiz-options">
                 <button class="quiz-option" onclick="checkQuiz('pro1', 0)">A) It provides continuous, singularity-free analytical equations for charge, currents, and transconductances from subthreshold to saturation without mathematical glitches.</button>
                 <button class="quiz-option" onclick="checkQuiz('pro1', 1)">B) It is written in machine assembly code to save disk drive space.</button>
@@ -2261,7 +2261,7 @@ window.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-<div class="cfs2-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><footer class="cfs2-ftr">
+<footer class="cfs2-ftr">
   <div class="cfs2-in">
     <div class="cfs2-top">
       <div class="cfs2-about"><a class="cfs2-brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>

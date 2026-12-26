@@ -1,10 +1,10 @@
 # Fan-Out Wafer-Level Packaging (FOWLP)
 
-**Keywords**: fan out wafer level packaging fowlp,fan out package,embedded wafer level,info package tsmc,fowlp rdl
+**Keywords**: fan out wafer level packaging fowlp,fan out package,embedded wafer level,info package foundry b,fowlp rdl
 
 ---
 
-**Fan-Out Wafer-Level Packaging (FOWLP)** is **the advanced packaging technology that redistributes I/O beyond the die edge by embedding die in molding compound and forming RDL on the reconstituted wafer** — enabling 2-10× higher I/O density than traditional WLP, supporting 0.2-0.4mm pitch, integrating multiple die with <100μm spacing, and powering flagship smartphones, AI accelerators, and HPC processors with TSMC InFO, Samsung FOPLP capturing 60-70% of premium mobile market.
+**Fan-Out Wafer-Level Packaging (FOWLP)** is **the advanced packaging technology that redistributes I/O beyond the die edge by embedding die in molding compound and forming RDL on the reconstituted wafer** — enabling 2-10× higher I/O density than traditional WLP, supporting 0.2-0.4mm pitch, integrating multiple die with <100μm spacing, and powering flagship smartphones, AI accelerators, and HPC processors with Foundry B InFO, Samsung FOPLP capturing 60-70% of premium mobile market.
 
 **FOWLP Architecture and Process:**
 - **Die Placement**: pick tested good die from wafer; place face-down on temporary carrier with adhesive; spacing 100-500μm between die; precision ±10μm required
@@ -14,7 +14,7 @@
 - **Bumping and Singulation**: form solder bumps or Cu pillars; saw into individual packages; package size larger than die (fan-out area); typical 1.2-2× die size
 
 **FOWLP Variants:**
-- **TSMC InFO (Integrated Fan-Out)**: chip-first process; RDL on die face; 2-6 RDL layers; used in Apple A-series, M-series processors; 40-50% of FOWLP market
+- **Foundry B InFO (Integrated Fan-Out)**: chip-first process; RDL on die face; 2-6 RDL layers; used in Apple A-series, M-series processors; 40-50% of FOWLP market
 - **Samsung FOPLP (Fan-Out Panel-Level Package)**: panel-based (510×515mm) instead of wafer; higher throughput; lower cost; used in Exynos processors
 - **Deca M-Series**: chip-last process; RDL before die attach; adaptive patterning compensates die placement variation; used by Qualcomm, MediaTek
 - **ASE FOCoS (Fan-Out Chip-on-Substrate)**: hybrid approach; FOWLP on substrate; combines benefits of both; used for high-performance applications
@@ -62,7 +62,7 @@
 - **Yield**: 90-95% package yield typical; lower than traditional packaging; improving with process maturity; defects in RDL, molding main issues
 
 **Industry Landscape:**
-- **TSMC InFO**: market leader; 40-50% market share; used by Apple, AMD, Broadcom; continuous innovation (InFO_oS, InFO_LSI)
+- **Foundry B InFO**: market leader; 40-50% market share; used by Apple, AMD, Broadcom; continuous innovation (InFO_oS, InFO_LSI)
 - **Samsung FOPLP**: panel-level approach; cost advantage; used in Exynos, some Qualcomm; 15-20% market share
 - **OSATs**: Amkor, ASE, JCET offer FOWLP services; licensed technologies or proprietary; combined 30-40% market share
 - **Market Size**: $3-5B annually; growing 15-20% per year; driven by mobile, AI, automotive; expected to reach $10B by 2028

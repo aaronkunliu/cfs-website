@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Boot Architecture | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Boot Architecture: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. The complete Ubuntu startup pipeline: UEFI firmware, GRUB bootloader, Secure Boot, Linux kernel loading, initramfs, and systemd handoff.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/ubuntubootarchitecture.php">

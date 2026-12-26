@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Cloud Computing | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Cloud Computing: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Ubuntu in the cloud: AWS EC2, Azure, Google Cloud, OpenStack, cloud-init multi-stage initialization, metadata services, and Terraform provisioning.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/ubuntucloudcomputing.php">

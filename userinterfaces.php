@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>User Interfaces | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS User Interfaces: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. The complete science of operating system user interfaces: TTY/PTY subsystems, standard I/O pipelines, framebuffers, VSync/Double Buffering, X11 vs Wayland, DRM/KMS kernel graphics, hardware overlay planes, libinput gesture pipelines, AT-SPI accessibility, spatial 6-DoF compositing, and direct neural BCI interfaces.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/userinterfaces.php">

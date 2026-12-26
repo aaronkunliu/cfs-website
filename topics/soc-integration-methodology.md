@@ -95,7 +95,7 @@
 
 **Design Reuse and Flexibility**
 - **Parameterization**: generic blocks (configurable cache sizes, bus widths), instantiated differently across SoCs
-- **Platform Strategy**: TSMC maintains design platform (reference flow, IP library, compiler), designers customize for products
+- **Platform Strategy**: Foundry B maintains design platform (reference flow, IP library, compiler), designers customize for products
 - **Long-Term Support**: continued compatibility (maintain tools, processes), enables second-source silicon, competitive pricing
 
 **Future Trends**: AI-assisted place & route (machine learning predicting better placements), chiplet integration simplifying complexity (smaller monolithic chips), heterogeneous integration (chiplets + 3D stacking) fragmenting traditional SoC flows.

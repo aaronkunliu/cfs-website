@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-adsense-account" content="ca-pub-9945226907839992">
+<meta name="robots" content="noindex, nofollow">
     <title>Area Reduction | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Area Reduction: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Optimizing nanometer silicon real estate across standard cell architectures to full-chip physical floorplanning: track height scaling from 12T to 3T CFETs, contacted poly pitch (CPP), metal pitch routability, cell whitespace minimization, macro packing, pin access congestion, and die-per-wafer (DPW) geometric yield equations.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/areareduction.php">
@@ -637,7 +637,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:600px){.cfs2-ad{padding:0 16px}.cfs2-in{padding:0 16px}.cfs2-brand{font-size:15.5px}.cfs2-brand img{width:30px;height:30px}.cfs2-top{grid-template-columns:1fr 1fr}}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
-</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+</style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -1570,7 +1570,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 7.2</div>
                 <h3>3D Hybrid Bonding (Cu-Cu Direct Bond) & UCIe</h3>
-                <p>Connecting chiplets using standard micro-bumps limits bump pitch to 25 to 40 micrometers, introducing parasitic capacitance ($>20\text{ fF}$) and limiting interconnect density. The frontier of advanced packaging is <strong>Direct Cu-Cu Hybrid Bonding</strong> (TSMC SoIC / Intel Foveros Direct).</p>
+                <p>Connecting chiplets using standard micro-bumps limits bump pitch to 25 to 40 micrometers, introducing parasitic capacitance ($>20\text{ fF}$) and limiting interconnect density. The frontier of advanced packaging is <strong>Direct Cu-Cu Hybrid Bonding</strong> (Foundry B SoIC / Intel Foveros Direct).</p>
                 <p>Hybrid bonding polishes copper pads and dielectric oxide to sub-nanometer flatness using CMP, joining them at room temperature with atomic bonding. Hybrid bonding achieves bump pitches below 1 micrometer and pad capacitance under $0.5\text{ fF}$, delivering true monolithic-like interconnect bandwidth ($>10\text{ TB/s/mm}^2$).</p>
                 <ul>
                     <li><strong>Sub-Micron Pitch:</strong> Over 1,000,000 3D interconnects per square millimeter of silicon.</li><li><strong>UCIe (Universal Chiplet Interconnect Express):</strong> Open industry standard for die-to-die physical layers and protocols.</li>
@@ -2156,7 +2156,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
-<div class="cfs2-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><footer class="cfs2-ftr">
+<footer class="cfs2-ftr">
   <div class="cfs2-in">
     <div class="cfs2-top">
       <div class="cfs2-about"><a class="cfs2-brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>

@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Windows Registry and Configuration | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Windows Registry and Configuration: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Hierarchical configuration database: HKLM, HKCU, HKCR, HKU, HKCC, hive bins, transaction logs, and enterprise management.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/windowsregistryconfiguration.php">

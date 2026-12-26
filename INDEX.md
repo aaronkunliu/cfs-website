@@ -151,7 +151,7 @@
 | [Neural Architecture Search for Hardware](topics/neural-architecture-search-hardware.md) | neural architecture search hardware,nas for accelerators,automl chip design,hard | 9,084 |
 | [Machine Learning for Power Optimization](topics/ml-power-optimization.md) | ml power optimization,neural network power analysis,ai driven power reduction,ma | 9,105 |
 | [Process Variation Modeling](topics/process-variation-modeling.md) | process variation modeling,corner analysis,statistical variation,on chip variati | 9,055 |
-| [Tsmc Vs Intel](topics/tsmc-vs-intel.md) | tsmc vs intel,tsmc,intel,foundry,idm,semiconductor manufacturing,chip war,morris | 9,082 |
+| [Foundry B Vs Intel](topics/tsmc-vs-intel.md) | foundry b vs intel,foundry b,intel,foundry,idm,semiconductor manufacturing,chip war,morris | 9,082 |
 | [RAG, Retrieval, and Knowledge Bases](topics/rag.md) | rag,retrieval,knowledge base | 9,073 |
 | [Parametric design](topics/parametric-design.md) | parametric design,engineering | 9,066 |
 | [Semiconductor Process Simulation Calibration](topics/semiconductor-process-simulation-calibration.md) | semiconductor process simulation calibration, simulation | 9,068 |

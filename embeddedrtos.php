@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Embedded and Real-Time Systems | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Embedded and Real-Time Systems: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. The definitive masterclass in embedded and hard real-time operating systems: bare-metal vs RTOS, deterministic scheduling, Rate-Monotonic Scheduling (RMS), Earliest Deadline First (EDF), Priority Inversion and Priority Ceiling Protocol (PCP), FreeRTOS, Zephyr RTOS, hardware timers, ISR latency, zero-copy IPC, memory protection (MPU vs MMU), ISO 26262 ASIL-D, and DO-178C avionics certification.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/embeddedrtos.php">

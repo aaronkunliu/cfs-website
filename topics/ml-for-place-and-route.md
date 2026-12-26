@@ -105,7 +105,7 @@
 **Industry Adoption:**
 - **Leading-Edge Designs**: Google (TPU), NVIDIA (GPU), AMD (CPU/GPU) using ML for chip design; production-proven
 - **EDA Vendors**: Synopsys, Cadence, Siemens integrating ML into tools; DSO.ai, Cerebrus, Solido products; growing adoption
-- **Foundries**: TSMC, Samsung, Intel researching ML for design optimization; design enablement; customer support
+- **Foundries**: Foundry B, Samsung, Intel researching ML for design optimization; design enablement; customer support
 - **Startups**: several startups (Synopsys acquisition of Morphology.ai, Cadence acquisition of Pointwise) developing ML-EDA solutions
 
 **Challenges and Limitations:**

@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Reliability and Fault Management | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Reliability and Fault Management: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. The definitive masterclass in operating system resilience and fault tolerance: machine check exceptions (MCE), hardware watchdogs, kernel panics and oops analysis, kdump and crash dumps, heartbeat protocols, failover clustering, RAID and ZFS scrubbing, fault isolation, microreboots, checkpoint-restart, chaos engineering, and autonomous self-healing kernels.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/reliabilityfaultmanagement.php">

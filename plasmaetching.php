@@ -721,43 +721,43 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 1.1</div>
-                <h3>First Principles & Fundamental Plasma Physics of The Plasma Etch Mechanism Spectrum</h3>
-                <p>At Academic Level 1, Plasma Etching establishes the core physical electrodynamics, kinetic transport equations, and collective phenomena governing the plasma etch mechanism spectrum. In industrial processing plasmas, rigorous first principles ensure self-consistent electrostatic field solutions, enforce charge conservation and boundary conditions, and provide the quantitative scaffolding necessary for macroscopic reactor modeling and atomic surface interaction predictions.</p>
+                <h3>Chemical, Physical and Ion-Enhanced Etching</h3>
+                <p>Radicals alone etch slowly and isotropically, and ions alone sputter slowly and unselectively. Together they remove material far faster than the two separate rates add up, because ion bombardment exposes fresh surface to radicals. This synergy, first measured for fluorine on silicon, is the reason industrial etching uses a plasma and not a gas or a beam.</p>
                 <p>Rigorous study of Plasma etching technologies, reactive ion etching, deep silicon Bosch process, atomic layer etching, and high-aspect pattern transfer demands examining the underlying Boltzmann transport equations, Maxwellian and non-Maxwellian velocity distributions, and boundary sheath formations defining this regime. Without formal physical clarity at Level 1, subsequent continuum fluid simulations and wafer process recipes risk severe breakdown due to unstated collisional approximations, neglected high-energy tail dynamics, or invalid sheath assumptions across sub-2nm fabrication nodes.</p>
                 <ul>
                     <li><strong>Governing Electrodynamic Invariants:</strong> The fundamental Maxwell-Boltzmann laws, continuity relations, and boundary constraints defining the plasma etch mechanism spectrum.</li><li><strong>Physical Scaling Laws:</strong> Exact mathematical formulations, Debye shielding behaviors, and asymptotic collision limits.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\text{Etch Regimes: } \text{Chemical (Radical)} \longleftrightarrow \text{RIE (Radical + Ion)} \longleftrightarrow \text{Physical (Sputter)}$$
+                $$R_{\mathrm{etch}}=R_{\mathrm{chem}}+R_{\mathrm{sputter}}+R_{\mathrm{synergy}},\qquad R_{\mathrm{synergy}}\gg R_{\mathrm{chem}},\,R_{\mathrm{sputter}}$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 1.2</div>
-                <h3>Quantitative Modeling, Kinetic Transport & Formulations for The Plasma Etch Mechanism Spectrum</h3>
-                <p>Translating plasma physics into predictive engineering solutions requires robust mathematical formulations, multi-fluid drift-diffusion equations, and particle-in-cell kinetic algorithms. This module investigates how the plasma etch mechanism spectrum is modeled computationally across multi-scale reactor dimensions, evaluating ionization rate coefficients, electron energy relaxation lengths, and boundary flux distributions under dynamic RF excitation.</p>
+                <h3>Ion Flux Through the Sheath: The Bohm Criterion</h3>
+                <p>Ions enter the sheath at the Bohm speed $u_B=\sqrt{k_BT_e/M}$, and the density at the sheath edge is about $0.61\,n_0$. For argon with $n_0=10^{11}\,\mathrm{cm^{-3}}$ and $T_e=3\,\mathrm{eV}$ the ion flux is $1.6\times10^{16}\,\mathrm{cm^{-2}s^{-1}}$, a current density of about $2.6\,\mathrm{mA/cm^{2}}$ onto the wafer.</p>
                 <p>Modern semiconductor TCAD systems translate continuous plasma electrodynamics into deterministic solvers, coupling Navier-Stokes neutral gas flow, electromagnetic wave absorption, and Monte Carlo collision tracking. Enforcing strict numerical stability criteria—such as resolving the Debye length and electron plasma frequency—guarantees physical fidelity during high-power, multi-frequency discharge simulations.</p>
                 <ul>
                     <li><strong>Kinetic & Collisional Mechanics:</strong> Energy-dependent cross-section integration and non-local transport scaling during the plasma etch mechanism spectrum.</li><li><strong>Computational Stability:</strong> Courant-Friedrichs-Lewy (CFL) limits, charge conservation, and grid convergence in multi-component plasma solvers.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\text{Etch Regimes: } \text{Chemical (Radical)} \longleftrightarrow \text{RIE (Radical + Ion)} \longleftrightarrow \text{Physical (Sputter)}$$
+                $$\Gamma_i\approx0.61\,n_0\sqrt{\frac{k_BT_e}{M}},\qquad J_i=e\,\Gamma_i$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 1.3</div>
-                <h3>Semiconductor Equipment, Wafer Processing & Foundry Applications of The Plasma Etch Mechanism Spectrum</h3>
-                <p>In advanced 300mm wafer fabrication, electronic design automation (EDA), and extreme nanoscale device architectures, operationalizing the plasma etch mechanism spectrum delivers nanometer-scale profile control. Cleanroom process engineers deploy these plasma principles to achieve ultra-high aspect ratio etching, conformal atomic layer deposition (PEALD), damage-free gate stack patterning, and zero-defect chamber seasoning.</p>
+                <h3>CCP and ICP Reactors: Separating Density from Ion Energy</h3>
+                <p>In a capacitively coupled plasma one RF source sets both the plasma density and the ion energy, so the two cannot be tuned separately. An inductively coupled source drives the density, while a second bias supply sets the self-bias $V_{\mathrm{dc}}$ and therefore $E_i$. That independent control of flux and energy is why ICP sources dominate advanced etch.</p>
                 <p>From sub-2nm gate-all-around (GAA) nanosheet trimming and 3D NAND channel hole etching to EUV low-damage photoresist stripping, integrating Plasma etching technologies, reactive ion etching, deep silicon Bosch process, atomic layer etching, and high-aspect pattern transfer into ChipFoundryServices OS guarantees atomic precision, sub-nanometer critical dimension (CD) uniformity, and repeatable chamber-to-chamber matching. Through this unified plasma architecture, foundry engineering teams transform complex plasma phenomena into deterministic, high-yield manufacturing recipes.</p>
                 <ul>
                     <li><strong>Foundry Tool Integration:</strong> Direct deployment of Level 1 plasma physics to dual-frequency CCP, high-density ICP, and microwave ECR reactors.</li><li><strong>Yield & Profile Control:</strong> Elimination of aspect-ratio-dependent etching (ARDE), profile bowing, micro-trenching, and plasma-induced charging damage.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\text{Etch Regimes: } \text{Chemical (Radical)} \longleftrightarrow \text{RIE (Radical + Ion)} \longleftrightarrow \text{Physical (Sputter)}$$
+                $$E_i\approx e\,(V_p-V_{\mathrm{dc}}),\qquad V_{\mathrm{dc}}<0$$
             </div>
         </div>
     </div>
@@ -765,7 +765,7 @@ html,body{overflow-x:clip}
     <div class="lab-card" id="lab_lvl_1">
         <div class="lab-header">
             <div class="lab-tag">⚡ Interactive Laboratory L1</div>
-            <div class="lab-title">Level 1 Interactive RIE Etch Rate, Selectivity & Anisotropy Simulator</div>
+            <div class="lab-title">Level 1 Interactive Simulator: Etch Mechanism Mix</div>
             <div class="lab-subtitle">Adjust plasma discharge parameters to simulate real-time species transport, sheath voltage drops, and experimental wafer response under varying Plasma etching technologies, reactive ion etching, deep silicon Bosch process, atomic layer etching, and high-aspect pattern transfer conditions.</div>
         </div>
         <div class="lab-content">
@@ -801,26 +801,26 @@ html,body{overflow-x:clip}
     <div class="quiz-section">
         <div class="quiz-header">
             <div class="quiz-tag">🎓 Level 1 Examination</div>
-            <div class="quiz-title">Level 1 Conceptual & Plasma Rigor Assessment</div>
+            <div class="quiz-title">Level 1 Assessment: Etch Mechanism Mix</div>
         </div>
         <div class="quiz-q-wrap" id="q-plasmaetching_l1_q1">
-            <div class="quiz-q-text">In Plasma Etching (Tier 1: The Plasma Etch Mechanism Spectrum), which physical principle, electromagnetic law, or kinetic invariant fundamentally governs from isotropic chemical etching to physical sputtering, reactive ion etching (rie), and atomic layer etching (ale)?</div>
+            <div class="quiz-q-text">Fluorine atoms alone etch silicon slowly and isotropically, and argon ions alone sputter it slowly. Why does an $\mathrm{SF_6}$/Ar plasma etch far faster than the sum of the two rates?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q1', 0)">A) It assumes high-aspect-ratio silicon trenches experience identical neutral radical flux at trench bottoms as on open wafer fields.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q1', 1)">B) It balances RF impedance matching, low-pressure gas residence time, aspect-ratio-dependent etching (ARDE lag), radical passivating polymer deposition, and remote $NF_3$ plasma chamber cleans.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q1', 2)">C) It assumes that reaching zero reflected power on an RF generator automatically guarantees 100% efficient inductive plasma mode coupling.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q1', 3)">D) It assumes chamber walls retain zero chemical seasoning history between consecutive wafer etch recipes.</button>
+                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q1', 0)">A) The plasma heats the wafer above $1000\,\mathrm{^\circ C}$, so the reaction becomes purely thermal.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q1', 1)">B) Ions and radicals recombine in the gas phase into a heavier species that etches faster.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q1', 2)">C) Ion bombardment clears the surface and creates reactive sites, so the radicals react much faster than they do on an undisturbed surface.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q1', 3)">D) The bulk plasma field accelerates neutral radicals into the wafer along the surface normal.</button>
             </div>
             <div class="quiz-explanation" id="exp-plasmaetching_l1_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-plasmaetching_l1_q2">
-            <div class="quiz-q-text">Which experimental signature would a process engineer monitor to confirm that The Plasma Etch Mechanism Spectrum is behaving as predicted during a live etch run?</div>
+            <div class="quiz-q-text">An argon plasma has $n_0=10^{11}\,\mathrm{cm^{-3}}$ and $T_e=3\,\mathrm{eV}$. Which ion current density reaches the wafer?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q2', 0)">A) The formulation exhibits dimensional mismatch between density and potential terms, equating electric field directly to time without velocity factors.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q2', 1)">B) The formulation rigorously maintains dimensional consistency, recovers appropriate asymptotic limits in collisionless vs collisional regimes, and satisfies electromagnetic boundary conditions.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q2', 2)">C) The formulation predicts singular infinite plasma density at standard low-pressure operating regimes, preventing numerical evaluation.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q2', 3)">D) The parameters scale independently of chamber pressure and RF bias power, rendering equipment recipe setpoints physically irrelevant.</button>
+                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q2', 0)">A) About $2.6\,\mathrm{mA/cm^{2}}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q2', 1)">B) About $26\,\mu\mathrm{A/cm^{2}}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q2', 2)">C) About $26\,\mathrm{mA/cm^{2}}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q2', 3)">D) About $0.26\,\mathrm{A/cm^{2}}$.</button>
             </div>
             <div class="quiz-explanation" id="exp-plasmaetching_l1_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-plasmaetching_l1_q3">
-            <div class="quiz-q-text">A fab is debugging an unexpected etch-rate drift across a lot of wafers. Which root cause, tied to The Plasma Etch Mechanism Spectrum, should be investigated first?</div>
+            <div class="quiz-q-text">In an inductively coupled reactor, which control sets the ion energy at the wafer without changing the plasma density much?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q3', 0)">A) It replaces reactive dry etching with inert noble gas sputtering, destroying all etch selectivity between silicon dioxide and silicon nitride.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q3', 1)">B) It eliminates volatile reaction byproduct desorption, causing etched trenches to permanently choke with non-volatile solids.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q3', 2)">C) It optimizes radical fluorocarbon passivation ($CF_2$) versus halogen ion etching ($F^\bullet, Cl^\bullet$), suppressing aspect-ratio-dependent lag (ARDE) and preventing profile bowing in 3D NAND and GAA logic.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q3', 3)">D) It causes uncontrollable plasma arcing across wafer clamp rings by removing all process chamber pressure controls.</button>
+                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q3', 0)">A) The coil power, because it sets the sheath voltage directly.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q3', 1)">B) The helium backside pressure, because it changes the sheath thickness.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q3', 2)">C) The etchant flow rate, because it sets the plasma potential.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l1_q3', 3)">D) The RF bias power on the chuck, which sets the self-bias voltage.</button>
             </div>
             <div class="quiz-explanation" id="exp-plasmaetching_l1_q3"></div>
         </div>
@@ -856,43 +856,43 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 2.1</div>
-                <h3>First Principles & Fundamental Plasma Physics of Reactive Ion Etching (RIE) Kinetics</h3>
-                <p>At Academic Level 2, Plasma Etching establishes the core physical electrodynamics, kinetic transport equations, and collective phenomena governing reactive ion etching (rie) kinetics. In industrial processing plasmas, rigorous first principles ensure self-consistent electrostatic field solutions, enforce charge conservation and boundary conditions, and provide the quantitative scaffolding necessary for macroscopic reactor modeling and atomic surface interaction predictions.</p>
+                <h3>Radical Coverage and Ion-Assisted Removal</h3>
+                <p>The surface fills with adsorbed etchant at rate $s\Gamma_n$, where $s$ is the sticking probability and $\Gamma_n$ the radical flux, and ion impact removes coverage at rate $Y_c\Gamma_i\theta$. At steady state the coverage $\theta_{ss}$ falls when the ion flux rises, so the process is limited by radicals at high ion flux and by ions at high radical flux.</p>
                 <p>Rigorous study of Plasma etching technologies, reactive ion etching, deep silicon Bosch process, atomic layer etching, and high-aspect pattern transfer demands examining the underlying Boltzmann transport equations, Maxwellian and non-Maxwellian velocity distributions, and boundary sheath formations defining this regime. Without formal physical clarity at Level 2, subsequent continuum fluid simulations and wafer process recipes risk severe breakdown due to unstated collisional approximations, neglected high-energy tail dynamics, or invalid sheath assumptions across sub-2nm fabrication nodes.</p>
                 <ul>
                     <li><strong>Governing Electrodynamic Invariants:</strong> The fundamental Maxwell-Boltzmann laws, continuity relations, and boundary constraints defining reactive ion etching (rie) kinetics.</li><li><strong>Physical Scaling Laws:</strong> Exact mathematical formulations, Debye shielding behaviors, and asymptotic collision limits.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\text{Si}(\text{s}) + 4\text{F}^* \xrightarrow{\text{ion impact}} \text{SiF}_4(\text{g}) \uparrow, \quad \text{ER} \propto \Gamma_{\text{ion}} \sqrt{\mathcal{E}_{\text{ion}}} \cdot \theta_{\text{F}}$$
+                $$\frac{d\theta}{dt}=s\,\Gamma_n(1-\theta)-Y_c\,\Gamma_i\,\theta,\qquad\theta_{ss}=\frac{s\,\Gamma_n}{s\,\Gamma_n+Y_c\,\Gamma_i}$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 2.2</div>
-                <h3>Quantitative Modeling, Kinetic Transport & Formulations for Reactive Ion Etching (RIE) Kinetics</h3>
-                <p>Translating plasma physics into predictive engineering solutions requires robust mathematical formulations, multi-fluid drift-diffusion equations, and particle-in-cell kinetic algorithms. This module investigates how reactive ion etching (rie) kinetics is modeled computationally across multi-scale reactor dimensions, evaluating ionization rate coefficients, electron energy relaxation lengths, and boundary flux distributions under dynamic RF excitation.</p>
+                <h3>Etch Rate from Ion Flux and Yield</h3>
+                <p>The yield $Y$ counts substrate atoms removed per incident ion and grows roughly with the square root of ion energy above a threshold $E_{\mathrm{th}}$. With $Y=0.5$, $\Gamma_i=1.6\times10^{16}\,\mathrm{cm^{-2}s^{-1}}$ and $N_{\mathrm{Si}}=5\times10^{22}\,\mathrm{cm^{-3}}$, the rate is about $1.6\,\mathrm{nm/s}$, or $98\,\mathrm{nm/min}$.</p>
                 <p>Modern semiconductor TCAD systems translate continuous plasma electrodynamics into deterministic solvers, coupling Navier-Stokes neutral gas flow, electromagnetic wave absorption, and Monte Carlo collision tracking. Enforcing strict numerical stability criteria—such as resolving the Debye length and electron plasma frequency—guarantees physical fidelity during high-power, multi-frequency discharge simulations.</p>
                 <ul>
                     <li><strong>Kinetic & Collisional Mechanics:</strong> Energy-dependent cross-section integration and non-local transport scaling during reactive ion etching (rie) kinetics.</li><li><strong>Computational Stability:</strong> Courant-Friedrichs-Lewy (CFL) limits, charge conservation, and grid convergence in multi-component plasma solvers.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\text{Si}(\text{s}) + 4\text{F}^* \xrightarrow{\text{ion impact}} \text{SiF}_4(\text{g}) \uparrow, \quad \text{ER} \propto \Gamma_{\text{ion}} \sqrt{\mathcal{E}_{\text{ion}}} \cdot \theta_{\text{F}}$$
+                $$R=\frac{Y\,\Gamma_i}{N_{\mathrm{Si}}},\qquad Y\approx A\left(\sqrt{E_i}-\sqrt{E_{\mathrm{th}}}\right)$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 2.3</div>
-                <h3>Semiconductor Equipment, Wafer Processing & Foundry Applications of Reactive Ion Etching (RIE) Kinetics</h3>
-                <p>In advanced 300mm wafer fabrication, electronic design automation (EDA), and extreme nanoscale device architectures, operationalizing reactive ion etching (rie) kinetics delivers nanometer-scale profile control. Cleanroom process engineers deploy these plasma principles to achieve ultra-high aspect ratio etching, conformal atomic layer deposition (PEALD), damage-free gate stack patterning, and zero-defect chamber seasoning.</p>
+                <h3>Anisotropy and the Ion Angular Distribution</h3>
+                <p>Anisotropy $A$ equals one for perfectly vertical sidewalls and zero for isotropic etching. Ions arrive nearly normal to the wafer because the sheath accelerates them along the field; with $k_BT_i=0.05\,\mathrm{eV}$ and a $200\,\mathrm{V}$ sheath the spread is only $0.9^{\circ}$, although collisions in a thick sheath widen it.</p>
                 <p>From sub-2nm gate-all-around (GAA) nanosheet trimming and 3D NAND channel hole etching to EUV low-damage photoresist stripping, integrating Plasma etching technologies, reactive ion etching, deep silicon Bosch process, atomic layer etching, and high-aspect pattern transfer into ChipFoundryServices OS guarantees atomic precision, sub-nanometer critical dimension (CD) uniformity, and repeatable chamber-to-chamber matching. Through this unified plasma architecture, foundry engineering teams transform complex plasma phenomena into deterministic, high-yield manufacturing recipes.</p>
                 <ul>
                     <li><strong>Foundry Tool Integration:</strong> Direct deployment of Level 2 plasma physics to dual-frequency CCP, high-density ICP, and microwave ECR reactors.</li><li><strong>Yield & Profile Control:</strong> Elimination of aspect-ratio-dependent etching (ARDE), profile bowing, micro-trenching, and plasma-induced charging damage.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\text{Si}(\text{s}) + 4\text{F}^* \xrightarrow{\text{ion impact}} \text{SiF}_4(\text{g}) \uparrow, \quad \text{ER} \propto \Gamma_{\text{ion}} \sqrt{\mathcal{E}_{\text{ion}}} \cdot \theta_{\text{F}}$$
+                $$A=1-\frac{R_{\mathrm{lat}}}{R_{\mathrm{vert}}},\qquad\theta_{\mathrm{rms}}\approx\sqrt{\frac{k_BT_i}{eV_s}}$$
             </div>
         </div>
     </div>
@@ -900,7 +900,7 @@ html,body{overflow-x:clip}
     <div class="lab-card" id="lab_lvl_2">
         <div class="lab-header">
             <div class="lab-tag">⚡ Interactive Laboratory L2</div>
-            <div class="lab-title">Level 2 Interactive RIE Etch Rate, Selectivity & Anisotropy Simulator</div>
+            <div class="lab-title">Level 2 Interactive Simulator: RIE Rate and Anisotropy</div>
             <div class="lab-subtitle">Adjust plasma discharge parameters to simulate real-time species transport, sheath voltage drops, and experimental wafer response under varying Plasma etching technologies, reactive ion etching, deep silicon Bosch process, atomic layer etching, and high-aspect pattern transfer conditions.</div>
         </div>
         <div class="lab-content">
@@ -936,26 +936,26 @@ html,body{overflow-x:clip}
     <div class="quiz-section">
         <div class="quiz-header">
             <div class="quiz-tag">🎓 Level 2 Examination</div>
-            <div class="quiz-title">Level 2 Conceptual & Plasma Rigor Assessment</div>
+            <div class="quiz-title">Level 2 Assessment: RIE Rate and Anisotropy</div>
         </div>
         <div class="quiz-q-wrap" id="q-plasmaetching_l2_q1">
-            <div class="quiz-q-text">In Plasma Etching (Tier 2: Reactive Ion Etching (RIE) Kinetics), which physical principle, electromagnetic law, or kinetic invariant fundamentally governs synergy between fluorine/chlorine radicals and directed ion bombardment producing volatile halides?</div>
+            <div class="quiz-q-text">At fixed radical flux, the ion flux $\Gamma_i$ is doubled. What happens to the steady-state etchant coverage $\theta_{ss}=s\Gamma_n/(s\Gamma_n+Y_c\Gamma_i)$?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q1', 0)">A) It assumes high-aspect-ratio silicon trenches experience identical neutral radical flux at trench bottoms as on open wafer fields.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q1', 1)">B) It assumes that reaching zero reflected power on an RF generator automatically guarantees 100% efficient inductive plasma mode coupling.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q1', 2)">C) It assumes chamber walls retain zero chemical seasoning history between consecutive wafer etch recipes.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q1', 3)">D) It balances RF impedance matching, low-pressure gas residence time, aspect-ratio-dependent etching (ARDE lag), radical passivating polymer deposition, and remote $NF_3$ plasma chamber cleans.</button>
+                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q1', 0)">A) It increases, because ions deliver additional etchant.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q1', 1)">B) It decreases, because ions remove adsorbed etchant faster.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q1', 2)">C) It is unchanged, because coverage depends only on the radical flux.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q1', 3)">D) It rises to exactly one, because ions saturate the surface.</button>
             </div>
             <div class="quiz-explanation" id="exp-plasmaetching_l2_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-plasmaetching_l2_q2">
-            <div class="quiz-q-text">If chamber pressure is lowered while RF bias power is held fixed, how does the governing behavior of Reactive Ion Etching (RIE) Kinetics respond?</div>
+            <div class="quiz-q-text">With a yield of $0.5$ atoms per ion, an ion flux of $1.6\times10^{16}\,\mathrm{cm^{-2}s^{-1}}$ and a silicon density of $5\times10^{22}\,\mathrm{cm^{-3}}$, the etch rate is closest to:</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q2', 0)">A) The formulation exhibits dimensional mismatch between density and potential terms, equating electric field directly to time without velocity factors.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q2', 1)">B) The formulation rigorously maintains dimensional consistency, recovers appropriate asymptotic limits in collisionless vs collisional regimes, and satisfies electromagnetic boundary conditions.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q2', 2)">C) The formulation predicts singular infinite plasma density at standard low-pressure operating regimes, preventing numerical evaluation.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q2', 3)">D) The parameters scale independently of chamber pressure and RF bias power, rendering equipment recipe setpoints physically irrelevant.</button>
+                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q2', 0)">A) $9.8\,\mathrm{nm/min}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q2', 1)">B) $980\,\mathrm{nm/min}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q2', 2)">C) $9.8\,\mu\mathrm{m/min}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q2', 3)">D) $98\,\mathrm{nm/min}$.</button>
             </div>
             <div class="quiz-explanation" id="exp-plasmaetching_l2_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-plasmaetching_l2_q3">
-            <div class="quiz-q-text">Which specific production use case on ChipFoundryServices OS depends most directly on correctly modeling Reactive Ion Etching (RIE) Kinetics?</div>
+            <div class="quiz-q-text">Ions have a temperature of $0.05\,\mathrm{eV}$ and fall through a $200\,\mathrm{V}$ sheath without collisions. The rms angle from the surface normal is about:</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q3', 0)">A) It replaces reactive dry etching with inert noble gas sputtering, destroying all etch selectivity between silicon dioxide and silicon nitride.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q3', 1)">B) It optimizes radical fluorocarbon passivation ($CF_2$) versus halogen ion etching ($F^\bullet, Cl^\bullet$), suppressing aspect-ratio-dependent lag (ARDE) and preventing profile bowing in 3D NAND and GAA logic.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q3', 2)">C) It eliminates volatile reaction byproduct desorption, causing etched trenches to permanently choke with non-volatile solids.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q3', 3)">D) It causes uncontrollable plasma arcing across wafer clamp rings by removing all process chamber pressure controls.</button>
+                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q3', 0)">A) $0.9^{\circ}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q3', 1)">B) $9^{\circ}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q3', 2)">C) $0.09^{\circ}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l2_q3', 3)">D) $45^{\circ}$.</button>
             </div>
             <div class="quiz-explanation" id="exp-plasmaetching_l2_q3"></div>
         </div>
@@ -991,43 +991,43 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.1</div>
-                <h3>First Principles & Fundamental Plasma Physics of The Bosch Deep Reactive Ion Etching (DRIE) Process</h3>
-                <p>At Academic Level 3, Plasma Etching establishes the core physical electrodynamics, kinetic transport equations, and collective phenomena governing the bosch deep reactive ion etching (drie) process. In industrial processing plasmas, rigorous first principles ensure self-consistent electrostatic field solutions, enforce charge conservation and boundary conditions, and provide the quantitative scaffolding necessary for macroscopic reactor modeling and atomic surface interaction predictions.</p>
+                <h3>The Bosch Cycle and Average Etch Rate</h3>
+                <p>The Bosch process alternates an $\mathrm{SF_6}$ etch step with a $\mathrm{C_4F_8}$ passivation step. Each cycle digs a depth $d_{\mathrm{cycle}}$, so the average rate is that depth over the combined step times; $0.5\,\mu\mathrm{m}$ per $9\,\mathrm{s}$ cycle gives $3.3\,\mu\mathrm{m/min}$. Shorter steps give smoother walls at the price of more cycles and lower rate.</p>
                 <p>Rigorous study of Plasma etching technologies, reactive ion etching, deep silicon Bosch process, atomic layer etching, and high-aspect pattern transfer demands examining the underlying Boltzmann transport equations, Maxwellian and non-Maxwellian velocity distributions, and boundary sheath formations defining this regime. Without formal physical clarity at Level 3, subsequent continuum fluid simulations and wafer process recipes risk severe breakdown due to unstated collisional approximations, neglected high-energy tail dynamics, or invalid sheath assumptions across sub-2nm fabrication nodes.</p>
                 <ul>
                     <li><strong>Governing Electrodynamic Invariants:</strong> The fundamental Maxwell-Boltzmann laws, continuity relations, and boundary constraints defining the bosch deep reactive ion etching (drie) process.</li><li><strong>Physical Scaling Laws:</strong> Exact mathematical formulations, Debye shielding behaviors, and asymptotic collision limits.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\text{Cycle: } \underbrace{\text{SF}_6 \text{ Etch Step}}_{\text{Scallop } \sim 50 \, \text{nm}} \longrightarrow \underbrace{\text{C}_4\text{F}_8 \text{ Passivation Step}}_{n\text{-}(\text{CF}_2) \text{ Deposition}} \longrightarrow \underbrace{\text{Ion Bottom Clearing}}_{\text{Vertical Sputter}}$$
+                $$R_{\mathrm{avg}}=\frac{d_{\mathrm{cycle}}}{t_{\mathrm{etch}}+t_{\mathrm{dep}}}$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.2</div>
-                <h3>Quantitative Modeling, Kinetic Transport & Formulations for The Bosch Deep Reactive Ion Etching (DRIE) Process</h3>
-                <p>Translating plasma physics into predictive engineering solutions requires robust mathematical formulations, multi-fluid drift-diffusion equations, and particle-in-cell kinetic algorithms. This module investigates how the bosch deep reactive ion etching (drie) process is modeled computationally across multi-scale reactor dimensions, evaluating ionization rate coefficients, electron energy relaxation lengths, and boundary flux distributions under dynamic RF excitation.</p>
+                <h3>Scallop Formation per Cycle</h3>
+                <p>The etch step is partly isotropic, so each cycle also undercuts the wall by a distance $u$ that is the lateral-to-vertical rate ratio times the depth step. A ratio of $0.1$ and a $0.5\,\mu\mathrm{m}$ step leave a scallop of about $50\,\mathrm{nm}$ on the wall, which sets the sidewall roughness.</p>
                 <p>Modern semiconductor TCAD systems translate continuous plasma electrodynamics into deterministic solvers, coupling Navier-Stokes neutral gas flow, electromagnetic wave absorption, and Monte Carlo collision tracking. Enforcing strict numerical stability criteria—such as resolving the Debye length and electron plasma frequency—guarantees physical fidelity during high-power, multi-frequency discharge simulations.</p>
                 <ul>
                     <li><strong>Kinetic & Collisional Mechanics:</strong> Energy-dependent cross-section integration and non-local transport scaling during the bosch deep reactive ion etching (drie) process.</li><li><strong>Computational Stability:</strong> Courant-Friedrichs-Lewy (CFL) limits, charge conservation, and grid convergence in multi-component plasma solvers.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\text{Cycle: } \underbrace{\text{SF}_6 \text{ Etch Step}}_{\text{Scallop } \sim 50 \, \text{nm}} \longrightarrow \underbrace{\text{C}_4\text{F}_8 \text{ Passivation Step}}_{n\text{-}(\text{CF}_2) \text{ Deposition}} \longrightarrow \underbrace{\text{Ion Bottom Clearing}}_{\text{Vertical Sputter}}$$
+                $$u=\frac{R_{\mathrm{lat}}}{R_{\mathrm{vert}}}\,d_{\mathrm{cycle}}$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.3</div>
-                <h3>Semiconductor Equipment, Wafer Processing & Foundry Applications of The Bosch Deep Reactive Ion Etching (DRIE) Process</h3>
-                <p>In advanced 300mm wafer fabrication, electronic design automation (EDA), and extreme nanoscale device architectures, operationalizing the bosch deep reactive ion etching (drie) process delivers nanometer-scale profile control. Cleanroom process engineers deploy these plasma principles to achieve ultra-high aspect ratio etching, conformal atomic layer deposition (PEALD), damage-free gate stack patterning, and zero-defect chamber seasoning.</p>
+                <h3>Mask Selectivity and Maximum Depth</h3>
+                <p>The mask erodes during the long etch, so the reachable depth is the selectivity times the mask thickness. A photoresist selectivity of $75{:}1$ and a $2\,\mu\mathrm{m}$ resist reach $150\,\mu\mathrm{m}$, while an oxide hard mask with a selectivity above $200{:}1$ is used for through-silicon vias.</p>
                 <p>From sub-2nm gate-all-around (GAA) nanosheet trimming and 3D NAND channel hole etching to EUV low-damage photoresist stripping, integrating Plasma etching technologies, reactive ion etching, deep silicon Bosch process, atomic layer etching, and high-aspect pattern transfer into ChipFoundryServices OS guarantees atomic precision, sub-nanometer critical dimension (CD) uniformity, and repeatable chamber-to-chamber matching. Through this unified plasma architecture, foundry engineering teams transform complex plasma phenomena into deterministic, high-yield manufacturing recipes.</p>
                 <ul>
                     <li><strong>Foundry Tool Integration:</strong> Direct deployment of Level 3 plasma physics to dual-frequency CCP, high-density ICP, and microwave ECR reactors.</li><li><strong>Yield & Profile Control:</strong> Elimination of aspect-ratio-dependent etching (ARDE), profile bowing, micro-trenching, and plasma-induced charging damage.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\text{Cycle: } \underbrace{\text{SF}_6 \text{ Etch Step}}_{\text{Scallop } \sim 50 \, \text{nm}} \longrightarrow \underbrace{\text{C}_4\text{F}_8 \text{ Passivation Step}}_{n\text{-}(\text{CF}_2) \text{ Deposition}} \longrightarrow \underbrace{\text{Ion Bottom Clearing}}_{\text{Vertical Sputter}}$$
+                $$d_{\max}=S\,t_{\mathrm{mask}},\qquad S=\frac{R_{\mathrm{Si}}}{R_{\mathrm{mask}}}$$
             </div>
         </div>
     </div>
@@ -1035,7 +1035,7 @@ html,body{overflow-x:clip}
     <div class="lab-card" id="lab_lvl_3">
         <div class="lab-header">
             <div class="lab-tag">⚡ Interactive Laboratory L3</div>
-            <div class="lab-title">Level 3 Interactive RIE Etch Rate, Selectivity & Anisotropy Simulator</div>
+            <div class="lab-title">Level 3 Interactive Simulator: Bosch Cycle Timing</div>
             <div class="lab-subtitle">Adjust plasma discharge parameters to simulate real-time species transport, sheath voltage drops, and experimental wafer response under varying Plasma etching technologies, reactive ion etching, deep silicon Bosch process, atomic layer etching, and high-aspect pattern transfer conditions.</div>
         </div>
         <div class="lab-content">
@@ -1071,26 +1071,26 @@ html,body{overflow-x:clip}
     <div class="quiz-section">
         <div class="quiz-header">
             <div class="quiz-tag">🎓 Level 3 Examination</div>
-            <div class="quiz-title">Level 3 Conceptual & Plasma Rigor Assessment</div>
+            <div class="quiz-title">Level 3 Assessment: Bosch Cycle Timing</div>
         </div>
         <div class="quiz-q-wrap" id="q-plasmaetching_l3_q1">
-            <div class="quiz-q-text">In Plasma Etching (Tier 3: The Bosch Deep Reactive Ion Etching (DRIE) Process), which physical principle, electromagnetic law, or kinetic invariant fundamentally governs alternating cycles of sf6 etching and c4f8 passivation polymer deposition for ultra-deep vertical trenches?</div>
+            <div class="quiz-q-text">A Bosch cycle digs $0.5\,\mu\mathrm{m}$ using a $6\,\mathrm{s}$ etch step followed by a $3\,\mathrm{s}$ passivation step. The average etch rate is:</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q1', 0)">A) It assumes high-aspect-ratio silicon trenches experience identical neutral radical flux at trench bottoms as on open wafer fields.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q1', 1)">B) It assumes that reaching zero reflected power on an RF generator automatically guarantees 100% efficient inductive plasma mode coupling.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q1', 2)">C) It assumes chamber walls retain zero chemical seasoning history between consecutive wafer etch recipes.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q1', 3)">D) It balances RF impedance matching, low-pressure gas residence time, aspect-ratio-dependent etching (ARDE lag), radical passivating polymer deposition, and remote $NF_3$ plasma chamber cleans.</button>
+                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q1', 0)">A) $5.0\,\mu\mathrm{m/min}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q1', 1)">B) $1.7\,\mu\mathrm{m/min}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q1', 2)">C) $3.3\,\mu\mathrm{m/min}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q1', 3)">D) $30\,\mu\mathrm{m/min}$.</button>
             </div>
             <div class="quiz-explanation" id="exp-plasmaetching_l3_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-plasmaetching_l3_q2">
-            <div class="quiz-q-text">What measurable trade-off does an equipment engineer accept when tuning a recipe specifically to optimize The Bosch Deep Reactive Ion Etching (DRIE) Process?</div>
+            <div class="quiz-q-text">The etch step removes $0.5\,\mu\mathrm{m}$ vertically per cycle and its lateral-to-vertical rate ratio is $0.1$. The scallop amplitude on the sidewall is about:</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q2', 0)">A) The formulation exhibits dimensional mismatch between density and potential terms, equating electric field directly to time without velocity factors.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q2', 1)">B) The formulation rigorously maintains dimensional consistency, recovers appropriate asymptotic limits in collisionless vs collisional regimes, and satisfies electromagnetic boundary conditions.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q2', 2)">C) The formulation predicts singular infinite plasma density at standard low-pressure operating regimes, preventing numerical evaluation.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q2', 3)">D) The parameters scale independently of chamber pressure and RF bias power, rendering equipment recipe setpoints physically irrelevant.</button>
+                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q2', 0)">A) $5\,\mathrm{nm}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q2', 1)">B) $50\,\mathrm{nm}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q2', 2)">C) $500\,\mathrm{nm}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q2', 3)">D) $5\,\mu\mathrm{m}$.</button>
             </div>
             <div class="quiz-explanation" id="exp-plasmaetching_l3_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-plasmaetching_l3_q3">
-            <div class="quiz-q-text">An integration engineer must choose between two candidate process flows for a new device node. Which consideration about The Bosch Deep Reactive Ion Etching (DRIE) Process should drive that decision?</div>
+            <div class="quiz-q-text">A photoresist mask has a Si:resist selectivity of $75{:}1$ and is $2\,\mu\mathrm{m}$ thick. The largest etch depth before the mask is consumed is:</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q3', 0)">A) It optimizes radical fluorocarbon passivation ($CF_2$) versus halogen ion etching ($F^\bullet, Cl^\bullet$), suppressing aspect-ratio-dependent lag (ARDE) and preventing profile bowing in 3D NAND and GAA logic.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q3', 1)">B) It replaces reactive dry etching with inert noble gas sputtering, destroying all etch selectivity between silicon dioxide and silicon nitride.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q3', 2)">C) It eliminates volatile reaction byproduct desorption, causing etched trenches to permanently choke with non-volatile solids.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q3', 3)">D) It causes uncontrollable plasma arcing across wafer clamp rings by removing all process chamber pressure controls.</button>
+                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q3', 0)">A) $150\,\mu\mathrm{m}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q3', 1)">B) $27\,\mathrm{nm}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q3', 2)">C) $37.5\,\mu\mathrm{m}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l3_q3', 3)">D) $1.5\,\mathrm{mm}$.</button>
             </div>
             <div class="quiz-explanation" id="exp-plasmaetching_l3_q3"></div>
         </div>
@@ -1126,43 +1126,43 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 4.1</div>
-                <h3>First Principles & Fundamental Plasma Physics of Cryogenic Deep Silicon Etching</h3>
-                <p>At Academic Level 4, Plasma Etching establishes the core physical electrodynamics, kinetic transport equations, and collective phenomena governing cryogenic deep silicon etching. In industrial processing plasmas, rigorous first principles ensure self-consistent electrostatic field solutions, enforce charge conservation and boundary conditions, and provide the quantitative scaffolding necessary for macroscopic reactor modeling and atomic surface interaction predictions.</p>
+                <h3>Passivation Residence Time at Cryogenic Temperature</h3>
+                <p>Cryogenic etching cools the wafer to about $-100^{\circ}\mathrm{C}$ so that a thin $\mathrm{SiO_xF_y}$ layer stays adsorbed on the sidewall. For an assumed binding energy of $0.2\,\mathrm{eV}$, cooling from $293\,\mathrm{K}$ to $173\,\mathrm{K}$ lengthens the residence time by a factor of about $240$, which is the whole passivation mechanism.</p>
                 <p>Rigorous study of Plasma etching technologies, reactive ion etching, deep silicon Bosch process, atomic layer etching, and high-aspect pattern transfer demands examining the underlying Boltzmann transport equations, Maxwellian and non-Maxwellian velocity distributions, and boundary sheath formations defining this regime. Without formal physical clarity at Level 4, subsequent continuum fluid simulations and wafer process recipes risk severe breakdown due to unstated collisional approximations, neglected high-energy tail dynamics, or invalid sheath assumptions across sub-2nm fabrication nodes.</p>
                 <ul>
                     <li><strong>Governing Electrodynamic Invariants:</strong> The fundamental Maxwell-Boltzmann laws, continuity relations, and boundary constraints defining cryogenic deep silicon etching.</li><li><strong>Physical Scaling Laws:</strong> Exact mathematical formulations, Debye shielding behaviors, and asymptotic collision limits.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$T_{\text{wafer}} \sim -100^\circ\text{C} \implies \text{Smooth Sidewalls, Zero Scallop, High Rate } (> 10 \, \mu\text{m/min})$$
+                $$\tau_{\mathrm{res}}=\tau_0\,\exp\!\left(\frac{E_d}{k_BT}\right)$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 4.2</div>
-                <h3>Quantitative Modeling, Kinetic Transport & Formulations for Cryogenic Deep Silicon Etching</h3>
-                <p>Translating plasma physics into predictive engineering solutions requires robust mathematical formulations, multi-fluid drift-diffusion equations, and particle-in-cell kinetic algorithms. This module investigates how cryogenic deep silicon etching is modeled computationally across multi-scale reactor dimensions, evaluating ionization rate coefficients, electron energy relaxation lengths, and boundary flux distributions under dynamic RF excitation.</p>
+                <h3>Arrhenius Suppression of Lateral Etching</h3>
+                <p>Spontaneous etching of silicon by fluorine atoms has an activation energy near $0.11\,\mathrm{eV}$. On the sidewall, where no ions assist, cooling from $293\,\mathrm{K}$ to $173\,\mathrm{K}$ cuts that rate by a factor of about $19$, while ion-driven etching at the trench bottom is nearly unaffected.</p>
                 <p>Modern semiconductor TCAD systems translate continuous plasma electrodynamics into deterministic solvers, coupling Navier-Stokes neutral gas flow, electromagnetic wave absorption, and Monte Carlo collision tracking. Enforcing strict numerical stability criteria—such as resolving the Debye length and electron plasma frequency—guarantees physical fidelity during high-power, multi-frequency discharge simulations.</p>
                 <ul>
                     <li><strong>Kinetic & Collisional Mechanics:</strong> Energy-dependent cross-section integration and non-local transport scaling during cryogenic deep silicon etching.</li><li><strong>Computational Stability:</strong> Courant-Friedrichs-Lewy (CFL) limits, charge conservation, and grid convergence in multi-component plasma solvers.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$T_{\text{wafer}} \sim -100^\circ\text{C} \implies \text{Smooth Sidewalls, Zero Scallop, High Rate } (> 10 \, \mu\text{m/min})$$
+                $$R_{\mathrm{lat}}=A\,\exp\!\left(-\frac{E_a}{k_BT}\right),\qquad E_a\approx0.11\,\mathrm{eV}$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 4.3</div>
-                <h3>Semiconductor Equipment, Wafer Processing & Foundry Applications of Cryogenic Deep Silicon Etching</h3>
-                <p>In advanced 300mm wafer fabrication, electronic design automation (EDA), and extreme nanoscale device architectures, operationalizing cryogenic deep silicon etching delivers nanometer-scale profile control. Cleanroom process engineers deploy these plasma principles to achieve ultra-high aspect ratio etching, conformal atomic layer deposition (PEALD), damage-free gate stack patterning, and zero-defect chamber seasoning.</p>
+                <h3>Backside Helium Cooling and the Thermal Budget</h3>
+                <p>Ion bombardment deposits a heat flux $q''$ on the wafer, and the helium gap between wafer and chuck carries it away with heat-transfer coefficient $h_{\mathrm{He}}$. For $q''=1\,\mathrm{W/cm^{2}}$ and $h_{\mathrm{He}}=0.1\,\mathrm{W/cm^{2}K}$ the wafer runs $10\,\mathrm{K}$ above the chuck, enough to erode the cryogenic window.</p>
                 <p>From sub-2nm gate-all-around (GAA) nanosheet trimming and 3D NAND channel hole etching to EUV low-damage photoresist stripping, integrating Plasma etching technologies, reactive ion etching, deep silicon Bosch process, atomic layer etching, and high-aspect pattern transfer into ChipFoundryServices OS guarantees atomic precision, sub-nanometer critical dimension (CD) uniformity, and repeatable chamber-to-chamber matching. Through this unified plasma architecture, foundry engineering teams transform complex plasma phenomena into deterministic, high-yield manufacturing recipes.</p>
                 <ul>
                     <li><strong>Foundry Tool Integration:</strong> Direct deployment of Level 4 plasma physics to dual-frequency CCP, high-density ICP, and microwave ECR reactors.</li><li><strong>Yield & Profile Control:</strong> Elimination of aspect-ratio-dependent etching (ARDE), profile bowing, micro-trenching, and plasma-induced charging damage.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$T_{\text{wafer}} \sim -100^\circ\text{C} \implies \text{Smooth Sidewalls, Zero Scallop, High Rate } (> 10 \, \mu\text{m/min})$$
+                $$\Delta T=\frac{q''}{h_{\mathrm{He}}}$$
             </div>
         </div>
     </div>
@@ -1170,7 +1170,7 @@ html,body{overflow-x:clip}
     <div class="lab-card" id="lab_lvl_4">
         <div class="lab-header">
             <div class="lab-tag">⚡ Interactive Laboratory L4</div>
-            <div class="lab-title">Level 4 Interactive RIE Etch Rate, Selectivity & Anisotropy Simulator</div>
+            <div class="lab-title">Level 4 Interactive Simulator: Cryogenic Temperature Window</div>
             <div class="lab-subtitle">Adjust plasma discharge parameters to simulate real-time species transport, sheath voltage drops, and experimental wafer response under varying Plasma etching technologies, reactive ion etching, deep silicon Bosch process, atomic layer etching, and high-aspect pattern transfer conditions.</div>
         </div>
         <div class="lab-content">
@@ -1206,26 +1206,26 @@ html,body{overflow-x:clip}
     <div class="quiz-section">
         <div class="quiz-header">
             <div class="quiz-tag">🎓 Level 4 Examination</div>
-            <div class="quiz-title">Level 4 Conceptual & Plasma Rigor Assessment</div>
+            <div class="quiz-title">Level 4 Assessment: Cryogenic Temperature Window</div>
         </div>
         <div class="quiz-q-wrap" id="q-plasmaetching_l4_q1">
-            <div class="quiz-q-text">In Plasma Etching (Tier 4: Cryogenic Deep Silicon Etching), which physical principle, electromagnetic law, or kinetic invariant fundamentally governs cooling wafer to -100c where sf6/o2 forms transient sioxfy sidewall passivator without fluorocarbon polymer?</div>
+            <div class="quiz-q-text">For an assumed binding energy of $0.2\,\mathrm{eV}$, cooling the wafer from $293\,\mathrm{K}$ to $173\,\mathrm{K}$ changes the residence time of the passivation layer by about:</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q1', 0)">A) It assumes high-aspect-ratio silicon trenches experience identical neutral radical flux at trench bottoms as on open wafer fields.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q1', 1)">B) It assumes that reaching zero reflected power on an RF generator automatically guarantees 100% efficient inductive plasma mode coupling.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q1', 2)">C) It balances RF impedance matching, low-pressure gas residence time, aspect-ratio-dependent etching (ARDE lag), radical passivating polymer deposition, and remote $NF_3$ plasma chamber cleans.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q1', 3)">D) It assumes chamber walls retain zero chemical seasoning history between consecutive wafer etch recipes.</button>
+                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q1', 0)">A) A factor of $2.4$ longer.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q1', 1)">B) A factor of $240$ shorter.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q1', 2)">C) No change, because desorption is not thermally activated.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q1', 3)">D) A factor of $240$ longer.</button>
             </div>
             <div class="quiz-explanation" id="exp-plasmaetching_l4_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-plasmaetching_l4_q2">
-            <div class="quiz-q-text">Which combination of process knobs (pressure, power, gas flow, temperature) most strongly shifts the outcome predicted for Cryogenic Deep Silicon Etching?</div>
+            <div class="quiz-q-text">Spontaneous silicon etching by fluorine has an activation energy near $0.11\,\mathrm{eV}$. Cooling from $293\,\mathrm{K}$ to $173\,\mathrm{K}$ slows the lateral etch rate by about:</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q2', 0)">A) The formulation exhibits dimensional mismatch between density and potential terms, equating electric field directly to time without velocity factors.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q2', 1)">B) The formulation predicts singular infinite plasma density at standard low-pressure operating regimes, preventing numerical evaluation.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q2', 2)">C) The parameters scale independently of chamber pressure and RF bias power, rendering equipment recipe setpoints physically irrelevant.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q2', 3)">D) The formulation rigorously maintains dimensional consistency, recovers appropriate asymptotic limits in collisionless vs collisional regimes, and satisfies electromagnetic boundary conditions.</button>
+                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q2', 0)">A) A factor of $1.7$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q2', 1)">B) A factor of $19$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q2', 2)">C) A factor of $240$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q2', 3)">D) It stays the same, because the lateral etch is driven by ions.</button>
             </div>
             <div class="quiz-explanation" id="exp-plasmaetching_l4_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-plasmaetching_l4_q3">
-            <div class="quiz-q-text">Which failure mode is Cryogenic Deep Silicon Etching specifically engineered to avoid in advanced logic or memory fabrication?</div>
+            <div class="quiz-q-text">A wafer receives a heat flux of $1\,\mathrm{W/cm^{2}}$ and the helium backside coefficient is $0.1\,\mathrm{W/cm^{2}K}$. How far does the wafer run above the chuck?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q3', 0)">A) It replaces reactive dry etching with inert noble gas sputtering, destroying all etch selectivity between silicon dioxide and silicon nitride.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q3', 1)">B) It optimizes radical fluorocarbon passivation ($CF_2$) versus halogen ion etching ($F^\bullet, Cl^\bullet$), suppressing aspect-ratio-dependent lag (ARDE) and preventing profile bowing in 3D NAND and GAA logic.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q3', 2)">C) It eliminates volatile reaction byproduct desorption, causing etched trenches to permanently choke with non-volatile solids.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q3', 3)">D) It causes uncontrollable plasma arcing across wafer clamp rings by removing all process chamber pressure controls.</button>
+                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q3', 0)">A) $0.1\,\mathrm{K}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q3', 1)">B) $1\,\mathrm{K}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q3', 2)">C) $10\,\mathrm{K}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l4_q3', 3)">D) $100\,\mathrm{K}$.</button>
             </div>
             <div class="quiz-explanation" id="exp-plasmaetching_l4_q3"></div>
         </div>
@@ -1261,43 +1261,43 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.1</div>
-                <h3>First Principles & Fundamental Plasma Physics of Atomic Layer Etching (ALE) Self-Limiting Cycles</h3>
-                <p>At Academic Level 5, Plasma Etching establishes the core physical electrodynamics, kinetic transport equations, and collective phenomena governing atomic layer etching (ale) self-limiting cycles. In industrial processing plasmas, rigorous first principles ensure self-consistent electrostatic field solutions, enforce charge conservation and boundary conditions, and provide the quantitative scaffolding necessary for macroscopic reactor modeling and atomic surface interaction predictions.</p>
+                <h3>Self-Limiting Surface Saturation</h3>
+                <p>In the first half-cycle the surface adsorbs a reactant until every site is filled, so the coverage saturates exponentially. With $N_s=6.8\times10^{14}\,\mathrm{cm^{-2}}$, $s=0.05$ and $\Gamma_n=10^{17}\,\mathrm{cm^{-2}s^{-1}}$, $\tau=0.14\,\mathrm{s}$, and a $1\,\mathrm{s}$ dose reaches $99.9\%$ coverage.</p>
                 <p>Rigorous study of Plasma etching technologies, reactive ion etching, deep silicon Bosch process, atomic layer etching, and high-aspect pattern transfer demands examining the underlying Boltzmann transport equations, Maxwellian and non-Maxwellian velocity distributions, and boundary sheath formations defining this regime. Without formal physical clarity at Level 5, subsequent continuum fluid simulations and wafer process recipes risk severe breakdown due to unstated collisional approximations, neglected high-energy tail dynamics, or invalid sheath assumptions across sub-2nm fabrication nodes.</p>
                 <ul>
                     <li><strong>Governing Electrodynamic Invariants:</strong> The fundamental Maxwell-Boltzmann laws, continuity relations, and boundary constraints defining atomic layer etching (ale) self-limiting cycles.</li><li><strong>Physical Scaling Laws:</strong> Exact mathematical formulations, Debye shielding behaviors, and asymptotic collision limits.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\text{Step A: } \text{Si} + \text{Cl}_2 \to \text{SiCl}_x(\text{ads}) \quad \longrightarrow \quad \text{Step B: } \text{SiCl}_x \xrightarrow{\text{Ar}^+ (30\text{--}50 \, \text{eV})} \text{SiCl}_4 \uparrow + \text{Clean Si}$$
+                $$\theta(t)=1-\exp\!\left(-\frac{t}{\tau}\right),\qquad\tau=\frac{N_s}{s\,\Gamma_n}$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.2</div>
-                <h3>Quantitative Modeling, Kinetic Transport & Formulations for Atomic Layer Etching (ALE) Self-Limiting Cycles</h3>
-                <p>Translating plasma physics into predictive engineering solutions requires robust mathematical formulations, multi-fluid drift-diffusion equations, and particle-in-cell kinetic algorithms. This module investigates how atomic layer etching (ale) self-limiting cycles is modeled computationally across multi-scale reactor dimensions, evaluating ionization rate coefficients, electron energy relaxation lengths, and boundary flux distributions under dynamic RF excitation.</p>
+                <h3>Etch per Cycle and the Monolayer Step</h3>
+                <p>The second half-cycle uses low-energy ions to remove only the modified layer. Silicon (100) planes are $a/4=0.136\,\mathrm{nm}$ apart, so removing $n_{\mathrm{ML}}$ monolayers per cycle gives an etch per cycle of that many tenths of a nanometre, and the depth is simply the cycle count times EPC.</p>
                 <p>Modern semiconductor TCAD systems translate continuous plasma electrodynamics into deterministic solvers, coupling Navier-Stokes neutral gas flow, electromagnetic wave absorption, and Monte Carlo collision tracking. Enforcing strict numerical stability criteria—such as resolving the Debye length and electron plasma frequency—guarantees physical fidelity during high-power, multi-frequency discharge simulations.</p>
                 <ul>
                     <li><strong>Kinetic & Collisional Mechanics:</strong> Energy-dependent cross-section integration and non-local transport scaling during atomic layer etching (ale) self-limiting cycles.</li><li><strong>Computational Stability:</strong> Courant-Friedrichs-Lewy (CFL) limits, charge conservation, and grid convergence in multi-component plasma solvers.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\text{Step A: } \text{Si} + \text{Cl}_2 \to \text{SiCl}_x(\text{ads}) \quad \longrightarrow \quad \text{Step B: } \text{SiCl}_x \xrightarrow{\text{Ar}^+ (30\text{--}50 \, \text{eV})} \text{SiCl}_4 \uparrow + \text{Clean Si}$$
+                $$\mathrm{EPC}\approx n_{\mathrm{ML}}\,\frac{a}{4},\qquad a=0.543\,\mathrm{nm}$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.3</div>
-                <h3>Semiconductor Equipment, Wafer Processing & Foundry Applications of Atomic Layer Etching (ALE) Self-Limiting Cycles</h3>
-                <p>In advanced 300mm wafer fabrication, electronic design automation (EDA), and extreme nanoscale device architectures, operationalizing atomic layer etching (ale) self-limiting cycles delivers nanometer-scale profile control. Cleanroom process engineers deploy these plasma principles to achieve ultra-high aspect ratio etching, conformal atomic layer deposition (PEALD), damage-free gate stack patterning, and zero-defect chamber seasoning.</p>
+                <h3>ALE Synergy and the Ion Energy Window</h3>
+                <p>Synergy compares the etch per cycle with the sum of what each step removes alone. An ideal process has $S_{\mathrm{ALE}}$ near $100\%$. That requires an ion energy window above the threshold for removing the modified layer but below the sputter threshold of the unmodified material.</p>
                 <p>From sub-2nm gate-all-around (GAA) nanosheet trimming and 3D NAND channel hole etching to EUV low-damage photoresist stripping, integrating Plasma etching technologies, reactive ion etching, deep silicon Bosch process, atomic layer etching, and high-aspect pattern transfer into ChipFoundryServices OS guarantees atomic precision, sub-nanometer critical dimension (CD) uniformity, and repeatable chamber-to-chamber matching. Through this unified plasma architecture, foundry engineering teams transform complex plasma phenomena into deterministic, high-yield manufacturing recipes.</p>
                 <ul>
                     <li><strong>Foundry Tool Integration:</strong> Direct deployment of Level 5 plasma physics to dual-frequency CCP, high-density ICP, and microwave ECR reactors.</li><li><strong>Yield & Profile Control:</strong> Elimination of aspect-ratio-dependent etching (ARDE), profile bowing, micro-trenching, and plasma-induced charging damage.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\text{Step A: } \text{Si} + \text{Cl}_2 \to \text{SiCl}_x(\text{ads}) \quad \longrightarrow \quad \text{Step B: } \text{SiCl}_x \xrightarrow{\text{Ar}^+ (30\text{--}50 \, \text{eV})} \text{SiCl}_4 \uparrow + \text{Clean Si}$$
+                $$S_{\mathrm{ALE}}=\frac{\mathrm{EPC}-(\mathrm{EPC}_A+\mathrm{EPC}_B)}{\mathrm{EPC}}\times100\%$$
             </div>
         </div>
     </div>
@@ -1305,7 +1305,7 @@ html,body{overflow-x:clip}
     <div class="lab-card" id="lab_lvl_5">
         <div class="lab-header">
             <div class="lab-tag">⚡ Interactive Laboratory L5</div>
-            <div class="lab-title">Level 5 Interactive RIE Etch Rate, Selectivity & Anisotropy Simulator</div>
+            <div class="lab-title">Level 5 Interactive Simulator: ALE Cycle Saturation</div>
             <div class="lab-subtitle">Adjust plasma discharge parameters to simulate real-time species transport, sheath voltage drops, and experimental wafer response under varying Plasma etching technologies, reactive ion etching, deep silicon Bosch process, atomic layer etching, and high-aspect pattern transfer conditions.</div>
         </div>
         <div class="lab-content">
@@ -1341,26 +1341,26 @@ html,body{overflow-x:clip}
     <div class="quiz-section">
         <div class="quiz-header">
             <div class="quiz-tag">🎓 Level 5 Examination</div>
-            <div class="quiz-title">Level 5 Conceptual & Plasma Rigor Assessment</div>
+            <div class="quiz-title">Level 5 Assessment: ALE Cycle Saturation</div>
         </div>
         <div class="quiz-q-wrap" id="q-plasmaetching_l5_q1">
-            <div class="quiz-q-text">In Plasma Etching (Tier 5: Atomic Layer Etching (ALE) Self-Limiting Cycles), which physical principle, electromagnetic law, or kinetic invariant fundamentally governs sequential self-limiting surface modification (chlorination) followed by low-energy ar+ ion desorption?</div>
+            <div class="quiz-q-text">A dose has $N_s=6.8\times10^{14}\,\mathrm{cm^{-2}}$, $s=0.05$ and $\Gamma_n=10^{17}\,\mathrm{cm^{-2}s^{-1}}$. What are $\tau$ and the coverage after $1\,\mathrm{s}$?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q1', 0)">A) It assumes high-aspect-ratio silicon trenches experience identical neutral radical flux at trench bottoms as on open wafer fields.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q1', 1)">B) It assumes that reaching zero reflected power on an RF generator automatically guarantees 100% efficient inductive plasma mode coupling.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q1', 2)">C) It balances RF impedance matching, low-pressure gas residence time, aspect-ratio-dependent etching (ARDE lag), radical passivating polymer deposition, and remote $NF_3$ plasma chamber cleans.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q1', 3)">D) It assumes chamber walls retain zero chemical seasoning history between consecutive wafer etch recipes.</button>
+                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q1', 0)">A) $\tau\approx0.14\,\mathrm{s}$ and only $63\%$ coverage.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q1', 1)">B) $\tau\approx0.14\,\mathrm{s}$ and about $99.9\%$ coverage.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q1', 2)">C) $\tau\approx1.4\,\mathrm{s}$ and about $51\%$ coverage.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q1', 3)">D) $\tau\approx14\,\mathrm{s}$ and about $7\%$ coverage.</button>
             </div>
             <div class="quiz-explanation" id="exp-plasmaetching_l5_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-plasmaetching_l5_q2">
-            <div class="quiz-q-text">How does the self-limiting or cyclical nature of Atomic Layer Etching (ALE) Self-Limiting Cycles manifest in the etch-rate-versus-time curve recorded by in-situ metrology?</div>
+            <div class="quiz-q-text">Silicon (100) planes are $a/4$ apart with $a=0.543\,\mathrm{nm}$. A cycle that removes two monolayers has an etch per cycle of:</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q2', 0)">A) The formulation exhibits dimensional mismatch between density and potential terms, equating electric field directly to time without velocity factors.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q2', 1)">B) The formulation predicts singular infinite plasma density at standard low-pressure operating regimes, preventing numerical evaluation.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q2', 2)">C) The parameters scale independently of chamber pressure and RF bias power, rendering equipment recipe setpoints physically irrelevant.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q2', 3)">D) The formulation rigorously maintains dimensional consistency, recovers appropriate asymptotic limits in collisionless vs collisional regimes, and satisfies electromagnetic boundary conditions.</button>
+                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q2', 0)">A) $0.54\,\mathrm{nm}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q2', 1)">B) $0.14\,\mathrm{nm}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q2', 2)">C) $2.7\,\mathrm{nm}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q2', 3)">D) $0.27\,\mathrm{nm}$.</button>
             </div>
             <div class="quiz-explanation" id="exp-plasmaetching_l5_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-plasmaetching_l5_q3">
-            <div class="quiz-q-text">When transferring a process recipe from a development chamber to a production tool, which aspect of Atomic Layer Etching (ALE) Self-Limiting Cycles is most likely to require re-tuning?</div>
+            <div class="quiz-q-text">The two half-steps alone remove $0.02\,\mathrm{nm}$ and $0.01\,\mathrm{nm}$ per cycle, and the full cycle removes $0.30\,\mathrm{nm}$. The ALE synergy is:</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q3', 0)">A) It replaces reactive dry etching with inert noble gas sputtering, destroying all etch selectivity between silicon dioxide and silicon nitride.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q3', 1)">B) It optimizes radical fluorocarbon passivation ($CF_2$) versus halogen ion etching ($F^\bullet, Cl^\bullet$), suppressing aspect-ratio-dependent lag (ARDE) and preventing profile bowing in 3D NAND and GAA logic.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q3', 2)">C) It eliminates volatile reaction byproduct desorption, causing etched trenches to permanently choke with non-volatile solids.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q3', 3)">D) It causes uncontrollable plasma arcing across wafer clamp rings by removing all process chamber pressure controls.</button>
+                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q3', 0)">A) $90\%$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q3', 1)">B) $10\%$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q3', 2)">C) $100\%$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l5_q3', 3)">D) $30\%$.</button>
             </div>
             <div class="quiz-explanation" id="exp-plasmaetching_l5_q3"></div>
         </div>
@@ -1396,43 +1396,43 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 6.1</div>
-                <h3>First Principles & Fundamental Plasma Physics of Aspect Ratio Dependent Etching (ARDE / RIE Lag)</h3>
-                <p>At Academic Level 6, Plasma Etching establishes the core physical electrodynamics, kinetic transport equations, and collective phenomena governing aspect ratio dependent etching (arde / rie lag). In industrial processing plasmas, rigorous first principles ensure self-consistent electrostatic field solutions, enforce charge conservation and boundary conditions, and provide the quantitative scaffolding necessary for macroscopic reactor modeling and atomic surface interaction predictions.</p>
+                <h3>Neutral Transport in High-Aspect-Ratio Features</h3>
+                <p>Neutral radicals move by free molecular flow and reach the bottom only after bouncing off the walls. The Clausing transmission through a cylinder falls roughly as $1/(1+\tfrac34\mathrm{AR})$, so at an aspect ratio of $20$ only about $6\%$ of the top flux arrives, a first-order picture of why deep features etch slowly.</p>
                 <p>Rigorous study of Plasma etching technologies, reactive ion etching, deep silicon Bosch process, atomic layer etching, and high-aspect pattern transfer demands examining the underlying Boltzmann transport equations, Maxwellian and non-Maxwellian velocity distributions, and boundary sheath formations defining this regime. Without formal physical clarity at Level 6, subsequent continuum fluid simulations and wafer process recipes risk severe breakdown due to unstated collisional approximations, neglected high-energy tail dynamics, or invalid sheath assumptions across sub-2nm fabrication nodes.</p>
                 <ul>
                     <li><strong>Governing Electrodynamic Invariants:</strong> The fundamental Maxwell-Boltzmann laws, continuity relations, and boundary constraints defining aspect ratio dependent etching (arde / rie lag).</li><li><strong>Physical Scaling Laws:</strong> Exact mathematical formulations, Debye shielding behaviors, and asymptotic collision limits.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\text{ER}(AR) = \text{ER}_0 \frac{1}{1 + \alpha \cdot AR}, \quad AR = \frac{\text{Depth}}{\text{Width}} > 60:1$$
+                $$\frac{\Gamma_{\mathrm{bottom}}}{\Gamma_{\mathrm{top}}}\approx\frac{1}{1+\tfrac34\,\mathrm{AR}},\qquad\mathrm{AR}=\frac{L}{D}$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 6.2</div>
-                <h3>Quantitative Modeling, Kinetic Transport & Formulations for Aspect Ratio Dependent Etching (ARDE / RIE Lag)</h3>
-                <p>Translating plasma physics into predictive engineering solutions requires robust mathematical formulations, multi-fluid drift-diffusion equations, and particle-in-cell kinetic algorithms. This module investigates how aspect ratio dependent etching (arde / rie lag) is modeled computationally across multi-scale reactor dimensions, evaluating ionization rate coefficients, electron energy relaxation lengths, and boundary flux distributions under dynamic RF excitation.</p>
+                <h3>Ion Shadowing and the Acceptance Angle</h3>
+                <p>Ions that enter a deep trench off-normal strike the sidewall instead of the bottom. The largest angle that still reaches the far bottom corner is $\arctan(1/\mathrm{AR})$, which is only about $1^{\circ}$ at an aspect ratio of $60$, so even the narrow ion angular spread of a real sheath loses part of its flux.</p>
                 <p>Modern semiconductor TCAD systems translate continuous plasma electrodynamics into deterministic solvers, coupling Navier-Stokes neutral gas flow, electromagnetic wave absorption, and Monte Carlo collision tracking. Enforcing strict numerical stability criteria—such as resolving the Debye length and electron plasma frequency—guarantees physical fidelity during high-power, multi-frequency discharge simulations.</p>
                 <ul>
                     <li><strong>Kinetic & Collisional Mechanics:</strong> Energy-dependent cross-section integration and non-local transport scaling during aspect ratio dependent etching (arde / rie lag).</li><li><strong>Computational Stability:</strong> Courant-Friedrichs-Lewy (CFL) limits, charge conservation, and grid convergence in multi-component plasma solvers.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\text{ER}(AR) = \text{ER}_0 \frac{1}{1 + \alpha \cdot AR}, \quad AR = \frac{\text{Depth}}{\text{Width}} > 60:1$$
+                $$\theta_{\max}\approx\arctan\!\left(\frac{1}{\mathrm{AR}}\right)$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 6.3</div>
-                <h3>Semiconductor Equipment, Wafer Processing & Foundry Applications of Aspect Ratio Dependent Etching (ARDE / RIE Lag)</h3>
-                <p>In advanced 300mm wafer fabrication, electronic design automation (EDA), and extreme nanoscale device architectures, operationalizing aspect ratio dependent etching (arde / rie lag) delivers nanometer-scale profile control. Cleanroom process engineers deploy these plasma principles to achieve ultra-high aspect ratio etching, conformal atomic layer deposition (PEALD), damage-free gate stack patterning, and zero-defect chamber seasoning.</p>
+                <h3>RIE Lag: Depth versus Time</h3>
+                <p>Modeling the rate as $R=R_0/(1+\alpha\,d/w)$ and integrating gives the depth law above for a trench of width $w$. With $w=100\,\mathrm{nm}$, $\alpha=0.05$ and $R_0=300\,\mathrm{nm/min}$, a $6\,\mu\mathrm{m}$ trench needs $50\,\mathrm{min}$, against $20\,\mathrm{min}$ if the rate did not fall with depth.</p>
                 <p>From sub-2nm gate-all-around (GAA) nanosheet trimming and 3D NAND channel hole etching to EUV low-damage photoresist stripping, integrating Plasma etching technologies, reactive ion etching, deep silicon Bosch process, atomic layer etching, and high-aspect pattern transfer into ChipFoundryServices OS guarantees atomic precision, sub-nanometer critical dimension (CD) uniformity, and repeatable chamber-to-chamber matching. Through this unified plasma architecture, foundry engineering teams transform complex plasma phenomena into deterministic, high-yield manufacturing recipes.</p>
                 <ul>
                     <li><strong>Foundry Tool Integration:</strong> Direct deployment of Level 6 plasma physics to dual-frequency CCP, high-density ICP, and microwave ECR reactors.</li><li><strong>Yield & Profile Control:</strong> Elimination of aspect-ratio-dependent etching (ARDE), profile bowing, micro-trenching, and plasma-induced charging damage.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\text{ER}(AR) = \text{ER}_0 \frac{1}{1 + \alpha \cdot AR}, \quad AR = \frac{\text{Depth}}{\text{Width}} > 60:1$$
+                $$d+\frac{\alpha}{2w}\,d^{2}=R_0\,t$$
             </div>
         </div>
     </div>
@@ -1440,7 +1440,7 @@ html,body{overflow-x:clip}
     <div class="lab-card" id="lab_lvl_6">
         <div class="lab-header">
             <div class="lab-tag">⚡ Interactive Laboratory L6</div>
-            <div class="lab-title">Level 6 Interactive RIE Etch Rate, Selectivity & Anisotropy Simulator</div>
+            <div class="lab-title">Level 6 Interactive Simulator: ARDE Depth versus Time</div>
             <div class="lab-subtitle">Adjust plasma discharge parameters to simulate real-time species transport, sheath voltage drops, and experimental wafer response under varying Plasma etching technologies, reactive ion etching, deep silicon Bosch process, atomic layer etching, and high-aspect pattern transfer conditions.</div>
         </div>
         <div class="lab-content">
@@ -1476,26 +1476,26 @@ html,body{overflow-x:clip}
     <div class="quiz-section">
         <div class="quiz-header">
             <div class="quiz-tag">🎓 Level 6 Examination</div>
-            <div class="quiz-title">Level 6 Conceptual & Plasma Rigor Assessment</div>
+            <div class="quiz-title">Level 6 Assessment: ARDE Depth versus Time</div>
         </div>
         <div class="quiz-q-wrap" id="q-plasmaetching_l6_q1">
-            <div class="quiz-q-text">In Plasma Etching (Tier 6: Aspect Ratio Dependent Etching (ARDE / RIE Lag)), which physical principle, electromagnetic law, or kinetic invariant fundamentally governs etch rate retardation in narrow high-aspect trenches caused by neutral radical knudsen transport choking?</div>
+            <div class="quiz-q-text">Using $\Gamma_{\mathrm{bottom}}/\Gamma_{\mathrm{top}}\approx1/(1+\tfrac34\mathrm{AR})$, what fraction of the top neutral flux reaches the bottom of a feature with $\mathrm{AR}=20$?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q1', 0)">A) It assumes high-aspect-ratio silicon trenches experience identical neutral radical flux at trench bottoms as on open wafer fields.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q1', 1)">B) It assumes that reaching zero reflected power on an RF generator automatically guarantees 100% efficient inductive plasma mode coupling.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q1', 2)">C) It assumes chamber walls retain zero chemical seasoning history between consecutive wafer etch recipes.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q1', 3)">D) It balances RF impedance matching, low-pressure gas residence time, aspect-ratio-dependent etching (ARDE lag), radical passivating polymer deposition, and remote $NF_3$ plasma chamber cleans.</button>
+                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q1', 0)">A) About $33\%$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q1', 1)">B) About $0.6\%$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q1', 2)">C) About $6\%$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q1', 3)">D) About $25\%$.</button>
             </div>
             <div class="quiz-explanation" id="exp-plasmaetching_l6_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-plasmaetching_l6_q2">
-            <div class="quiz-q-text">Which wafer-scale non-uniformity pattern would an engineer expect to see if Aspect Ratio Dependent Etching (ARDE / RIE Lag) were not properly compensated in the recipe?</div>
+            <div class="quiz-q-text">Ions that enter a trench off-normal strike the sidewall. At $\mathrm{AR}=60$ the largest angle that still reaches the far bottom corner, $\arctan(1/\mathrm{AR})$, is about:</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q2', 0)">A) The formulation rigorously maintains dimensional consistency, recovers appropriate asymptotic limits in collisionless vs collisional regimes, and satisfies electromagnetic boundary conditions.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q2', 1)">B) The formulation exhibits dimensional mismatch between density and potential terms, equating electric field directly to time without velocity factors.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q2', 2)">C) The formulation predicts singular infinite plasma density at standard low-pressure operating regimes, preventing numerical evaluation.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q2', 3)">D) The parameters scale independently of chamber pressure and RF bias power, rendering equipment recipe setpoints physically irrelevant.</button>
+                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q2', 0)">A) $17^{\circ}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q2', 1)">B) $0.1^{\circ}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q2', 2)">C) $45^{\circ}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q2', 3)">D) $1^{\circ}$.</button>
             </div>
             <div class="quiz-explanation" id="exp-plasmaetching_l6_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-plasmaetching_l6_q3">
-            <div class="quiz-q-text">Which metrology or inspection step would a fab add specifically to catch defects caused by poor control of Aspect Ratio Dependent Etching (ARDE / RIE Lag)?</div>
+            <div class="quiz-q-text">A trench has $w=100\,\mathrm{nm}$, $\alpha=0.05$ and $R_0=300\,\mathrm{nm/min}$. Using $d+\tfrac{\alpha}{2w}d^{2}=R_0t$, the time to reach $6\,\mu\mathrm{m}$ is:</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q3', 0)">A) It replaces reactive dry etching with inert noble gas sputtering, destroying all etch selectivity between silicon dioxide and silicon nitride.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q3', 1)">B) It eliminates volatile reaction byproduct desorption, causing etched trenches to permanently choke with non-volatile solids.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q3', 2)">C) It causes uncontrollable plasma arcing across wafer clamp rings by removing all process chamber pressure controls.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q3', 3)">D) It optimizes radical fluorocarbon passivation ($CF_2$) versus halogen ion etching ($F^\bullet, Cl^\bullet$), suppressing aspect-ratio-dependent lag (ARDE) and preventing profile bowing in 3D NAND and GAA logic.</button>
+                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q3', 0)">A) $50\,\mathrm{min}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q3', 1)">B) $20\,\mathrm{min}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q3', 2)">C) $35\,\mathrm{min}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l6_q3', 3)">D) $100\,\mathrm{min}$.</button>
             </div>
             <div class="quiz-explanation" id="exp-plasmaetching_l6_q3"></div>
         </div>
@@ -1531,43 +1531,43 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 7.1</div>
-                <h3>First Principles & Fundamental Plasma Physics of Etch Selectivity and Micro-Loading Elimination</h3>
-                <p>At Academic Level 7, Plasma Etching establishes the core physical electrodynamics, kinetic transport equations, and collective phenomena governing etch selectivity and micro-loading elimination. In industrial processing plasmas, rigorous first principles ensure self-consistent electrostatic field solutions, enforce charge conservation and boundary conditions, and provide the quantitative scaffolding necessary for macroscopic reactor modeling and atomic surface interaction predictions.</p>
+                <h3>Selectivity and Mask Budget</h3>
+                <p>Selectivity is the ratio of the rate on the layer being etched to the rate on the mask or stop layer. The mask must survive the main etch plus an over-etch fraction $\delta$, so the required thickness is the etched depth times $(1+\delta)$ divided by $S$. Raising $S$ is the cheapest way to relax that budget.</p>
                 <p>Rigorous study of Plasma etching technologies, reactive ion etching, deep silicon Bosch process, atomic layer etching, and high-aspect pattern transfer demands examining the underlying Boltzmann transport equations, Maxwellian and non-Maxwellian velocity distributions, and boundary sheath formations defining this regime. Without formal physical clarity at Level 7, subsequent continuum fluid simulations and wafer process recipes risk severe breakdown due to unstated collisional approximations, neglected high-energy tail dynamics, or invalid sheath assumptions across sub-2nm fabrication nodes.</p>
                 <ul>
                     <li><strong>Governing Electrodynamic Invariants:</strong> The fundamental Maxwell-Boltzmann laws, continuity relations, and boundary constraints defining etch selectivity and micro-loading elimination.</li><li><strong>Physical Scaling Laws:</strong> Exact mathematical formulations, Debye shielding behaviors, and asymptotic collision limits.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\text{Selectivity } S = \frac{\text{ER}_{\text{target}}}{\text{ER}_{\text{mask}}} > 50:1, \quad \text{Micro-loading } \frac{|\text{ER}_{\text{dense}} - \text{ER}_{\text{iso}}|}{\text{ER}_{\text{dense}}} \le 1.0\%$$
+                $$S=\frac{R_{\mathrm{target}}}{R_{\mathrm{mask}}},\qquad t_{\mathrm{mask}}\ge\frac{d_{\mathrm{etch}}\,(1+\delta)}{S}$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 7.2</div>
-                <h3>Quantitative Modeling, Kinetic Transport & Formulations for Etch Selectivity and Micro-Loading Elimination</h3>
-                <p>Translating plasma physics into predictive engineering solutions requires robust mathematical formulations, multi-fluid drift-diffusion equations, and particle-in-cell kinetic algorithms. This module investigates how etch selectivity and micro-loading elimination is modeled computationally across multi-scale reactor dimensions, evaluating ionization rate coefficients, electron energy relaxation lengths, and boundary flux distributions under dynamic RF excitation.</p>
+                <h3>Macroloading and Micro-loading</h3>
+                <p>When the exposed area is large, the etchant is consumed faster than it is supplied and the rate falls; this is the loading effect. With $R_0=100\,\mathrm{nm/min}$ and $\beta=1.5$, raising the open-area fraction from $10\%$ to $50\%$ lowers the rate from $87$ to $57\,\mathrm{nm/min}$. Micro-loading is the same effect between dense and isolated features on one die.</p>
                 <p>Modern semiconductor TCAD systems translate continuous plasma electrodynamics into deterministic solvers, coupling Navier-Stokes neutral gas flow, electromagnetic wave absorption, and Monte Carlo collision tracking. Enforcing strict numerical stability criteria—such as resolving the Debye length and electron plasma frequency—guarantees physical fidelity during high-power, multi-frequency discharge simulations.</p>
                 <ul>
                     <li><strong>Kinetic & Collisional Mechanics:</strong> Energy-dependent cross-section integration and non-local transport scaling during etch selectivity and micro-loading elimination.</li><li><strong>Computational Stability:</strong> Courant-Friedrichs-Lewy (CFL) limits, charge conservation, and grid convergence in multi-component plasma solvers.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\text{Selectivity } S = \frac{\text{ER}_{\text{target}}}{\text{ER}_{\text{mask}}} > 50:1, \quad \text{Micro-loading } \frac{|\text{ER}_{\text{dense}} - \text{ER}_{\text{iso}}|}{\text{ER}_{\text{dense}}} \le 1.0\%$$
+                $$R=\frac{R_0}{1+\beta\,A_{\mathrm{open}}}$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 7.3</div>
-                <h3>Semiconductor Equipment, Wafer Processing & Foundry Applications of Etch Selectivity and Micro-Loading Elimination</h3>
-                <p>In advanced 300mm wafer fabrication, electronic design automation (EDA), and extreme nanoscale device architectures, operationalizing etch selectivity and micro-loading elimination delivers nanometer-scale profile control. Cleanroom process engineers deploy these plasma principles to achieve ultra-high aspect ratio etching, conformal atomic layer deposition (PEALD), damage-free gate stack patterning, and zero-defect chamber seasoning.</p>
+                <h3>Over-Etch Budget and Stop-Layer Loss</h3>
+                <p>Non-uniformity across the wafer means some areas clear before others, so an over-etch of fraction $\delta$ is added. During it the stop layer is attacked at the rate $R_{\mathrm{main}}/S$. For a $300\,\mathrm{nm}$ film, $\delta=10\%$ and $S=20$, the stop layer loses $1.5\,\mathrm{nm}$.</p>
                 <p>From sub-2nm gate-all-around (GAA) nanosheet trimming and 3D NAND channel hole etching to EUV low-damage photoresist stripping, integrating Plasma etching technologies, reactive ion etching, deep silicon Bosch process, atomic layer etching, and high-aspect pattern transfer into ChipFoundryServices OS guarantees atomic precision, sub-nanometer critical dimension (CD) uniformity, and repeatable chamber-to-chamber matching. Through this unified plasma architecture, foundry engineering teams transform complex plasma phenomena into deterministic, high-yield manufacturing recipes.</p>
                 <ul>
                     <li><strong>Foundry Tool Integration:</strong> Direct deployment of Level 7 plasma physics to dual-frequency CCP, high-density ICP, and microwave ECR reactors.</li><li><strong>Yield & Profile Control:</strong> Elimination of aspect-ratio-dependent etching (ARDE), profile bowing, micro-trenching, and plasma-induced charging damage.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\text{Selectivity } S = \frac{\text{ER}_{\text{target}}}{\text{ER}_{\text{mask}}} > 50:1, \quad \text{Micro-loading } \frac{|\text{ER}_{\text{dense}} - \text{ER}_{\text{iso}}|}{\text{ER}_{\text{dense}}} \le 1.0\%$$
+                $$\delta=\frac{t_{\mathrm{over}}}{t_{\mathrm{main}}},\qquad\Delta_{\mathrm{stop}}=\frac{R_{\mathrm{main}}\,t_{\mathrm{over}}}{S}$$
             </div>
         </div>
     </div>
@@ -1575,7 +1575,7 @@ html,body{overflow-x:clip}
     <div class="lab-card" id="lab_lvl_7">
         <div class="lab-header">
             <div class="lab-tag">⚡ Interactive Laboratory L7</div>
-            <div class="lab-title">Level 7 Interactive RIE Etch Rate, Selectivity & Anisotropy Simulator</div>
+            <div class="lab-title">Level 7 Interactive Simulator: Selectivity and Loading</div>
             <div class="lab-subtitle">Adjust plasma discharge parameters to simulate real-time species transport, sheath voltage drops, and experimental wafer response under varying Plasma etching technologies, reactive ion etching, deep silicon Bosch process, atomic layer etching, and high-aspect pattern transfer conditions.</div>
         </div>
         <div class="lab-content">
@@ -1611,26 +1611,26 @@ html,body{overflow-x:clip}
     <div class="quiz-section">
         <div class="quiz-header">
             <div class="quiz-tag">🎓 Level 7 Examination</div>
-            <div class="quiz-title">Level 7 Conceptual & Plasma Rigor Assessment</div>
+            <div class="quiz-title">Level 7 Assessment: Selectivity and Loading</div>
         </div>
         <div class="quiz-q-wrap" id="q-plasmaetching_l7_q1">
-            <div class="quiz-q-text">In Plasma Etching (Tier 7: Etch Selectivity and Micro-Loading Elimination), which physical principle, electromagnetic law, or kinetic invariant fundamentally governs engineering polymer-forming gas chemistries to achieve infinite selectivity to underlying ultra-thin stop layers?</div>
+            <div class="quiz-q-text">A film $600\,\mathrm{nm}$ thick is etched with a $20\%$ over-etch and a selectivity of $30$. The minimum mask thickness is:</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q1', 0)">A) It assumes high-aspect-ratio silicon trenches experience identical neutral radical flux at trench bottoms as on open wafer fields.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q1', 1)">B) It assumes that reaching zero reflected power on an RF generator automatically guarantees 100% efficient inductive plasma mode coupling.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q1', 2)">C) It assumes chamber walls retain zero chemical seasoning history between consecutive wafer etch recipes.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q1', 3)">D) It balances RF impedance matching, low-pressure gas residence time, aspect-ratio-dependent etching (ARDE lag), radical passivating polymer deposition, and remote $NF_3$ plasma chamber cleans.</button>
+                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q1', 0)">A) $20\,\mathrm{nm}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q1', 1)">B) $24\,\mathrm{nm}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q1', 2)">C) $720\,\mathrm{nm}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q1', 3)">D) $2.4\,\mathrm{nm}$.</button>
             </div>
             <div class="quiz-explanation" id="exp-plasmaetching_l7_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-plasmaetching_l7_q2">
-            <div class="quiz-q-text">What endpoint-detection signal would most reliably indicate that Etch Selectivity and Micro-Loading Elimination has reached its intended process target?</div>
+            <div class="quiz-q-text">With $R=R_0/(1+\beta A_{\mathrm{open}})$, $R_0=100\,\mathrm{nm/min}$ and $\beta=1.5$, the rate at $50\%$ open area (taking $A_{\mathrm{open}}=0.5$) is:</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q2', 0)">A) The formulation exhibits dimensional mismatch between density and potential terms, equating electric field directly to time without velocity factors.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q2', 1)">B) The formulation predicts singular infinite plasma density at standard low-pressure operating regimes, preventing numerical evaluation.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q2', 2)">C) The parameters scale independently of chamber pressure and RF bias power, rendering equipment recipe setpoints physically irrelevant.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q2', 3)">D) The formulation rigorously maintains dimensional consistency, recovers appropriate asymptotic limits in collisionless vs collisional regimes, and satisfies electromagnetic boundary conditions.</button>
+                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q2', 0)">A) $87\,\mathrm{nm/min}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q2', 1)">B) $67\,\mathrm{nm/min}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q2', 2)">C) $57\,\mathrm{nm/min}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q2', 3)">D) $1.3\,\mathrm{nm/min}$.</button>
             </div>
             <div class="quiz-explanation" id="exp-plasmaetching_l7_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-plasmaetching_l7_q3">
-            <div class="quiz-q-text">Which downstream process step (e.g., deposition, CMP, metrology) is most sensitive to variability introduced by Etch Selectivity and Micro-Loading Elimination?</div>
+            <div class="quiz-q-text">A $300\,\mathrm{nm}$ film is cleared with a $10\%$ over-etch and a selectivity of $20$ to the stop layer. The stop layer loses:</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q3', 0)">A) It replaces reactive dry etching with inert noble gas sputtering, destroying all etch selectivity between silicon dioxide and silicon nitride.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q3', 1)">B) It eliminates volatile reaction byproduct desorption, causing etched trenches to permanently choke with non-volatile solids.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q3', 2)">C) It causes uncontrollable plasma arcing across wafer clamp rings by removing all process chamber pressure controls.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q3', 3)">D) It optimizes radical fluorocarbon passivation ($CF_2$) versus halogen ion etching ($F^\bullet, Cl^\bullet$), suppressing aspect-ratio-dependent lag (ARDE) and preventing profile bowing in 3D NAND and GAA logic.</button>
+                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q3', 0)">A) $30\,\mathrm{nm}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q3', 1)">B) $15\,\mathrm{nm}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q3', 2)">C) $0.15\,\mathrm{nm}$.</button>                <button class="quiz-option" onclick="checkQuiz('plasmaetching_l7_q3', 3)">D) $1.5\,\mathrm{nm}$.</button>
             </div>
             <div class="quiz-explanation" id="exp-plasmaetching_l7_q3"></div>
         </div>
@@ -1834,88 +1834,88 @@ function switchLevel(lvl) {
 // Assessment Quiz Answers
 var quizAnswers = {
     "plasmaetching_l1_q1": {
-        "correct": 1,
-        "exp": "In The Plasma Etch Mechanism Spectrum, reactor engineering and process chemistry govern feature-scale neutral transport, RF power delivery networks, and wall seasoning stability for from isotropic chemical etching to physical sputtering, reactive ion etching (rie), and atomic layer etching (ale)."
+        "correct": 2,
+        "exp": "The rate is $R_{\\mathrm{chem}}+R_{\\mathrm{sputter}}+R_{\\mathrm{synergy}}$, and the synergy term, which needs both fluxes at once, dominates. Neutrals are not accelerated by the plasma field, and the wafer stays far below $1000\\,\\mathrm{^\\circ C}$."
     },
     "plasmaetching_l1_q2": {
-        "correct": 1,
-        "exp": "Quantitative plasma modeling of The Plasma Etch Mechanism Spectrum requires strict dimensional homogeneity, well-posed electromagnetic boundary conditions, and correct asymptotic scaling across pressure regimes."
+        "correct": 0,
+        "exp": "The Bohm speed is $\\sqrt{k_BT_e/M}\\approx2.7\\,\\mathrm{km/s}$ for argon, so $\\Gamma_i=0.61\\,n_0u_B\\approx1.6\\times10^{16}\\,\\mathrm{cm^{-2}s^{-1}}$ and $J_i=e\\Gamma_i\\approx2.6\\,\\mathrm{mA/cm^{2}}$."
     },
     "plasmaetching_l1_q3": {
-        "correct": 2,
-        "exp": "In dry etching and atomic layer etching, The Plasma Etch Mechanism Spectrum balances chemical passivation with directional ion activation to achieve nanometer-scale profile fidelity."
+        "correct": 3,
+        "exp": "Source power drives the density through inductive coupling, while the bias supply sets $V_{\\mathrm{dc}}$ and hence $E_i\\approx e(V_p-V_{\\mathrm{dc}})$. This independence is the reason ICP replaced single-source capacitive reactors for advanced etch."
     },
     "plasmaetching_l2_q1": {
-        "correct": 3,
-        "exp": "In Reactive Ion Etching (RIE) Kinetics, reactor engineering and process chemistry govern feature-scale neutral transport, RF power delivery networks, and wall seasoning stability for synergy between fluorine/chlorine radicals and directed ion bombardment producing volatile halides."
+        "correct": 1,
+        "exp": "$\\Gamma_i$ appears only in the denominator, so doubling it lowers $\\theta_{ss}$. The process then becomes more limited by radical supply than by ion removal."
     },
     "plasmaetching_l2_q2": {
-        "correct": 1,
-        "exp": "Quantitative plasma modeling of Reactive Ion Etching (RIE) Kinetics requires strict dimensional homogeneity, well-posed electromagnetic boundary conditions, and correct asymptotic scaling across pressure regimes."
+        "correct": 3,
+        "exp": "$R=Y\\Gamma_i/N_{\\mathrm{Si}}=0.5\\times1.6\\times10^{16}/5\\times10^{22}=1.6\\times10^{-7}\\,\\mathrm{cm/s}=1.6\\,\\mathrm{nm/s}\\approx98\\,\\mathrm{nm/min}$."
     },
     "plasmaetching_l2_q3": {
-        "correct": 1,
-        "exp": "In dry etching and atomic layer etching, Reactive Ion Etching (RIE) Kinetics balances chemical passivation with directional ion activation to achieve nanometer-scale profile fidelity."
+        "correct": 0,
+        "exp": "$\\theta_{\\mathrm{rms}}\\approx\\sqrt{k_BT_i/(eV_s)}=\\sqrt{0.05/200}=0.016\\,\\mathrm{rad}\\approx0.9^{\\circ}$. Collisions in a thick sheath widen this, which is why pressure affects anisotropy."
     },
     "plasmaetching_l3_q1": {
-        "correct": 3,
-        "exp": "In The Bosch Deep Reactive Ion Etching (DRIE) Process, reactor engineering and process chemistry govern feature-scale neutral transport, RF power delivery networks, and wall seasoning stability for alternating cycles of sf6 etching and c4f8 passivation polymer deposition for ultra-deep vertical trenches."
+        "correct": 2,
+        "exp": "The cycle takes $9\\,\\mathrm{s}$, so $R_{\\mathrm{avg}}=0.5/9\\,\\mu\\mathrm{m/s}=3.3\\,\\mu\\mathrm{m/min}$. Using only the $6\\,\\mathrm{s}$ etch time would wrongly give $5.0\\,\\mu\\mathrm{m/min}$."
     },
     "plasmaetching_l3_q2": {
         "correct": 1,
-        "exp": "Quantitative plasma modeling of The Bosch Deep Reactive Ion Etching (DRIE) Process requires strict dimensional homogeneity, well-posed electromagnetic boundary conditions, and correct asymptotic scaling across pressure regimes."
+        "exp": "$u=(R_{\\mathrm{lat}}/R_{\\mathrm{vert}})\\,d_{\\mathrm{cycle}}=0.1\\times0.5\\,\\mu\\mathrm{m}=50\\,\\mathrm{nm}$. Shorter cycles shrink $d_{\\mathrm{cycle}}$ and so the scallop."
     },
     "plasmaetching_l3_q3": {
         "correct": 0,
-        "exp": "In dry etching and atomic layer etching, The Bosch Deep Reactive Ion Etching (DRIE) Process balances chemical passivation with directional ion activation to achieve nanometer-scale profile fidelity."
+        "exp": "$d_{\\max}=S\\,t_{\\mathrm{mask}}=75\\times2\\,\\mu\\mathrm{m}=150\\,\\mu\\mathrm{m}$. Deeper trenches need a harder mask such as oxide, with selectivity above $200{:}1$."
     },
     "plasmaetching_l4_q1": {
-        "correct": 2,
-        "exp": "In Cryogenic Deep Silicon Etching, reactor engineering and process chemistry govern feature-scale neutral transport, RF power delivery networks, and wall seasoning stability for cooling wafer to -100c where sf6/o2 forms transient sioxfy sidewall passivator without fluorocarbon polymer."
+        "correct": 3,
+        "exp": "$\\tau\\propto\\exp(E_d/k_BT)$, so the ratio is $\\exp\\!\\big[\\tfrac{0.2}{8.617\\times10^{-5}}(\\tfrac1{173}-\\tfrac1{293})\\big]\\approx240$. A longer residence time keeps the sidewall protected."
     },
     "plasmaetching_l4_q2": {
-        "correct": 3,
-        "exp": "Quantitative plasma modeling of Cryogenic Deep Silicon Etching requires strict dimensional homogeneity, well-posed electromagnetic boundary conditions, and correct asymptotic scaling across pressure regimes."
+        "correct": 1,
+        "exp": "$R\\propto\\exp(-E_a/k_BT)$ gives a ratio of $\\exp(-2.97)\\approx0.05$, about $19$ times slower. The vertical etch at the bottom is ion-driven and barely changes."
     },
     "plasmaetching_l4_q3": {
-        "correct": 1,
-        "exp": "In dry etching and atomic layer etching, Cryogenic Deep Silicon Etching balances chemical passivation with directional ion activation to achieve nanometer-scale profile fidelity."
+        "correct": 2,
+        "exp": "$\\Delta T=q''/h_{\\mathrm{He}}=1/0.1=10\\,\\mathrm{K}$. At cryogenic temperature this shift is large enough to leave the process window."
     },
     "plasmaetching_l5_q1": {
-        "correct": 2,
-        "exp": "In Atomic Layer Etching (ALE) Self-Limiting Cycles, reactor engineering and process chemistry govern feature-scale neutral transport, RF power delivery networks, and wall seasoning stability for sequential self-limiting surface modification (chlorination) followed by low-energy ar+ ion desorption."
+        "correct": 1,
+        "exp": "$\\tau=N_s/(s\\Gamma_n)=6.8\\times10^{14}/5\\times10^{15}=0.136\\,\\mathrm{s}$. After $1\\,\\mathrm{s}$ that is $7.3\\tau$ and $\\theta=1-e^{-7.3}\\approx99.9\\%$. Coverage is $63\\%$ only after one $\\tau$."
     },
     "plasmaetching_l5_q2": {
         "correct": 3,
-        "exp": "Quantitative plasma modeling of Atomic Layer Etching (ALE) Self-Limiting Cycles requires strict dimensional homogeneity, well-posed electromagnetic boundary conditions, and correct asymptotic scaling across pressure regimes."
+        "exp": "$a/4=0.136\\,\\mathrm{nm}$, so two monolayers give $0.27\\,\\mathrm{nm}$. $100$ cycles then remove about $27\\,\\mathrm{nm}$."
     },
     "plasmaetching_l5_q3": {
-        "correct": 1,
-        "exp": "In dry etching and atomic layer etching, Atomic Layer Etching (ALE) Self-Limiting Cycles balances chemical passivation with directional ion activation to achieve nanometer-scale profile fidelity."
+        "correct": 0,
+        "exp": "$S=(0.30-0.03)/0.30\\times100\\%=90\\%$. A synergy near $100\\%$ means each half-step is almost inert without the other."
     },
     "plasmaetching_l6_q1": {
-        "correct": 3,
-        "exp": "In Aspect Ratio Dependent Etching (ARDE / RIE Lag), reactor engineering and process chemistry govern feature-scale neutral transport, RF power delivery networks, and wall seasoning stability for etch rate retardation in narrow high-aspect trenches caused by neutral radical knudsen transport choking."
+        "correct": 2,
+        "exp": "$1/(1+0.75\\times20)=1/16=6.25\\%$. Neutrals reach the bottom only after wall collisions, so the radical supply falls steeply with depth."
     },
     "plasmaetching_l6_q2": {
-        "correct": 0,
-        "exp": "Quantitative plasma modeling of Aspect Ratio Dependent Etching (ARDE / RIE Lag) requires strict dimensional homogeneity, well-posed electromagnetic boundary conditions, and correct asymptotic scaling across pressure regimes."
+        "correct": 3,
+        "exp": "$\\arctan(1/60)=0.95^{\\circ}$. Compare this with the $0.9^{\\circ}$ rms spread of a collisionless sheath: a good part of the ion flux is lost to the sidewall."
     },
     "plasmaetching_l6_q3": {
-        "correct": 3,
-        "exp": "In dry etching and atomic layer etching, Aspect Ratio Dependent Etching (ARDE / RIE Lag) balances chemical passivation with directional ion activation to achieve nanometer-scale profile fidelity."
+        "correct": 0,
+        "exp": "$\\tfrac{\\alpha}{2w}=0.25\\,\\mu\\mathrm{m^{-1}}$, so $R_0t=6+0.25\\times36=15\\,\\mu\\mathrm{m}$ and $t=15/0.3=50\\,\\mathrm{min}$. Without the lag it would be $20\\,\\mathrm{min}$."
     },
     "plasmaetching_l7_q1": {
-        "correct": 3,
-        "exp": "In Etch Selectivity and Micro-Loading Elimination, reactor engineering and process chemistry govern feature-scale neutral transport, RF power delivery networks, and wall seasoning stability for engineering polymer-forming gas chemistries to achieve infinite selectivity to underlying ultra-thin stop layers."
+        "correct": 1,
+        "exp": "$t_{\\mathrm{mask}}\\ge d(1+\\delta)/S=600\\times1.2/30=24\\,\\mathrm{nm}$. Omitting the over-etch would give $20\\,\\mathrm{nm}$."
     },
     "plasmaetching_l7_q2": {
-        "correct": 3,
-        "exp": "Quantitative plasma modeling of Etch Selectivity and Micro-Loading Elimination requires strict dimensional homogeneity, well-posed electromagnetic boundary conditions, and correct asymptotic scaling across pressure regimes."
+        "correct": 2,
+        "exp": "$100/(1+1.5\\times0.5)=100/1.75=57\\,\\mathrm{nm/min}$. The value $87$ belongs to $10\\%$ open area; $1.3$ comes from entering $50$ instead of $0.5$."
     },
     "plasmaetching_l7_q3": {
         "correct": 3,
-        "exp": "In dry etching and atomic layer etching, Etch Selectivity and Micro-Loading Elimination balances chemical passivation with directional ion activation to achieve nanometer-scale profile fidelity."
+        "exp": "The over-etch removes $30\\,\\mathrm{nm}$-equivalent on the film, and the stop layer etches $S=20$ times slower: $30/20=1.5\\,\\mathrm{nm}$."
     }
 };
 

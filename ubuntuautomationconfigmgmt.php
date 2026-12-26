@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Automation and Configuration Management | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Automation and Configuration Management: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Infrastructure as Code: Ansible playbooks, idempotent configuration, cloud-init automation, Terraform, systemd timers, and CI/CD runners.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/ubuntuautomationconfigmgmt.php">

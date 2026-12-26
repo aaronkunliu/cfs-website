@@ -1,6 +1,6 @@
 <?php
 // Datacenter cooling-loop simulator for AI accelerators — customer-facing page.
-// Heavy lifting runs on the Chip Foundry Services compute pool: this page POSTs the
+// Heavy lifting runs on the Chip Foundry Services server: this page POSTs the
 // chip TDP + die size, the cooling mode (air / liquid cold-plate / two-phase),
 // the coolant, the full thermal-interface + lid + cold-plate conduction stack, the
 // flow rate and the pump/fan efficiency + overhead budget to /edge/cooling
@@ -21,7 +21,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>Datacenter Chip Cooling Loop Simulator — Cold Plate, Two-Phase &amp; Air Thermal Resistance Network, Junction Temperature &amp; Pump/Fan Overhead | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/cooling">
-<meta name="description" content="Run a datacenter cooling-loop simulation for an AI accelerator in your browser — computed on the Chip Foundry Services compute pool. As training/inference silicon pushes past 700 W–1 kW per package, the heat path stops being 'chip → heatsink → air' and becomes a thermal resistance network from the junction, through two thermal-interface layers (TIM1, TIM2) and a copper lid, into a liquid cold plate (or a two-phase/immersion microchannel evaporator), and finally out to the facility coolant. This reduced-order model sums the series conduction resistances, the convective film resistance to the coolant, and the caloric resistance (the coolant heats up as it carries the heat away) into theta_JA, computes the junction temperature Tj = coolant_inlet + Q·theta_JA against Tj_max, and reports the pump/fan power as a fraction of TDP. It sweeps coolant flow and chip power to expose the Tj curves and the cooling-overhead trade. A cooling design ships only if it stays under Tj_max AND keeps the parasitic overhead under budget. Reduced-order educational model of liquid cold-plate, two-phase and air cooling for AI chips.">
+<meta name="description" content="Run a datacenter cooling-loop simulation for an AI accelerator in your browser — computed on the Chip Foundry Services server. As training/inference silicon pushes past 700 W–1 kW per package, the heat path stops being 'chip → heatsink → air' and becomes a thermal resistance network from the junction, through two thermal-interface layers (TIM1, TIM2) and a copper lid, into a liquid cold plate (or a two-phase/immersion microchannel evaporator), and finally out to the facility coolant. This reduced-order model sums the series conduction resistances, the convective film resistance to the coolant, and the caloric resistance (the coolant heats up as it carries the heat away) into theta_JA, computes the junction temperature Tj = coolant_inlet + Q·theta_JA against Tj_max, and reports the pump/fan power as a fraction of TDP. It sweeps coolant flow and chip power to expose the Tj curves and the cooling-overhead trade. A cooling design ships only if it stays under Tj_max AND keeps the parasitic overhead under budget. Reduced-order educational model of liquid cold-plate, two-phase and air cooling for AI chips.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --film:#4f9cf9; --cav:#eef2f7; }
   *{ box-sizing:border-box; }
@@ -164,6 +164,20 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:600px){.cfs2-ad{padding:0 16px}.cfs2-in{padding:0 16px}.cfs2-brand{font-size:15.5px}.cfs2-brand img{width:30px;height:30px}.cfs2-top{grid-template-columns:1fr 1fr}}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/assets/cfs-sim-dark.css?v=4"><script src="/assets/cfs-md.js?v=3"></script>
+<style>
+  .guide{ margin-top:20px; line-height:1.65; font-size:15px; }
+  .guide h2{ font-size:19px; margin:26px 0 8px; } .guide h2:first-child{ margin-top:0; }
+  .guide h3{ font-size:15px; margin:16px 0 4px; }
+  .guide a{ color:#76b900; }
+  .guide .katex-display{ overflow-x:auto; overflow-y:hidden; padding:4px 0; }
+  .guide .tbl{ overflow-x:auto; } .guide .tbl table{ min-width:520px; margin-top:6px; }
+  .guide summary{ cursor:pointer; font-weight:600; margin:8px 0; }
+  .guide .chart svg{ display:block; width:100%; max-width:680px; margin:0 auto; }
+  .guide .ax{ font-size:12px; color:inherit; line-height:22px; }
+  .guide .byline{ font-size:12.5px; color:#a3a3a3; }
+
+.kb-tablewrap{ overflow-x:auto; max-width:100%; position:relative; }
+</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -177,21 +191,10 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 <div class="wrap">
   <h1>Datacenter Chip Cooling Loop Simulator</h1>
   <p class="lede">
-    Model <b>whether an AI accelerator stays cool &mdash; and worth cooling</b>, then run it: the simulation executes
-    on the Chip Foundry Services distributed compute pool. As training silicon pushes past <b>700&nbsp;W&ndash;1&nbsp;kW</b>
-    per package, the heat path stops being &ldquo;chip&nbsp;&rarr;&nbsp;heatsink&nbsp;&rarr;&nbsp;air&rdquo; and becomes a
-    <b>thermal resistance network</b>: from the junction, through two thermal-interface layers (<code>TIM1</code>,
-    <code>TIM2</code>) and a copper lid, into a liquid <b>cold plate</b> (or a two-phase / immersion microchannel
-    evaporator), and out to the facility coolant. Two things gate the design. The <b>thermal budget</b>: the series
-    conduction resistances, the convective film resistance, and the <b>caloric</b> resistance (the coolant heats up as it
-    carries the heat away) sum to <code>theta_JA</code>; the junction temperature
-    <code>Tj = coolant_inlet + Q&middot;theta_JA</code> has to sit under <code>Tj_max</code> with margin. And the
-    <b>cooling overhead</b>: moving coolant costs pump/fan power &mdash; pressure drop grows ~flow<sup>1.75</sup>, so
-    buying thermal margin with flow burns parasitic watts. The design ships only if it clears <b>both</b> gates.
-    Reduced-order educational model. See also the
+    A powerful AI chip can give off as much heat as a small room heater, and it must be carried away. This simulator follows the heat from the chip, through the layers above it, into air or a liquid coolant. It shows how hot the chip gets and how much power the pump or fan uses. Change the settings to see which part holds the heat back. This is a simple educational model, and it runs on the Chip Foundry Services server. See also the
     <a href="/thermal">package thermal</a>, <a href="/warpage">package warpage</a>, <a href="/power">dynamic power</a>,
     <a href="/electromigration">electromigration</a>, <a href="/hbm">HBM bandwidth</a> and
-    <a href="/pdn">power-delivery network</a> simulators and the <a href="/edge/">compute-pool status</a>.
+    <a href="/pdn">power-delivery network</a> simulators and the <a href="/edge/">server status</a>.
   </p>
 
   <div class="grid">
@@ -279,9 +282,9 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
     <!-- ============ results ============ -->
     <div class="card">
       <div class="viz" id="viz1"><svg viewBox="0 0 600 360" id="svg1"></svg></div>
-      <div class="vizcap"><b>Junction temperature</b> vs <b>coolant flow</b> &mdash; Tj falls as flow rises (the film and caloric resistances drop with flow). The dashed red line is the <b>Tj&nbsp;max</b> limit: the curve must stay below it. The marker (&#9679;) is your operating point &mdash; below the line the chip is safe, above it it overheats</div>
+      <div class="vizcap"><b>Junction temperature</b> vs <b>coolant flow</b> &mdash; Tj falls as flow rises (the film and caloric resistances drop with flow). The dashed red line is the <b>Tj&nbsp;max</b> limit: the curve must stay below it. The marker (the dot) is your operating point &mdash; below the line the chip is safe, above it it overheats</div>
       <div class="viz" id="viz2"><svg viewBox="0 0 600 240" id="svg2"></svg></div>
-      <div class="vizcap">Left: <b>Tj</b> vs <b>chip power</b> &mdash; junction temperature climbs linearly with TDP; it crosses the dashed red <b>Tj&nbsp;max</b> line at the power ceiling (marker &#9679; = your TDP). Right: the <b>thermal resistance stack</b> &mdash; each element as a share of theta_JA; the amber bar is the dominant resistance to attack first</div>
+      <div class="vizcap">Left: <b>Tj</b> vs <b>chip power</b> &mdash; junction temperature climbs linearly with TDP; it crosses the dashed red <b>Tj&nbsp;max</b> line at the power ceiling (the dot marks your chip power). Right: the <b>thermal resistance stack</b> &mdash; each element as a share of the total thermal resistance; the amber bar is the dominant resistance to attack first</div>
       <div id="err" class="err" style="display:none"></div>
       <div id="verdict" class="verdict" style="display:none"></div>
       <table id="metrics"><tbody></tbody></table>
@@ -292,12 +295,12 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   <!-- ============ knowledge-base explanation ============ -->
   <div class="card kb" id="kb" style="display:none">
     <h2>What these results mean</h2>
-    <p class="src">Explanatory text pulled live from the <a href="/glossary.php">CFS knowledge base</a>.</p>
+    <p class="src">Kun Liu, Chief Executive Officer, Chip Foundry Services LLC.</p>
     <div class="kb-body" id="kbBody"></div>
   </div>
 
   <div class="api">
-    <b>Developer API</b> — same simulation over HTTP (load-balanced across the pool):
+    <b>Developer API</b> — same simulation over HTTP:
     <pre>curl -X POST https://www.chipfoundryservices.com/edge/cooling \
   -H "Content-Type: application/json" \
   -d '{"tdp_w":700,"die_size_mm":26,"coolant_inlet_c":30,"tj_max_c":105,
@@ -352,10 +355,18 @@ syncLabels();
 const presets = {
   coldplate: {tdp_w:700,  die_size_mm:26, coolant_inlet_c:30, tj_max_c:105, flow_rate_lpm:2,  air_flow_cfm:60,  tim1_thickness_um:50,  tim1_conductivity:5,  lid_thickness_mm:2, tim2_thickness_um:100, tim2_conductivity:5,  plate_base_mm:2, plate_size_mm:40, fin_enhancement:12, pump_eff_pct:50, overhead_budget_pct:5,  cooling_mode:"cold_plate", coolant:"water"},
   twophase:  {tdp_w:1200, die_size_mm:30, coolant_inlet_c:35, tj_max_c:105, flow_rate_lpm:3,  air_flow_cfm:60,  tim1_thickness_um:50,  tim1_conductivity:8,  lid_thickness_mm:2, tim2_thickness_um:100, tim2_conductivity:8,  plate_base_mm:2, plate_size_mm:45, fin_enhancement:18, pump_eff_pct:55, overhead_budget_pct:6,  cooling_mode:"two_phase",  coolant:"dielectric"},
-  air:       {tdp_w:150,  die_size_mm:20, coolant_inlet_c:25, tj_max_c:100, flow_rate_lpm:2,  air_flow_cfm:300, tim1_thickness_um:50,  tim1_conductivity:8,  lid_thickness_mm:2, tim2_thickness_um:100, tim2_conductivity:8,  plate_base_mm:2, plate_size_mm:60, fin_enhancement:30, pump_eff_pct:45, overhead_budget_pct:10, cooling_mode:"air",        coolant:"water"},
+  air:       {tdp_w:150,  die_size_mm:20, coolant_inlet_c:25, tj_max_c:100, flow_rate_lpm:2,  air_flow_cfm:80,  tim1_thickness_um:50,  tim1_conductivity:8,  lid_thickness_mm:2, tim2_thickness_um:100, tim2_conductivity:8,  plate_base_mm:2, plate_size_mm:60, fin_enhancement:30, pump_eff_pct:45, overhead_budget_pct:10, cooling_mode:"air",        coolant:"water"},
 };
 document.querySelectorAll(".preset").forEach(el=>{
-  el.onclick = () => { const p = presets[el.dataset.p]; for(const k in p){ if(k==="cooling_mode"||k==="coolant") $(k).value=p[k]; else if($(k)) $(k).value = p[k]; } syncLabels(); run(); };
+  el.onclick = () => { const p = presets[el.dataset.p]; lastMode = p.cooling_mode; for(const k in p){ if(k==="cooling_mode"||k==="coolant") $(k).value=p[k]; else if($(k)) $(k).value = p[k]; } syncLabels(); run(); };
+});
+// Air cooling needs a far larger finned surface than a liquid cold plate, so size the hardware to match the cooling type.
+let lastMode = $("cooling_mode").value;
+$("cooling_mode").addEventListener("change", () => {
+  const air = $("cooling_mode").value === "air";
+  if (air || lastMode === "air") { $("plate_size_mm").value = air ? 80 : 40; $("fin_enhancement").value = air ? 30 : 12; }
+  if (air) $("air_flow_cfm").value = 100;
+  lastMode = $("cooling_mode").value; syncLabels(); run();
 });
 
 function fmt(n, d=1){ return Number(n).toLocaleString(undefined,{maximumFractionDigits:d}); }
@@ -393,7 +404,7 @@ function drawTempFlow(r){
   parts.push(`<line x1="${padL}" y1="${(VH-padB).toFixed(1)}" x2="${(VW-padR).toFixed(1)}" y2="${(VH-padB).toFixed(1)}" stroke="#c3c9d2" stroke-width="1"/>`);
   // Tj_max threshold (dashed red)
   parts.push(`<line x1="${padL}" y1="${Y(tjmax).toFixed(1)}" x2="${(VW-padR).toFixed(1)}" y2="${Y(tjmax).toFixed(1)}" stroke="#c0392b" stroke-width="1.4" stroke-dasharray="5 3"/>`);
-  parts.push(`<text x="${(padL+4).toFixed(1)}" y="${(Y(tjmax)-4).toFixed(1)}" fill="#c0392b" font-size="9">Tj max ${fmt(tjmax,0)} &#176;C &mdash; overheats above</text>`);
+  parts.push(`<text x="${(VW-padR-4).toFixed(1)}" y="${(Y(tjmax)-4).toFixed(1)}" text-anchor="end" fill="#c0392b" font-size="9">Tj max ${fmt(tjmax,0)} &#176;C &mdash; overheats above</text>`);
   // Tj curve (green)
   { let d=""; fv.forEach((pt,i)=>{ d += (i?"L":"M") + X(pt[0]).toFixed(1) + " " + Y(pt[1]).toFixed(1) + " "; });
     parts.push(`<path d="${d}" fill="none" stroke="#07C160" stroke-width="2.8"/>`); }
@@ -414,7 +425,7 @@ function drawTempFlow(r){
   const kv = (k,v,col) => { parts.push(`<text x="${lx}" y="${ly+3}" fill="#6b7280" font-size="10">${k}</text>`); ly+=13; parts.push(`<text x="${lx}" y="${ly+3}" fill="${col||'#16181d'}" font-size="12" font-weight="700">${v}</text>`); ly+=20; };
   kv("Tj", fmt(o.junction_temp_c,1)+" &#176;C", fail?"#c0392b":"#0a7a43");
   kv("headroom", fmt(o.tj_headroom_c,1)+" &#176;C", fail?"#c0392b":"#0a7a43");
-  kv("theta_JA", fmt(o.theta_ja_c_w,4)+" &#176;C/W", "#16181d");
+  kv("resistance", fmt(o.theta_ja_c_w,4)+" &#176;C/W", "#16181d");
   kv("meets thermal", o.meets_thermal?"yes":"no", fail?"#c0392b":"#0a7a43");
   // axis labels
   parts.push(`<text x="${((padL+VW-padR)/2).toFixed(1)}" y="${(VH-4).toFixed(1)}" fill="#6b7280" font-size="11" text-anchor="middle">coolant flow (${unit})</text>`);
@@ -536,12 +547,17 @@ function showMetrics(r){
 
   const v = $("verdict");
   v.style.display = "block";
-  v.textContent = "Result: " + o.verdict;
-  if(/^Clean/.test(o.verdict)){ v.style.background="#e7f7ee"; v.style.color="#0a7a43"; }
-  else if(/^Marginal/.test(o.verdict)){ v.style.background="#fff6e6"; v.style.color="#9a6b00"; }
+  const budget = r.inputs.overhead_budget_pct, limit = r.inputs.tj_max_c;
+  const roomy = o.meets_budget && o.tj_headroom_c >= 10 && o.cooling_overhead_pct <= 0.7*budget;
+  const head = roomy ? "Works with room to spare." : o.meets_budget ? "Works, with little to spare."
+    : (!o.meets_thermal && !o.meets_efficiency) ? "Too hot, and the pump or fan uses too much power."
+    : !o.meets_thermal ? "Too hot." : "The pump or fan uses too much power.";
+  v.textContent = "Result: " + head + " The chip reaches " + fmt(o.junction_temp_c,1) + " °C against a limit of " + fmt(limit,0) + " °C. The pump or fan uses " + fmt(o.pump_power_w,1) + " W, which is " + fmt(o.cooling_overhead_pct,1) + "% of chip power against a budget of " + fmt(budget,1) + "%.";
+  if(roomy){ v.style.background="#e7f7ee"; v.style.color="#0a7a43"; }
+  else if(o.meets_budget){ v.style.background="#fff6e6"; v.style.color="#9a6b00"; }
   else { v.style.background="#fdecea"; v.style.color="#c0392b"; }
 
-  $("nodeline").innerHTML = `Computed on <b>professional Chip Foundry Services</b> compute in ${fmt(r.compute_ms,0)} ms &middot; ${r.steps} sweep steps &middot; <span style="opacity:.8">${r.model}</span>`;
+  $("nodeline").innerHTML = `Computed on <b>professional Chip Foundry Services</b> compute in ${fmt(r.compute_ms,0)} ms &middot; ${r.steps} sweep steps &middot; <span style="opacity:.8">${String(r.model).replace(/_/g," ")}</span>`;
 }
 
 // ---- professional flowchart renderer (ported from the site's chat) ----
@@ -650,7 +666,7 @@ async function run(){
     loadKB(r);
   }catch(e){
     $("err").style.display = "block";
-    $("err").textContent = "Simulation failed: " + e.message + " (the compute pool may be temporarily unavailable — try again).";
+    $("err").textContent = "Simulation failed: " + e.message + " (the server may be temporarily unavailable — try again).";
   }finally{
     btn.disabled = false; btn.textContent = "Run simulation";
   }
@@ -658,6 +674,83 @@ async function run(){
 $("run").onclick = run;
 run();   // run once on load with defaults
 </script>
+
+<section class="card guide" id="guide">
+    <h2>What the simulator calculates</h2>
+    <p>A chip turns almost all the power it uses into heat. The heat has to travel from the chip, through a thermal paste, a copper lid, a second layer of paste and a <b>cold plate</b>, into a flowing coolant. Each step resists the flow of heat a little.</p>
+    <h3>1. Temperature of the chip</h3>
+    $$T_j=T_{\mathrm{in}}+P\,\theta \qquad \theta=R_{1}+R_{2}+R_{3}+\dots$$
+    <p>\(T_j\) is the temperature of the chip, \(T_{\mathrm{in}}\) the temperature of the coolant coming in, \(P\) the chip power in watts and \(\theta\) the total thermal resistance in &#176;C per watt.</p>
+    <h3>2. A solid layer</h3>
+    $$R=\frac{t}{k\,A}$$
+    <p>Thinner layers (\(t\)), better conductors (\(k\)) and larger areas (\(A\)) resist less.</p>
+    <h3>3. The liquid or air</h3>
+    $$R_{\mathrm{film}}=\frac{1}{h\,A_{\mathrm{wet}}} \qquad R_{\mathrm{warm}}=\frac{1}{2\,\dot{m}\,c_p}$$
+    <p>\(h\) measures how readily heat passes into the fluid and rises with flow. \(A_{\mathrm{wet}}\) is the area the fluid touches. \(\dot{m}\) is the mass of fluid per second and \(c_p\) the heat it can hold.</p>
+    <h3>4. Power to move the coolant</h3>
+    $$W_{\mathrm{pump}}=\frac{\Delta p\,\dot{V}}{\eta} \qquad \Delta p\propto \dot{V}^{1.75}$$
+    <p>\(\Delta p\) is the pressure needed, \(\dot{V}\) the volume moved per second and \(\eta\) the pump or fan efficiency.</p>
+
+    <h2>Worked example: the page's starting settings</h2>
+    <p>A 700 W chip, 26 mm on each side, cooled by water at 30 &#176;C flowing at 2 litres per minute.</p>
+    <ol>
+      <li>Total thermal resistance: 0.0463 &#176;C per watt.</li>
+      <li>Chip temperature: \(30+700\times0.0463=62.4\) &#176;C.</li>
+      <li>Pump power: 2 W, which is 0.3% of the chip power.</li>
+      <li>The limit is 105 &#176;C, so there is plenty of room.</li>
+    </ol>
+
+    <h2>Where the resistance is</h2>
+    <p>The two layers of paste make up 59% of the total in the example.</p>
+    <div class="tbl"><table><thead><tr><th>Part</th><th>&#176;C per watt</th><th>Share</th></tr></thead><tbody><tr><td>Paste between chip and lid</td><td>0.0148</td><td>32%</td></tr><tr><td>Paste between lid and cold plate</td><td>0.0125</td><td>27%</td></tr><tr><td>Liquid film</td><td>0.0065</td><td>14%</td></tr><tr><td>Copper lid</td><td>0.0057</td><td>12%</td></tr><tr><td>Coolant warming up</td><td>0.0036</td><td>8%</td></tr><tr><td>Cold plate base</td><td>0.0032</td><td>7%</td></tr></tbody></table></div>
+
+    <h2>Temperature against chip power</h2>
+    <p>Each line uses the settings of one preset.</p>
+    <div class="chart"><svg viewBox="0 0 640 350" role="img" aria-label="Chip temperature rises in a straight line with power. Air reaches the limit first and two-phase cooling last."><line x1="58" x2="616" y1="298.0" y2="298.0" stroke="#333333"/><text x="50" y="302.0" text-anchor="end" font-size="11" fill="#a3a3a3">0</text><line x1="58" x2="616" y1="257.3" y2="257.3" stroke="#333333"/><text x="50" y="261.3" text-anchor="end" font-size="11" fill="#a3a3a3">30</text><line x1="58" x2="616" y1="216.7" y2="216.7" stroke="#333333"/><text x="50" y="220.7" text-anchor="end" font-size="11" fill="#a3a3a3">60</text><line x1="58" x2="616" y1="176.0" y2="176.0" stroke="#333333"/><text x="50" y="180.0" text-anchor="end" font-size="11" fill="#a3a3a3">90</text><line x1="58" x2="616" y1="135.3" y2="135.3" stroke="#333333"/><text x="50" y="139.3" text-anchor="end" font-size="11" fill="#a3a3a3">120</text><line x1="58" x2="616" y1="94.7" y2="94.7" stroke="#333333"/><text x="50" y="98.7" text-anchor="end" font-size="11" fill="#a3a3a3">150</text><line x1="58" x2="616" y1="54.0" y2="54.0" stroke="#333333"/><text x="50" y="58.0" text-anchor="end" font-size="11" fill="#a3a3a3">180</text><text x="58.0" y="316" text-anchor="middle" font-size="11" fill="#a3a3a3">0</text><text x="197.5" y="316" text-anchor="middle" font-size="11" fill="#a3a3a3">500</text><text x="337.0" y="316" text-anchor="middle" font-size="11" fill="#a3a3a3">1000</text><text x="476.5" y="316" text-anchor="middle" font-size="11" fill="#a3a3a3">1500</text><text x="616.0" y="316" text-anchor="middle" font-size="11" fill="#a3a3a3">2000</text><line x1="58" x2="616" y1="155.7" y2="155.7" stroke="#a3a3a3" stroke-dasharray="5 4"/><polyline fill="none" stroke="#3987e5" stroke-width="2" points="72.0,254.2 616.0,131.8"/><line x1="58" x2="74" y1="18" y2="18" stroke="#3987e5" stroke-width="3"/><text x="79" y="22" font-size="12" fill="#a3a3a3">Cold plate</text><polyline fill="none" stroke="#199e70" stroke-width="2" points="72.0,249.1 616.0,192.8"/><line x1="168" x2="184" y1="18" y2="18" stroke="#199e70" stroke-width="3"/><text x="189" y="22" font-size="12" fill="#a3a3a3">Two-phase</text><polyline fill="none" stroke="#d95926" stroke-width="2" points="72.0,257.2 483.2,54.0"/><line x1="278" x2="294" y1="18" y2="18" stroke="#d95926" stroke-width="3"/><text x="299" y="22" font-size="12" fill="#a3a3a3">Air</text><line x1="378" x2="394" y1="18" y2="18" stroke="#a3a3a3" stroke-width="2" stroke-dasharray="5 4"/><text x="399" y="22" font-size="12" fill="#a3a3a3">105 &#176;C limit</text><text x="337.0" y="342" text-anchor="middle" font-size="12" fill="#a3a3a3">Chip power (W)</text><text transform="translate(16 176.0) rotate(-90)" text-anchor="middle" font-size="12" fill="#a3a3a3">Chip temperature (&#176;C)</text></svg></div>
+    <details><summary>Show the chart values</summary><div class="tbl"><table><thead><tr><th>Chip power</th><th>Cold plate</th><th>Two-phase</th><th>Air</th></tr></thead><tbody><tr><td>150 W</td><td>37 &#176;C</td><td>38 &#176;C</td><td>40 &#176;C</td></tr><tr><td>300 W</td><td>44 &#176;C</td><td>41 &#176;C</td><td>56 &#176;C</td></tr><tr><td>700 W</td><td>62 &#176;C</td><td>50 &#176;C</td><td>96 &#176;C</td></tr><tr><td>1200 W</td><td>86 &#176;C</td><td>61 &#176;C</td><td>147 &#176;C</td></tr><tr><td>2000 W</td><td>123 &#176;C</td><td>78 &#176;C</td><td>228 &#176;C</td></tr></tbody></table></div></details>
+
+    <h2>The three presets compared</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Preset</th><th>Chip power</th><th>Chip temperature</th><th>Limit</th><th>Pump or fan</th><th>Most power before the limit</th></tr></thead>
+      <tbody>
+<tr><td>Liquid cold plate</td><td>700 W</td><td>62 &#176;C</td><td>105 &#176;C</td><td>2.0 W</td><td>1620 W</td></tr>
+<tr><td>Two-phase / immersion</td><td>1200 W</td><td>61 &#176;C</td><td>105 &#176;C</td><td>5.5 W</td><td>3288 W</td></tr>
+<tr><td>Air (modest TDP)</td><td>150 W</td><td>40 &#176;C</td><td>100 &#176;C</td><td>8.3 W</td><td>737 W</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>What changes the answer</h2>
+    <p>Each line changes one thing from the starting settings, which give 62.4 &#176;C.</p>
+    <ul>
+      <li><b>Four times the water flow</b> (8 litres per minute): 57.5 &#176;C, but pump power rises to 91 W, over the 5% budget.</li>
+      <li><b>Better paste under the lid</b> (conductivity 40 instead of 5): 53.4 &#176;C.</li>
+      <li><b>Half as thick</b> paste under the lid: 57.2 &#176;C.</li>
+      <li><b>Warmer water</b> (45 &#176;C): 77.4 &#176;C.</li>
+      <li><b>Two-phase cooling</b> at the same flow: 57.0 &#176;C.</li>
+      <li><b>Switch to air cooling.</b> The page fits an 80 mm heatsink with many more fins and a 100 CFM fan, and the chip sits at 73 &#176;C instead of 62 &#176;C.</li>
+    </ul>
+
+    <h2>Limits of this model</h2>
+    <ul>
+      <li>It treats the chip as one evenly heated square. Real chips have hot spots that run warmer.</li>
+      <li>It gives the steady temperature, not how fast the chip heats up.</li>
+      <li>The pressure, film and boiling values are round teaching figures, not data for a real product.</li>
+      <li>It counts only the pump or fan inside the loop, not chillers or cooling towers.</li>
+      <li>The coolant choice applies only to the liquid cold plate.</li>
+    </ul>
+
+    <h2>Questions</h2>
+    <details><summary>Why is paste needed at all?</summary><p>Flat surfaces still have tiny gaps. Air in those gaps blocks heat, and paste fills them.</p></details>
+    <details><summary>What is two-phase cooling?</summary><p>The liquid boils on the hot surface. Turning liquid into vapour absorbs a lot of heat.</p></details>
+    <details><summary>What is CFM?</summary><p>Cubic feet of air per minute, a common measure of fan airflow.</p></details>
+    <p>Related simulators: <a href="/thermal">thermal</a>, <a href="/pdn">power delivery</a> and <a href="/reliability">reliability</a>.</p>
+    <p class="byline">Published by Chip Foundry Services LLC. Figures are this simulator's own outputs on 23 December 2026. Found an error? <a href="/contact/">Contact us</a>.</p>
+    <h2>About the Author</h2>
+    <p><b>Kun Liu</b>, Chief Executive Officer, Chip Foundry Services LLC. He earned a four-year bachelor's degree in Automation from Harbin University of Science and Technology and has worked in the semiconductor industry for more than 22 years, from 2004 to 2026.</p>
+    <p>Kun Liu writes and oversees the technical content on this site, drawing on more than two decades of hands-on work in the semiconductor industry.</p>
+  </section>
+<script>document.addEventListener("DOMContentLoaded",function(){if(window.renderMathInElement)for(const el of document.querySelectorAll("#guide, .lede, .vizcap"))renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});});</script>
+
 <div class="cfs2-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>window.addEventListener("load",function(){(adsbygoogle = window.adsbygoogle || []).push({});});</script></div><footer class="cfs2-ftr">
   <div class="cfs2-in">
     <div class="cfs2-top">
@@ -687,5 +780,236 @@ run();   // run once on load with defaults
 </footer>
 <script src="/assets/cfs-v2.js?v=4" defer></script><script>(function(){var h=document.getElementById('cfs2Hdr'),b=document.getElementById('cfs2Menu');if(h&&b)b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
 document.querySelectorAll('[data-privacy-settings]').forEach(function(x){x.addEventListener('click',function(){window.googlefc=window.googlefc||{};window.googlefc.callbackQueue=window.googlefc.callbackQueue||[];window.googlefc.callbackQueue.push(function(){if(typeof window.googlefc.showRevocationMessage==='function')window.googlefc.showRevocationMessage();});if(!window.googlefc.showRevocationMessage)location.href='/privacy/#consent';});});})();</script>
+<script id="cfs-math">
+/* cfs-math: show formulas and variables as KaTeX, including SVG labels and text added after load */
+(function(){
+const R = String.raw;
+const MORE = {
+ "MRR = kp × P × V": R`\mathrm{MRR}=k_p\times P\times V`,
+ "kp = Preston coefficient (Pa⁻¹)": R`k_p=\text{Preston coefficient }(\mathrm{Pa^{-1}})`,
+ "P = contact pressure (Pa)": R`P=\text{contact pressure (Pa)}`,
+ "V = relative velocity (m/s)": R`V=\text{relative velocity (m/s)}`,
+ "Dishing ∝ trench width × pad compliance": R`\text{Dishing}\propto\text{trench width}\times\text{pad compliance}`,
+ "Erosion ∝ effective pattern density": R`\text{Erosion}\propto\text{effective pattern density}`,
+ "AI = 295 ops/byte": R`AI=295\ \text{ops/byte}`,
+ "ridge point: 990T / 3.35T = 295 ops/byte": R`\text{ridge point: }990\,\mathrm{T}/3.35\,\mathrm{T}=295\ \text{ops/byte}`,
+ "5. Compute O = softmax(S) × V": R`\text{5. Compute }O=\mathrm{softmax}(S)\times V`,
+ "dynamic power ∝ capacitance × voltage² × frequency × activity": R`\text{dynamic power}\propto\text{capacitance}\times\text{voltage}^2\times\text{frequency}\times\text{activity}`,
+ "AI = useful FLOPs / bytes from DRAM": R`AI=\text{useful FLOPs}/\text{bytes from DRAM}`,
+ "ridge = 20 FLOP/B": R`\text{ridge}=20\ \text{FLOP/B}`,
+ "1. Drive BL=1, BL̄=0 (or inverse)": R`\text{1. Drive }BL=1,\ \overline{BL}=0\text{ (or inverse)}`
+};
+/* whole strings (formula boxes and labels) */
+const FULL = {
+ "H(cov) = cov1-locality": R`H(\mathrm{cov})=\mathrm{cov}^{\,1-\mathrm{locality}}`,
+ "cov = capacity / working set": R`\mathrm{cov}=\text{capacity}/\text{working set}`,
+ "= tL1 + (1-H1)·tL2 + (1-H2)·tL3 + (1-H3)·tmem": R`=t_{L1}+(1-H_1)\,t_{L2}+(1-H_2)\,t_{L3}+(1-H_3)\,t_{\mathrm{mem}}`,
+ "(1-H3)·API": R`(1-H_3)\cdot\mathrm{API}`,
+ "= API·(Average Memory Access Timecyc-tL1)/MLP": R`=\mathrm{API}\cdot(\mathrm{AMAT}_{\mathrm{cyc}}-t_{L1})/\mathrm{MLP}`,
+ "clock·API·(1-H3)·line": R`\text{clock}\cdot\mathrm{API}\cdot(1-H_3)\cdot\text{line}`,
+ "tL1": R`t_{L1}`, "(1-H1)·tL2": R`(1-H_1)\,t_{L2}`, "(1-H2)·tL3": R`(1-H_2)\,t_{L3}`, "(1-H3)·tmem": R`(1-H_3)\,t_{\mathrm{mem}}`,
+ "W": "W", "N": "N", "S": "S", "B": "B", "J": "J", "Q": "Q", "R": "R", "D": "D",
+ "W/line": R`W/\text{line}`,
+ "D0": "D_0",
+ "Y = (1 + A·D0/alpha)-alpha": R`Y=(1+AD_0/\alpha)^{-\alpha}`,
+ "Y = (1 + A · D0 / α)-α": R`Y=(1+AD_0/\alpha)^{-\alpha}`,
+ "Y = exp(-A · D0)": R`Y=\exp(-AD_0)`,
+ "σ": R`\sigma`, "√(2D)·σ": R`\sqrt{2D}\,\sigma`, "√(2·ln N)·σ": R`\sqrt{2\ln N}\,\sigma`, "√D": R`\sqrt{D}`, "√(2D)": R`\sqrt{2D}`,
+ "≈ 14.07·rms + DJ": R`\approx 14.07\cdot\mathrm{rms}+\mathrm{DJ}`,
+ "skew + jitter": R`\text{skew}+\text{jitter}`,
+ "TIM1": R`\text{TIM1}`, "TIM2": R`\text{TIM2}`,
+ "theta_JA": R`\theta_{JA}`, "θ_JA": R`\theta_{JA}`,
+ "Tj = coolant_inlet + Q·theta_JA": R`T_j=T_{\mathrm{inlet}}+Q\,\theta_{JA}`,
+ "Tj = T_ambient + P·θ_JA": R`T_j=T_{\mathrm{amb}}+P\,\theta_{JA}`,
+ "Tj = ambient + θJA × Ptotal": R`T_j=T_{\mathrm{amb}}+\theta_{JA}P_{\mathrm{total}}`,
+ "Tj = Tamb + P · (Rjc + RTIM1 + Rlid + RTIM2 + Rsink)": R`T_j=T_{\mathrm{amb}}+P\,(R_{jc}+R_{\mathrm{TIM1}}+R_{\mathrm{lid}}+R_{\mathrm{TIM2}}+R_{\mathrm{sink}})`,
+ "Tj": "T_j", "Tj_max": R`T_{j,\max}`,
+ "J = I / (w·t)": R`J=I/(wt)`,
+ "MTTF = A·J−n·exp(Ea/kT)": R`\mathrm{MTTF}=A\,J^{-n}\exp(E_a/kT)`,
+ "J·L": R`J\cdot L`, "Jmax(T)": R`J_{\max}(T)`, "J−n": R`J^{-n}`,
+ "S×S": R`S\times S`, "naive / FA": R`\text{naive}/\text{FA}`,
+ "S / (2·head_dim)": R`S/(2\,d_{\mathrm{head}})`,
+ "4·B·head_dim·bytes": R`4\,B\,d_{\mathrm{head}}\cdot\text{bytes}`,
+ "Bytes = 2 × L × Nkv × dhead × S × B × belem": R`\text{Bytes}=2\times L\times N_{kv}\times d_{\mathrm{head}}\times S\times B\times b_{\mathrm{elem}}`,
+ "Nkv": R`N_{kv}`,
+ "R = k1 · λ / NA": R`R=k_1\lambda/\mathrm{NA}`, "DOF = k2 · λ / NA2": R`\mathrm{DOF}=k_2\lambda/\mathrm{NA}^2`,
+ "k / N": R`k/N`, "N / (capacity·k)": R`N/(\text{capacity}\cdot k)`,
+ "capacity = capacity_factor · tokens·k / N": R`\text{capacity}=\text{capacity factor}\cdot\text{tokens}\cdot k/N`,
+ "num_gpus = TP × PP × DP": R`\text{GPUs}=TP\times PP\times DP`,
+ "(PP−1)/(micro-batches+PP−1)": R`(PP-1)/(\text{micro-batches}+PP-1)`,
+ "6 × params × tokens": R`6\times\text{params}\times\text{tokens}`,
+ "pJ/bit": R`\text{pJ/bit}`,
+ "⟨L⟩ ∝ N(p−0.5)": R`\langle L\rangle\propto N^{\,p-0.5}`,
+ "supply ∝ (core area / pitch) × signal layers": R`\text{supply}\propto(\text{core area}/\text{pitch})\times\text{signal layers}`,
+ "activity × C × V² × f": R`\text{activity}\times C\times V^2\times f`,
+ "Pdyn = α · Ceff · Vdd2 · f": R`P_{\mathrm{dyn}}=\alpha\,C_{\mathrm{eff}}V_{dd}^2 f`,
+ "Vth": R`V_{th}`, "Isub ∝ exp(-q Vth / n kB T)": R`I_{\mathrm{sub}}\propto\exp(-qV_{th}/nk_BT)`,
+ "16 / group_size": R`16/\text{group size}`,
+ "SQNR ≈ 6.02·bits + 1.76 − 20·log₁₀(crest)": R`\mathrm{SQNR}\approx 6.02\cdot\text{bits}+1.76-20\log_{10}(\text{crest})`,
+ "ΔVth ∝ t0.16": R`\Delta V_{th}\propto t^{0.16}`, "(Vov/tox)": R`(V_{ov}/t_{ox})`,
+ "√(activity × frequency × time)": R`\sqrt{\text{activity}\times\text{frequency}\times\text{time}}`,
+ "Vds4": R`V_{ds}^4`, "MTTF ∝ Eox−40": R`\mathrm{MTTF}\propto E_{ox}^{-40}`,
+ "R/b": R`R/b`, "baud/2": R`\text{baud}/2`,
+ "IL = reach·(kskin√f + kdielf)": R`IL=\text{reach}\cdot(k_{\mathrm{skin}}\sqrt{f}+k_{\mathrm{diel}}f)`,
+ "Vtx·10-IL/20": R`V_{tx}\cdot10^{-IL/20}`, "swing/(levels-1)": R`\text{swing}/(\text{levels}-1)`,
+ "Q = half-eye / noise": R`Q=\text{half-eye}/\text{noise}`,
+ "BER = ½ erfc(Q/√2)": R`\mathrm{BER}=\tfrac12\,\mathrm{erfc}(Q/\sqrt2)`,
+ "20·log10(Q / Qreq)": R`20\log_{10}(Q/Q_{\mathrm{req}})`,
+ "gamma+1": R`\gamma+1`, "E = (1 - alphagamma+1) / (1 - alpha)": R`E=(1-\alpha^{\gamma+1})/(1-\alpha)`, "1/(1-alpha)": R`1/(1-\alpha)`,
+ "Vmin": R`V_{\min}`, "β = IPD / IPG": R`\beta=I_{PD}/I_{PG}`,
+ "params×bytes / GPUs": R`\text{params}\times\text{bytes}/\text{GPUs}`,
+ "C = A × B": R`C=A\times B`,
+ /* diagram and knowledge-base labels */
+ "MRR = Kp · P · V removal rate": R`\mathrm{MRR}=K_p\,P\,V\ \text{removal rate}`,
+ "Oxide kp ≈ 1–5 × 10⁻¹³ Pa⁻¹": R`\text{Oxide }k_p\approx 1\text{–}5\times10^{-13}\ \mathrm{Pa^{-1}}`,
+ "Cu kp ≈ 1–5 × 10⁻¹² Pa⁻¹ (10× higher)": R`\text{Cu }k_p\approx 1\text{–}5\times10^{-12}\ \mathrm{Pa^{-1}}\ (10\times\text{ higher})`,
+ "Sommerfeld number (ηV/P)": R`\text{Sommerfeld number }(\eta V/P)`,
+ "Real contact area ∝ P / (E* × σ_asperity)": R`\text{Real contact area}\propto P/(E^*\sigma_{\mathrm{asperity}})`,
+ "Δt ≈ ΔV / (dV/dt at threshold)": R`\Delta t\approx\Delta V/(dV/dt\text{ at threshold})`,
+ "stack yield Y_stack →": R`\text{stack yield }Y_{\mathrm{stack}}\rightarrow`,
+ "Y_stack = Y_die^N — untested dies make this curve the plan; KGD screening is how you avoid living on it": R`Y_{\mathrm{stack}}=Y_{\mathrm{die}}^{N}\text{: untested dies make this curve the plan; KGD screening avoids it}`,
+ "T_avg = T_hit + (1−h) × T_miss — temporal locality (data reused) + spatial locality (sequential access)": R`T_{\mathrm{avg}}=T_{\mathrm{hit}}+(1-h)\,T_{\mathrm{miss}}\text{: temporal locality (data reused) and spatial locality (sequential access)}`,
+ "4n²d / (4n²d + 8nd²)": R`4n^2d/(4n^2d+8nd^2)`,
+ "Ystack ≈ Ybase × Ybond × Ytest × (Ycore)ᴺ": R`Y_{\mathrm{stack}}\approx Y_{\mathrm{base}}Y_{\mathrm{bond}}Y_{\mathrm{test}}\,(Y_{\mathrm{core}})^N`,
+ "gate W_g·x": R`\text{gate }W_g\cdot x`,
+ "y = g2·E2(x) + g5·E5(x)": R`y=g_2E_2(x)+g_5E_5(x)`,
+ "L_aux = N · Σ_e f_e·P_e": R`L_{\mathrm{aux}}=N\sum_e f_eP_e`,
+ "f_e = token fraction routed to e, P_e = mean gate prob": R`f_e=\text{token fraction routed to }e,\ P_e=\text{mean gate probability}`,
+ "capacity C = capacity_factor · (tokens/batch)/N": R`\text{capacity }C=\text{capacity factor}\cdot(\text{tokens/batch})/N`,
+ "Resolution: CD = k₁ · ( λ / NA )": R`\text{Resolution: }CD=k_1(\lambda/\mathrm{NA})`,
+ "where NA = n · sin(θ) [n = fluid refractive index]": R`\text{where }\mathrm{NA}=n\sin\theta\ (n=\text{fluid refractive index})`,
+ "Optical gain: NA = n·sin θ. Manufacturing cost: a tightly controlled dynamic liquid boundary at every exposure field.": R`\text{Optical gain: }\mathrm{NA}=n\sin\theta\text{. Cost: a controlled liquid boundary at every exposure field.}`,
+ "Y ≈ e^(−D₀A)": R`Y\approx e^{-D_0A}`,
+ "D₀ = defects / cm²": R`D_0=\text{defects}/\mathrm{cm^2}`,
+ "arithmetic intensity · FLOP/byte": R`\text{arithmetic intensity, FLOP/byte}`
+};
+MORE["Pdyn = α Cclk V² f"] = String.raw`P_{\mathrm{dyn}}=\alpha\,C_{\mathrm{clk}}V^2 f`;
+MORE['Y_stack = Y_die^N'] = String.raw`Y_{\mathrm{stack}}=Y_{\mathrm{die}}^{\,N}`;
+MORE['ΔV_stack ≈ I·ΣR_nTSV,k'] = String.raw`\Delta V_{\mathrm{stack}}\approx I\cdot\sum_k R_{\mathrm{nTSV},k}`;
+MORE['T_avg = T_hit + (1−h) × T_miss'] = String.raw`T_{\mathrm{avg}}=T_{\mathrm{hit}}+(1-h)\times T_{\mathrm{miss}}`;
+MORE['Y_stack ≈ Y_base × Y_bond × Y_test × (Y_core)^N'] = String.raw`Y_{\mathrm{stack}}\approx Y_{\mathrm{base}}\,Y_{\mathrm{bond}}\,Y_{\mathrm{test}}\,(Y_{\mathrm{core}})^N`;
+MORE['ΔV = I·R_grid falls 5 to 10×'] = String.raw`\Delta V=I\cdot R_{\mathrm{grid}}\ \text{falls 5 to 10}\times`;
+MORE['Vg > Vth (ON)'] = String.raw`V_g>V_{th}\ \text{(ON)}`;
+MORE['CD = k₁ λ / NA'] = String.raw`CD=k_1\,\lambda/\mathrm{NA}`;
+MORE['NA = n sin θ, where n is the refractive index of the fluid'] = String.raw`\mathrm{NA}=n\sin\theta,\ \text{where } n \text{ is the refractive index of the fluid}`;
+MORE['NA = n sin θ. The price is a tightly controlled liquid boundary at every exposure field.'] = String.raw`\mathrm{NA}=n\sin\theta\text{. The price is a tightly controlled liquid boundary at every exposure field.}`;
+MORE['C = εA / d'] = String.raw`C=\varepsilon A/d`;
+MORE['E = ½CV²'] = String.raw`E=\tfrac{1}{2}CV^2`;
+MORE['y = g2·E2(x) + g5·E5(x)'] = String.raw`y=g_2E_2(x)+g_5E_5(x)`;
+MORE['L_aux = N · Σ_e f_e·P_e'] = String.raw`L_{\mathrm{aux}}=N\sum_e f_e\,P_e`;
+MORE['each clock: sum += W × a'] = String.raw`\text{each clock: sum} \mathrel{+}= W\times a`;
+Object.assign(FULL, MORE);
+/* plain words for internal identifiers */
+const WORDS = {clock_tree_skew_jitter:"Clock-tree skew and jitter model", datacenter_cooling_loop:"Data-center cooling model", silicon_photonics_link_budget:"Silicon photonics link budget model", package_thermal_warpage:"Package thermal and warpage model", capacity_factor:"capacity factor", seq_len:"sequence length"};
+const G = {"α":"\\alpha","β":"\\beta","γ":"\\gamma","ζ":"\\zeta","η":"\\eta","θ":"\\theta","κ":"\\kappa","λ":"\\lambda","μ":"\\mu","ρ":"\\rho","σ":"\\sigma","τ":"\\tau","φ":"\\phi"};
+/* tokens inside running text: [pattern, tex] ; first match at the earliest position wins */
+const T = [
+ [/\bR = ([\d.]+) °C\/W/, m=>`R=${m[1]}\\ {}^{\\circ}\\mathrm{C/W}`], [/\bs = (\d[\d.]*\d|\d)(?![\d])/, m=>`s=${m[1]}`], [/dose-to-clear = ([\d.]*\d)/, m=>`\\text{dose-to-clear}=${m[1]}`],
+ [/MTTF = t_ref\*\(J_ref\/J\)\^n\*exp\(\(Ea\/k\)\(1\/T-1\/T_ref\)\)/, R`\mathrm{MTTF}=t_{\mathrm{ref}}(J_{\mathrm{ref}}/J)^n\exp\!\left[(E_a/k)(1/T-1/T_{\mathrm{ref}})\right]`],
+ [/E\[tokens\]=\(1-a\^\(g\+1\)\)\/\(1-a\)/, R`E[\text{tokens}]=(1-a^{g+1})/(1-a)`],
+ [/1\/\(jωC\)/, R`1/(j\omega C)`], [/CV²\/2/, R`CV^2/2`], [/Q = C × V/, R`Q=C\times V`], [/CD = k_1 · lambda \/ NA/, R`CD=k_1\lambda/\mathrm{NA}`],
+ [/k1·λ\/NA/, R`k_1\lambda/\mathrm{NA}`], [/ρ_IO ∝ 1\/p²/, R`\rho_{IO}\propto 1/p^2`], [/ρ ?\/ ?ρ₀/, R`\rho/\rho_0`],
+ [/\(1-H([123])\)·t_(L2|L3|mem)/, m=>`(1-H_${m[1]})\\,t_{\\mathrm{${m[2]}}}`],
+ [/\bt_(L[123]|mem|ref|hit|miss)\b/, m=>`t_{\\mathrm{${m[1]}}}`],
+ [/\bd_(model|ff|k|head)\b/, m=>`d_{\\mathrm{${m[1]}}}`],
+ [/(?:θ_JA|theta_JA|θJA)/, R`\theta_{JA}`],
+ [/Tj[_,]?max\b/, R`T_{j,\max}`], [/\bTj\b/, "T_j"], [/\bf_max\b/, R`f_{\max}`],
+ [/ΔVth\b/, R`\Delta V_{th}`], [/ΔCTE/, R`\Delta\mathrm{CTE}`], [/Δ([VTIt])\b/, m=>`\\Delta ${m[1]}`], [/Δ(?=\s?[\d.]|\s?threshold)/, R`\Delta`],
+ [/\bId-(Vgs|Vds)\b/, m=>`I_d\\text{-}V_{${m[1].slice(1)}}`], [/\bIon\/Ioff\b/, R`I_{\mathrm{on}}/I_{\mathrm{off}}`],
+ [/\b([VE])(th0|th|dd|gs|ds|tn|tp|t0|ox|min)\b/, m=>({th0:`V_{th0}`,min:`${m[1]}_{\\min}`}[m[2]]||`${m[1]}_{${m[2]}}`)],
+ [/\bEa\b/, "E_a"], [/\bLg\b/, "L_g"], [/\bVg = 0(?![\d.])/, "V_g=0"], [/\bD[₀0](?![\w])/, "D_0"], [/R₂₀/, R`R_{\theta JA}`],
+ [/\blog([₁][₀]|[₂])/, m=>m[1]==="₂"?R`\log_2`:R`\log_{10}`],
+ [/10\^(-?\d+)/, m=>`10^{${m[1]}}`],
+ [/\bO\((√?)([A-Za-z]+)(²|\^2)?\)/, m=>`O(${m[1]?"\\sqrt{":""}${m[2].length>1?"\\text{"+m[2]+"}":m[2]}${m[1]?"}":""}${m[3]?"^2":""})`],
+ [/√cycles/, R`\sqrt{\text{cycles}}`],
+ [/\bN\s?[x×]\s?N\b/, R`N\times N`], [/\bN(?:²|\^2)/, "N^2"], [/12·d²·L/, R`12\,d^2L`], [/6·N·20N/, R`6\cdot N\cdot 20N`], [/Q·Kᵀ/, R`QK^{T}`], [/Q × K\^T/, R`Q\times K^{T}`],
+ [/(?<![A-Za-z])V²/, "V^2"],
+ [/P_dyn ~ V\^2/, R`P_{\mathrm{dyn}}\sim V^2`], [/e\^0\b/, "e^0"], [/gamma=(\d+) alpha=([\d.]+)/, m=>`\\gamma=${m[1]},\\ \\alpha=${m[2]}`],
+ [/\b([BbkQnSγsg])\s?(=|≈|≥)\s?(-?\d[\d.,]*(?:e-?\d+)?)/, m=>`${G[m[1]]||m[1]}${m[2]==="="?"=":m[2]==="≈"?"\\approx ":"\\ge "}${m[3].replace(/[.,]$/,"").replace(/e(-?\d+)/,(q,e)=>"\\times10^{"+Number(e)+"}")}${/[.,]$/.test(m[3])?m[3].slice(-1):""}`],
+ [/(\d+(?:\.\d+)?)\s?σ/, m=>`${m[1]}\\sigma`], [/J·L\b/, R`J\cdot L`],
+ [/[αβγζηθκλμρστφ](?![A-Za-zΩ])/, m=>G[m[0]]]
+];
+const SKIP = "script,style,pre,textarea,input,select,option,.katex,[data-cm],.api,#guide,header,nav,footer,title";
+const norm = s => s.replace(/\s+/g," ").trim();
+function parts(s){
+  const out=[]; let rest=s, hit=false;
+  for(let i=0;i<60 && rest;i++){
+    let best=null;
+    for(const [re,tex] of T){ const m=re.exec(rest); if(m && (!best || m.index<best.m.index)) best={m,tex}; }
+    if(!best) break;
+    hit=true;
+    if(best.m.index) out.push({t:rest.slice(0,best.m.index)});
+    out.push({x: typeof best.tex==="function" ? best.tex(best.m) : best.tex, raw:best.m[0]});
+    rest=rest.slice(best.m.index+best.m[0].length);
+  }
+  if(rest) out.push({t:rest});
+  return hit?out:null;
+}
+function span(tex){ const s=document.createElement("span"); s.setAttribute("data-cm",""); katex.render(tex,s,{throwOnError:false,output:"html",strict:"ignore"}); return s; }
+const esc = s => s.replace(/\\/g,"").replace(/([#$%&_{}])/g,"\\$1").replace(/\^/g,"\\^{}").replace(/~/g,"\\~{}");
+function svgText(t){
+  if(t.closest("[data-cm]") || t.id) return;
+  const s=norm(t.textContent); if(!s) return;
+  let tex=FULL[s];
+  if(!tex){ const p=parts(s); if(!p) return; tex=p.map(q=>q.x!==undefined?q.x:"\\text{"+esc(q.t)+"}").join(""); }
+  const cs=getComputedStyle(t), a=cs.textAnchor, size=parseFloat(cs.fontSize)||11;
+  const x=t.x.baseVal.length?t.x.baseVal[0].value:0, y=t.y.baseVal.length?t.y.baseVal[0].value:0, w=900;
+  const fit=()=>{ const n=d.firstChild && d.firstChild.offsetWidth; if(!n) return; const v=Math.ceil(n)+2; f.setAttribute("width",v); f.setAttribute("x", a==="end"?x-v:a==="middle"?x-v/2:x); };
+  const NS="http://www.w3.org/2000/svg";
+  const g=document.createElementNS(NS,"g"); g.setAttribute("data-cm","");
+  if(t.getAttribute("transform")) g.setAttribute("transform",t.getAttribute("transform"));
+  const f=document.createElementNS(NS,"foreignObject");
+  f.setAttribute("x", a==="end"?x-w:a==="middle"?x-w/2:x); f.setAttribute("y", y-size*1.2);
+  f.setAttribute("width",w); f.setAttribute("height",size*2); f.style.overflow="visible"; f.style.pointerEvents="none";
+  const d=document.createElement("div");
+  d.style.cssText=`white-space:nowrap;line-height:1.35;font-size:${size}px;font-weight:${cs.fontWeight};color:${cs.fill};text-align:${a==="end"?"right":a==="middle"?"center":"left"}`;
+  const k=span(tex); k.firstChild && (k.firstChild.style.fontSize="1em");
+  d.appendChild(k); f.appendChild(d); g.appendChild(f);
+  t.replaceWith(g);
+  d.firstChild.style.display="inline-block"; fit(); document.fonts && document.fonts.ready.then(fit);
+}
+function textNode(n){
+  const e=n.parentElement; if(!e || e.closest(SKIP) || e.closest("svg") || e.closest("code")) return;
+  let s=n.nodeValue; if(!s.trim()) return;
+  for(const k in WORDS) if(s.includes(k)) s=s.split(k).join(WORDS[k]);
+  const full=FULL[norm(s)];
+  if(full && norm(s).length>2){ n.replaceWith(span(full)); return; }
+  const p=parts(s);
+  if(!p){ if(s!==n.nodeValue) n.nodeValue=s; return; }
+  const frag=document.createDocumentFragment();
+  p.forEach(q=>frag.appendChild(q.x!==undefined?span(q.x):document.createTextNode(q.t)));
+  /* keep flex and grid rows from splitting one sentence into columns */
+  const wrap=document.createElement("span"); wrap.setAttribute("data-cm",""); wrap.appendChild(frag);
+  n.replaceWith(wrap);
+}
+function run(root){
+  if(!root.isConnected) return;
+  if(root.nodeType===3){ textNode(root); return; }
+  if(root.nodeType!==1 || root.closest(SKIP)) return;
+  const pick=sel=>[...(root.matches(sel)?[root]:[]),...root.querySelectorAll(sel)];
+  pick("code").forEach(c=>{ if(c.closest(SKIP)) return; const s=norm(c.textContent), tex=FULL[s]; if(tex) c.replaceWith(span(tex)); else if(WORDS[s]) c.textContent=WORDS[s]; });
+  root.querySelectorAll("sub,sup").forEach(x=>{ const h=x.parentElement; if(!h||!h.isConnected||h.closest(SKIP)||h.closest("code")) return; const tex=FULL[norm(h.textContent)]; if(tex) h.replaceChildren(span(tex)); });
+  pick("sub,sup").forEach(x=>{ if(!x.isConnected||x.closest(SKIP)||x.closest("code,svg")) return; const p=x.previousSibling; if(!p||p.nodeType!==3) return; const m=p.nodeValue.match(/([A-Za-zα-ωΔ]{1,4})$/); if(!m) return; const v=x.textContent.trim(); if(!v||v.length>10||!/^[\w.,+\-−]+$/.test(v)) return; const base=[...m[1]].map(c=>G[c]?G[c]+" ":c==="Δ"?"\\Delta ":c).join(""); const sup=x.tagName==="SUP"; const sub=v.length>1&&!/^[-−+]?[\d.]+$/.test(v)?"\\mathrm{"+v+"}":v.replace("−","-"); p.nodeValue=p.nodeValue.slice(0,-m[1].length); x.replaceWith(span(base+(sup?"^{":"_{")+sub+"}")); });
+  pick("svg text").forEach(t=>{ if(!t.closest("script,style,.katex,#guide,header,nav,footer")) svgText(t); });
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), list=[]; let n; while(n=w.nextNode()) list.push(n);
+  list.forEach(n=>{ if(n.isConnected) textNode(n); });
+}
+function start(){
+  if(!window.katex) return;
+  const css=document.createElement("style");
+  css.textContent="#kbBody svg{overflow:hidden}.kb-tablewrap{overflow-x:auto;max-width:100%;position:relative}#kbBody .katex-display{overflow-x:auto;overflow-y:hidden;position:relative}#kbBody{min-width:0;max-width:100%}#kbBody .katex{position:relative}";
+  document.head.appendChild(css);
+  const opts={childList:true,subtree:true,characterData:true};
+  let queue=new Set(), waiting=false;
+  const ob=new MutationObserver(ms=>{
+    ms.forEach(m=>{ if(m.type==="characterData") queue.add(m.target); else m.addedNodes.forEach(n=>queue.add(n)); });
+    if(!waiting){ waiting=true; setTimeout(flush,30); }
+  });
+  function flush(){ ob.disconnect(); const q=[...queue]; queue.clear(); waiting=false; q.forEach(n=>{ try{run(n)}catch(e){console.warn("cfs-math",e)} }); ob.observe(document.body,opts); }
+  run(document.body); ob.observe(document.body,opts);
+}
+if(document.readyState==="complete") start(); else window.addEventListener("load",start);
+})();
+</script>
 </body>
 </html>

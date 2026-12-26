@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Spatial and Wafer-Map Statistics in R | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Spatial and Wafer-Map Statistics in R: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Spatial and wafer-map statistics in R: wafer map visualization, spatial point processes, Moran's I, defect clustering, radial and angular pattern recognition, and die variation.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/rspatialwafermapstats.php">

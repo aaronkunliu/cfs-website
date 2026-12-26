@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Interactive Applications and Reporting in R | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Interactive Applications and Reporting in R: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Interactive applications and reporting in R: Shiny web applications, dashboards (flexdashboard, bslib), interactive HTML widgets (plotly, DT, leaflet), and reactive programming.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/rinteractivereporting.php">

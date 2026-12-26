@@ -85,7 +85,7 @@
 - **Verification**: must verify ML-generated trees with traditional tools; ensures correctness
 
 **Commercial Adoption:**
-- **Leading-Edge**: Intel, TSMC, Samsung exploring ML-CTS; internal research; early results promising
+- **Leading-Edge**: Intel, Foundry B, Samsung exploring ML-CTS; internal research; early results promising
 - **EDA Vendors**: Synopsys, Cadence integrating ML into CTS tools; production-ready; growing adoption
 - **Fabless**: Qualcomm, NVIDIA, AMD using ML for clock optimization; power-critical designs
 - **Startups**: several startups developing ML-CTS solutions; niche market

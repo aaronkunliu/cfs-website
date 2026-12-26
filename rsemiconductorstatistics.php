@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Semiconductor Statistics in R | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Semiconductor Statistics in R: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Semiconductor statistics in R: yield modeling (Poisson, Murphy, Seeds), defect density analysis, parametric electrical test data, bin yield tracking, and wafer sort optimization.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/rsemiconductorstatistics.php">

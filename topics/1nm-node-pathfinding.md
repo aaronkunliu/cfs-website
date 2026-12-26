@@ -97,7 +97,7 @@
 - **Aging**: cumulative aging effects; affects long-term reliability; requires extensive testing; 2-3 year qualification
 
 **Industry Landscape:**
-- **TSMC**: N1 node research; conservative approach; production 2028-2030; waiting for technology maturity
+- **Foundry B**: N1 node research; conservative approach; production 2028-2030; waiting for technology maturity
 - **Samsung**: 1nm node research; aggressive roadmap; production 2027-2029; high risk; smaller volume
 - **Intel**: Intel 14A (1.4nm) research; very aggressive; production 2026-2028; foundry strategy; uncertain viability
 - **China**: 10-15 years behind; limited by equipment and materials; geopolitical constraints; domestic focus

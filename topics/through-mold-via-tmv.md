@@ -61,7 +61,7 @@
 - **Market Adoption**: growing 20-30% annually; driven by AI accelerators, HPC, advanced mobile; expected to reach $1-2B market by 2027
 
 **Industry Adoption:**
-- **TSMC InFO_LSI**: uses TMV for die-to-die connection in Apple M1 Ultra; 2.5 TB/s bandwidth; production since 2022
+- **Foundry B InFO_LSI**: uses TMV for die-to-die connection in Apple M1 Ultra; 2.5 TB/s bandwidth; production since 2022
 - **Samsung**: TMV in advanced FOPLP; memory-on-logic integration; used in Exynos and customer products
 - **OSATs**: Amkor, ASE developing TMV capability; licensed or proprietary technologies; production ramp 2024-2025
 - **Applications**: AI accelerators (NVIDIA, AMD, Google), HPC processors, advanced mobile SoCs; high-performance applications

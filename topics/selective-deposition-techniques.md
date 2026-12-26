@@ -61,7 +61,7 @@
 - **Equipment Cost**: selective deposition tools $5-10M; similar to conventional deposition; integration complexity adds cost
 
 **Industry Adoption and Future:**
-- **Logic**: Intel, TSMC, Samsung adopt selective Co for contacts at 7nm/5nm; selective W for vias; self-aligned contacts in development
+- **Logic**: Intel, Foundry B, Samsung adopt selective Co for contacts at 7nm/5nm; selective W for vias; self-aligned contacts in development
 - **DRAM**: selective deposition for capacitor formation, contact plugs; 18nm DRAM and below; critical for scaling
 - **3D NAND**: selective oxide deposition for gap fill; selective metal for word line; high aspect ratio challenges
 - **Future Directions**: expand material portfolio (Ru, Mo, Ir); improve selectivity (>100:1, >100 cycles); lower temperature (<200°C); enable more self-aligned processes

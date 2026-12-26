@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>File and Storage Systems | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS File and Storage Systems: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. The authoritative engineering masterclass in storage architectures: magnetic platters, NAND flash physics, the Virtual File System (VFS), Inodes, Write-Ahead Logging (WAL), ext4, ZFS/Btrfs Copy-on-Write, NVMe multi-queue scaling, Ceph CRUSH, and Persistent Memory Direct Access (DAX).">
     <link rel="canonical" href="https://www.chipfoundryservices.com/filestoragesystems.php">
@@ -1413,7 +1413,7 @@ html,body{overflow-x:clip}
                 <div class="module-num">Module 6.2</div>
                 <h3>Parallel Clustered File Systems (Lustre & GPFS)</h3>
                 <p>In high-performance supercomputing clusters simulating climate dynamics or nuclear physics, thousands of compute nodes must write checkpoint files simultaneously at terabytes per second. Standard network filesystems like NFS choke immediately under such concurrency.</p>
-                <p>Parallel filesystems like Lustre and IBM GPFS decouple metadata operations from bulk storage transfers. A dedicated Metadata Server (MDS) handles filename lookups and permissions, while file data blocks are striped across hundreds of Object Storage Targets (OSTs), allowing clients to stream data in parallel across multi-gigabit InfiniBand networks.</p>
+                <p>Parallel filesystems like Lustre and Company C GPFS decouple metadata operations from bulk storage transfers. A dedicated Metadata Server (MDS) handles filename lookups and permissions, while file data blocks are striped across hundreds of Object Storage Targets (OSTs), allowing clients to stream data in parallel across multi-gigabit InfiniBand networks.</p>
                 <ul>
                     <li><strong>Data Striping:</strong> Files split into chunks distributed round-robin across dozens of OST storage servers.</li><li><strong>Concurrent File Writes:</strong> Hundreds of compute nodes simultaneously writing disjoint byte offsets of a single shared file.</li>
                 </ul>

@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Statistical Process Control in R | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Statistical Process Control in R: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Statistical process control in R: Shewhart charts (X-bar, R, S, p, np, c, u), CUSUM, EWMA, process capability (Cp, Cpk, Pp, Ppk), gage R&R, and acceptance sampling.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/rstatisticalprocesscontrol.php">

@@ -97,7 +97,7 @@
 - **Validation**: must validate ML predictions with measurements; silicon correlation; builds trust
 
 **Commercial Adoption:**
-- **Leading-Edge**: Intel, TSMC, Samsung using ML for SI; internal tools; multi-GHz designs
+- **Leading-Edge**: Intel, Foundry B, Samsung using ML for SI; internal tools; multi-GHz designs
 - **High-Speed**: SerDes, DDR, PCIe designs using ML; critical for signal quality; growing adoption
 - **EDA Vendors**: Synopsys, Cadence, Ansys integrating ML; production-ready; growing adoption
 - **Startups**: several startups developing ML-SI solutions; niche market

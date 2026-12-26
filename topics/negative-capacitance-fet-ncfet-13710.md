@@ -46,7 +46,7 @@
 - **Low-Power Logic**: 30-50% power reduction through voltage scaling; maintains performance unlike TFET; suitable for mobile SoCs, IoT, and edge AI accelerators; potential deployment at 3nm or 2nm node if reliability and variability solved
 - **Steep-Slope SRAM**: NCFET-based SRAM operates at lower Vmin (0.4V vs 0.6V); improves retention time; reduces leakage power by 5-10×; enables aggressive voltage scaling for ultra-low-power applications
 - **Ferroelectric Memory**: same ferroelectric material used for non-volatile memory (FeRAM); NCFET logic + FeRAM memory on same chip; enables normally-off computing (zero standby power); instant-on operation
-- **Commercialization Status**: no NCFET in production as of 2024; Intel, TSMC, Samsung investigating for future nodes; reliability and variability remain concerns; may appear in niche products (ultra-low-power IoT) before mainstream logic
+- **Commercialization Status**: no NCFET in production as of 2024; Intel, Foundry B, Samsung investigating for future nodes; reliability and variability remain concerns; may appear in niche products (ultra-low-power IoT) before mainstream logic
 
 Negative capacitance FET is **the most promising steep-slope transistor technology — achieving sub-60 mV/decade operation while maintaining MOSFET-like drive current through ferroelectric voltage amplification, using CMOS-compatible HfO₂-based materials that could enable 30-50% power reduction at 3nm node and beyond if the challenges of reliability, variability, and process integration can be overcome in the next 3-5 years**.
 

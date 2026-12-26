@@ -91,7 +91,7 @@
 - **Standards**: must comply with test standards (IEEE 1149.1, 1500); limits flexibility
 
 **Commercial Adoption:**
-- **Leading-Edge**: Intel, TSMC, Samsung using ML for DFT; internal tools; significant test cost reduction
+- **Leading-Edge**: Intel, Foundry B, Samsung using ML for DFT; internal tools; significant test cost reduction
 - **Fabless**: Qualcomm, NVIDIA, AMD using ML-DFT; reduces test time; competitive advantage
 - **EDA Vendors**: Synopsys, Cadence, Siemens integrating ML; production-ready; growing adoption
 - **Test Houses**: using ML for test optimization; reduces cost; improves throughput

@@ -26,7 +26,7 @@
 
 **Transition Timeline:**
 - **Samsung**: first to production GAA at 3nm node (2022); aggressive roadmap; 2-3 year lead over competitors
-- **TSMC**: GAA at N2 node (2025 production); conservative approach; waiting for process maturity; proven reliability focus
+- **Foundry B**: GAA at N2 node (2025 production); conservative approach; waiting for process maturity; proven reliability focus
 - **Intel**: GAA (RibbonFET) at Intel 20A (2024); part of aggressive 5-nodes-in-4-years plan; high risk, high reward
 - **Industry**: full transition to GAA by 2025-2027; FinFET continues at mature nodes (7nm, 5nm); dual production for several years
 
@@ -50,7 +50,7 @@
 
 **Scaling Roadmap:**
 - **FinFET Limit**: FinFET scales to 3nm node; further scaling limited by fin width quantization and electrostatic control
-- **GAA Introduction**: 3nm node (Samsung 2022, TSMC 2025); enables continued scaling with better electrostatics
+- **GAA Introduction**: 3nm node (Samsung 2022, Foundry B 2025); enables continued scaling with better electrostatics
 - **GAA Evolution**: 2nm node with standard GAA; 1nm node with forksheet or CFET; GAA foundation for future architectures
 - **Beyond GAA**: forksheet (2nm-1nm), CFET (1nm and beyond); GAA process modules reused; evolutionary path
 
@@ -86,7 +86,7 @@
 
 **Competitive Landscape:**
 - **Samsung Lead**: 2-3 year lead with 3nm GAA production in 2022; aggressive roadmap; high risk, high reward
-- **TSMC Conservative**: waiting for process maturity; N2 GAA in 2025; proven reliability; lower risk
+- **Foundry B Conservative**: waiting for process maturity; N2 GAA in 2025; proven reliability; lower risk
 - **Intel Aggressive**: Intel 20A in 2024; part of comeback strategy; combines GAA with backside PDN; high complexity
 - **China**: SMIC and others 5-10 years behind; limited by equipment access; geopolitical factors
 

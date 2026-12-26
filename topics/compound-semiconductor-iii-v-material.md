@@ -31,7 +31,7 @@
 - **Multi-Junction Solar Cells**: InGaP/GaAs/InGaAs triple-junction cells achieve >47% efficiency under concentration; lattice-matched and metamorphic designs optimize bandgap combination; used in space satellites and concentrated photovoltaic systems; highest efficiency of any photovoltaic technology
 
 **Manufacturing and Integration:**
-- **III-V on Silicon**: heterogeneous integration of III-V devices on silicon substrates through direct epitaxy, wafer bonding, or transfer printing; Intel and TSMC researching III-V channels for future logic; silicon photonics integrates III-V lasers on silicon waveguide platforms
+- **III-V on Silicon**: heterogeneous integration of III-V devices on silicon substrates through direct epitaxy, wafer bonding, or transfer printing; Intel and Foundry B researching III-V channels for future logic; silicon photonics integrates III-V lasers on silicon waveguide platforms
 - **Foundry Model**: specialized III-V foundries (WIN Semiconductors, Skyworks, II-VI/Coherent) provide wafer fabrication services; smaller wafer sizes and lower volumes than silicon fabs; 150 mm GaAs fabs produce billions of RF front-end modules annually
 - **Packaging**: III-V devices often co-packaged with silicon CMOS for system integration; RF front-end modules combine GaAs PAs, SOI switches, and silicon controllers; photonic transceivers integrate III-V lasers with silicon photonic ICs
 - **Cost Considerations**: III-V wafer cost 10-100× higher than silicon per unit area; justified only where silicon cannot meet performance requirements; continuous effort to reduce cost through larger substrates, higher yield, and III-V on silicon integration

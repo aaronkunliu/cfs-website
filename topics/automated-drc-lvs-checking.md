@@ -88,7 +88,7 @@
 - **Siemens**: ML in Calibre; production-proven; used by leading semiconductor companies
 - **Synopsys**: ML in IC Validator; growing adoption; focus on advanced nodes
 - **Cadence**: ML in Pegasus; early stage; research and development
-- **Foundries**: TSMC, Samsung, Intel developing ML-DRC tools; design enablement; customer support
+- **Foundries**: Foundry B, Samsung, Intel developing ML-DRC tools; design enablement; customer support
 
 **Cost and ROI:**
 - **Tool Cost**: ML-DRC tools $50K-200K per year; comparable to traditional tools; justified by speedup

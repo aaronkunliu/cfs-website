@@ -67,7 +67,6 @@ function h($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <meta name="robots" content="noindex">
 <title>CFS Edge Pool &mdash; Node Test Results</title>
 <style>

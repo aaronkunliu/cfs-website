@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Mathematical Economics and Finance | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Mathematical Economics and Finance: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Mathematical economics and finance: compound interest, discounted cash flows, Markowitz portfolio optimization, CAPM, Black-Scholes PDE, and foundry CapEx valuation.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/matheconomicsfinance.php">

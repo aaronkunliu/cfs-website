@@ -124,7 +124,7 @@
 **Tools & Platforms**
 
 - **Imaging AI**: Aidoc, Zebra Medical, Viz.ai, Arterys.
-- **Clinical Decision Support**: IBM Watson Health, Epic Sepsis Model, UpToDate.
+- **Clinical Decision Support**: Company C Watson Health, Epic Sepsis Model, UpToDate.
 - **Drug Discovery**: Atomwise, BenevolentAI, Insilico Medicine, Recursion.
 - **Virtual Health**: Babylon Health, Ada, Buoy Health, Woebot.
 - **Administrative**: Olive, Notable, Nuance DAX for documentation.

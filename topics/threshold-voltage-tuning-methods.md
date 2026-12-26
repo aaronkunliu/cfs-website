@@ -92,8 +92,8 @@
 
 **Industry Implementation:**
 - **Intel**: 4-5 Vt options; work function metal primary method; back-bias for fine tuning; aggressive multi-Vt strategy
-- **TSMC**: 3-4 Vt options; work function metal and doping; conservative approach; proven reliability
-- **Samsung**: 3-4 Vt options; similar to TSMC; optimized for GAA at 3nm; exploring dipole engineering
+- **Foundry B**: 3-4 Vt options; work function metal and doping; conservative approach; proven reliability
+- **Samsung**: 3-4 Vt options; similar to Foundry B; optimized for GAA at 3nm; exploring dipole engineering
 - **imec**: researching advanced Vt tuning methods; ferroelectric gates, 2D materials; industry collaboration
 
 **Cost and Economics:**

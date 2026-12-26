@@ -64,7 +64,7 @@
 **Industry Adoption:**
 - **Intel**: demonstrated BPR in 2019; production in Intel 18A (1.8nm) node; part of PowerVia backside PDN strategy
 - **Samsung**: announced BPR for 3nm GAA node (2022 production); combined with forksheet transistors at 2nm
-- **TSMC**: evaluating BPR for N2 (2nm) node; conservative approach; may adopt for N1 (1nm) or beyond
+- **Foundry B**: evaluating BPR for N2 (2nm) node; conservative approach; may adopt for N1 (1nm) or beyond
 - **imec**: pioneered BPR research; demonstrated various approaches; industry collaboration for process development
 
 **Cost and Economics:**

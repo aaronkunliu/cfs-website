@@ -51,7 +51,7 @@ BCP assembly produces inevitable defects: domain boundaries misaligned, threadin
 
 **Industry Commercialization Status**
 
-DSA technology demonstrated in academic labs achieving 10-15 nm features; commercial viability hinges on throughput and defect reduction. Imec (Belgium), Samsung, and TSMC actively researching DSA applications for advanced nodes; targeting integration 5-7 nm nodes (2023-2025 timeframe) as supplementary patterning technique where pitch multiplication enables cheaper masks than equivalent EUV exposure.
+DSA technology demonstrated in academic labs achieving 10-15 nm features; commercial viability hinges on throughput and defect reduction. Imec (Belgium), Samsung, and Foundry B actively researching DSA applications for advanced nodes; targeting integration 5-7 nm nodes (2023-2025 timeframe) as supplementary patterning technique where pitch multiplication enables cheaper masks than equivalent EUV exposure.
 
 **Closing Summary**
 

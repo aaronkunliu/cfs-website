@@ -7,7 +7,7 @@
 **Alignment Accuracy Requirements** in **3D integration are the stringent specifications for positioning dies or wafers relative to each other — typically ±0.5-2μm for hybrid bonding, ±2-5μm for micro-bump bonding, and ±5-10μm for adhesive bonding, with error budgets allocated across mark detection (±0.2-0.5μm), mechanical positioning (±0.3-0.8μm), thermal drift (±0.1-0.3μm), and process-induced distortion (±0.2-1μm)**.
 
 **Alignment Specifications by Technology:**
-- **Hybrid Bonding (<10μm pitch)**: alignment accuracy ±0.5-1μm (3σ) required; Cu pad diameter 2-5μm with ±1μm alignment leaves 0-3μm overlap; insufficient overlap causes high resistance or open circuits; TSMC SoIC and Intel Foveros require ±0.5μm alignment
+- **Hybrid Bonding (<10μm pitch)**: alignment accuracy ±0.5-1μm (3σ) required; Cu pad diameter 2-5μm with ±1μm alignment leaves 0-3μm overlap; insufficient overlap causes high resistance or open circuits; Foundry B SoIC and Intel Foveros require ±0.5μm alignment
 - **Micro-Bump Bonding (40-100μm pitch)**: alignment accuracy ±2-5μm (3σ) required; bump diameter 15-50μm with ±5μm alignment leaves 5-40μm overlap; sufficient for reliable electrical connection; HBM and logic stacking use ±2-3μm alignment
 - **Adhesive Bonding (>100μm pitch)**: alignment accuracy ±5-10μm (3σ) acceptable; large pads (>50μm) tolerate misalignment; MEMS and sensor integration use ±5-10μm alignment
 - **Scaling Trend**: alignment accuracy must scale with interconnect pitch; rule of thumb: alignment accuracy ≤ 0.2× pitch for reliable connection; <10μm pitch requires <2μm alignment

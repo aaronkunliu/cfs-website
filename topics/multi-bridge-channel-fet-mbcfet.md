@@ -22,7 +22,7 @@
 - **Second-Generation MBCFET**: 4-5 nanosheet stack; sheet width 15-25nm; sheet thickness 5nm; vertical spacing 10nm; gate length 12-14nm; gate pitch 44nm; fin pitch 22nm; CPP 44nm; MP 20nm (M0/M1)
 - **Advanced Features**: backside power delivery network (BS-PDN) separates power and signal routing; buried power rails reduce standard cell height by 10-15%; nanosheet width optimization per standard cell for area-performance-power balance
 - **Performance Targets**: 15-20% performance improvement vs 3nm at same power; 25-30% power reduction at same performance; operating voltage 0.65-0.70V for high-performance, 0.55-0.60V for low-power
-- **Production Timeline**: risk production 2024; mass production 2025-2026; target customers include Qualcomm, Google, and Samsung mobile processors; competing with TSMC N2 (also GAA-based)
+- **Production Timeline**: risk production 2024; mass production 2025-2026; target customers include Qualcomm, Google, and Samsung mobile processors; competing with Foundry B N2 (also GAA-based)
 
 **Fabrication Process Highlights:**
 - **Superlattice Epitaxy**: Si (6nm) / SiGe (12nm) alternating layers grown by RPCVD at 600°C; SiGe composition 30% Ge for etch selectivity; 3-layer stack for 3nm, 4-5 layer stack for 2nm; thickness uniformity <3% across 300mm wafer

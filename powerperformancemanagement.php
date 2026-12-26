@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Power and Performance Management | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Power and Performance Management: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. The definitive masterclass in operating system power efficiency and performance optimization: ACPI power states, CPU sleep C-states, P-states and dynamic voltage/frequency scaling (DVFS), schedutil CPUFreq governor, Energy-Aware Scheduling (EAS), big.LITTLE / DynamIQ heterogeneous cores, Intel RAPL power capping, thermal throttling, Linux perf and flame graphs, eBPF in-kernel telemetry, zero-copy I/O, and autonomous AI power governors.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/powerperformancemanagement.php">

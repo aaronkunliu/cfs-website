@@ -68,7 +68,7 @@
 
 **Industry Implementation:**
 - **Samsung**: implemented inner spacers in 3nm GAA (2022); SiOCN material; 5-7nm thickness; production-proven
-- **TSMC**: inner spacers in N3 and N2 nodes; optimized for performance and reliability; conservative material choice (SiN)
+- **Foundry B**: inner spacers in N3 and N2 nodes; optimized for performance and reliability; conservative material choice (SiN)
 - **Intel**: inner spacers in Intel 20A and 18A; exploring air gap spacers for future nodes; aggressive roadmap
 - **imec**: pioneered inner spacer research; demonstrated various materials and architectures; industry collaboration
 

@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Attention Is All You Need: The Transformer, 2,000 Steps | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/gpu-demo/trf.html">
-<meta name="description" content="Learn the Transformer step by step: attention, Q, K and V, multi-head attention, the forward pass, prediction, error, backpropagation, pre-training, fine-tuning, RLHF and inference, with every one of 2,000 steps listed and animated and numbers from 10 real lab computers.">
+<meta name="description" content="Learn the Transformer step by step: attention, Q, K and V, multi-head attention, the forward pass, prediction, error, backpropagation, pre-training, fine-tuning, RLHF and inference, with every one of 2,000 steps listed and animated and numbers from real lab computers.">
 <style>
 :root{--bg:#050912;--panel:#0c1322;--panel2:#101a2e;--line:rgba(150,175,225,.16);--tx:#e8eefb;--mu:#8fa3c4;--amber:#ff9f43;--amber2:#ffe2c2;--cy:#6fe3ff;--ok:#45e08a;--pk:#ff6b8b}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
@@ -109,10 +109,10 @@ html,body{overflow-x:clip;max-width:100%}
 <div class="top"><span><span class="dot"></span><b>Chip Foundry Services</b> &middot; Live Lab</span><span class="sp"></span><a href="/">&larr; Back to site</a></div>
 <div class="eyebrow">Free lesson &middot; The Transformer</div>
 <h1>Attention is <span>all you need</span><br>the Transformer, step by step</h1>
-<p class="lede">No text. No weights. No training. Watch a Transformer get built and used: the attention mechanism with its queries, keys and values, multi-head attention, the architecture, the data cleaning and the train, validation and test sets, the forward look, the prediction and the error, backpropagation, pre-training, post-training with fine-tuning and RLHF, and inference. All 100 items are drawn as ten messages between the parts of the model, and every one of the 2,000 numbered steps is listed below and shown as it goes by. Then see real numbers: why attention is scaled, its cost, positional codes, the softmax in 16 bits, the loss and its gradient checked, a real training run, the learning-rate schedule, the KV cache and the failures of a big run. Every simulation is run live by real computers in our lab.</p>
+<p class="lede">Watch a Transformer get built and used: the attention mechanism with its queries, keys and values, multi-head attention, the architecture, the data cleaning and the train, validation and test sets, the forward look, the prediction and the error, backpropagation, pre-training, post-training with fine-tuning and RLHF, and inference. All 100 items are drawn as ten messages between the parts of the model, and every one of the 2,000 numbered steps is listed below and shown as it goes by. Then see real numbers: why attention is scaled, its cost, positional codes, the softmax in 16 bits, the loss and its gradient checked, a real training run, the learning-rate schedule, the KV cache and the failures of a big run. Every simulation is run live by real computers in our lab.</p>
 
 <div class="stagecard">
- <div class="prog"><i id="prog"></i></div><div class="badge" id="badge">Step 0 of 18</div>
+ <div class="prog"><i id="prog"></i></div><div class="badge" id="badge">Step 1 of 117</div>
  <div class="stage" id="stage"></div>
  <div class="again" id="again"><button id="replay">&#8635; Watch it again</button></div>
  <div class="ctl"><button id="prev" aria-label="Previous step">&#9664;</button><button class="pp" id="pp" aria-label="Pause">&#10074;&#10074;</button><button id="next" aria-label="Next step">&#9654;</button><div class="dots" id="dots"></div></div>
@@ -123,14 +123,14 @@ html,body{overflow-x:clip;max-width:100%}
  <div class="card live" id="live"></div>
 </div>
 
-<h4>All 2,000 steps</h4><div class="trav"><div class="tnowbar"><b id="tnow">step 0 of 2,000</b></div><div class="tbar"><input id="tq" type="search" placeholder="search, e.g. softmax or 1234" aria-label="search steps"><input id="tj" type="number" min="1" max="2000" placeholder="go to step" aria-label="go to step"><button id="tfol" type="button">follow the animation</button><span id="tcnt"></span></div><div class="tlist" id="tlist"></div><p class="tnote">Every number from 1 to 2,000 is listed and is shown in the animation as it goes by. Each item has ten messages; every message is two steps (what is sent, then what happens). A teaching list: real systems differ by model and by lab.</p></div><h4>The 100 items of the lesson</h4><div class="trav"><div class="tbar"><input id="bq" type="search" placeholder="search, e.g. softmax or LoRA or KV cache" aria-label="search the list"><button id="bopen" type="button">open all</button><button id="bshut" type="button">close all</button><span id="bcnt"></span></div><div class="tlist blist" id="blist"></div><p class="tnote">All 100 items of the lesson, numbered 1 to 100, each with its ten messages and the steps they take. Sizes, speeds and settings are typical values from the paper and from common practice, from memory; real systems differ.</p></div><h4>The 10-computer build crew</h4>
+<h4>All 2,000 steps</h4><div class="trav"><div class="tnowbar"><b id="tnow">step 0 of 2,000</b></div><div class="tbar"><input id="tq" type="search" placeholder="search, e.g. softmax or 1234" aria-label="search steps"><input id="tj" type="number" min="1" max="2000" placeholder="go to step" aria-label="go to step"><button id="tfol" type="button">follow the animation</button><span id="tcnt"></span></div><div class="tlist" id="tlist"></div><p class="tnote">Every number from 1 to 2,000 is listed and is shown in the animation as it goes by. Each item has ten messages; every message is two steps (what is sent, then what happens). A teaching list: real systems differ by model and by lab.</p></div><h4>The 100 items of the lesson</h4><div class="trav"><div class="tbar"><input id="bq" type="search" placeholder="search, e.g. softmax or LoRA or KV cache" aria-label="search the list"><button id="bopen" type="button">open all</button><button id="bshut" type="button">close all</button><span id="bcnt"></span></div><div class="tlist blist" id="blist"></div><p class="tnote">All 100 items of the lesson, numbered 1 to 100, each with its ten messages and the steps they take. Sizes, speeds and settings are typical values from the paper and from common practice; real systems differ.</p></div><h4>The lab build crew</h4>
 <div class="crew" id="crew"></div>
 
 <div class="cta"><div><b>Want to see real chips made?</b><p>Chip Foundry Services helps teams design, make and test real semiconductors &mdash; from the smallest sensor to AI processors.</p></div><a class="btn" href="/request-assessment/">Request a Technical Assessment &rarr;</a></div>
-<div class="foot">Simplified for learning &middot; numbers are assumed typical values &middot; Advertisement lesson from Chip Foundry Services</div>
+<div class="foot">Simplified for learning &middot; numbers are assumed typical values &middot; A lesson from Chip Foundry Services</div>
 </div>
 <script>
-var NODES={1:['NVIDIA','RTX 5060'],2:['NVIDIA','GTX 980'],3:['NVIDIA','GTX 775M'],4:['NVIDIA','GT 755M'],5:['NVIDIA','GT 755M'],6:['NVIDIA','7800 GTX'],7:['AMD','Radeon HD 6530D'],8:['AMD','Radeon R2-R5'],9:['INTEL','UHD Graphics G4'],10:['INTEL','UHD Graphics 600']};
+var NODES={1:['NVIDIA','RTX 5060'],2:['NVIDIA','GTX 980'],3:['NVIDIA','GTX 775M'],4:['NVIDIA','GT 755M'],5:['NVIDIA','7800 GTX'],6:['AMD','Radeon HD 6530D'],7:['NVIDIA','RTX 5060'],8:['NVIDIA','GTX 980'],9:['NVIDIA','7800 GTX'],10:['NVIDIA','GTX 775M']};
 var JOBTITLE={1:'Why scale attention',2:'The cost of attention',3:'Positional encoding',4:'The softmax in 16 bits',5:'The loss and its gradient',6:'Backpropagation through attention',7:'Training: SGD and Adam',8:'Learning-rate schedule',9:'Inference and the KV cache',10:'The run: failures and checkpoints'};
 function $(i){return document.getElementById(i)}
 var D={},ST={},q=location.hash.slice(1).split('&').reduce(function(a,s){var p=s.split('=');a[p[0]]=p[1];return a},{});
@@ -861,7 +861,7 @@ function trBuild(){var L=$('tlist'),h=[],i;for(i=1;i<=2000;i++){var nm=STEPNAME(
 function trMark(m,force){var L=$('tlist'),i;if(m===STRV.last&&!force)return;
  if(m>STRV.last){for(i=STRV.last+1;i<=m;i++){var e=$('st'+i);if(e)e.classList.add('done')}}else{for(i=m+1;i<=STRV.last;i++){var e2=$('st'+i);if(e2)e2.classList.remove('done')}}
  var o=$('st'+STRV.last);if(o)o.classList.remove('now');STRV.last=m;var c=$('st'+m);if(c){c.classList.add('now');if(STRV.follow)L.scrollTop=Math.max(0,c.offsetTop-L.offsetTop-70)}
- $('tnow').textContent=m?('step '+m.toLocaleString()+' of 2,000 · '+STEPNAME(m)):'step 0 of 2,000 · empty canvas'}
+ $('tnow').textContent=m?('step '+m.toLocaleString()+' of 2,000 · '+STEPNAME(m)):'step 0 of 2,000'}
 function trSync(){if(typeof cur==='undefined'||cur<0||!SCENES[cur])return;var sc=SCENES[cur],m;
  if(sc.sa==null){m=sc.sm||0}else{var t=svgEl&&svgEl.getCurrentTime?svgEl.getCurrentTime():0,n=sc.sb-sc.sa,w=(sc.st1-sc.st0)/n,i=t<sc.st0?0:Math.min(n,Math.floor((t-sc.st0)/w)+1);m=sc.sa+i}
  trMark(m)}
@@ -933,7 +933,6 @@ var JTERM={1:['Softmax saturation','a softmax whose largest input is so far ahea
 var JFB={1:'Random queries and keys are drawn in a Monte Carlo run.',2:'The width of 4,096 and the layer sizes are assumed.',3:'The sinusoidal code of the paper is computed exactly.',4:'float16 arithmetic is simulated on random scores.',5:'The gradient is checked against finite differences.',6:'The analytic gradients are checked against finite differences.',7:'A small network is really trained with SGD and Adam.',8:'The schedules are computed from their formulas.',9:'The hardware numbers (3 TB/s, 400 TFLOPs) are assumed.',10:'Failure rates and save times are assumed typical values.'};
 function jobScene(k){return {job:k,dur:20000,h:JOBT[k]+'.',pf:function(d){return d?(d.lead+' '+d.more):('The lab computer is calculating this model. '+JFB[k])},p:'',term:JTERM[k],fn:cjGen(k),label:JOBT[k]}}
 var SCENES=[
- {job:0,dur:14000,h:'The Transformer, from nothing.',p:'Nothing yet: no text, no weights, no training. In this lesson a Transformer is built and used: attention with Q, K and V, multiple heads, the forward pass, prediction and error, backpropagation, pre-training, fine-tuning, RLHF and inference. The animation shows 100 items, each as ten messages between its parts, and each message is two numbered steps: all 2,000 are listed below. Ten lab computers run real calculations behind it.',term:['Transformer','a neural network built from attention layers, which relate every token to every other token.'],fn:as0,label:'The empty canvas'},
  {job:0,dur:24000,h:'Five parts, 100 items, 2,000 steps.',p:'The lesson has five parts: the attention mechanism and the architecture, the data and its three datasets, the forward pass with prediction and error, backpropagation and pre-training, and post-training with fine-tuning, RLHF and inference. Each part has 400 steps.',term:['Item','one subject of the lesson, here drawn as ten messages between named parts.'],fn:cmpMap,label:'The map'}];
 var ITEMSC=[];(function(){var k;for(k=0;k<5;k++){var its=CMP.items.filter(function(x){return x.sec===k});
  ITEMSC.push({job:0,dur:(2+its.length*0.55+5)*1000,h:CMP.secs[k][0]+'.',p:'Part '+(k+1)+' of 5: items '+CMP.secs[k][1]+' to '+CMP.secs[k][2]+', steps '+(its[0].s0).toLocaleString()+' to '+(its[its.length-1].s1).toLocaleString()+'. '+its.map(function(x){return x.n+' '+x.name}).join('; ')+'.',term:['Part','a group of about twenty items of the list, 400 numbered steps in all.'],fn:secFn(k),label:'Part '+(k+1)});
@@ -968,11 +967,11 @@ function sub(job,d){return d?(d.pts.toLocaleString()+' evaluations. '+d.lead):''
 function ago(a){return a<5?'just now':a<90?a+' s ago':Math.round(a/60)+' min ago'}
 var cur=-1;
 function renderLive(){var sc=SCENES[cur],job=sc.job,el=$('live');
- if(!job){var done=Object.keys(ST).filter(function(k){return ST[k].state==='done'}).length;el.innerHTML='<div class="hd"><span class="pill'+(done<10?' wait':'')+'"><i></i>'+(done<10?'Crew warming up':'Crew ready')+'</span></div><h3>10 real computers are standing by</h3><p class="sub">'+done+' of 10 machines in our lab have reported in. Each one will simulate a different step of the build. The step it is running appears here, with its real numbers.</p><p class="meta">Scroll down to meet the crew.</p>';return}
+ if(!job){var done=Object.keys(ST).filter(function(k){return ST[k].state==='done'}).length;el.innerHTML='<div class="hd"><span class="pill'+(done<10?' wait':'')+'"><i></i>'+(done<10?'Crew warming up':'Crew ready')+'</span></div><h3>Real lab computers are standing by</h3><p class="sub">'+done+' of 10 calculations are ready. Each calculation covers a different step of the build. The one for the current step appears here, with its real numbers.</p><p class="meta">Scroll down to meet the crew.</p>';return}
  var d=D[job],s=ST[job]||{},n=NODES[job],badge=s.state==='done'?'<span class="pill"><i></i>Computed live</span>':(s.state==='bad'?'<span class="pill wait"><i></i>Preview data</span>':'<span class="pill wait"><i></i>Waiting for the lab</span>');
- el.innerHTML='<div class="hd">'+badge+'<span class="meta">'+n[0]+' · Node '+job+' · '+n[1]+'</span></div><h3>'+esc(JOBTITLE[job])+'</h3>'+(d?'<p class="sub">'+esc(sub(job,d))+'</p>'+chart(job,d)+'<p class="meta">Infrastructure · '+(s.rerouted?'backup machine':(s.cores||'?')+' threads')+' · finished in '+(s.ms!=null?(s.ms<1?'<1':s.ms):'?')+' ms · '+ago(s.age||0)+'</p>':'<p class="sub">This machine is working on it now&hellip;</p>')}
+ el.innerHTML='<div class="hd">'+badge+'<span class="meta">'+n[0]+' · Task '+job+' · '+n[1]+'</span></div><h3>'+esc(JOBTITLE[job])+'</h3>'+(d?'<p class="sub">'+esc(sub(job,d))+'</p>'+chart(job,d)+'<p class="meta">Infrastructure · '+(s.rerouted?'backup machine':(s.cores||'?')+' threads')+' · finished in '+(s.ms!=null?(s.ms<1?'<1':s.ms):'?')+' ms · '+ago(s.age||0)+'</p>':'<p class="sub">This machine is working on it now&hellip;</p>')}
 function renderCrew(){var h='';for(var i=1;i<=10;i++){var s=ST[i]||{},n=NODES[i],c=s.state==='done'?'done':s.state==='bad'?'bad':s.state==='run'?'run':'';
-  h+='<div class="chip '+c+(cur>=0&&SCENES[cur].job===i?' act':'')+'"><span class="st"></span><div class="v">'+n[0]+' · Node '+i+'</div><div class="m">'+n[1]+'</div><div class="i">Infrastructure'+(s.rerouted?' · backup machine used':(s.cores?' · '+s.cores+' threads':''))+'</div><div class="j">'+(s.state==='done'?s.ms+' ms · '+JOBTITLE[i]:s.state==='bad'?'offline: preview data':s.state==='run'?'connecting…':'standing by')+'</div></div>'}
+  h+='<div class="chip '+c+(cur>=0&&SCENES[cur].job===i?' act':'')+'"><span class="st"></span><div class="v">'+n[0]+' · Task '+i+'</div><div class="m">'+n[1]+'</div><div class="i">Infrastructure'+(s.rerouted?' · backup machine used':(s.cores?' · '+s.cores+' threads':''))+'</div><div class="j">'+(s.state==='done'?s.ms+' ms · '+JOBTITLE[i]:s.state==='bad'?'offline: preview data':s.state==='run'?'connecting…':'standing by')+'</div></div>'}
  $('crew').innerHTML=h}
 /* ---------- player ---------- */
 var svgEl=null,playing=true,sceneT0=0,elapsed=0,timer=null,switching=false;
@@ -981,7 +980,7 @@ function setDots(){[].forEach.call($('dots').children,function(b,i){b.className=
 function go(i,seek){if(switching&&seek==null)return;i=Math.max(0,Math.min(SCENES.length-1,i));var first=cur<0;switching=true;$('again').classList.remove('on');
  var st=$('stage'),mn=$('main');if(!first&&seek==null){st.classList.add('out');mn.classList.add('out')}
  setTimeout(function(){cur=i;var sc=SCENES[i];st.innerHTML='<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">'+DEFS+'<g>'+sc.fn()+'</g></svg>';svgEl=st.firstChild;
-  $('cstep').textContent='Step '+i+' of '+(SCENES.length-1)+' · '+sc.label;$('chead').textContent=sc.h;$('cp').textContent=sc.pf?sc.pf(D[sc.job]):sc.p;$('cterm').innerHTML='<b>Word to know: '+esc(sc.term[0])+'.</b> '+esc(sc.term[1]);$('badge').textContent='Step '+i+' of '+(SCENES.length-1);
+  $('cstep').textContent='Step '+(i+1)+' of '+SCENES.length+' · '+sc.label;$('chead').textContent=sc.h;$('cp').textContent=sc.pf?sc.pf(D[sc.job]):sc.p;$('cterm').innerHTML='<b>Word to know: '+esc(sc.term[0])+'.</b> '+esc(sc.term[1]);$('badge').textContent='Step '+(i+1)+' of '+SCENES.length;
   setDots();renderLive();renderCrew();elapsed=0;sceneT0=Date.now();
   if(seek!=null){var sv=svgEl;sv.pauseAnimations();sv.setCurrentTime(seek);playing=false;$('pp').innerHTML='&#9654;';[400,1200,2500].forEach(function(ms){setTimeout(function(){sv.pauseAnimations();sv.setCurrentTime(seek);window.__t=sv.getCurrentTime();if(q.dbg)$('badge').textContent='T='+sv.getCurrentTime().toFixed(1)+' want '+seek+' @'+ms},ms)})}
   else if(!playing)svgEl.pauseAnimations();
@@ -1009,7 +1008,66 @@ if(q.scene!=null){setTimeout(function(){go(+q.scene,+(q.t||0))},+(q.wait||0))}el
 if(q.data){fetch(q.data).then(function(r){return r.json()}).then(function(a){a.forEach(onEv)})}
 if(q.noconnect==null)connect();
 timer=setInterval(tick,200);
-</script><div class="cfs2-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><footer class="cfs2-ftr">
+</script><div class="cfs2-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<section class="tg" id="guide">
+<h2>The Transformer in numbers you can check</h2>
+<p>The Transformer replaced step-by-step recurrent networks with matrix operations that run in parallel on GPUs and other accelerators. This section works through the calculation that the animation above draws.</p>
+<p>Each token is turned into three vectors: a query \(Q\), a key \(K\) and a value \(V\). Attention compares a query with every key and uses the result to mix the values:</p>
+<p>$$\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\!\left(\frac{QK^{\mathsf T}}{\sqrt{d_k}}\right)V$$</p>
+<h3>Worked example: one query, three tokens</h3>
+<p>Take a key size of \(d_k=4\) and the query \(q=(1,0,1,0)\).</p>
+<div class="tw"><table><tr><th>Token</th><th>Key</th><th>Value</th><th>Score \(q\cdot k\)</th><th>Scaled</th><th>Weight</th></tr>
+<tr><td>1</td><td>(1, 0, 1, 0)</td><td>(1, 0)</td><td>2</td><td>1.0</td><td>0.506</td></tr>
+<tr><td>2</td><td>(0, 1, 0, 1)</td><td>(0, 1)</td><td>0</td><td>0.0</td><td>0.186</td></tr>
+<tr><td>3</td><td>(1, 1, 0, 0)</td><td>(1, 1)</td><td>1</td><td>0.5</td><td>0.307</td></tr></table></div>
+<p>The output is the weighted sum of the values:</p>
+<p>$$0.506\,(1,0)+0.186\,(0,1)+0.307\,(1,1)\approx(0.814,\;0.494)$$</p>
+<p>Token 1 matches the query best, so it contributes most, but the others are not ignored.</p>
+<h3>Why the scores are divided</h3>
+<p>If the entries of \(q\) and \(k\) are independent with mean 0 and variance 1, their dot product has variance \(d_k\). Without scaling, large keys give large scores, and the softmax puts almost all its weight on one token. Gradients through it then become very small. The chart shows the average largest weight among 10 random keys, over 4,000 trials at each size.</p>
+<div class="chart"><svg viewBox="0 0 640 350" width="100%" role="img" aria-label="Largest attention weight against key size, with and without scaling" font-family="Inter,Arial,sans-serif" font-size="12"><line x1="70" x2="610" y1="270" y2="270" stroke="#333333"/><text x="60" y="274" text-anchor="end" fill="#a3a3a3">0%</text><line x1="70" x2="610" y1="210" y2="210" stroke="#333333"/><text x="60" y="214" text-anchor="end" fill="#a3a3a3">25%</text><line x1="70" x2="610" y1="150" y2="150" stroke="#333333"/><text x="60" y="154" text-anchor="end" fill="#a3a3a3">50%</text><line x1="70" x2="610" y1="90" y2="90" stroke="#333333"/><text x="60" y="94" text-anchor="end" fill="#a3a3a3">75%</text><line x1="70" x2="610" y1="30" y2="30" stroke="#333333"/><text x="60" y="34" text-anchor="end" fill="#a3a3a3">100%</text><text x="70" y="290" text-anchor="middle" fill="#a3a3a3">2</text><text x="130" y="290" text-anchor="middle" fill="#a3a3a3">4</text><text x="190" y="290" text-anchor="middle" fill="#a3a3a3">8</text><text x="250" y="290" text-anchor="middle" fill="#a3a3a3">16</text><text x="310" y="290" text-anchor="middle" fill="#a3a3a3">32</text><text x="370" y="290" text-anchor="middle" fill="#a3a3a3">64</text><text x="430" y="290" text-anchor="middle" fill="#a3a3a3">128</text><text x="490" y="290" text-anchor="middle" fill="#a3a3a3">256</text><text x="550" y="290" text-anchor="middle" fill="#a3a3a3">512</text><text x="610" y="290" text-anchor="middle" fill="#a3a3a3">1024</text><text x="340" y="312" text-anchor="middle" fill="#a3a3a3">key size (numbers per key)</text><polyline fill="none" stroke="#d95926" stroke-width="2.5" points="70,180.8 130,151.9 190,120.7 250,95.1 310,76.3 370,62.5 430,53.9 490,46.1 550,42.2 610,38.0"/><circle cx="70" cy="180.8" r="3.5" fill="#d95926"/><circle cx="130" cy="151.9" r="3.5" fill="#d95926"/><circle cx="190" cy="120.7" r="3.5" fill="#d95926"/><circle cx="250" cy="95.1" r="3.5" fill="#d95926"/><circle cx="310" cy="76.3" r="3.5" fill="#d95926"/><circle cx="370" cy="62.5" r="3.5" fill="#d95926"/><circle cx="430" cy="53.9" r="3.5" fill="#d95926"/><circle cx="490" cy="46.1" r="3.5" fill="#d95926"/><circle cx="550" cy="42.2" r="3.5" fill="#d95926"/><circle cx="610" cy="38.0" r="3.5" fill="#d95926"/><polyline fill="none" stroke="#199e70" stroke-width="2.5" points="70,199.7 130,197.1 190,194.7 250,194.3 310,193.3 370,193.1 430,194.1 490,193.6 550,193.7 610,193.5"/><circle cx="70" cy="199.7" r="3.5" fill="#199e70"/><circle cx="130" cy="197.1" r="3.5" fill="#199e70"/><circle cx="190" cy="194.7" r="3.5" fill="#199e70"/><circle cx="250" cy="194.3" r="3.5" fill="#199e70"/><circle cx="310" cy="193.3" r="3.5" fill="#199e70"/><circle cx="370" cy="193.1" r="3.5" fill="#199e70"/><circle cx="430" cy="194.1" r="3.5" fill="#199e70"/><circle cx="490" cy="193.6" r="3.5" fill="#199e70"/><circle cx="550" cy="193.7" r="3.5" fill="#199e70"/><circle cx="610" cy="193.5" r="3.5" fill="#199e70"/><line x1="140" x2="164" y1="336" y2="336" stroke="#d95926" stroke-width="3"/><text x="172" y="340" fill="#d4d4d4">not scaled</text><line x1="330" x2="354" y1="336" y2="336" stroke="#199e70" stroke-width="3"/><text x="362" y="340" fill="#d4d4d4">divided by the square root of key size</text></svg></div>
+<p>At a key size of 64, the largest weight averages 86% without scaling and 32% with it.</p>
+<h3>Where the parameters are</h3>
+<p>The base model in the 2017 paper <i>Attention Is All You Need</i> used \(d_{model}=512\), 8 heads of size 64, a feed-forward width of 2,048, and 6 encoder plus 6 decoder layers. Counting only the weight matrices, and a shared vocabulary of about 37,000 tokens:</p>
+<div class="tw"><table><tr><th>Part</th><th>Count</th><th>Parameters</th></tr>
+<tr><td>Encoder layers</td><td>\(6\times(4\cdot512^2+2\cdot512\cdot2048)\)</td><td>18.9 million</td></tr>
+<tr><td>Decoder layers</td><td>\(6\times(8\cdot512^2+2\cdot512\cdot2048)\)</td><td>25.2 million</td></tr>
+<tr><td>Shared embedding</td><td>\(37{,}000\times512\)</td><td>18.9 million</td></tr>
+<tr><td>Total</td><td></td><td>63.0 million</td></tr></table></div>
+<p>The paper reports about 65 million. Biases, normalisation weights and the rounded vocabulary size account for the kind of difference seen here.</p>
+<h3>The learning-rate schedule</h3>
+<p>$$\eta=d_{model}^{-0.5}\,\min\!\left(t^{-0.5},\;t\,w^{-1.5}\right)$$</p>
+<p>Here \(t\) is the training step and \(w=4000\) is the number of warm-up steps. The rate rises in a straight line, peaks at about 0.0007 at step 4,000, then falls with the inverse square root of the step.</p>
+<h3>Why long inputs are expensive</h3>
+<p>For \(n\) tokens the score matrix has \(n^2\) entries per head. Storing it in full for one layer, with 32 heads and 2 bytes per entry, would take:</p>
+<div class="tw"><table><tr><th>Tokens</th><th>Score matrix, one layer</th></tr><tr><td>1,024</td><td>0.07 GB</td></tr><tr><td>4,096</td><td>1.07 GB</td></tr><tr><td>32,768</td><td>68.72 GB</td></tr><tr><td>131,072</td><td>1.10 TB</td></tr></table></div>
+<p>This is why kernels such as FlashAttention work through the matrix in small tiles and never store all of it. The amount of arithmetic still grows with \(n^2\).</p>
+<h2>What changes the answer</h2>
+<ul>
+<li><b>Model design.</b> Many current language models keep only a decoder, place normalisation before each block and use rotary position codes, unlike the 2017 layout.</li>
+<li><b>Key and value sharing.</b> Using fewer key and value heads than query heads shrinks the cache kept during generation.</li>
+<li><b>Precision.</b> Halving the bytes per number halves memory traffic, and can change the results if it is pushed too far.</li>
+<li><b>Feed-forward type.</b> Gated and mixture-of-experts layers change both the parameter count and the arithmetic per token.</li>
+</ul>
+<h2>Limits of this lesson</h2>
+<p>The animation is a teaching drawing and uses assumed typical values. The calculations here leave out batching, caching, communication between chips and software overhead, so they do not predict the speed of any particular system.</p>
+<p>To explore hardware trade-offs, use the <a href="/infer">LLM inference</a>, <a href="/flashattention">FlashAttention</a> and <a href="/kvcache">KV-cache</a> simulators.</p>
+<h2>Short questions</h2>
+<h3>What is the difference between training and inference?</h3>
+<p>Training runs a forward pass, measures the error and sends gradients backwards to change the weights. Inference runs only the forward pass with fixed weights, usually one new token at a time.</p>
+<h3>Why are there several heads?</h3>
+<p>Each head has its own projections, so different heads can weigh the same tokens in different ways. Their outputs are joined and projected back to the model size.</p>
+<h2>About the Author</h2>
+<p><b><a href="/about/#kun-liu" style="color:#76b900">Kun Liu</a></b>, Chief Executive Officer, Chip Foundry Services LLC. He earned a four-year bachelor's degree in Automation from Harbin University of Science and Technology and has worked in the semiconductor industry for more than 22 years, from 2004 to 2026.</p>
+<p>Kun Liu writes and oversees the technical content on this site, drawing on more than two decades of hands-on work in the semiconductor industry.</p>
+</section>
+<style>.tg{max-width:1040px;margin:28px auto;padding:24px;background:#0e0e0e;border:1px solid rgba(255,255,255,.12);color:#d0d0d0;line-height:1.68}.tg h2{font-size:21px;color:#fff;margin:24px 0 10px}.tg h2:first-child{margin-top:0}.tg h3{font-size:16px;color:#fff;margin:18px 0 6px}.tg a{color:#76b900}.tg .tw,.tg .katex-display{overflow-x:auto;overflow-y:hidden}.tg table{border-collapse:collapse;width:100%;font-size:14px}.tg th,.tg td{border:1px solid #333;padding:6px 10px;text-align:left}.tg .chart{max-width:700px;margin:12px auto}@media(max-width:600px){.tg{padding:16px}}</style>
+<link rel="stylesheet" href="/assets/katex/katex.min.css?v=4">
+<script defer src="/assets/katex/katex.min.js"></script>
+<script defer src="/assets/katex/contrib/auto-render.min.js"></script>
+<script>document.addEventListener("DOMContentLoaded",function(){if(window.renderMathInElement)renderMathInElement(document.getElementById("guide"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});});</script>
+
+<footer class="cfs2-ftr">
   <div class="cfs2-in">
     <div class="cfs2-top">
       <div class="cfs2-about"><a class="cfs2-brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>

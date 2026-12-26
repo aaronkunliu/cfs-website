@@ -26,7 +26,7 @@
 
 **Fan-Out RDL:**
 - **eWLB (embedded Wafer-Level Ball Grid Array)**: dies placed face-down on temporary carrier; molded with epoxy mold compound (EMC); carrier removed; RDL fabricated on reconstituted wafer; enables fan-out I/O beyond die footprint
-- **InFO (Integrated Fan-Out)**: TSMC technology; multiple dies and passives embedded in mold compound; RDL connects dies and routes to package balls; used in Apple A-series processors; 2μm line/space, 4-5 metal layers
+- **InFO (Integrated Fan-Out)**: Foundry B technology; multiple dies and passives embedded in mold compound; RDL connects dies and routes to package balls; used in Apple A-series processors; 2μm line/space, 4-5 metal layers
 - **FOWLP (Fan-Out Wafer-Level Package)**: generic term for fan-out technologies; RDL pitch 2-10μm enables high I/O count (>1000 balls); package thickness 200-600μm thinner than flip-chip BGA
 - **Advantages**: low cost (wafer-level processing), thin profile, excellent electrical performance (short interconnects), scalable to large die sizes; challenges: warpage control, die shift during molding, RDL yield
 

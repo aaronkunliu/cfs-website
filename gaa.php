@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-adsense-account" content="ca-pub-9945226907839992">
+<meta name="robots" content="noindex, nofollow">
     <title>GAA | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS GAA: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. The 2nm nanosheet paradigm: transitioning from 3-sided FinFETs to 4-sided Gate-All-Around (GAA) channels, epitaxial Si/SiGe superlattice growth, inner spacer formation, selective sacrificial release etching, ALD high-k metal gate wrapping, nanosheet width modulation, and quantum subband confinement.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/gaa.php">
@@ -637,7 +637,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:600px){.cfs2-ad{padding:0 16px}.cfs2-in{padding:0 16px}.cfs2-brand{font-size:15.5px}.cfs2-brand img{width:30px;height:30px}.cfs2-top{grid-template-columns:1fr 1fr}}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
-</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+</style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -1581,10 +1581,10 @@ ho g L_g^4}{E T_{\text{ns}}^2}$.</li><li><strong>Critical Length Limit:</strong>
             <div>
                 <div class="module-num">Module 7.1</div>
                 <h3>The Commercial GAA Landscape: MBCFET, RibbonFET & N2</h3>
-                <p>The global semiconductor industry crossed the GAA Rubicon between 2022 and 2025: Samsung launched its 3nm Multi-Bridge Channel FET (MBCFET), TSMC introduced its 2nm N2 nanosheet architecture, and Intel debuted its 20A/18A RibbonFET with PowerVia backside power.</p>
+                <p>The global semiconductor industry crossed the GAA Rubicon between 2022 and 2025: Samsung launched its 3nm Multi-Bridge Channel FET (MBCFET), Foundry B introduced its 2nm N2 nanosheet architecture, and Intel debuted its 20A/18A RibbonFET with PowerVia backside power.</p>
                 <p>Across all foundries, GAA nanosheets delivered a $15\text{–}20\%$ speed boost at iso-power or a $30\text{–}40\%$ power reduction at iso-performance compared to the final 3nm FinFET nodes, cementing GAA as the premier transistor of the generative AI revolution.</p>
                 <ul>
-                    <li><strong>Samsung MBCFET:</strong> First commercial nanosheet implementation at 3nm GAA (SF3).</li><li><strong>TSMC N2:</strong> High-volume 2nm nanosheet node with first-generation backside power option.</li><li><strong>Intel RibbonFET:</strong> Ribbon nanosheets paired natively with PowerVia backside delivery at Intel 18A.</li>
+                    <li><strong>Samsung MBCFET:</strong> First commercial nanosheet implementation at 3nm GAA (SF3).</li><li><strong>Foundry B N2:</strong> High-volume 2nm nanosheet node with first-generation backside power option.</li><li><strong>Intel RibbonFET:</strong> Ribbon nanosheets paired natively with PowerVia backside delivery at Intel 18A.</li>
                 </ul>
             </div>
             <div class="formula-box">
@@ -1688,7 +1688,7 @@ ho g L_g^4}{E T_{\text{ns}}^2}$.</li><li><strong>Critical Length Limit:</strong>
         <div class="quiz-q-wrap" id="q-gaa_l7_q3">
             <div class="quiz-q-text">Which three semiconductor manufacturers successfully developed commercial GAA nanosheet technology at the 3nm/2nm/18A nodes?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('gaa_l7_q3', 0)">A) Samsung (MBCFET), TSMC (N2), and Intel (RibbonFET)</button>                <button class="quiz-option" onclick="checkQuiz('gaa_l7_q3', 1)">B) Apple, Google, and Microsoft</button>                <button class="quiz-option" onclick="checkQuiz('gaa_l7_q3', 2)">C) Ford, General Motors, and Toyota</button>                <button class="quiz-option" onclick="checkQuiz('gaa_l7_q3', 3)">D) Boeing, Airbus, and Lockheed Martin</button>
+                <button class="quiz-option" onclick="checkQuiz('gaa_l7_q3', 0)">A) Samsung (MBCFET), Foundry B (N2), and Intel (RibbonFET)</button>                <button class="quiz-option" onclick="checkQuiz('gaa_l7_q3', 1)">B) Apple, Google, and Microsoft</button>                <button class="quiz-option" onclick="checkQuiz('gaa_l7_q3', 2)">C) Ford, General Motors, and Toyota</button>                <button class="quiz-option" onclick="checkQuiz('gaa_l7_q3', 3)">D) Boeing, Airbus, and Lockheed Martin</button>
             </div>
             <div class="quiz-explanation" id="exp-gaa_l7_q3"></div>
         </div>
@@ -1953,7 +1953,7 @@ var quizAnswers = {
     },
     "gaa_l7_q3": {
         "correct": 0,
-        "exp": "Correct! Samsung was first with 3nm MBCFET, TSMC transitioned to nanosheets with its 2nm N2 node, and Intel introduced RibbonFET paired with PowerVia at Intel 20A/18A."
+        "exp": "Correct! Samsung was first with 3nm MBCFET, Foundry B transitioned to nanosheets with its 2nm N2 node, and Intel introduced RibbonFET paired with PowerVia at Intel 20A/18A."
     }
 };
 
@@ -2232,7 +2232,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
-<div class="cfs2-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><footer class="cfs2-ftr">
+<footer class="cfs2-ftr">
   <div class="cfs2-in">
     <div class="cfs2-top">
       <div class="cfs2-about"><a class="cfs2-brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>

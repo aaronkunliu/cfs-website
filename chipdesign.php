@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-adsense-account" content="ca-pub-9945226907839992">
+<meta name="robots" content="noindex, nofollow">
     <title>Chip Design | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Chip Design: masterclasses & interactive EDA labs from Level 1 to Level 7 and tape-out sign-off. Logic gates, RTL synthesis, STA, CTS, floorplanning, PPA optimization, and DRC/LVS closure.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/chipdesign.php">
@@ -457,7 +457,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:600px){.cfs2-ad{padding:0 16px}.cfs2-in{padding:0 16px}.cfs2-brand{font-size:15.5px}.cfs2-brand img{width:30px;height:30px}.cfs2-top{grid-template-columns:1fr 1fr}}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
-</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+</style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -1237,7 +1237,7 @@ document.addEventListener('DOMContentLoaded', function(){
                 </ul>
 
                 <h3>3. AI Tensor Acceleration &amp; 2.5D/3D Chiplets</h3>
-                <p>Modern AI hardware utilizes <strong>Systolic Arrays</strong> for matrix-matrix multiplication ($GEMM$), recycling weights across rows and columns to overcome the Von Neumann memory wall. When monolithic die sizes exceed the reticle limit ($\sim 858\text{ mm}^2$), architects disaggregate the design into <strong>Chiplets</strong> interconnected via silicon interposers (TSMC CoWoS, Intel EMIB) using standards like <strong>UCIe</strong> (Universal Chiplet Interconnect Express) delivering sub-0.5 pJ/bit energy efficiency!</p>
+                <p>Modern AI hardware utilizes <strong>Systolic Arrays</strong> for matrix-matrix multiplication ($GEMM$), recycling weights across rows and columns to overcome the Von Neumann memory wall. When monolithic die sizes exceed the reticle limit ($\sim 858\text{ mm}^2$), architects disaggregate the design into <strong>Chiplets</strong> interconnected via silicon interposers (Foundry B CoWoS, Intel EMIB) using standards like <strong>UCIe</strong> (Universal Chiplet Interconnect Express) delivering sub-0.5 pJ/bit energy efficiency!</p>
             </div>
 
             <!-- Lab: PPA Multi-Objective Optimization Engine -->
@@ -1308,7 +1308,7 @@ document.addEventListener('DOMContentLoaded', function(){
             </div>
 
             <div class="question-block" data-q="phd3">
-                <div class="question-text">3. In a 2.5D chiplet architecture using silicon interposers (e.g., TSMC CoWoS with UCIe PHYs), what is the key latency and energy advantage over traditional PCB SerDes?</div>
+                <div class="question-text">3. In a 2.5D chiplet architecture using silicon interposers (e.g., Foundry B CoWoS with UCIe PHYs), what is the key latency and energy advantage over traditional PCB SerDes?</div>
                 <div class="options-grid">
                     <button class="option-btn" onclick="checkQuiz('phd3', 0, false)">A) It allows chips to communicate using acoustic sound waves</button>
                     <button class="option-btn" onclick="checkQuiz('phd3', 1, true)">B) Dense micro-bumps and ultra-short on-interposer traces achieve sub-0.5 pJ/bit energy and sub-2 ns latency without power-hungry 50Ω line drivers</button>
@@ -1346,7 +1346,7 @@ document.addEventListener('DOMContentLoaded', function(){
             <div class="lecture-card">
                 <h3>1. The Tape-Out Sign-Off Gauntlet</h3>
                 <p>In high-volume semiconductor manufacturing, producing a full mask set at 3nm costs between <strong>$25M and $40M USD</strong>. A single physical design bug can brick the silicon, causing months of schedule delay and catastrophic financial loss.</p>
-                <p>Before releasing final <strong>GDSII / OASIS</strong> layout files to TSMC, Samsung, or Intel Custom Foundry, the design must pass strict physical sign-off:</p>
+                <p>Before releasing final <strong>GDSII / OASIS</strong> layout files to Foundry B, Samsung, or Intel Custom Foundry, the design must pass strict physical sign-off:</p>
                 <ul>
                     <li><strong>DRC (Design Rule Checking):</strong> Validates hundreds of foundry geometric design rules (minimum wire width, spacing, enclosure, end-of-line spacing, via overlaps) to prevent lithographic shorts and opens.</li>
                     <li><strong>LVS (Layout Versus Schematic):</strong> Extracts the physical device connectivity from polygon shapes and verifies 100% 1-to-1 equivalence against the gate-level Verilog netlist.</li>
@@ -1999,7 +1999,7 @@ window.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('DOMContentLoaded', window.cfsRenderRecent);
 })();
 </script>
-<div class="cfs2-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><footer class="cfs2-ftr">
+<footer class="cfs2-ftr">
   <div class="cfs2-in">
     <div class="cfs2-top">
       <div class="cfs2-about"><a class="cfs2-brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>

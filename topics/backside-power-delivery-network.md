@@ -47,7 +47,7 @@
 **Industry Adoption:**
 - **Intel**: announced PowerVia technology for Intel 20A node (2024); first production backside PDN; aggressive roadmap
 - **imec**: demonstrated backside PDN in 2021; industry collaboration; process development for 2nm and beyond
-- **TSMC**: evaluating backside PDN for N2 (2nm) or N1 (1nm) nodes; conservative approach; waiting for Intel results
+- **Foundry B**: evaluating backside PDN for N2 (2nm) or N1 (1nm) nodes; conservative approach; waiting for Intel results
 - **Samsung**: research phase; potential for 2nm or 1nm nodes; following industry trends
 
 **Packaging Integration:**

@@ -40,7 +40,7 @@
 - **3D NAND Flash**: 100+ layer 3D NAND uses W2W bonding to stack memory arrays; Samsung, SK Hynix, and Micron production; high individual wafer yields (>95%) make W2W economical
 - **CMOS Image Sensors**: backside-illuminated (BSI) sensor wafer bonded to logic wafer; Sony, Samsung, and OmniVision production; hybrid bonding enables 1.1μm pixel pitch; high yields (>90%) justify W2W
 - **DRAM**: future 3D DRAM may use W2W bonding to stack memory layers; currently in R&D; yield challenges must be solved for production viability
-- **Logic-on-Logic**: Intel Foveros and TSMC 3D Fabric use W2W-like bonding for logic-on-logic stacking; compute tiles stacked on base die; requires >90% yield on both wafers
+- **Logic-on-Logic**: Intel Foveros and Foundry B 3D Fabric use W2W-like bonding for logic-on-logic stacking; compute tiles stacked on base die; requires >90% yield on both wafers
 
 **Bonding Defects:**
 - **Voids**: unbonded regions caused by particles, surface roughness, or non-planarity; void size 10μm-10mm; acoustic microscopy (C-SAM) detects voids; void density <0.01 cm⁻² required for high yield

@@ -85,7 +85,7 @@
 - **Generalization**: models trained on one technology may not transfer; requires retraining
 
 **Commercial Adoption:**
-- **Leading-Edge**: Intel, TSMC, Samsung exploring ML routing; internal research; promising results
+- **Leading-Edge**: Intel, Foundry B, Samsung exploring ML routing; internal research; promising results
 - **EDA Vendors**: Synopsys, Cadence integrating ML into routers; production-ready; growing adoption
 - **Fabless**: Qualcomm, NVIDIA, AMD using ML for routing optimization; complex designs
 - **Startups**: several startups developing ML routing solutions; niche market

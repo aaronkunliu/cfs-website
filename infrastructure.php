@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-adsense-account" content="ca-pub-9945226907839992">
+<meta name="robots" content="noindex, nofollow">
     <title>Semiconductor Infrastructure | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Semiconductor Infrastructure: comprehensive masterclasses & interactive systems labs from Level 1 to Level 7 and hyperscale datacenter & megafab infrastructure architects. Cleanrooms, UPW, specialty gas loops, PDN, 48V-to-1V VRMs, direct liquid cooling, optical interconnects, and gigawatt AI clusters.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/infrastructure.php">
@@ -461,7 +461,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:600px){.cfs2-ad{padding:0 16px}.cfs2-in{padding:0 16px}.cfs2-brand{font-size:15.5px}.cfs2-brand img{width:30px;height:30px}.cfs2-top{grid-template-columns:1fr 1fr}}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
-</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+</style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -1360,7 +1360,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
                 <h3>Module 6.2: Backside Power Delivery Networks (BSPDN / PowerVia)</h3>
                 <p>In traditional frontside metallization, standard cells receive power through the upper metal stack (M14 down to M0). As technology nodes scale below 2nm, signal routing tracks compete with power lines, causing $IR$-drop losses of up to $15\text{--}20\%$ of nominal $V_{dd}$.</p>
-                <p><strong>Backside Power Delivery (Intel PowerVia, TSMC A16):</strong></p>
+                <p><strong>Backside Power Delivery (Intel PowerVia, Foundry B A16):</strong></p>
                 <ul>
                     <li>Fabricates thick, low-resistance power grid routing directly on the rear of the thinned silicon wafer ($<5\,\mu\text{m}$ thickness).</li>
                     <li>Connects power directly to transistor source/drain terminals using <strong>nano-Through-Silicon Vias (nTSVs)</strong> and <strong>Buried Power Rails (BPR)</strong>.</li>
@@ -1500,7 +1500,7 @@ document.addEventListener('DOMContentLoaded', function(){
         <div class="level-grid">
             <div class="lecture-card">
                 <h3>Module 7.1: Megafab Sub-Fab Architecture &amp; Waffle Slab Vibration Isolation</h3>
-                <p>Modern semiconductor megafabs (e.g. TSMC Fab 20, Intel Fab 34) represent $20\text{B}+$ capital assets. Beneath the cleanroom floor sits a massive <strong>sub-fab</strong> basement housing thousands of support tools:</p>
+                <p>Modern semiconductor megafabs (e.g. Foundry B Fab 20, Intel Fab 34) represent $20\text{B}+$ capital assets. Beneath the cleanroom floor sits a massive <strong>sub-fab</strong> basement housing thousands of support tools:</p>
                 <ul>
                     <li><strong>Waffle Slab Structural Engineering:</strong> The cleanroom floor is a monolithic post-tensioned reinforced concrete waffle slab (1.5 to 2.5 meters deep). It isolates ultra-sensitive lithography scanners from vibrations to meet <strong>VC-E ($3\,\mu\text{m/s}$)</strong> and <strong>VC-G ($0.75\,\mu\text{m/s}$)</strong> vibration criteria.</li>
                     <li><strong>Sub-Fab Utility Basements:</strong> Dedicated levels beneath the cleanroom house dry mechanical vacuum pumps, toxic gas cabinets (TGM), chemical distribution systems (CDS), and exhaust scrubbers.</li>
@@ -2174,7 +2174,7 @@ window.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('DOMContentLoaded', window.cfsRenderRecent);
 })();
 </script>
-<div class="cfs2-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><footer class="cfs2-ftr">
+<footer class="cfs2-ftr">
   <div class="cfs2-in">
     <div class="cfs2-top">
       <div class="cfs2-about"><a class="cfs2-brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>

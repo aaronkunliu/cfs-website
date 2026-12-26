@@ -31,7 +31,7 @@ window.CFS_COMPANY = {
    {
     "name": "Curtis Priem",
     "role": "Co-founder, former Chief Technical Officer",
-    "background": "Graphics-chip architect. Previously at IBM and then Sun Microsystems, where he architected the GX graphics products — including the world's first single-chip GUI accelerator.",
+    "background": "Graphics-chip architect. Previously at Company C and then Sun Microsystems, where he architected the GX graphics products — including the world's first single-chip GUI accelerator.",
     "strength": "Graphics architecture genius — defined NVIDIA's earliest chip architectures and the core idea of offloading graphics to a dedicated processor."
    }
   ],
@@ -126,7 +126,7 @@ window.CFS_COMPANY = {
   "strategy": {
    "corp": "Own the full AI-computing stack — silicon, systems, networking and software — and ship a new architecture every year to stay a generation ahead. Expand from selling chips to selling AI infrastructure and software (AI Enterprise, DGX Cloud, NIM).",
    "marketing": "Developer-first: seed CUDA into every university and research lab so a generation of engineers builds on NVIDIA. Jensen's keynotes (GTC) function as industry-defining marketing events. Brand GeForce for consumers, NVIDIA AI for enterprise.",
-   "intel": "Watch hyperscaler in-house silicon (Google TPU, Amazon Trainium, Microsoft Maia) and AMD MI-series as the main competitive threats; defend with the CUDA software moat and NVLink system-level integration. Supply/packaging (TSMC CoWoS, HBM) is the key constraint.",
+   "intel": "Watch hyperscaler in-house silicon (Google TPU, Amazon Trainium, Microsoft Maia) and AMD MI-series as the main competitive threats; defend with the CUDA software moat and NVLink system-level integration. Supply/packaging (Foundry B CoWoS, HBM) is the key constraint.",
    "update": "Demand for Blackwell far exceeds supply; the company is scaling data-center GPU output, pushing into sovereign-AI and enterprise-AI markets, and building an annual product cadence (Hopper → Blackwell → Rubin)."
   },
   "aboutMore": "NVIDIA's data-center segment now dwarfs its original gaming business. The company sells not just chips but entire AI systems (DGX/HGX), networking (Mellanox/NVLink), and a software stack (CUDA, AI Enterprise, NIM) that locks developers into its ecosystem — a full-stack moat rivals struggle to replicate.",
@@ -158,7 +158,7 @@ window.CFS_COMPANY = {
    "Customer concentration in a few hyperscalers",
    "Hyperscaler in-house silicon (TPU, Trainium, Maia)",
    "Export controls on China AI-chip sales",
-   "TSMC CoWoS / HBM supply constraints",
+   "Foundry B CoWoS / HBM supply constraints",
    "Cyclical risk if AI capex slows"
   ],
   "competitors": [
@@ -201,21 +201,21 @@ window.CFS_COMPANY = {
   ]
  },
  "TSM": {
-  "legalName": "Taiwan Semiconductor Manufacturing Company (TSMC)",
+  "legalName": "Foundry B",
   "founded": "1987",
   "sector": "Semiconductors — Pure-play Foundry",
   "hq": "No. 8, Li-Hsin Rd. 6, Hsinchu Science Park, Hsinchu 300-096, Taiwan",
   "phone": "+886-3-563-6688",
-  "website": "tsmc.com",
-  "ir": "invest@tsmc.com",
+  "website": "n/a",
+  "ir": "n/a",
   "ceo": "C. C. Wei (Chairman & CEO)",
   "employees": "~76,000",
-  "about": "The world's largest and most advanced semiconductor foundry. TSMC pioneered the pure-play foundry model — it builds chips designed by others (NVIDIA, Apple, AMD) and manufactures the leading-edge silicon that powers modern computing and AI.",
+  "about": "The world's largest and most advanced semiconductor foundry. Foundry B pioneered the pure-play foundry model — it builds chips designed by others (NVIDIA, Apple, AMD) and manufactures the leading-edge silicon that powers modern computing and AI.",
   "founders": [
    {
     "name": "Morris Chang (張忠謀)",
     "role": "Founder & former Chairman/CEO",
-    "background": "Born in mainland China, educated at Harvard, MIT (BS/MS mechanical engineering) and a PhD from Stanford. Spent 25 years at Texas Instruments rising to Group VP, then led Taiwan's ITRI before founding TSMC in 1987 at age 55 with Taiwan government and Philips backing.",
+    "background": "Born in mainland China, educated at Harvard, MIT (BS/MS mechanical engineering) and a PhD from Stanford. Spent 25 years at Texas Instruments rising to Group VP, then led Taiwan's ITRI before founding Foundry B in 1987 at age 55 with Taiwan government and Philips backing.",
     "strength": "Invented the dedicated-foundry business model — a strategic insight that reshaped the entire semiconductor industry and made fabless chip companies possible."
    }
   ],
@@ -289,11 +289,11 @@ window.CFS_COMPANY = {
   },
   "strategy": {
    "corp": "Stay one full process generation ahead, invest tens of billions per year in leading-edge capacity, and diversify manufacturing geographically (US, Japan, Germany) to de-risk while keeping R&D in Taiwan.",
-   "marketing": "Sell trust and technology leadership to a small number of very large customers; the Open Innovation Platform locks in the design ecosystem so chips are architected for TSMC nodes from day one.",
+   "marketing": "Sell trust and technology leadership to a small number of very large customers; the Open Innovation Platform locks in the design ecosystem so chips are architected for Foundry B nodes from day one.",
    "intel": "Monitor Intel Foundry and Samsung foundry as the only credible leading-edge rivals; the real constraints are advanced-packaging (CoWoS) capacity and HBM supply for AI. Geopolitics (US-China, Taiwan) is the top-level risk.",
    "update": "Aggressively expanding CoWoS and leading-edge capacity to meet AI demand; ramping 2nm and building out overseas fabs to satisfy customer and government supply-security demands."
   },
-  "aboutMore": "TSMC manufactures the most advanced chips on earth for fabless customers who own no fabs. Its process leadership (3nm in volume, 2nm ramping) and its CoWoS advanced-packaging capacity are the physical bottleneck that gates how many AI GPUs the whole industry can ship.",
+  "aboutMore": "Foundry B manufactures the most advanced chips on earth for fabless customers who own no fabs. Its process leadership (3nm in volume, 2nm ramping) and its CoWoS advanced-packaging capacity are the physical bottleneck that gates how many AI GPUs the whole industry can ship.",
   "leadership": [
    {
     "name": "C. C. Wei",
@@ -621,7 +621,7 @@ window.CFS_COMPANY = {
   "strategy": {
    "corp": "Win the data center with a combined CPU + GPU + adaptive-compute (Xilinx) portfolio, use a chiplet cost advantage, and grow an open software alternative (ROCm) to NVIDIA's CUDA.",
    "marketing": "Position as the open, choice-friendly alternative in both x86 and AI; court hyperscalers who want a second AI-accelerator source; leverage Lisa Su's credibility with engineers and investors.",
-   "intel": "Fight Intel in CPUs and NVIDIA in AI simultaneously; the decisive battleground is closing the software/ecosystem gap (ROCm vs CUDA) and securing HBM + TSMC advanced-packaging supply.",
+   "intel": "Fight Intel in CPUs and NVIDIA in AI simultaneously; the decisive battleground is closing the software/ecosystem gap (ROCm vs CUDA) and securing HBM + Foundry B advanced-packaging supply.",
    "update": "Aggressively ramping Instinct MI-series AI accelerators with an annual cadence, expanding EPYC server share, and integrating Xilinx/Pensando for a full data-center stack."
   },
   "aboutMore": "Under Lisa Su, AMD went from near-bankruptcy to a genuine two-horse race with Intel in CPUs and the leading challenger to NVIDIA in AI accelerators. Its chiplet architecture and the Xilinx acquisition broadened it into a full data-center and adaptive-computing company.",
@@ -650,7 +650,7 @@ window.CFS_COMPANY = {
   ],
   "risks": [
    "NVIDIA's CUDA software moat vs ROCm",
-   "Dependence on TSMC leading-edge capacity",
+   "Dependence on Foundry B leading-edge capacity",
    "Intel resurgence in CPUs",
    "AI-accelerator execution & software gaps",
    "Cyclical PC/gaming demand"
@@ -699,7 +699,7 @@ window.CFS_COMPANY = {
   "ir": "Investor Relations — intc.com",
   "ceo": "Lip-Bu Tan (CEO)",
   "employees": "~100,000+",
-  "about": "The company that defined the microprocessor era and the x86 PC. Intel is now fighting a two-front battle: regaining process-technology leadership and standing up Intel Foundry to make chips for others, after ceding ground to TSMC, AMD and NVIDIA.",
+  "about": "The company that defined the microprocessor era and the x86 PC. Intel is now fighting a two-front battle: regaining process-technology leadership and standing up Intel Foundry to make chips for others, after ceding ground to Foundry B, AMD and NVIDIA.",
   "founders": [
    {
     "name": "Robert Noyce",
@@ -754,7 +754,7 @@ window.CFS_COMPANY = {
    },
    {
     "y": "1981",
-    "e": "IBM PC picks the Intel 8088 — birth of the x86 empire."
+    "e": "Company C PC picks the Intel 8088 — birth of the x86 empire."
    },
    {
     "y": "1985",
@@ -781,7 +781,7 @@ window.CFS_COMPANY = {
   ],
   "failures": [
    "Missed mobile — turned down the original iPhone chip; ceded mobile to Arm.",
-   "Fell behind TSMC at 10nm/7nm after years of manufacturing delays.",
+   "Fell behind Foundry B at 10nm/7nm after years of manufacturing delays.",
    "Lost server share to AMD's EPYC.",
    "Late and weak in AI accelerators vs NVIDIA; costly foundry ramp and deep recent losses."
   ],
@@ -795,10 +795,10 @@ window.CFS_COMPANY = {
   "strategy": {
    "corp": "IDM 2.0 — keep designing chips while opening the fabs to outside customers (Intel Foundry), regain process leadership with the 18A node, and use US/EU government support to re-shore leading-edge manufacturing.",
    "marketing": "Rebuild trust with foundry customers and reassert x86 relevance in AI PCs and the data center; lean on \"made in America\" leading-edge manufacturing as a differentiator.",
-   "intel": "Catch TSMC on process technology and win external foundry customers while defending CPU share against AMD and Arm; AI accelerator strategy (Gaudi) must close the gap to NVIDIA. Execution and capital discipline are the watch-items.",
+   "intel": "Catch Foundry B on process technology and win external foundry customers while defending CPU share against AMD and Arm; AI accelerator strategy (Gaudi) must close the gap to NVIDIA. Execution and capital discipline are the watch-items.",
    "update": "Executing a major restructuring — cutting costs, spinning up Intel Foundry as a separate operation, and racing to ramp 18A to prove it can compete at the leading edge again."
   },
-  "aboutMore": "The company that defined the PC era is now fighting a two-front war: rebuilding manufacturing leadership it lost to TSMC while standing up a contract foundry (Intel Foundry Services) to make chips for others. It is one of the most consequential turnarounds in tech.",
+  "aboutMore": "The company that defined the PC era is now fighting a two-front war: rebuilding manufacturing leadership it lost to Foundry B while standing up a contract foundry (Intel Foundry Services) to make chips for others. It is one of the most consequential turnarounds in tech.",
   "leadership": [
    {
     "name": "Intel CEO (verify current)",
@@ -818,14 +818,14 @@ window.CFS_COMPANY = {
    "Tower Semiconductor bid (terminated 2023)"
   ],
   "risks": [
-   "Manufacturing/process catch-up vs TSMC",
+   "Manufacturing/process catch-up vs Foundry B",
    "Massive capex to build foundry",
    "Lost server share to AMD/Arm",
    "Late to merchant AI accelerators",
    "Execution risk on 18A node"
   ],
   "competitors": [
-   "TSMC & Samsung (foundry)",
+   "Foundry B & Samsung (foundry)",
    "AMD (CPUs)",
    "NVIDIA (AI)",
    "Arm ecosystem"
@@ -1430,7 +1430,7 @@ window.CFS_COMPANY = {
    "product": "Altair BASIC (1975) — a BASIC interpreter for the Altair 8800.",
    "sixMonths": "Founded in Albuquerque, New Mexico near MITS (maker of the Altair); relocated to the Seattle area in 1979.",
    "businessPlan": "Sell software (programming languages, then operating systems) for microcomputers — license, don't give away.",
-   "firstRevenue": "Licensing Altair BASIC and other language interpreters; the fortune came from licensing MS-DOS to IBM (1981) while keeping the rights."
+   "firstRevenue": "Licensing Altair BASIC and other language interpreters; the fortune came from licensing MS-DOS to Company C (1981) while keeping the rights."
   },
   "milestones": [
    {
@@ -1439,7 +1439,7 @@ window.CFS_COMPANY = {
    },
    {
     "y": "1981",
-    "e": "IBM PC ships with MS-DOS — Microsoft keeps the licensing rights."
+    "e": "Company C PC ships with MS-DOS — Microsoft keeps the licensing rights."
    },
    {
     "y": "1985-95",
@@ -2357,7 +2357,7 @@ window.CFS_COMPANY = {
    "The original textile business — Buffett's self-described worst investment.",
    "Dexter Shoe (1993) — bought with Berkshire stock, went to zero; a costly error.",
    "Missed much of the early big-tech run before the Apple stake.",
-   "IBM stake (2011–2018) — largely unsuccessful and exited."
+   "Company C stake (2011–2018) — largely unsuccessful and exited."
   ],
   "risks": [
    "Succession/key-person risk after the Buffett era.",

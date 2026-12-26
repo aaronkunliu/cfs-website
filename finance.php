@@ -13,7 +13,7 @@ header('X-Content-Type-Options: nosniff');
 // requested-label => real Yahoo symbol + display name
 $WL = [
     'NVDA'  => ['NVDA',  'NVIDIA Corporation'],
-    'TSM'   => ['TSM',   'Taiwan Semiconductor (TSMC)'],
+    'TSM'   => ['TSM',   'Taiwan Semiconductor (Foundry B)'],
     'MU'    => ['MU',    'Micron Technology'],
     'AMD'   => ['AMD',   'Advanced Micro Devices'],
     'INTC'  => ['INTC',  'Intel Corporation'],

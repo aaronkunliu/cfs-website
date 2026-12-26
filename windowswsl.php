@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Windows Subsystem for Linux | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Windows Subsystem for Linux: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. WSL 1 syscall translation vs WSL 2 Hyper-V microVM, custom Linux kernel, 9P / virtio-fs filesystems, and GPU paravirtualization.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/windowswsl.php">

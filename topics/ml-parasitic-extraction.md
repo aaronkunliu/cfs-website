@@ -91,7 +91,7 @@
 - **Validation**: must validate with measurements; silicon correlation; builds trust
 
 **Commercial Adoption:**
-- **Leading-Edge**: Intel, TSMC, Samsung using ML extraction; internal tools; significant speedup
+- **Leading-Edge**: Intel, Foundry B, Samsung using ML extraction; internal tools; significant speedup
 - **Fabless**: Qualcomm, NVIDIA, AMD using ML for fast extraction; enables iteration
 - **EDA Vendors**: Synopsys, Cadence, Siemens integrating ML; production-ready; growing adoption
 - **Startups**: several startups developing ML extraction solutions; niche market

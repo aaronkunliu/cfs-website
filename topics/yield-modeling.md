@@ -164,13 +164,7 @@ For a defect of radius $r$:
 
 For parallel lines of width $w$, spacing $s$, and length $l$:
 
-$$
-A_c(r) = \begin{cases} 
-0 & \text{if } r < \frac{s}{2} \\[8pt]
-2l\left(r - \frac{s}{2}\right) & \text{if } \frac{s}{2} \leq r < \frac{w+s}{2} \\[8pt]
-lw & \text{if } r \geq \frac{w+s}{2}
-\end{cases}
-$$
+$$A_c(r) = 0 \;\; (r < \tfrac{s}{2}), \qquad A_c(r) = 2l\!\left(r - \tfrac{s}{2}\right) \;\; (\tfrac{s}{2} \le r < \tfrac{w+s}{2}), \qquad A_c(r) = lw \;\; (r \ge \tfrac{w+s}{2})$$
 
 **5.3 Integration Over Defect Size Distribution**
 

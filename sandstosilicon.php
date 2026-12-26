@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-adsense-account" content="ca-pub-9945226907839992">
+<meta name="robots" content="noindex, nofollow">
     <title>From Sands to Silicon | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="From Sands to Silicon: comprehensive masterclasses & interactive physics labs from Level 1 to Level 7 and principal substrate material scientists. Quartzite mining, carbon arc reduction, Siemens process (11N purity), Czochralski monocrystalline ingot pulling, diamond wire slicing, CMP nanoscale planarization, Voronkov point defects, and global 300mm megafab supply chains.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/sandstosilicon.php">
@@ -659,7 +659,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:600px){.cfs2-ad{padding:0 16px}.cfs2-in{padding:0 16px}.cfs2-brand{font-size:15.5px}.cfs2-brand img{width:30px;height:30px}.cfs2-top{grid-template-columns:1fr 1fr}}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
-</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+</style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -1623,7 +1623,7 @@ document.addEventListener('DOMContentLoaded', function(){
     <div class="module-card">
         <span class="module-badge">Module 7.1</span>
         <h3>The Global Substrate Oligopoly & Spruce Pine Quartzite</h3>
-        <p>While the world focuses on TSMC, Intel, and ASML, the entire $600 Billion global semiconductor industry rests on an extraordinarily concentrated materials bottleneck:</p>
+        <p>While the world focuses on Foundry B, Intel, and ASML, the entire $600 Billion global semiconductor industry rests on an extraordinarily concentrated materials bottleneck:</p>
         <ul>
             <li><strong>The Raw Quartz Monopoly:</strong> Over $90\%$ of the world's ultra-pure quartz sand used for semiconductor crucibles is mined in one single tiny mountain town: <strong>Spruce Pine, North Carolina</strong>. A flood, rail disruption, or hurricane at Spruce Pine halts global wafer manufacturing within months.</li>
             <li><strong>The Wafer Substrate Oligopoly:</strong> Just four corporations &mdash; <strong>Shin-Etsu Handotai (Japan), SUMCO (Japan), GlobalWafers (Taiwan), and Siltronic (Germany)</strong> &mdash; supply over $85\%$ of all electronic-grade 300mm silicon wafers worldwide!</li>
@@ -1635,7 +1635,7 @@ document.addEventListener('DOMContentLoaded', function(){
         <span class="module-badge">Module 7.2</span>
         <h3>The 450mm Transition Failure &mdash; Why Moore's Law Stopped at 300mm</h3>
         <p>Historically, the semiconductor industry scaled wafer diameters every 10 years to reduce die manufacturing costs: from 50mm in 1970 to 100mm, 150mm, 200mm, and finally to 300mm in 2001. A larger wafer yields <strong>$2.25\times$ more dies per substrate</strong> with lower edge-exclusion loss.</p>
-        <p>Around 2012, a consortium (Intel, TSMC, Samsung) attempted to transition to <strong>450mm (18-inch) wafers</strong>. The initiative failed completely and was formally abandoned:</p>
+        <p>Around 2012, a consortium (Intel, Foundry B, Samsung) attempted to transition to <strong>450mm (18-inch) wafers</strong>. The initiative failed completely and was formally abandoned:</p>
         <div class="formula-box">
             <div class="formula-desc">450mm Economic Barrier Condition</div>
             $$\text{CapEx}_{\text{450mm Transition}} \approx \$35\text{ Billion} \quad \gg \quad \Delta \text{Cumulative Die Cost Savings}$$
@@ -2119,7 +2119,7 @@ window.addEventListener('DOMContentLoaded', function() {
   document.addEventListener('DOMContentLoaded', window.cfsRenderRecent);
 })();
 </script>
-<div class="cfs2-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><footer class="cfs2-ftr">
+<footer class="cfs2-ftr">
   <div class="cfs2-in">
     <div class="cfs2-top">
       <div class="cfs2-about"><a class="cfs2-brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>

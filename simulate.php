@@ -13,7 +13,7 @@ header('Content-Type: text/html; charset=utf-8');
     <meta name="google-adsense-account" content="ca-pub-9945226907839992">
 <title>Plasma Etch Simulator | Chip Foundry Services</title>
 <link rel="canonical" href="https://www.chipfoundryservices.com/simulate">
-<meta name="description" content="Run a plasma etch (RIE/ICP) trench-profile simulation live on the Chip Foundry Services compute pool. Explore depth, undercut, sidewall angle, and aspect ratio.">
+<meta name="description" content="Free plasma etch (RIE/ICP) trench-profile simulator with its equations, a worked example, depth versus mask opening, preset comparison and model limits.">
 <style>
   :root{ --green:#07C160; --ink:#16181d; --muted:#6b7280; --line:#e6e8eb; --bg:#f5f6f8; --si:#3a4a63; --si2:#2d3a4f; --mask:#c9922e; }
   *{ box-sizing:border-box; }
@@ -72,12 +72,22 @@ header('Content-Type: text/html; charset=utf-8');
 .kb-flow{ margin:18px 0; display:flex; flex-direction:column; align-items:center; gap:6px; }
 .kb-fr{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; width:100%; }
 .kb-fn{ border:1px solid #d6d6d6; border-top:3px solid #999; background:#fff; padding:8px 12px; min-width:130px; text-align:center; }
-.kb-fn b{ display:block; font-size:13.5px; } .kb-fn span{ display:block; font-size:12px; color:#666; }
+.kb-fn b{ display:block; font-size:13.5px; } .kb-fn>span{ display:block; font-size:12px; color:#666; }
 .kb-fn.kb-t-green{ border-top-color:#76b900; } .kb-fn.kb-t-orange{ border-top-color:#e8890c; } .kb-fn.kb-t-blue{ border-top-color:#2f7de1; } .kb-fn.kb-t-red{ border-top-color:#d93a3a; } .kb-fn.kb-t-purple{ border-top-color:#8a4fd1; }
 .kb-fa{ font-size:18px; color:#888; line-height:1; }
 .kb-fg{ border:1px dashed #bdbdbd; padding:10px; width:100%; background:#fafafa; }
-.kb-fgh{ text-align:center; margin-bottom:8px; } .kb-fgh b{ display:block; } .kb-fgh span{ font-size:12px; color:#666; }
+.kb-fgh{ text-align:center; margin-bottom:8px; } .kb-fgh b{ display:block; } .kb-fgh>span{ font-size:12px; color:#666; }
 .kb-fl{ text-align:center; font-size:12px; color:#5f9600; margin-top:8px; }
+  .guide{ margin-top:20px; line-height:1.65; font-size:15px; }
+  .guide h2{ font-size:19px; margin:26px 0 8px; } .guide h2:first-child{ margin-top:0; }
+  .guide h3{ font-size:15px; margin:16px 0 4px; }
+  .guide a{ color:#76b900; }
+  .guide .katex-display{ overflow-x:auto; overflow-y:hidden; padding:4px 0; }
+  .guide .tbl{ overflow-x:auto; } .guide .tbl table{ min-width:520px; margin-top:6px; }
+  .guide summary{ cursor:pointer; font-weight:600; margin:8px 0; }
+  .guide .chart svg{ display:block; width:100%; max-width:680px; margin:0 auto; }
+  .guide .ax{ font-size:12px; color:inherit; line-height:22px; }
+  .guide .byline{ font-size:12.5px; color:#a3a3a3; }
 </style>
 <script>
   // MathJax: render $$...$$ display and $...$ inline TeX from the knowledge base.
@@ -185,9 +195,77 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 
   <div class="card kb" id="kb" style="display:none">
     <h2>What these results mean</h2>
-    <p class="src">Explanatory text pulled live from the <a href="/glossary.php">CFS knowledge base</a>.</p>
+    <p class="src">Kun Liu, Chief Executive Officer, Chip Foundry Services LLC.</p>
     <div class="kb-body" id="kbBody"></div>
   </div>
+
+  <section class="card guide" id="guide">
+    <h2>What the simulator calculates</h2>
+    <p>The model turns six recipe settings into two speeds, one downward and one sideways, and then integrates them over the etch time.</p>
+    <h3>1. Vertical rate</h3>
+    $$v_0=6\ \tfrac{\mathrm{nm}}{\mathrm{s}}\times\frac{P_{\mathrm{src}}}{500}\left(\frac{p}{20}\right)^{0.3}\sqrt{\frac{P_{\mathrm{bias}}}{100}}$$
+    <p>Source power \(P_{\mathrm{src}}\) and bias power \(P_{\mathrm{bias}}\) are in watts, pressure \(p\) in mTorr. Source power and pressure set the ion and radical supply; bias sets ion energy.</p>
+    <h3>2. Anisotropy and sideways rate</h3>
+    $$\begin{aligned}A&=\min\!\left(0.8\,r+0.4\,\frac{P_{\mathrm{bias}}}{P_{\mathrm{bias}}+150},\ 0.98\right)\\ v_{\mathrm{lat}}&=0.9\left(\frac{p}{20}\right)^{0.6}(1-A)\ \ \mathrm{nm/s}\end{aligned}$$
+    <p>\(r\) is the passivation ratio, from 0 to 1. More passivation or more bias protects the sidewall.</p>
+    <h3>3. Slowdown in narrow, deep features</h3>
+    $$\frac{dD}{dt}=\frac{v_0}{1+\left(D/3w\right)^{1.5}}\quad\Longrightarrow\quad t=\frac{D}{v_0}\left[1+0.4\left(\frac{D}{3w}\right)^{1.5}\right]$$
+    <p>Depth \(D\) grows more slowly as it becomes large compared with the mask opening \(w\). This is aspect-ratio-dependent etching. The second form gives the time needed for a chosen depth.</p>
+    <h3>4. Sidewall shape</h3>
+    <p>Each depth is undercut by the sideways rate times the time it has been exposed, reduced by \(1/(1+2.5\,y/D)\) at depth \(y\).</p>
+
+    <h2>Worked example: the page's starting recipe</h2>
+    <p>Mask opening 100 nm, 90 s, source 600 W, bias 250 W, 10 mTorr, passivation 0.80.</p>
+    <ol>
+      <li>\(v_0=6\times1.2\times0.812\times1.581=9.25\) nm/s.</li>
+      <li>\(A=0.64+0.25=0.89\).</li>
+      <li>\(v_{\mathrm{lat}}=0.9\times0.660\times0.11=0.065\) nm/s.</li>
+      <li>Without any slowdown the trench would reach \(9.25\times90=832\) nm. With it, the depth is <b>468 nm</b>.</li>
+      <li>Undercut at the top is \(0.065\times90=5.9\) nm, so the top opening is 111.8 nm and the sidewall angle 89.3°.</li>
+    </ol>
+
+    <h2>Narrow trenches etch less deep</h2>
+    <p>Same recipe and time, changing only the mask opening.</p>
+    <div class="chart"><svg viewBox="0 0 640 345" role="img" aria-label="Etch depth rises with mask opening, from 219 nm at 20 nm to 790 nm at 1000 nm, below the 832 nm no-slowdown limit."><line x1="70" x2="610" y1="290.0" y2="290.0" stroke="#333333"/><text x="62" y="294.0" text-anchor="end" font-size="11" fill="#a3a3a3">0</text><line x1="70" x2="610" y1="232.2" y2="232.2" stroke="#333333"/><text x="62" y="236.2" text-anchor="end" font-size="11" fill="#a3a3a3">200</text><line x1="70" x2="610" y1="174.4" y2="174.4" stroke="#333333"/><text x="62" y="178.4" text-anchor="end" font-size="11" fill="#a3a3a3">400</text><line x1="70" x2="610" y1="116.7" y2="116.7" stroke="#333333"/><text x="62" y="120.7" text-anchor="end" font-size="11" fill="#a3a3a3">600</text><line x1="70" x2="610" y1="58.9" y2="58.9" stroke="#333333"/><text x="62" y="62.9" text-anchor="end" font-size="11" fill="#a3a3a3">800</text><line x1="70" x2="610" y1="49.6" y2="49.6" stroke="#a3a3a3" stroke-dasharray="5 4"/><text x="74" y="44.6" font-size="11" fill="#a3a3a3">No slowdown: 832 nm</text><polyline fill="none" stroke="#3987e5" stroke-width="2" points="70.0,226.7 196.5,190.0 292.2,154.8 387.8,117.8 514.3,78.5 610.0,61.8"/><circle cx="70.0" cy="226.7" r="4.5" fill="#3987e5" stroke="#141414" stroke-width="2"><title>20 nm opening: 219 nm deep</title></circle><text x="70.0" y="307" text-anchor="middle" font-size="11" fill="#a3a3a3">20</text><circle cx="196.5" cy="190.0" r="4.5" fill="#3987e5" stroke="#141414" stroke-width="2"><title>50 nm opening: 346 nm deep</title></circle><text x="196.5" y="307" text-anchor="middle" font-size="11" fill="#a3a3a3">50</text><circle cx="292.2" cy="154.8" r="4.5" fill="#3987e5" stroke="#141414" stroke-width="2"><title>100 nm opening: 468 nm deep</title></circle><text x="292.2" y="307" text-anchor="middle" font-size="11" fill="#a3a3a3">100</text><circle cx="387.8" cy="117.8" r="4.5" fill="#3987e5" stroke="#141414" stroke-width="2"><title>200 nm opening: 596 nm deep</title></circle><text x="387.8" y="307" text-anchor="middle" font-size="11" fill="#a3a3a3">200</text><circle cx="514.3" cy="78.5" r="4.5" fill="#3987e5" stroke="#141414" stroke-width="2"><title>500 nm opening: 732 nm deep</title></circle><text x="514.3" y="307" text-anchor="middle" font-size="11" fill="#a3a3a3">500</text><circle cx="610.0" cy="61.8" r="4.5" fill="#3987e5" stroke="#141414" stroke-width="2"><title>1000 nm opening: 790 nm deep</title></circle><text x="610.0" y="307" text-anchor="middle" font-size="11" fill="#a3a3a3">1,000</text><foreignObject x="4" y="0" width="200" height="26"><div xmlns="http://www.w3.org/1999/xhtml" class="ax">Depth \(D\) (nm)</div></foreignObject><foreignObject x="190" y="315" width="300" height="28"><div xmlns="http://www.w3.org/1999/xhtml" class="ax" style="text-align:center">Mask opening \(w\) (nm, log scale)</div></foreignObject></svg></div>
+    <p>A 20 nm opening reaches 219 nm while a 1,000 nm opening reaches 790 nm. On a real wafer with mixed feature sizes, this is why one etch time cannot suit every trench, and why stop layers and over-etch budgets matter.</p>
+    <details><summary>Show the chart values</summary><div class="tbl"><table><thead><tr><th>Mask opening (nm)</th><th>Depth (nm)</th><th>Aspect ratio</th></tr></thead><tbody><tr><td>20</td><td>219</td><td>10.95</td></tr><tr><td>50</td><td>346</td><td>6.92</td></tr><tr><td>100</td><td>468</td><td>4.68</td></tr><tr><td>200</td><td>596</td><td>2.98</td></tr><tr><td>500</td><td>732</td><td>1.46</td></tr><tr><td>1,000</td><td>790</td><td>0.79</td></tr></tbody></table></div></details>
+
+    <h2>The three presets compared</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Preset</th><th>Mask (nm)</th><th>Time (s)</th><th>Depth (nm)</th><th>Top undercut (nm)</th><th>Sidewall angle</th></tr></thead>
+      <tbody>
+        <tr><td>Anisotropic</td><td>100</td><td>120</td><td>655</td><td>1.1</td><td>89.9°</td></tr>
+        <tr><td>Tapered</td><td>150</td><td>100</td><td>644</td><td>60</td><td>84.7°</td></tr>
+        <tr><td>Isotropic</td><td>200</td><td>120</td><td>816</td><td>317</td><td>68.8°</td></tr>
+      </tbody>
+    </table></div>
+    <p>Even the isotropic preset etches down about four times faster than sideways (11.1 against 2.64 nm/s), so read it as strongly undercutting, not as a true isotropic etch.</p>
+
+    <h2>Three things to try</h2>
+    <ul>
+      <li><b>Remove passivation.</b> Lower it from 0.80 to 0 and the top undercut grows from 5.9 to 40 nm. Depth does not change.</li>
+      <li><b>Raise pressure.</b> From 10 to 100 mTorr the trench deepens to 692 nm, but undercut rises to 23 nm.</li>
+      <li><b>Run it longer.</b> Four times the etch time (90 to 360 s) takes the depth from 468 to 985 nm, only about 2.1 times more, because of the slowdown term.</li>
+    </ul>
+
+    <h2>Limits of this model</h2>
+    <ul>
+      <li>The bottom width always equals the mask opening, so it cannot predict a narrowing bottom, footing or microtrenching.</li>
+      <li>The mask does not erode and there is no selectivity or stop layer.</li>
+      <li>Passivation changes only the sideways rate. In real chemistry it usually changes the vertical rate too.</li>
+      <li>No charging, notching, Bosch scallops or loading across the wafer.</li>
+      <li>The rate constants are illustrative and not fitted to any tool, gas or film. Do not use the results to set a production recipe.</li>
+    </ul>
+
+    <h2>Questions</h2>
+    <details><summary>What makes an etch anisotropic?</summary><p>Ions arrive close to vertically and speed up etching where they strike, while a passivating film protects surfaces they rarely hit. In this model that appears as the bias and passivation terms in \(A\).</p></details>
+    <details><summary>Why does the etch slow as the trench deepens?</summary><p>Fewer neutrals and ions reach the bottom of a deep, narrow feature, and products have a harder time leaving. The model lumps this into one aspect-ratio term.</p></details>
+    <details><summary>Where does the calculation run?</summary><p>Your browser sends the six settings to our compute pool, which returns the profile. The node that answered is shown under the results.</p></details>
+    <p class="byline">Published by Chip Foundry Services LLC. Figures are this simulator's own outputs on 22 December 2026. Found an error? <a href="/contact/">Contact us</a>.</p>
+    <h2>About the Author</h2>
+    <p><b>Kun Liu</b>, Chief Executive Officer, Chip Foundry Services LLC. He earned a four-year bachelor's degree in Automation from Harbin University of Science and Technology and has worked in the semiconductor industry for more than 22 years, from 2004 to 2026.</p>
+    <p>Kun Liu writes and oversees the technical content on this site, drawing on more than two decades of hands-on work in the semiconductor industry.</p>
+  </section>
 
   <div class="api">
     <b>Developer API</b> — same simulation over HTTP (load-balanced across the pool):
@@ -347,6 +425,26 @@ async function run(){
 $("run").onclick = run;
 run();   // run once on load with defaults
 </script>
+
+<section class="cfs-sim-guide" style="max-width:1240px;margin:28px auto 0;padding:28px 28px 24px;background:#0e0e0e;border:1px solid rgba(255,255,255,.12);color:#d8d8d8;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.68">
+  <h2 style="margin:0 0 12px;font-size:21px;color:#fff;font-weight:700">Semiconductor Process &amp; Device Simulation Methodology</h2>
+  <p style="margin:0 0 14px;color:#bdbdbd">Front-end wafer fabrication couples plasma physics, gas-phase transport, thermal diffusion, and electrostatics across hundreds of sequential process steps. This browser-based semiconductor process simulator lets engineers vary chamber chemistry, bias energy, pressure, and feature geometry in real time to visualize how process tuning governs etch profiles, anisotropy, selectivity, and critical-dimension (CD) uniformity.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:16px 0">
+    <div style="background:#141414;border:1px solid rgba(255,255,255,.08);padding:16px">
+      <h3 style="margin:0 0 8px;font-size:15px;color:#76b900">1. Anisotropy &amp; Ion-Neutral Synergy</h3>
+      <p style="margin:0;font-size:14px;color:#bdbdbd">Pure chemical wet or downstream plasma etching removes material isotropically in all directions, undercutting the mask. Reactive Ion Etching (RIE) accelerates ions vertically across the plasma sheath; directional ion bombardment clears sidewall passivation at the trench floor while leaving protective fluorocarbon polymers intact on vertical sidewalls to preserve nanometer-scale CDs.</p>
+    </div>
+    <div style="background:#141414;border:1px solid rgba(255,255,255,.08);padding:16px">
+      <h3 style="margin:0 0 8px;font-size:15px;color:#76b900">2. Aspect-Ratio-Dependent Etching (ARDE)</h3>
+      <p style="margin:0;font-size:14px;color:#bdbdbd">Narrow trenches etch slower than wide open fields due to Knudsen transport conductance limits on neutral radicals, ion shadowing from angular spread, and differential sidewall charging. Engineers compensate for RIE lag by balancing chamber pressure, RF bias power, and pulsed-plasma duty cycles.</p>
+    </div>
+    <div style="background:#141414;border:1px solid rgba(255,255,255,.08);padding:16px">
+      <h3 style="margin:0 0 8px;font-size:15px;color:#76b900">3. Mask Selectivity &amp; Profile Defects</h3>
+      <p style="margin:0;font-size:14px;color:#bdbdbd">Excessive ion energy erodes the photoresist or hardmask and triggers microtrenching from specular sidewall ion reflections, whereas excessive polymer deposition causes tapered sidewalls or etch stop. Use the simulator controls to map the process window between bowing, tapering, and vertical profile fidelity.</p>
+    </div>
+  </div>
+  <p style="margin:12px 0 0;font-size:14px;color:#a8a8a8"><strong>Related Deep Dives:</strong> Read the complete mathematical models for <a href="/glossary.php?term=plasma-etch-process" style="color:#76b900">Plasma Etch Process</a>, <a href="/glossary.php?term=arde-aspect-ratio-dependent-etch" style="color:#76b900">ARDE (RIE Lag)</a>, and <a href="/glossary.php?term=etch-selectivity" style="color:#76b900">Etch Selectivity</a>.</p>
+</section>
 <div class="cfs2-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>window.addEventListener("load",function(){(adsbygoogle = window.adsbygoogle || []).push({});});</script></div><footer class="cfs2-ftr">
   <div class="cfs2-in">
     <div class="cfs2-top">
@@ -376,5 +474,237 @@ run();   // run once on load with defaults
 </footer>
 <script src="/assets/cfs-v2.js?v=4" defer></script><script>(function(){var h=document.getElementById('cfs2Hdr'),b=document.getElementById('cfs2Menu');if(h&&b)b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
 document.querySelectorAll('[data-privacy-settings]').forEach(function(x){x.addEventListener('click',function(){window.googlefc=window.googlefc||{};window.googlefc.callbackQueue=window.googlefc.callbackQueue||[];window.googlefc.callbackQueue.push(function(){if(typeof window.googlefc.showRevocationMessage==='function')window.googlefc.showRevocationMessage();});if(!window.googlefc.showRevocationMessage)location.href='/privacy/#consent';});});})();</script>
+<script>document.addEventListener("DOMContentLoaded",function(){if(window.renderMathInElement)renderMathInElement(document.getElementById("guide"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});});</script>
+<script id="cfs-math">
+/* cfs-math: show formulas and variables as KaTeX, including SVG labels and text added after load */
+(function(){
+const R = String.raw;
+const MORE = {
+ "MRR = kp × P × V": R`\mathrm{MRR}=k_p\times P\times V`,
+ "kp = Preston coefficient (Pa⁻¹)": R`k_p=\text{Preston coefficient }(\mathrm{Pa^{-1}})`,
+ "P = contact pressure (Pa)": R`P=\text{contact pressure (Pa)}`,
+ "V = relative velocity (m/s)": R`V=\text{relative velocity (m/s)}`,
+ "Dishing ∝ trench width × pad compliance": R`\text{Dishing}\propto\text{trench width}\times\text{pad compliance}`,
+ "Erosion ∝ effective pattern density": R`\text{Erosion}\propto\text{effective pattern density}`,
+ "AI = 295 ops/byte": R`AI=295\ \text{ops/byte}`,
+ "ridge point: 990T / 3.35T = 295 ops/byte": R`\text{ridge point: }990\,\mathrm{T}/3.35\,\mathrm{T}=295\ \text{ops/byte}`,
+ "5. Compute O = softmax(S) × V": R`\text{5. Compute }O=\mathrm{softmax}(S)\times V`,
+ "dynamic power ∝ capacitance × voltage² × frequency × activity": R`\text{dynamic power}\propto\text{capacitance}\times\text{voltage}^2\times\text{frequency}\times\text{activity}`,
+ "AI = useful FLOPs / bytes from DRAM": R`AI=\text{useful FLOPs}/\text{bytes from DRAM}`,
+ "ridge = 20 FLOP/B": R`\text{ridge}=20\ \text{FLOP/B}`,
+ "1. Drive BL=1, BL̄=0 (or inverse)": R`\text{1. Drive }BL=1,\ \overline{BL}=0\text{ (or inverse)}`
+};
+/* whole strings (formula boxes and labels) */
+const FULL = {
+ "H(cov) = cov1-locality": R`H(\mathrm{cov})=\mathrm{cov}^{\,1-\mathrm{locality}}`,
+ "cov = capacity / working set": R`\mathrm{cov}=\text{capacity}/\text{working set}`,
+ "= tL1 + (1-H1)·tL2 + (1-H2)·tL3 + (1-H3)·tmem": R`=t_{L1}+(1-H_1)\,t_{L2}+(1-H_2)\,t_{L3}+(1-H_3)\,t_{\mathrm{mem}}`,
+ "(1-H3)·API": R`(1-H_3)\cdot\mathrm{API}`,
+ "= API·(Average Memory Access Timecyc-tL1)/MLP": R`=\mathrm{API}\cdot(\mathrm{AMAT}_{\mathrm{cyc}}-t_{L1})/\mathrm{MLP}`,
+ "clock·API·(1-H3)·line": R`\text{clock}\cdot\mathrm{API}\cdot(1-H_3)\cdot\text{line}`,
+ "tL1": R`t_{L1}`, "(1-H1)·tL2": R`(1-H_1)\,t_{L2}`, "(1-H2)·tL3": R`(1-H_2)\,t_{L3}`, "(1-H3)·tmem": R`(1-H_3)\,t_{\mathrm{mem}}`,
+ "W": "W", "N": "N", "S": "S", "B": "B", "J": "J", "Q": "Q", "R": "R", "D": "D",
+ "W/line": R`W/\text{line}`,
+ "D0": "D_0",
+ "Y = (1 + A·D0/alpha)-alpha": R`Y=(1+AD_0/\alpha)^{-\alpha}`,
+ "Y = (1 + A · D0 / α)-α": R`Y=(1+AD_0/\alpha)^{-\alpha}`,
+ "Y = exp(-A · D0)": R`Y=\exp(-AD_0)`,
+ "σ": R`\sigma`, "√(2D)·σ": R`\sqrt{2D}\,\sigma`, "√(2·ln N)·σ": R`\sqrt{2\ln N}\,\sigma`, "√D": R`\sqrt{D}`, "√(2D)": R`\sqrt{2D}`,
+ "≈ 14.07·rms + DJ": R`\approx 14.07\cdot\mathrm{rms}+\mathrm{DJ}`,
+ "skew + jitter": R`\text{skew}+\text{jitter}`,
+ "TIM1": R`\text{TIM1}`, "TIM2": R`\text{TIM2}`,
+ "theta_JA": R`\theta_{JA}`, "θ_JA": R`\theta_{JA}`,
+ "Tj = coolant_inlet + Q·theta_JA": R`T_j=T_{\mathrm{inlet}}+Q\,\theta_{JA}`,
+ "Tj = T_ambient + P·θ_JA": R`T_j=T_{\mathrm{amb}}+P\,\theta_{JA}`,
+ "Tj = ambient + θJA × Ptotal": R`T_j=T_{\mathrm{amb}}+\theta_{JA}P_{\mathrm{total}}`,
+ "Tj = Tamb + P · (Rjc + RTIM1 + Rlid + RTIM2 + Rsink)": R`T_j=T_{\mathrm{amb}}+P\,(R_{jc}+R_{\mathrm{TIM1}}+R_{\mathrm{lid}}+R_{\mathrm{TIM2}}+R_{\mathrm{sink}})`,
+ "Tj": "T_j", "Tj_max": R`T_{j,\max}`,
+ "J = I / (w·t)": R`J=I/(wt)`,
+ "MTTF = A·J−n·exp(Ea/kT)": R`\mathrm{MTTF}=A\,J^{-n}\exp(E_a/kT)`,
+ "J·L": R`J\cdot L`, "Jmax(T)": R`J_{\max}(T)`, "J−n": R`J^{-n}`,
+ "S×S": R`S\times S`, "naive / FA": R`\text{naive}/\text{FA}`,
+ "S / (2·head_dim)": R`S/(2\,d_{\mathrm{head}})`,
+ "4·B·head_dim·bytes": R`4\,B\,d_{\mathrm{head}}\cdot\text{bytes}`,
+ "Bytes = 2 × L × Nkv × dhead × S × B × belem": R`\text{Bytes}=2\times L\times N_{kv}\times d_{\mathrm{head}}\times S\times B\times b_{\mathrm{elem}}`,
+ "Nkv": R`N_{kv}`,
+ "R = k1 · λ / NA": R`R=k_1\lambda/\mathrm{NA}`, "DOF = k2 · λ / NA2": R`\mathrm{DOF}=k_2\lambda/\mathrm{NA}^2`,
+ "k / N": R`k/N`, "N / (capacity·k)": R`N/(\text{capacity}\cdot k)`,
+ "capacity = capacity_factor · tokens·k / N": R`\text{capacity}=\text{capacity factor}\cdot\text{tokens}\cdot k/N`,
+ "num_gpus = TP × PP × DP": R`\text{GPUs}=TP\times PP\times DP`,
+ "(PP−1)/(micro-batches+PP−1)": R`(PP-1)/(\text{micro-batches}+PP-1)`,
+ "6 × params × tokens": R`6\times\text{params}\times\text{tokens}`,
+ "pJ/bit": R`\text{pJ/bit}`,
+ "⟨L⟩ ∝ N(p−0.5)": R`\langle L\rangle\propto N^{\,p-0.5}`,
+ "supply ∝ (core area / pitch) × signal layers": R`\text{supply}\propto(\text{core area}/\text{pitch})\times\text{signal layers}`,
+ "activity × C × V² × f": R`\text{activity}\times C\times V^2\times f`,
+ "Pdyn = α · Ceff · Vdd2 · f": R`P_{\mathrm{dyn}}=\alpha\,C_{\mathrm{eff}}V_{dd}^2 f`,
+ "Vth": R`V_{th}`, "Isub ∝ exp(-q Vth / n kB T)": R`I_{\mathrm{sub}}\propto\exp(-qV_{th}/nk_BT)`,
+ "16 / group_size": R`16/\text{group size}`,
+ "SQNR ≈ 6.02·bits + 1.76 − 20·log₁₀(crest)": R`\mathrm{SQNR}\approx 6.02\cdot\text{bits}+1.76-20\log_{10}(\text{crest})`,
+ "ΔVth ∝ t0.16": R`\Delta V_{th}\propto t^{0.16}`, "(Vov/tox)": R`(V_{ov}/t_{ox})`,
+ "√(activity × frequency × time)": R`\sqrt{\text{activity}\times\text{frequency}\times\text{time}}`,
+ "Vds4": R`V_{ds}^4`, "MTTF ∝ Eox−40": R`\mathrm{MTTF}\propto E_{ox}^{-40}`,
+ "R/b": R`R/b`, "baud/2": R`\text{baud}/2`,
+ "IL = reach·(kskin√f + kdielf)": R`IL=\text{reach}\cdot(k_{\mathrm{skin}}\sqrt{f}+k_{\mathrm{diel}}f)`,
+ "Vtx·10-IL/20": R`V_{tx}\cdot10^{-IL/20}`, "swing/(levels-1)": R`\text{swing}/(\text{levels}-1)`,
+ "Q = half-eye / noise": R`Q=\text{half-eye}/\text{noise}`,
+ "BER = ½ erfc(Q/√2)": R`\mathrm{BER}=\tfrac12\,\mathrm{erfc}(Q/\sqrt2)`,
+ "20·log10(Q / Qreq)": R`20\log_{10}(Q/Q_{\mathrm{req}})`,
+ "gamma+1": R`\gamma+1`, "E = (1 - alphagamma+1) / (1 - alpha)": R`E=(1-\alpha^{\gamma+1})/(1-\alpha)`, "1/(1-alpha)": R`1/(1-\alpha)`,
+ "Vmin": R`V_{\min}`, "β = IPD / IPG": R`\beta=I_{PD}/I_{PG}`,
+ "params×bytes / GPUs": R`\text{params}\times\text{bytes}/\text{GPUs}`,
+ "C = A × B": R`C=A\times B`,
+ /* diagram and knowledge-base labels */
+ "MRR = Kp · P · V removal rate": R`\mathrm{MRR}=K_p\,P\,V\ \text{removal rate}`,
+ "Oxide kp ≈ 1–5 × 10⁻¹³ Pa⁻¹": R`\text{Oxide }k_p\approx 1\text{–}5\times10^{-13}\ \mathrm{Pa^{-1}}`,
+ "Cu kp ≈ 1–5 × 10⁻¹² Pa⁻¹ (10× higher)": R`\text{Cu }k_p\approx 1\text{–}5\times10^{-12}\ \mathrm{Pa^{-1}}\ (10\times\text{ higher})`,
+ "Sommerfeld number (ηV/P)": R`\text{Sommerfeld number }(\eta V/P)`,
+ "Real contact area ∝ P / (E* × σ_asperity)": R`\text{Real contact area}\propto P/(E^*\sigma_{\mathrm{asperity}})`,
+ "Δt ≈ ΔV / (dV/dt at threshold)": R`\Delta t\approx\Delta V/(dV/dt\text{ at threshold})`,
+ "stack yield Y_stack →": R`\text{stack yield }Y_{\mathrm{stack}}\rightarrow`,
+ "Y_stack = Y_die^N — untested dies make this curve the plan; KGD screening is how you avoid living on it": R`Y_{\mathrm{stack}}=Y_{\mathrm{die}}^{N}\text{: untested dies make this curve the plan; KGD screening avoids it}`,
+ "T_avg = T_hit + (1−h) × T_miss — temporal locality (data reused) + spatial locality (sequential access)": R`T_{\mathrm{avg}}=T_{\mathrm{hit}}+(1-h)\,T_{\mathrm{miss}}\text{: temporal locality (data reused) and spatial locality (sequential access)}`,
+ "4n²d / (4n²d + 8nd²)": R`4n^2d/(4n^2d+8nd^2)`,
+ "Ystack ≈ Ybase × Ybond × Ytest × (Ycore)ᴺ": R`Y_{\mathrm{stack}}\approx Y_{\mathrm{base}}Y_{\mathrm{bond}}Y_{\mathrm{test}}\,(Y_{\mathrm{core}})^N`,
+ "gate W_g·x": R`\text{gate }W_g\cdot x`,
+ "y = g2·E2(x) + g5·E5(x)": R`y=g_2E_2(x)+g_5E_5(x)`,
+ "L_aux = N · Σ_e f_e·P_e": R`L_{\mathrm{aux}}=N\sum_e f_eP_e`,
+ "f_e = token fraction routed to e, P_e = mean gate prob": R`f_e=\text{token fraction routed to }e,\ P_e=\text{mean gate probability}`,
+ "capacity C = capacity_factor · (tokens/batch)/N": R`\text{capacity }C=\text{capacity factor}\cdot(\text{tokens/batch})/N`,
+ "Resolution: CD = k₁ · ( λ / NA )": R`\text{Resolution: }CD=k_1(\lambda/\mathrm{NA})`,
+ "where NA = n · sin(θ) [n = fluid refractive index]": R`\text{where }\mathrm{NA}=n\sin\theta\ (n=\text{fluid refractive index})`,
+ "Optical gain: NA = n·sin θ. Manufacturing cost: a tightly controlled dynamic liquid boundary at every exposure field.": R`\text{Optical gain: }\mathrm{NA}=n\sin\theta\text{. Cost: a controlled liquid boundary at every exposure field.}`,
+ "Y ≈ e^(−D₀A)": R`Y\approx e^{-D_0A}`,
+ "D₀ = defects / cm²": R`D_0=\text{defects}/\mathrm{cm^2}`,
+ "arithmetic intensity · FLOP/byte": R`\text{arithmetic intensity, FLOP/byte}`
+};
+MORE["Pdyn = α Cclk V² f"] = String.raw`P_{\mathrm{dyn}}=\alpha\,C_{\mathrm{clk}}V^2 f`;
+MORE['Y_stack = Y_die^N'] = String.raw`Y_{\mathrm{stack}}=Y_{\mathrm{die}}^{\,N}`;
+MORE['ΔV_stack ≈ I·ΣR_nTSV,k'] = String.raw`\Delta V_{\mathrm{stack}}\approx I\cdot\sum_k R_{\mathrm{nTSV},k}`;
+MORE['T_avg = T_hit + (1−h) × T_miss'] = String.raw`T_{\mathrm{avg}}=T_{\mathrm{hit}}+(1-h)\times T_{\mathrm{miss}}`;
+MORE['Y_stack ≈ Y_base × Y_bond × Y_test × (Y_core)^N'] = String.raw`Y_{\mathrm{stack}}\approx Y_{\mathrm{base}}\,Y_{\mathrm{bond}}\,Y_{\mathrm{test}}\,(Y_{\mathrm{core}})^N`;
+MORE['ΔV = I·R_grid falls 5 to 10×'] = String.raw`\Delta V=I\cdot R_{\mathrm{grid}}\ \text{falls 5 to 10}\times`;
+MORE['Vg > Vth (ON)'] = String.raw`V_g>V_{th}\ \text{(ON)}`;
+MORE['CD = k₁ λ / NA'] = String.raw`CD=k_1\,\lambda/\mathrm{NA}`;
+MORE['NA = n sin θ, where n is the refractive index of the fluid'] = String.raw`\mathrm{NA}=n\sin\theta,\ \text{where } n \text{ is the refractive index of the fluid}`;
+MORE['NA = n sin θ. The price is a tightly controlled liquid boundary at every exposure field.'] = String.raw`\mathrm{NA}=n\sin\theta\text{. The price is a tightly controlled liquid boundary at every exposure field.}`;
+MORE['C = εA / d'] = String.raw`C=\varepsilon A/d`;
+MORE['E = ½CV²'] = String.raw`E=\tfrac{1}{2}CV^2`;
+MORE['y = g2·E2(x) + g5·E5(x)'] = String.raw`y=g_2E_2(x)+g_5E_5(x)`;
+MORE['L_aux = N · Σ_e f_e·P_e'] = String.raw`L_{\mathrm{aux}}=N\sum_e f_e\,P_e`;
+MORE['each clock: sum += W × a'] = String.raw`\text{each clock: sum} \mathrel{+}= W\times a`;
+Object.assign(FULL, MORE);
+/* plain words for internal identifiers */
+const WORDS = {clock_tree_skew_jitter:"Clock-tree skew and jitter model", datacenter_cooling_loop:"Data-center cooling model", silicon_photonics_link_budget:"Silicon photonics link budget model", package_thermal_warpage:"Package thermal and warpage model", capacity_factor:"capacity factor", seq_len:"sequence length"};
+const G = {"α":"\\alpha","β":"\\beta","γ":"\\gamma","ζ":"\\zeta","η":"\\eta","θ":"\\theta","κ":"\\kappa","λ":"\\lambda","μ":"\\mu","ρ":"\\rho","σ":"\\sigma","τ":"\\tau","φ":"\\phi"};
+/* tokens inside running text: [pattern, tex] ; first match at the earliest position wins */
+const T = [
+ [/\bR = ([\d.]+) °C\/W/, m=>`R=${m[1]}\\ {}^{\\circ}\\mathrm{C/W}`], [/\bs = (\d[\d.]*\d|\d)(?![\d])/, m=>`s=${m[1]}`], [/dose-to-clear = ([\d.]*\d)/, m=>`\\text{dose-to-clear}=${m[1]}`],
+ [/MTTF = t_ref\*\(J_ref\/J\)\^n\*exp\(\(Ea\/k\)\(1\/T-1\/T_ref\)\)/, R`\mathrm{MTTF}=t_{\mathrm{ref}}(J_{\mathrm{ref}}/J)^n\exp\!\left[(E_a/k)(1/T-1/T_{\mathrm{ref}})\right]`],
+ [/E\[tokens\]=\(1-a\^\(g\+1\)\)\/\(1-a\)/, R`E[\text{tokens}]=(1-a^{g+1})/(1-a)`],
+ [/1\/\(jωC\)/, R`1/(j\omega C)`], [/CV²\/2/, R`CV^2/2`], [/Q = C × V/, R`Q=C\times V`], [/CD = k_1 · lambda \/ NA/, R`CD=k_1\lambda/\mathrm{NA}`],
+ [/k1·λ\/NA/, R`k_1\lambda/\mathrm{NA}`], [/ρ_IO ∝ 1\/p²/, R`\rho_{IO}\propto 1/p^2`], [/ρ ?\/ ?ρ₀/, R`\rho/\rho_0`],
+ [/\(1-H([123])\)·t_(L2|L3|mem)/, m=>`(1-H_${m[1]})\\,t_{\\mathrm{${m[2]}}}`],
+ [/\bt_(L[123]|mem|ref|hit|miss)\b/, m=>`t_{\\mathrm{${m[1]}}}`],
+ [/\bd_(model|ff|k|head)\b/, m=>`d_{\\mathrm{${m[1]}}}`],
+ [/(?:θ_JA|theta_JA|θJA)/, R`\theta_{JA}`],
+ [/Tj[_,]?max\b/, R`T_{j,\max}`], [/\bTj\b/, "T_j"], [/\bf_max\b/, R`f_{\max}`],
+ [/ΔVth\b/, R`\Delta V_{th}`], [/ΔCTE/, R`\Delta\mathrm{CTE}`], [/Δ([VTIt])\b/, m=>`\\Delta ${m[1]}`], [/Δ(?=\s?[\d.]|\s?threshold)/, R`\Delta`],
+ [/\bId-(Vgs|Vds)\b/, m=>`I_d\\text{-}V_{${m[1].slice(1)}}`], [/\bIon\/Ioff\b/, R`I_{\mathrm{on}}/I_{\mathrm{off}}`],
+ [/\b([VE])(th0|th|dd|gs|ds|tn|tp|t0|ox|min)\b/, m=>({th0:`V_{th0}`,min:`${m[1]}_{\\min}`}[m[2]]||`${m[1]}_{${m[2]}}`)],
+ [/\bEa\b/, "E_a"], [/\bLg\b/, "L_g"], [/\bVg = 0(?![\d.])/, "V_g=0"], [/\bD[₀0](?![\w])/, "D_0"], [/R₂₀/, R`R_{\theta JA}`],
+ [/\blog([₁][₀]|[₂])/, m=>m[1]==="₂"?R`\log_2`:R`\log_{10}`],
+ [/10\^(-?\d+)/, m=>`10^{${m[1]}}`],
+ [/\bO\((√?)([A-Za-z]+)(²|\^2)?\)/, m=>`O(${m[1]?"\\sqrt{":""}${m[2].length>1?"\\text{"+m[2]+"}":m[2]}${m[1]?"}":""}${m[3]?"^2":""})`],
+ [/√cycles/, R`\sqrt{\text{cycles}}`],
+ [/\bN\s?[x×]\s?N\b/, R`N\times N`], [/\bN(?:²|\^2)/, "N^2"], [/12·d²·L/, R`12\,d^2L`], [/6·N·20N/, R`6\cdot N\cdot 20N`], [/Q·Kᵀ/, R`QK^{T}`], [/Q × K\^T/, R`Q\times K^{T}`],
+ [/(?<![A-Za-z])V²/, "V^2"],
+ [/P_dyn ~ V\^2/, R`P_{\mathrm{dyn}}\sim V^2`], [/e\^0\b/, "e^0"], [/gamma=(\d+) alpha=([\d.]+)/, m=>`\\gamma=${m[1]},\\ \\alpha=${m[2]}`],
+ [/\b([BbkQnSγsg])\s?(=|≈|≥)\s?(-?\d[\d.,]*(?:e-?\d+)?)/, m=>`${G[m[1]]||m[1]}${m[2]==="="?"=":m[2]==="≈"?"\\approx ":"\\ge "}${m[3].replace(/[.,]$/,"").replace(/e(-?\d+)/,(q,e)=>"\\times10^{"+Number(e)+"}")}${/[.,]$/.test(m[3])?m[3].slice(-1):""}`],
+ [/(\d+(?:\.\d+)?)\s?σ/, m=>`${m[1]}\\sigma`], [/J·L\b/, R`J\cdot L`],
+ [/[αβγζηθκλμρστφ](?![A-Za-zΩ])/, m=>G[m[0]]]
+];
+const SKIP = "script,style,pre,textarea,input,select,option,.katex,[data-cm],.api,#guide,header,nav,footer,title";
+const norm = s => s.replace(/\s+/g," ").trim();
+function parts(s){
+  const out=[]; let rest=s, hit=false;
+  for(let i=0;i<60 && rest;i++){
+    let best=null;
+    for(const [re,tex] of T){ const m=re.exec(rest); if(m && (!best || m.index<best.m.index)) best={m,tex}; }
+    if(!best) break;
+    hit=true;
+    if(best.m.index) out.push({t:rest.slice(0,best.m.index)});
+    out.push({x: typeof best.tex==="function" ? best.tex(best.m) : best.tex, raw:best.m[0]});
+    rest=rest.slice(best.m.index+best.m[0].length);
+  }
+  if(rest) out.push({t:rest});
+  return hit?out:null;
+}
+function span(tex){ const s=document.createElement("span"); s.setAttribute("data-cm",""); katex.render(tex,s,{throwOnError:false,output:"html",strict:"ignore"}); return s; }
+const esc = s => s.replace(/\\/g,"").replace(/([#$%&_{}])/g,"\\$1").replace(/\^/g,"\\^{}").replace(/~/g,"\\~{}");
+function svgText(t){
+  if(t.closest("[data-cm]") || t.id) return;
+  const s=norm(t.textContent); if(!s) return;
+  let tex=FULL[s];
+  if(!tex){ const p=parts(s); if(!p) return; tex=p.map(q=>q.x!==undefined?q.x:"\\text{"+esc(q.t)+"}").join(""); }
+  const cs=getComputedStyle(t), a=cs.textAnchor, size=parseFloat(cs.fontSize)||11;
+  const x=t.x.baseVal.length?t.x.baseVal[0].value:0, y=t.y.baseVal.length?t.y.baseVal[0].value:0, w=900;
+  const fit=()=>{ const n=d.firstChild && d.firstChild.offsetWidth; if(!n) return; const v=Math.ceil(n)+2; f.setAttribute("width",v); f.setAttribute("x", a==="end"?x-v:a==="middle"?x-v/2:x); };
+  const NS="http://www.w3.org/2000/svg";
+  const g=document.createElementNS(NS,"g"); g.setAttribute("data-cm","");
+  if(t.getAttribute("transform")) g.setAttribute("transform",t.getAttribute("transform"));
+  const f=document.createElementNS(NS,"foreignObject");
+  f.setAttribute("x", a==="end"?x-w:a==="middle"?x-w/2:x); f.setAttribute("y", y-size*1.2);
+  f.setAttribute("width",w); f.setAttribute("height",size*2); f.style.overflow="visible"; f.style.pointerEvents="none";
+  const d=document.createElement("div");
+  d.style.cssText=`white-space:nowrap;line-height:1.35;font-size:${size}px;font-weight:${cs.fontWeight};color:${cs.fill};text-align:${a==="end"?"right":a==="middle"?"center":"left"}`;
+  const k=span(tex); k.firstChild && (k.firstChild.style.fontSize="1em");
+  d.appendChild(k); f.appendChild(d); g.appendChild(f);
+  t.replaceWith(g);
+  d.firstChild.style.display="inline-block"; fit(); document.fonts && document.fonts.ready.then(fit);
+}
+function textNode(n){
+  const e=n.parentElement; if(!e || e.closest(SKIP) || e.closest("svg") || e.closest("code")) return;
+  let s=n.nodeValue; if(!s.trim()) return;
+  for(const k in WORDS) if(s.includes(k)) s=s.split(k).join(WORDS[k]);
+  const full=FULL[norm(s)];
+  if(full && norm(s).length>2){ n.replaceWith(span(full)); return; }
+  const p=parts(s);
+  if(!p){ if(s!==n.nodeValue) n.nodeValue=s; return; }
+  const frag=document.createDocumentFragment();
+  p.forEach(q=>frag.appendChild(q.x!==undefined?span(q.x):document.createTextNode(q.t)));
+  /* keep flex and grid rows from splitting one sentence into columns */
+  const wrap=document.createElement("span"); wrap.setAttribute("data-cm",""); wrap.appendChild(frag);
+  n.replaceWith(wrap);
+}
+function run(root){
+  if(!root.isConnected) return;
+  if(root.nodeType===3){ textNode(root); return; }
+  if(root.nodeType!==1 || root.closest(SKIP)) return;
+  const pick=sel=>[...(root.matches(sel)?[root]:[]),...root.querySelectorAll(sel)];
+  pick("code").forEach(c=>{ if(c.closest(SKIP)) return; const s=norm(c.textContent), tex=FULL[s]; if(tex) c.replaceWith(span(tex)); else if(WORDS[s]) c.textContent=WORDS[s]; });
+  root.querySelectorAll("sub,sup").forEach(x=>{ const h=x.parentElement; if(!h||!h.isConnected||h.closest(SKIP)||h.closest("code")) return; const tex=FULL[norm(h.textContent)]; if(tex) h.replaceChildren(span(tex)); });
+  pick("sub,sup").forEach(x=>{ if(!x.isConnected||x.closest(SKIP)||x.closest("code,svg")) return; const p=x.previousSibling; if(!p||p.nodeType!==3) return; const m=p.nodeValue.match(/([A-Za-zα-ωΔ]{1,4})$/); if(!m) return; const v=x.textContent.trim(); if(!v||v.length>10||!/^[\w.,+\-−]+$/.test(v)) return; const base=[...m[1]].map(c=>G[c]?G[c]+" ":c==="Δ"?"\\Delta ":c).join(""); const sup=x.tagName==="SUP"; const sub=v.length>1&&!/^[-−+]?[\d.]+$/.test(v)?"\\mathrm{"+v+"}":v.replace("−","-"); p.nodeValue=p.nodeValue.slice(0,-m[1].length); x.replaceWith(span(base+(sup?"^{":"_{")+sub+"}")); });
+  pick("svg text").forEach(t=>{ if(!t.closest("script,style,.katex,#guide,header,nav,footer")) svgText(t); });
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), list=[]; let n; while(n=w.nextNode()) list.push(n);
+  list.forEach(n=>{ if(n.isConnected) textNode(n); });
+}
+function start(){
+  if(!window.katex) return;
+  const css=document.createElement("style");
+  css.textContent="#kbBody svg{overflow:hidden}.kb-tablewrap{overflow-x:auto;max-width:100%;position:relative}#kbBody .katex-display{overflow-x:auto;overflow-y:hidden;position:relative}#kbBody{min-width:0;max-width:100%}#kbBody .katex{position:relative}";
+  document.head.appendChild(css);
+  const opts={childList:true,subtree:true,characterData:true};
+  let queue=new Set(), waiting=false;
+  const ob=new MutationObserver(ms=>{
+    ms.forEach(m=>{ if(m.type==="characterData") queue.add(m.target); else m.addedNodes.forEach(n=>queue.add(n)); });
+    if(!waiting){ waiting=true; setTimeout(flush,30); }
+  });
+  function flush(){ ob.disconnect(); const q=[...queue]; queue.clear(); waiting=false; q.forEach(n=>{ try{run(n)}catch(e){console.warn("cfs-math",e)} }); ob.observe(document.body,opts); }
+  run(document.body); ob.observe(document.body,opts);
+}
+if(document.readyState==="complete") start(); else window.addEventListener("load",start);
+})();
+</script>
 </body>
 </html>

@@ -13,7 +13,7 @@
 - **Bonding**: die placed on target wafer location with controlled force (0.1-10N); bonding mechanism: hybrid bonding (Cu-Cu + oxide-oxide), thermocompression (Au-Au or Cu-Cu), or adhesive bonding; bond force and temperature optimized per technology
 
 **Bonding Technologies:**
-- **Hybrid Bonding**: simultaneous Cu-Cu metallic and oxide-oxide dielectric bonding; room-temperature pre-bond followed by 200-300°C anneal for 1-4 hours; achieves <10μm pitch interconnects; TSMC SoIC and Sony image sensor stacking use C2W hybrid bonding
+- **Hybrid Bonding**: simultaneous Cu-Cu metallic and oxide-oxide dielectric bonding; room-temperature pre-bond followed by 200-300°C anneal for 1-4 hours; achieves <10μm pitch interconnects; Foundry B SoIC and Sony image sensor stacking use C2W hybrid bonding
 - **Thermocompression Bonding (TCB)**: Au-Au or Cu-Cu bonding at 250-400°C with 50-200 MPa pressure; bond time 1-10 seconds per die; Besi Esec 3100 or ASM AMICRA NOVA TCB bonders; used for micro-bump bonding with 40-100μm pitch
 - **Adhesive Bonding**: polymer adhesive (BCB, polyimide) between die and wafer; curing at 200-350°C; lower alignment accuracy (±2-5μm) but simpler process; used for MEMS and sensor integration
 - **Solder Reflow**: solder bumps on die reflowed onto wafer pads; reflow temperature 240-260°C (Sn-Ag) or 180-200°C (Pb-Sn); flux application and cleaning required; lower cost but coarser pitch (>50μm)

@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Application to Chip Foundry Services | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Application to Chip Foundry Services: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Deploying macOS within Chip Foundry Services: AI workstations, local LLM inference, 7-node cluster access, semiconductor research, and wafer data analytics.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/macoschipfoundryservices.php">

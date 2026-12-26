@@ -71,8 +71,8 @@
 
 **Industry Implementation:**
 - **Intel**: 4-5 Vt options at Intel 4 and Intel 3; TiN, TaN, TiAlC, TaAlC metals; aggressive multi-Vt strategy; optimized for performance and power
-- **TSMC**: 3-4 Vt options at N5 and N3; TiN and TiAlC primary metals; conservative approach; proven reliability
-- **Samsung**: 3-4 Vt options at 3nm GAA; optimized work function metals for GAA structure; similar to TSMC approach
+- **Foundry B**: 3-4 Vt options at N5 and N3; TiN and TiAlC primary metals; conservative approach; proven reliability
+- **Samsung**: 3-4 Vt options at 3nm GAA; optimized work function metals for GAA structure; similar to Foundry B approach
 - **imec**: researching novel work function materials; exploring wider Vt range; industry collaboration for future nodes
 
 **Cost and Economics:**

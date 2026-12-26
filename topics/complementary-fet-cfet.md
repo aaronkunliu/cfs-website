@@ -55,7 +55,7 @@
 - **imec**: demonstrated first CFET devices in 2021; continues development; industry collaboration for 1nm and beyond
 - **Intel**: exploring CFET for future nodes (Intel 14A, 1.4nm or beyond); part of long-term roadmap
 - **Samsung**: evaluating CFET for post-2nm nodes; following forksheet at 2nm; potential for 2027-2030 timeframe
-- **TSMC**: research phase; no announced plans; likely post-2nm consideration; conservative approach
+- **Foundry B**: research phase; no announced plans; likely post-2nm consideration; conservative approach
 
 **Cost and Economics:**
 - **Process Complexity**: significantly more complex than forksheet; 20-30% more process steps; higher cost per wafer

@@ -75,7 +75,7 @@
 
 **Industry Development:**
 - **Research Phase**: universities and research labs; imec, Stanford, Berkeley, Purdue; fundamental research; device demonstrations
-- **Early Development**: GlobalFoundries, TSMC, Samsung researching; 5-10 year timeline to production; FeFET for embedded NVM first
+- **Early Development**: GlobalFoundries, Foundry B, Samsung researching; 5-10 year timeline to production; FeFET for embedded NVM first
 - **Memory Applications**: FeFET as embedded NVM; replaces Flash; production 2025-2028; logic applications 2028-2032
 - **Equipment**: Applied Materials, Lam Research, Tokyo Electron developing ALD tools for HfZrO₂; metrology for ferroelectric characterization
 

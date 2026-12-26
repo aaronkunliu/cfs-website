@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Ubuntu | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Ubuntu: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Debian-based Linux platform for desktops, servers, cloud infrastructure, containers, scientific computing, AI development, and enterprise operations.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/ubuntuplatform.php">
@@ -1404,7 +1404,7 @@ html,body{overflow-x:clip}
                 </ul>
             </div>
             <div class="formula-box">
-                $$\text{Architectures} = \{\text{x86\_64}, \text{AArch64}, \text{RISC-V}, \text{POWER}, \text{IBM Z}\}$$
+                $$\text{Architectures} = \{\text{x86\_64}, \text{AArch64}, \text{RISC-V}, \text{POWER}, \text{s390x}\}$$
             </div>
         </div>
         <div class="module-card">
@@ -1418,7 +1418,7 @@ html,body{overflow-x:clip}
                 </ul>
             </div>
             <div class="formula-box">
-                $$\text{Architectures} = \{\text{x86\_64}, \text{AArch64}, \text{RISC-V}, \text{POWER}, \text{IBM Z}\}$$
+                $$\text{Architectures} = \{\text{x86\_64}, \text{AArch64}, \text{RISC-V}, \text{POWER}, \text{s390x}\}$$
             </div>
         </div>
         <div class="module-card">
@@ -1432,7 +1432,7 @@ html,body{overflow-x:clip}
                 </ul>
             </div>
             <div class="formula-box">
-                $$\text{Architectures} = \{\text{x86\_64}, \text{AArch64}, \text{RISC-V}, \text{POWER}, \text{IBM Z}\}$$
+                $$\text{Architectures} = \{\text{x86\_64}, \text{AArch64}, \text{RISC-V}, \text{POWER}, \text{s390x}\}$$
             </div>
         </div>
     </div>
@@ -1486,9 +1486,9 @@ html,body{overflow-x:clip}
             <div class="quiz-explanation" id="exp-ubuntuplatform_l6_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-ubuntuplatform_l6_q2">
-            <div class="quiz-q-text">Regarding Cloud, IoT & Multi-Architecture Support (Tier 6), how does the system evaluate or enforce the quantitative principle represented by $\text{Architectures} = \{\text{x86\_64}, \text{AArch64}, \text{RISC-V}, \text{POWER}, \text{IBM Z}\}$ in the context of supporting amd64, arm64, s390x, ppc64le, and riscv64 across hyperscale and edge silicon?</div>
+            <div class="quiz-q-text">Regarding Cloud, IoT & Multi-Architecture Support (Tier 6), how does the system evaluate or enforce the quantitative principle represented by $\text{Architectures} = \{\text{x86\_64}, \text{AArch64}, \text{RISC-V}, \text{POWER}, \text{s390x}\}$ in the context of supporting amd64, arm64, s390x, ppc64le, and riscv64 across hyperscale and edge silicon?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('ubuntuplatform_l6_q2', 0)">A) The kernel or service manager evaluates $\text{Architectures} = \{\text{x86\_64}, \text{AArch64}, \text{RISC-V}, \text{POWER}, \text{IBM Z}\}$ to dynamically schedule resources, calculate throughput boundaries, and maintain real-time responsiveness during supporting amd64, arm64, s390x, ppc64le, and riscv64 across hyperscale and edge silicon.</button>                <button class="quiz-option" onclick="checkQuiz('ubuntuplatform_l6_q2', 1)">B) The formula represents a deprecated sysctl setting that is ignored by modern Ubuntu kernels and userland managers.</button>                <button class="quiz-option" onclick="checkQuiz('ubuntuplatform_l6_q2', 2)">C) The system fixes all parameters in $\text{Architectures} = \{\text{x86\_64}, \text{AArch64}, \text{RISC-V}, \text{POWER}, \text{IBM Z}\}$ to arbitrary hard-coded constants, disabling dynamic adaptation under changing workloads.</button>                <button class="quiz-option" onclick="checkQuiz('ubuntuplatform_l6_q2', 3)">D) The computation is deferred to remote NTP time servers, introducing indeterminate network delays into local CPU scheduling.</button>
+                <button class="quiz-option" onclick="checkQuiz('ubuntuplatform_l6_q2', 0)">A) The kernel or service manager evaluates $\text{Architectures} = \{\text{x86\_64}, \text{AArch64}, \text{RISC-V}, \text{POWER}, \text{s390x}\}$ to dynamically schedule resources, calculate throughput boundaries, and maintain real-time responsiveness during supporting amd64, arm64, s390x, ppc64le, and riscv64 across hyperscale and edge silicon.</button>                <button class="quiz-option" onclick="checkQuiz('ubuntuplatform_l6_q2', 1)">B) The formula represents a deprecated sysctl setting that is ignored by modern Ubuntu kernels and userland managers.</button>                <button class="quiz-option" onclick="checkQuiz('ubuntuplatform_l6_q2', 2)">C) The system fixes all parameters in $\text{Architectures} = \{\text{x86\_64}, \text{AArch64}, \text{RISC-V}, \text{POWER}, \text{s390x}\}$ to arbitrary hard-coded constants, disabling dynamic adaptation under changing workloads.</button>                <button class="quiz-option" onclick="checkQuiz('ubuntuplatform_l6_q2', 3)">D) The computation is deferred to remote NTP time servers, introducing indeterminate network delays into local CPU scheduling.</button>
             </div>
             <div class="quiz-explanation" id="exp-ubuntuplatform_l6_q2"></div>
         </div>
@@ -1899,7 +1899,7 @@ var quizAnswers = {
     },
     "ubuntuplatform_l6_q2": {
         "correct": 0,
-        "exp": "In Ubuntu, $\\text{Architectures} = \\{\\text{x86\\_64}, \\text{AArch64}, \\text{RISC-V}, \\text{POWER}, \\text{IBM Z}\\}$ mathematically models the resource dynamics and physical limits governing supporting amd64, arm64, s390x, ppc64le, and riscv64 across hyperscale and edge silicon, ensuring optimal CPU, memory, or network utilization."
+        "exp": "In Ubuntu, $\\text{Architectures} = \\{\\text{x86\\_64}, \\text{AArch64}, \\text{RISC-V}, \\text{POWER}, \\text{s390x}\\}$ mathematically models the resource dynamics and physical limits governing supporting amd64, arm64, s390x, ppc64le, and riscv64 across hyperscale and edge silicon, ensuring optimal CPU, memory, or network utilization."
     },
     "ubuntuplatform_l6_q3": {
         "correct": 2,

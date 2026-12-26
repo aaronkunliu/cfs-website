@@ -39,16 +39,7 @@ $corePages = [
     ['/blog.php?cat=Memory%20%26%20Storage', '0.7', 'weekly'],
     ['/blog/what-is-euv-lithography.php', '0.8', 'monthly'],
     ['/blog/how-to-train-llm.php', '0.8', 'monthly'],
-    ['/blog/tsmc-vs-intel-vs-samsung.php', '0.8', 'monthly'],
-    ['/directory/', '0.8', 'weekly'],
-    ['/request-assessment/', '0.7', 'monthly'],
-    ['/welcome/', '0.6', 'monthly'],
-    ['/dpw/', '0.8', 'monthly'],
-    ['/die-economics/', '0.8', 'monthly'],
     ['/about/', '0.6', 'monthly'],
-    ['/contact/', '0.6', 'monthly'],
-    ['/privacy/', '0.4', 'yearly'],
-    ['/terms/', '0.4', 'yearly'],
 ];
 foreach ($corePages as $p) {
     $emit($p[0], $p[1], $p[2]);
@@ -71,8 +62,10 @@ foreach ($simulators as $s) {
 // 3. Interactive device & GPU demos (/gpu-demo/*.html)
 foreach (glob(__DIR__ . '/gpu-demo/*.html') ?: [] as $demoFile) {
     $bn = basename($demoFile);
-    $path = ($bn === 'index.html') ? '/gpu-demo/' : '/gpu-demo/' . $bn;
-    $emit($path, '0.7', 'monthly');
+    if ($bn === 'index.html' || $bn === 'gpu.html') continue;
+    $head = @file_get_contents($demoFile, false, null, 0, 16384);
+    if ($head === false || stripos($head, 'noindex') !== false) continue;
+    $emit('/gpu-demo/' . $bn, '0.7', 'monthly');
 }
 
 // 4. Unique curated markdown pages under /topics/{slug} that do NOT overlap qa_responses
@@ -97,7 +90,8 @@ try {
     }
     foreach ($mdSlugs as $slug) {
         if (isset($dbSlugs[$slug])) continue; // 301s to /glossary.php?term=$slug
-        if (cfs_is_offtopic_topic_slug($slug)) continue;
+        $mdBody = @file_get_contents(__DIR__ . '/topics/' . $slug . '.md') ?: '';
+        if (cfs_is_low_value_topic($slug, $mdBody, __DIR__ . '/topics')) continue;
         $emit('/topics/' . $slug, '0.7', 'monthly');
     }
     try {
@@ -126,19 +120,19 @@ foreach ($simulators as $s) {
     $skipPhp[ltrim($s, '/') . '.php'] = true;
 }
 $skipPhp['litho.php'] = true;
+// transistor.php is a self-canonical masterclass; /transistor is a separate simulator page.
+unset($skipPhp['transistor.php']);
 
-foreach (glob(__DIR__ . '/*.php') ?: [] as $phpFile) {
-    $bn = basename($phpFile);
-    if (isset($skipPhp[$bn])) continue;
-    if (str_ends_with($bn, 'university.php')) continue;
-    // Fast head read (first 4KB) — only include pages with explicit self-canonical tag
-    $head = @file_get_contents($phpFile, false, null, 0, 4096);
-    if ($head === false) continue;
-    if (strpos($head, 'https://www.chipfoundryservices.com/' . $bn) !== false
-        && stripos($head, 'rel="canonical"') !== false
-        && stripos($head, 'noindex') === false) {
-        $emit('/' . $bn, '0.7', 'monthly');
-    }
+// CURATED (2026-12-19): only an allowlist of the strongest, on-topic, de-duplicated masterclass
+// pages is submitted. The remaining templated pages stay live but are not advertised in the sitemap.
+$allowFile = __DIR__ . '/inc/sitemap_masterclass_allowlist.txt';
+$allow = is_readable($allowFile) ? file($allowFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) : [];
+foreach ($allow as $bn) {
+    $bn = trim($bn);
+    if ($bn === '' || isset($skipPhp[$bn])) continue;
+    if (!preg_match('/^[a-z0-9_-]+\.php$/', $bn)) continue;
+    if (!is_file(__DIR__ . '/' . $bn)) continue;
+    $emit('/' . $bn, '0.7', 'monthly');
 }
 
 echo "</urlset>\n";

@@ -61,7 +61,7 @@
 - **Faster Cycles**: <1 second per cycle target; requires faster gas switching and pumping; would improve throughput 2-3×
 
 **Industry Adoption:**
-- **Logic**: Intel, TSMC, Samsung use ALE for fin reveal, gate recess at 7nm and below; 5-10 ALE steps per device; critical for yield
+- **Logic**: Intel, Foundry B, Samsung use ALE for fin reveal, gate recess at 7nm and below; 5-10 ALE steps per device; critical for yield
 - **DRAM**: SK Hynix, Samsung, Micron use ALE for capacitor contact opening; 18nm DRAM and below; high selectivity essential
 - **3D NAND**: ALE for channel hole etch, slit etch; high aspect ratio challenges; limited adoption; conventional RIE still dominant
 - **Market**: ALE equipment market $500M-1B annually; growing 15-20% per year; driven by advanced node adoption

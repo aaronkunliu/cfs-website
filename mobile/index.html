@@ -1866,7 +1866,7 @@
                 // Dedicated Chip Foundry Services Configuration & Taxonomy
                 var cfsTitle = 'Chip Foundry Services — AI Chip Design & Semiconductor Simulation Tools';
                 var cfsDesc = 'Free tools and lessons for AI chip design, semiconductor process simulation, EUV lithography, 2nm GAAFET, and advanced packaging.';
-                var cfsKeywords = 'GAAFET, Nanosheet, CFET, FinFET, 2nm N2, Intel 18A, TSMC N3P, High-NA EUV, CoWoS, InFO, EMIB, Backside Power BSPDN, PowerVia, Silicon Carbide SiC, GaN HEMTs, BCD Process, MPW Shuttle, Tapeout, PDK, Yield D0';
+                var cfsKeywords = 'GAAFET, Nanosheet, CFET, FinFET, 2nm N2, Intel 18A, Foundry B N3P, High-NA EUV, CoWoS, InFO, EMIB, Backside Power BSPDN, PowerVia, Silicon Carbide SiC, GaN HEMTs, BCD Process, MPW Shuttle, Tapeout, PDK, Yield D0';
 
                 if (titleEl) titleEl.textContent = cfsTitle;
                 if (modelTitleEl) modelTitleEl.textContent = 'Chip Foundry Services';
@@ -2237,7 +2237,7 @@
                          "- **KV Cache Offload**: For long-context models (e.g. 32k to 128k tokens), KV cache consumes tens of gigabytes; high-bandwidth memory prevents pipeline stall during token generation.";
             } else if (q.includes('bspdn') || q.includes('backside') || q.includes('power')) {
                 slug = "beol";
-                answer = "**Backside Power Delivery Networks (BSPDN / Intel PowerVia / TSMC A16)**\n\n" +
+                answer = "**Backside Power Delivery Networks (BSPDN / Intel PowerVia / Foundry B A16)**\n\n" +
                          "Conventional chip design routes both signal wires and power rails through the top Front-End of Line / Back-End of Line (BEOL) metal stack, causing severe IR voltage drop and interconnect routing congestion at 2nm.\n\n" +
                          "- **Decoupled Delivery**: Thick, low-resistance power buses are moved to the wafer backside, delivering VDD and VSS directly through Nano-TSVs.\n" +
                          "- **Performance Gain**: Reduces IR drop by up to 30%, unlocking 10–15% higher clock frequency and ~20% standard cell area compaction.\n" +

@@ -91,7 +91,7 @@
 - **Scalability**: large designs have millions of gates; requires hierarchical approach
 
 **Commercial Adoption:**
-- **Leading-Edge**: Intel, TSMC, Samsung using ML for ECO; internal tools; significant time savings
+- **Leading-Edge**: Intel, Foundry B, Samsung using ML for ECO; internal tools; significant time savings
 - **Fabless**: Qualcomm, NVIDIA, AMD using ML-ECO; reduces time-to-market; competitive advantage
 - **EDA Vendors**: Synopsys, Cadence integrating ML into ECO tools; production-ready
 - **Startups**: several startups developing ML-ECO solutions; niche market

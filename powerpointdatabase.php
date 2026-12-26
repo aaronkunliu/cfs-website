@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>PowerPoint Presentation Data | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS PowerPoint Presentation Data: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Visual presentation data architectures: OpenXML (.pptx) structures, slide trees, and multimodal embeddings.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/powerpointdatabase.php">

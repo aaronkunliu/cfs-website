@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Process and Thread Management | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Process and Thread Management: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. The algorithmic heartbeat of modern operating systems: preemptive multitasking, PCB lifecycle states, hardware context switching, completely fair scheduling (CFS), lockless synchronization, deadlock prevention, and heterogeneous energy-aware orchestration.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/processandthreadmanagement.php">

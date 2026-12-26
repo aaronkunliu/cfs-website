@@ -65,7 +65,7 @@
 - **HBM Packages**: all HBM suppliers (SK Hynix, Samsung, Micron) use micro-bumps; 40-55μm pitch; production since 2015; mature technology
 - **AMD EPYC/Instinct**: chiplet architecture with 2.5D interposer; 45-55μm pitch micro-bumps; production since 2019; high-volume
 - **Intel Ponte Vecchio**: 3D stacking with micro-bumps and hybrid bonding; 40-50μm pitch; production 2022; advanced integration
-- **TSMC CoWoS**: 2.5D packaging service; 40-45μm pitch micro-bumps; used by NVIDIA, AMD, Broadcom; leading foundry offering
+- **Foundry B CoWoS**: 2.5D packaging service; 40-45μm pitch micro-bumps; used by NVIDIA, AMD, Broadcom; leading foundry offering
 
 **Future Developments:**
 - **Finer Pitch**: 20-30μm pitch for higher density; requires advanced lithography and plating; enables >50,000 bumps per die

@@ -22,7 +22,7 @@
 - **Random Network**: solution-deposited CNTs form random network; density 5-50 CNTs/μm²; percolation threshold for conduction; high device-to-device variation; used in thin-film transistors (TFTs) for displays; not suitable for high-performance logic
 - **Aligned Arrays**: CNTs grown or deposited in aligned arrays; spacing 5-20nm; alignment >95% (angle <5°); enables predictable device behavior; methods: aligned CVD growth (electric field, gas flow direction), Langmuir-Blodgett assembly, dielectrophoresis
 - **Deterministic Placement**: pick-and-place individual CNTs using AFM or optical tweezers; position accuracy <10nm; throughput <1 CNT/hour; not scalable; used for research devices
-- **Wafer-Scale Integration**: aligned CNT arrays on full 300mm wafer; density uniformity <10% variation; defect density <1 defect/cm²; demonstrated by MIT, Stanford, and IBM; requires optimized CVD or solution processing; yield >90% for simple circuits
+- **Wafer-Scale Integration**: aligned CNT arrays on full 300mm wafer; density uniformity <10% variation; defect density <1 defect/cm²; demonstrated by MIT, Stanford, and Company C; requires optimized CVD or solution processing; yield >90% for simple circuits
 
 **Device Fabrication:**
 - **Channel Definition**: CNT arrays patterned by lithography and O₂ plasma etch; channel length 10nm-10μm; width defined by number of CNTs (1-100 CNTs per device); CNT spacing 5-20nm determines effective width
@@ -52,7 +52,7 @@
 - **Near-Term (2025-2030)**: niche applications (RF, sensors, flexible electronics) where CNT advantages outweigh integration challenges; limited production volume; specialized fabs
 - **Mid-Term (2030-2035)**: CNTFETs for high-performance logic if metallic CNT and contact resistance challenges solved; hybrid CMOS-CNT integration (CNTs for critical paths, Si for bulk logic); requires wafer-scale synthesis and >99.99% purity
 - **Long-Term (2035+)**: full CNT replacement of Si if all integration challenges solved and cost competitive; enables continued scaling beyond Si limits; requires revolutionary advances in synthesis, placement, and manufacturing
-- **Industry Status**: IBM, MIT, Stanford, and startups (Carbonics, Nantero) developing CNT technology; no production-scale CNT logic as of 2024; Nantero commercializing CNT-based NRAM (non-volatile memory) for embedded applications
+- **Industry Status**: Company C, MIT, Stanford, and startups (Carbonics, Nantero) developing CNT technology; no production-scale CNT logic as of 2024; Nantero commercializing CNT-based NRAM (non-volatile memory) for embedded applications
 
 Carbon nanotube FETs represent **the most promising one-dimensional semiconductor for post-Si electronics — offering 10× higher current density and 3-5× higher mobility through ballistic transport in atomically-perfect carbon cylinders, but facing the brutal reality that 20 years of research have not yet solved the metallic CNT contamination, contact resistance, and wafer-scale integration challenges required to displace the trillion-dollar Si CMOS infrastructure**.
 

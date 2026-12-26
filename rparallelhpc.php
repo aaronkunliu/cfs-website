@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Parallel and High-Performance Computing in R | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Parallel and High-Performance Computing in R: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Parallel and high-performance computing in R: parallel processing (parallel, future, foreach), vectorization optimization, C++ integration (Rcpp), memory profiling, and GPU computing.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/rparallelhpc.php">

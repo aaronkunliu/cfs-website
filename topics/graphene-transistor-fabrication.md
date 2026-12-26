@@ -37,7 +37,7 @@
 - **Substrate Engineering**: graphene on h-BN substrate preserves mobility (>10000 cm²/V·s) but no bandgap; graphene on SiC has small bandgap (0.26 eV) from substrate interaction but limited to SiC substrates
 
 **RF and High-Frequency Performance:**
-- **Cutoff Frequency**: f_T (current gain cutoff) >100 GHz for gate length <100nm; f_max (power gain cutoff) >300 GHz demonstrated; highest f_T = 427 GHz (IBM, 2011) for 40nm gate length; 2-5× higher than Si MOSFET at same gate length
+- **Cutoff Frequency**: f_T (current gain cutoff) >100 GHz for gate length <100nm; f_max (power gain cutoff) >300 GHz demonstrated; highest f_T = 427 GHz (Company C, 2011) for 40nm gate length; 2-5× higher than Si MOSFET at same gate length
 - **Transconductance**: g_m = 0.1-0.5 mS/μm for top-gated devices; limited by low density of states (zero bandgap); 5-10× lower than Si MOSFET; limits voltage gain in amplifiers
 - **Noise Figure**: low-frequency 1/f noise higher than Si (due to charge traps in dielectric); high-frequency noise competitive with Si; noise figure 1-3 dB at 10 GHz; suitable for low-noise amplifiers (LNAs)
 - **Linearity**: ambipolar conduction causes non-linearity; dual-gate or doping suppresses ambipolar branch; third-order intercept point (IP3) competitive with Si; suitable for mixers and power amplifiers
@@ -56,7 +56,7 @@
 
 **Commercialization Status:**
 - **No Digital Logic**: zero bandgap prevents use in digital logic; all attempts to open bandgap degrade mobility; graphene will not replace Si for CPUs, GPUs, or memory
-- **RF Market**: graphene RF transistors in development by IBM, Samsung, and startups; target 5G/6G mmWave applications (28-100 GHz); competes with GaN and InP; cost and reliability challenges remain
+- **RF Market**: graphene RF transistors in development by Company C, Samsung, and startups; target 5G/6G mmWave applications (28-100 GHz); competes with GaN and InP; cost and reliability challenges remain
 - **Niche Applications**: graphene sensors (gas, biosensors), transparent electrodes, and thermal management in production or near-production; leverages graphene's unique properties without requiring transistor turn-off
 - **Timeline**: graphene RF devices may enter production 2025-2030 for niche applications; mainstream adoption unlikely; graphene's role is complementary to Si (RF, sensors, interconnects) rather than replacement
 

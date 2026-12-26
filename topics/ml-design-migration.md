@@ -8,7 +8,7 @@
 
 **Migration Types:**
 - **Node Migration**: 7nm to 5nm, 5nm to 3nm; same foundry; 80-95% automation; 4-8 weeks
-- **Foundry Migration**: TSMC to Samsung, Intel to TSMC; different foundries; 70-85% automation; 8-16 weeks
+- **Foundry Migration**: Foundry B to Samsung, Intel to Foundry B; different foundries; 70-85% automation; 8-16 weeks
 - **IP Migration**: ARM to RISC-V, Synopsys to Cadence libraries; different vendors; 60-80% automation; 12-24 weeks
 - **Process Migration**: bulk to SOI, planar to FinFET; different process technologies; 50-70% automation; 16-32 weeks
 
@@ -91,7 +91,7 @@
 - **Validation**: must validate migrated design thoroughly; timing, power, functionality; time-consuming
 
 **Commercial Adoption:**
-- **Leading-Edge**: Intel, TSMC, Samsung using ML for migration; internal tools; competitive advantage
+- **Leading-Edge**: Intel, Foundry B, Samsung using ML for migration; internal tools; competitive advantage
 - **Fabless**: Qualcomm, NVIDIA, AMD using ML for multi-sourcing; reduces risk; faster time-to-market
 - **EDA Vendors**: Synopsys, Cadence integrating ML; production-ready; growing adoption
 - **Startups**: several startups developing ML migration solutions; niche market

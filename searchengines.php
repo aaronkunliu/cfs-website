@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow">
     <title>Search Engines for Full-Text Retrieval | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Search Engines for Full-Text Retrieval: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Search engines for full-text retrieval: inverted indexes, tokenization, BM25, and Lucene architecture.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/searchengines.php">

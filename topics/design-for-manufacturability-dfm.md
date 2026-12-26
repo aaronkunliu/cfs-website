@@ -15,7 +15,7 @@
 **Lithography-Aware Design:**
 - **Sub-Resolution Features**: at 7nm/5nm, feature sizes (metal pitch 36-48nm) are far below lithography wavelength (193nm ArF); extreme sub-wavelength lithography causes optical proximity effects, corner rounding, and line-end shortening
 - **Optical Proximity Correction (OPC)**: modifies mask shapes to compensate for lithography distortions; adds serifs, hammerheads, and sub-resolution assist features (SRAF); OPC is mandatory but design can help or hinder OPC effectiveness
-- **Restricted Design Rules (RDR)**: limit design to a subset of allowed patterns that are lithography-friendly; unidirectional metal routing, fixed pitch, and limited jog patterns; Intel and TSMC use RDR at 7nm/5nm to improve yield and enable scaling
+- **Restricted Design Rules (RDR)**: limit design to a subset of allowed patterns that are lithography-friendly; unidirectional metal routing, fixed pitch, and limited jog patterns; Intel and Foundry B use RDR at 7nm/5nm to improve yield and enable scaling
 - **Forbidden Patterns**: foundries identify layout patterns that cause systematic yield loss (lithography hotspots, CMP hotspots, etch issues); DFM checking flags these patterns; designers must modify layouts to eliminate forbidden patterns
 
 **DFM Rule Categories:**

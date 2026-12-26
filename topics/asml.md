@@ -266,8 +266,8 @@ Where typical values are:
 
 | Company | Node | EUV Layers |
 |---------|------|------------|
-| TSMC    | N3   | ~20-25     |
-| TSMC    | N2   | ~25-30     |
+| Foundry B    | N3   | ~20-25     |
+| Foundry B    | N2   | ~25-30     |
 | Samsung | 3GAE | ~20+       |
 | Intel   | Intel 4 | ~5-10   |
 | Intel   | Intel 18A | ~20+  |

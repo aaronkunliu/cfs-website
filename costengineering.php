@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-adsense-account" content="ca-pub-9945226907839992">
+<meta name="robots" content="noindex, nofollow">
     <title>Cost Engineering | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Cost Engineering: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Mastering the high-stakes financial physics of semiconductor manufacturing: photomask set NRE amortization, commercial wafer contract pricing across 28nm to 2nm, defect yield learning curves, OSAT advanced packaging costs, automated test equipment (ATE) cost per second, and hyperscale silicon Total Cost of Ownership (TCO).">
     <link rel="canonical" href="https://www.chipfoundryservices.com/costengineering.php">
@@ -637,7 +637,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:600px){.cfs2-ad{padding:0 16px}.cfs2-in{padding:0 16px}.cfs2-brand{font-size:15.5px}.cfs2-brand img{width:30px;height:30px}.cfs2-top{grid-template-columns:1fr 1fr}}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
-</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+</style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -736,7 +736,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 1.2</div>
                 <h3>The Price of a Silicon Dinner Plate</h3>
-                <p>Transistors are manufactured on large circular discs of ultrapure silicon called <strong>Wafers</strong>. A mature 28nm wafer might cost $3,000 from a commercial foundry like TSMC.</p>
+                <p>Transistors are manufactured on large circular discs of ultrapure silicon called <strong>Wafers</strong>. A mature 28nm wafer might cost $3,000 from a commercial foundry like Foundry B.</p>
                 <p>However, a leading-edge 3nm or 2nm wafer using advanced Extreme Ultraviolet (EUV) lithography scanners costs over $20,000 per wafer! Maximizing the number of good chips cut from each wafer is the number one goal of cost engineering.</p>
                 <ul>
                     <li><strong>Wafer Price:</strong> Varies from $1,500 on mature 65nm nodes to $>\$22,000$ on 3nm nodes.</li><li><strong>Foundry Margins:</strong> Leading foundries invest billions in megafabs and charge premiums for cutting-edge density.</li>
@@ -1277,7 +1277,7 @@ html,body{overflow-x:clip}
             <div>
                 <div class="module-num">Module 5.1</div>
                 <h3>Silicon Interposer & CoWoS Cost Physics</h3>
-                <p>In flagship AI GPUs (such as NVIDIA H100/B200), compute dies and High-Bandwidth Memory (HBM3e) stacks are mounted onto a massive passive silicon bridge: the <strong>Silicon Interposer (TSMC CoWoS-S)</strong>.</p>
+                <p>In flagship AI GPUs (such as NVIDIA H100/B200), compute dies and High-Bandwidth Memory (HBM3e) stacks are mounted onto a massive passive silicon bridge: the <strong>Silicon Interposer (Foundry B CoWoS-S)</strong>.</p>
                 <p>Modern interposers exceed 3x the maximum reticle size ($>2,500\text{ mm}^2$)! An interposer that large yields barely 25 to 30 units per 300mm wafer. Defect particles on the interposer waste the entire assembly. Interposer fabrication and bonding adds $300 to $800 to every processor package.</p>
                 <ul>
                     <li><strong>Multi-Reticle Stitching:</strong> Exposing multiple lithography fields seamlessly to create massive interposers.</li><li><strong>Substrate Bottleneck:</strong> Global shortages of advanced packaging substrates set the ceiling on AI industry supply.</li>
@@ -2144,7 +2144,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
-<div class="cfs2-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><footer class="cfs2-ftr">
+<footer class="cfs2-ftr">
   <div class="cfs2-in">
     <div class="cfs2-top">
       <div class="cfs2-about"><a class="cfs2-brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>

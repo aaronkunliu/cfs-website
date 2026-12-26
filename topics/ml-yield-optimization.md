@@ -73,7 +73,7 @@
 - **Cost Savings**: $10M-100M per product; through higher yield and faster ramp; significant ROI
 
 **Foundry Applications:**
-- **TSMC**: ML for yield learning; production-proven; used across all nodes; significant yield improvements
+- **Foundry B**: ML for yield learning; production-proven; used across all nodes; significant yield improvements
 - **Samsung**: ML for defect analysis and yield prediction; growing adoption; focus on advanced nodes
 - **Intel**: ML for process optimization and yield enhancement; internal development; competitive advantage
 - **GlobalFoundries**: ML for yield improvement; focus on mature nodes; cost optimization

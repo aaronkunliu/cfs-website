@@ -8,7 +8,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-adsense-account" content="ca-pub-9945226907839992">
+<meta name="robots" content="noindex, nofollow">
     <title>Iterative Solvers | CFS Masterclasses (Level 1 to Level 7)</title>
     <meta name="description" content="CFS Iterative Solvers: comprehensive 7-level masterclasses and interactive simulation laboratories from Level 1 to Level 7 and distinguished industry fellows. Massive systems are solved using iterative methods: Jacobi, Gauss-Seidel, Conjugate Gradient, GMRES, BiCGSTAB, and Multigrid. Convergence depends on matrix properties, spectrum clustering, scaling, preconditioning, and stopping criteria.">
     <link rel="canonical" href="https://www.chipfoundryservices.com/linearalgebraiterativesolvers.php">
@@ -637,7 +637,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 @media (max-width:600px){.cfs2-ad{padding:0 16px}.cfs2-in{padding:0 16px}.cfs2-brand{font-size:15.5px}.cfs2-brand img{width:30px;height:30px}.cfs2-top{grid-template-columns:1fr 1fr}}
 @media (max-width:420px){.cfs2-top{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
-</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9945226907839992" crossorigin="anonymous"></script><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
+</style><style id="cfs2-hide">header.header,footer.footer,#cfs-sidebar,#cfs-sidebar-toggle{display:none!important}body{padding-left:0!important}</style>
 </head>
 <body>
 <header class="cfs2-hdr" id="cfs2Hdr">
@@ -721,43 +721,43 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 1.1</div>
-                <h3>Axiomatic & Structural Foundations of Stationary Iterative Methods: Jacobi & Gauss-Seidel</h3>
-                <p>At Academic Level 1, Iterative Solvers establishes the foundational vector space axioms, linear operators, and structural invariants governing stationary iterative methods: jacobi & gauss-seidel. In modern mathematical physics, data science, and semiconductor engineering, rigorous first principles ensure self-consistent algebraic closure, preserve geometric subspaces under affine transformations, and establish the formal deductive scaffolding necessary for multidimensional state modeling across high-performance computational architectures.</p>
+                <h3>Matrix Splittings and the Fixed-Point Iteration</h3>
+                <p>Write $A = M - N$ with $M$ cheap to invert, and $A\mathbf{x}=\mathbf{b}$ becomes the fixed-point map $\mathbf{x}=M^{-1}N\mathbf{x}+M^{-1}\mathbf{b}$. Jacobi chooses $M=D$, Gauss–Seidel chooses $M=D+L$, and the error obeys $\mathbf{e}_{k+1}=M^{-1}N\mathbf{e}_k$, so every later result is a statement about the powers of one matrix.</p>
                 <p>Rigorous study of stationary iterative methods, Krylov subspaces, Conjugate Gradient, GMRES, and Multigrid demands examining the underlying linear mappings, basis representations, and subspace decompositions defining this regime. Without formal structural clarity at Level 1, subsequent continuum simulations, circuit solvers, and machine learning models risk severe instability due to unexamined rank deficiency, hidden ill-conditioning, or invalid linearity assumptions across physical systems.</p>
                 <ul>
                     <li><strong>Governing Algebraic Invariants:</strong> The vector space axioms, subspace closure relations, and transformation invariants defining stationary iterative methods: jacobi & gauss-seidel.</li><li><strong>Mathematical Rigor & Bounds:</strong> Exact coordinate formulations, Cauchy-Schwarz inner product limits, and dimensional conservation bounds.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\mathbf{x}_{k+1} = M^{-1}N\mathbf{x}_k + M^{-1}\mathbf{b}$$
+                $$\mathbf{x}_{k+1} = M^{-1}N\mathbf{x}_k + M^{-1}\mathbf{b},\qquad A = M - N$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 1.2</div>
-                <h3>Quantitative Formulations, Operators & Numerical Mechanics of Stationary Iterative Methods: Jacobi & Gauss-Seidel</h3>
-                <p>Translating mathematical theory into predictive computational solutions requires robust matrix algebra, backward-stable factorizations, and high-performance BLAS kernels. This module investigates how stationary iterative methods: jacobi & gauss-seidel is modeled computationally across multi-scale dimensions, evaluating condition numbers, perturbation bounds, and sparse matrix structures under dynamic boundary constraints.</p>
+                <h3>Jacobi and Gauss–Seidel Sweeps: Component Form and Cost</h3>
+                <p>Jacobi updates every unknown from the previous sweep, so all components are independent and parallelize perfectly. Gauss–Seidel, shown here, reuses components already updated in the current sweep at the same cost of about $2\,\mathrm{nnz}(A)$ flops per sweep; for the model Poisson problem $\rho_{GS}=\rho_J^{2}$, which halves the iteration count but imposes an ordering.</p>
                 <p>Modern electronic design automation (EDA) and TCAD platforms translate continuous physical equations into discrete linear systems ($A\mathbf{x} = \mathbf{b}$), coupling sparse finite-volume matrices, Krylov iterative solvers, and GPU-accelerated tensor routines. Enforcing strict numerical stability criteria—such as monitoring condition numbers $\kappa(A)$ and controlling roundoff error propagation—guarantees mathematical fidelity during high-precision device simulations.</p>
                 <ul>
                     <li><strong>Analytical & Operational Mechanics:</strong> Matrix-vector products, subspace projections, and spectral transformations during stationary iterative methods: jacobi & gauss-seidel.</li><li><strong>Computational & Numerical Stability:</strong> Perturbation sensitivity, condition number bounds, and algorithmic convergence in linear solvers.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\mathbf{x}_{k+1} = M^{-1}N\mathbf{x}_k + M^{-1}\mathbf{b}$$
+                $$x_i^{(k+1)}=\frac{1}{a_{ii}}\Big(b_i-\sum_{j<i}a_{ij}x_j^{(k+1)}-\sum_{j>i}a_{ij}x_j^{(k)}\Big)$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 1.3</div>
-                <h3>Semiconductor TCAD, AI & Cleanroom Fab Applications of Stationary Iterative Methods: Jacobi & Gauss-Seidel</h3>
-                <p>In advanced 300mm wafer fabrication, sub-2nm gate-all-around (GAA) nanosheets, and extreme ultraviolet (EUV) photolithography, operationalizing stationary iterative methods: jacobi & gauss-seidel delivers atomic precision. Cleanroom process engineers and device architects deploy these linear algebra principles to solve Poisson-drift-diffusion carrier transport, extract spatial wafer variation signatures, match process chambers, and optimize deep neural networks.</p>
+                <h3>Jacobi Smoothing on Poisson Meshes in Device TCAD</h3>
+                <p>On a uniform mesh of spacing $h$, the five-point stencil for $\nabla^{2}\phi=-\rho/\varepsilon$ gives a matrix on which Jacobi has $\rho(M_J)=\cos(\pi h)$. That is within $0.2\%$ of one at $h=1/64$, so plain Jacobi is far too slow as a solver, yet it damps high-frequency error quickly, which is why it survives as a smoother inside multigrid.</p>
                 <p>From full-chip SPICE circuit simulation to run-to-run (R2R) process control in chemical-mechanical planarization (CMP), integrating stationary iterative methods, Krylov subspaces, Conjugate Gradient, GMRES, and Multigrid into ChipFoundryServices OS guarantees sub-nanometer profile fidelity, optimal power-performance-area (PPA) scaling, and robust manufacturing yield. Through this unified linear algebra architecture, foundry engineering teams transform multidimensional mathematics into deterministic silicon excellence.</p>
                 <ul>
                     <li><strong>Foundry & EDA Tool Integration:</strong> Direct deployment of Level 1 linear algebra operators to SPICE circuit engines, TCAD mesh solvers, and lithography OPC tools.</li><li><strong>Yield & Parametric Control:</strong> Elimination of line edge roughness (LER), threshold voltage mismatch, chamber fingerprint drift, and parasitic RC delay degradation.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\mathbf{x}_{k+1} = M^{-1}N\mathbf{x}_k + M^{-1}\mathbf{b}$$
+                $$\frac{\phi_{i+1,j}+\phi_{i-1,j}+\phi_{i,j+1}+\phi_{i,j-1}-4\phi_{i,j}}{h^{2}}=-\frac{\rho_{i,j}}{\varepsilon}$$
             </div>
         </div>
     </div>
@@ -765,7 +765,7 @@ html,body{overflow-x:clip}
     <div class="lab-card" id="lab_lvl_1">
         <div class="lab-header">
             <div class="lab-tag">⚡ Interactive Laboratory L1</div>
-            <div class="lab-title">Level 1 Interactive Iterative Solver Convergence Lab</div>
+            <div class="lab-title">Level 1 Interactive Lab: Stationary Iteration</div>
             <div class="lab-subtitle">Adjust mathematical parameters to explore real-time vector transformations, matrix conditioning, and dynamic state response under varying stationary iterative methods, Krylov subspaces, Conjugate Gradient, GMRES, and Multigrid conditions.</div>
         </div>
         <div class="lab-content">
@@ -801,26 +801,26 @@ html,body{overflow-x:clip}
     <div class="quiz-section">
         <div class="quiz-header">
             <div class="quiz-tag">🎓 Level 1 Examination</div>
-            <div class="quiz-title">Level 1 Conceptual & Mathematical Rigor Assessment</div>
+            <div class="quiz-title">Level 1 Assessment: Stationary Iteration</div>
         </div>
         <div class="quiz-q-wrap" id="q-linearalgebraiterativesolvers_l1_q1">
-            <div class="quiz-q-text">In Iterative Solvers (Tier 1: Stationary Iterative Methods: Jacobi & Gauss-Seidel), which foundational theorem, algebraic invariant, or structural property fundamentally governs matrix splittings a = m - n and fixed-point iterations?</div>
+            <div class="quiz-q-text">For the model Poisson problem, how is the Gauss–Seidel spectral radius related to the Jacobi spectral radius?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q1', 0)">A) It requires Cholesky factorization $A = LL^{\mathsf{T}}$ to operate on indefinite matrices with negative diagonal pivots.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q1', 1)">B) It computes the explicit matrix inverse $A^{-1}$ directly using Cramer's rule to achieve optimal numerical stability in floating-point solvers.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q1', 2)">C) It factorizes arbitrary rectangular matrices via Singular Value Decomposition ($A = U\Sigma V^{\mathsf{T}}$), where singular values $\sigma_i$ quantify geometric stretch along orthonormal singular vectors, determining rank and pseudoinverse conditioning.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q1', 3)">D) It treats the matrix condition number $\kappa(A)$ as having zero influence on forward error bounds during LU solving.</button>
+                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q1', 0)">A) $\rho_{GS}=\rho_J$, so both need the same number of iterations.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q1', 1)">B) $\rho_{GS}=\rho_J^{2}$, so Gauss–Seidel needs about half as many iterations.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q1', 2)">C) $\rho_{GS}=\sqrt{\rho_J}$, so Gauss–Seidel needs twice as many.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q1', 3)">D) $\rho_{GS}=1-\rho_J$, so the two rates are complementary.</button>
             </div>
             <div class="quiz-explanation" id="exp-linearalgebraiterativesolvers_l1_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-linearalgebraiterativesolvers_l1_q2">
-            <div class="quiz-q-text">Consider the operator formulation and numerical stability of Stationary Iterative Methods: Jacobi & Gauss-Seidel at Level 1. Which mathematical statement is strictly true regarding its equations and algorithmic conditioning?</div>
+            <div class="quiz-q-text">For the Poisson stencil with $\rho(M_J)=\cos(\pi h)$ and $h=1/64$, the Jacobi spectral radius is closest to:</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q2', 0)">A) Perturbation errors in the solution $\Delta \mathbf{x}$ are completely independent of matrix condition number $\kappa(A)$ regardless of machine epsilon.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q2', 1)">B) The mathematical relation $\mathbf{x}_{k+1} = M^{-1}N\mathbf{x}_k + M^{-1}\mathbf{b}$ operates within rigorous numerical bounds, where perturbation sensitivity is bounded by $\frac{\|\Delta \mathbf{x}\|}{\|\mathbf{x}\|} \le \kappa(A) \frac{\|\Delta \mathbf{b}\|}{\|\mathbf{b}\|}$, ensuring stable convergence and robust algebraic invariants.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q2', 2)">C) The formulation $\mathbf{x}_{k+1} = M^{-1}N\mathbf{x}_k + M^{-1}\mathbf{b}$ violates inner product symmetry whenever evaluated across orthogonal Euclidean coordinate frames.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q2', 3)">D) Solving the normal equations $A^{\mathsf{T}}A\mathbf{x} = A^{\mathsf{T}}\mathbf{b}$ maintains superior numerical conditioning over QR factorization on ill-conditioned systems.</button>
+                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q2', 0)">A) $0.5000$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q2', 1)">B) $0.9500$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q2', 2)">C) $1.0012$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q2', 3)">D) $0.9988$.</button>
             </div>
             <div class="quiz-explanation" id="exp-linearalgebraiterativesolvers_l1_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-linearalgebraiterativesolvers_l1_q3">
-            <div class="quiz-q-text">In high-volume semiconductor manufacturing, sub-2nm GAA nanosheet design, or AI wafer metrology, how is Stationary Iterative Methods: Jacobi & Gauss-Seidel directly applied in ChipFoundryServices OS?</div>
+            <div class="quiz-q-text">Why is Jacobi, despite its slow asymptotic rate, still used as a smoother inside multigrid?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q3', 0)">A) Foundry engineers and computational scientists deploy stationary iterative methods: jacobi & gauss-seidel within ChipFoundryServices OS to solve multi-scale TCAD mesh equations, decompose multivariate wafer metrology signatures into principal orthogonal modes, and accelerate tensor neural-network training for sub-nanometer yield optimization.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q3', 1)">B) It is used strictly as a cosmetic visual report without any coupling to TCAD field solvers or fab equipment logs.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q3', 2)">C) It replaces empirical cleanroom defect inspection with uncalibrated random scalar noise generators.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q3', 3)">D) It restricts process run-to-run control models to 1D scalar lookups, completely discarding spatial wafer covariance structure.</button>
+                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q3', 0)">A) It damps high-frequency error quickly, and each update is independent, so it parallelizes.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q3', 1)">B) Its spectral radius falls below $0.5$ on fine meshes.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q3', 2)">C) It converges in a single step on diagonally dominant matrices.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l1_q3', 3)">D) It needs no diagonal entries of the matrix.</button>
             </div>
             <div class="quiz-explanation" id="exp-linearalgebraiterativesolvers_l1_q3"></div>
         </div>
@@ -856,43 +856,43 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 2.1</div>
-                <h3>Axiomatic & Structural Foundations of Convergence Criterion for Stationary Methods</h3>
-                <p>At Academic Level 2, Iterative Solvers establishes the foundational vector space axioms, linear operators, and structural invariants governing convergence criterion for stationary methods. In modern mathematical physics, data science, and semiconductor engineering, rigorous first principles ensure self-consistent algebraic closure, preserve geometric subspaces under affine transformations, and establish the formal deductive scaffolding necessary for multidimensional state modeling across high-performance computational architectures.</p>
+                <h3>The Spectral Radius Convergence Theorem</h3>
+                <p>A stationary iteration converges from every starting vector exactly when the spectral radius of $G=M^{-1}N$ is below one. The norm $\|G\|$ may exceed one for a few steps, but $\|G^{k}\|^{1/k}\to\rho(G)$, so the spectral radius governs the long-run behavior.</p>
                 <p>Rigorous study of stationary iterative methods, Krylov subspaces, Conjugate Gradient, GMRES, and Multigrid demands examining the underlying linear mappings, basis representations, and subspace decompositions defining this regime. Without formal structural clarity at Level 2, subsequent continuum simulations, circuit solvers, and machine learning models risk severe instability due to unexamined rank deficiency, hidden ill-conditioning, or invalid linearity assumptions across physical systems.</p>
                 <ul>
                     <li><strong>Governing Algebraic Invariants:</strong> The vector space axioms, subspace closure relations, and transformation invariants defining convergence criterion for stationary methods.</li><li><strong>Mathematical Rigor & Bounds:</strong> Exact coordinate formulations, Cauchy-Schwarz inner product limits, and dimensional conservation bounds.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\rho(M^{-1}N) < 1 \iff \text{Convergence}$$
+                $$\rho(G)<1\iff\lim_{k\to\infty}G^{k}=0,\qquad G=M^{-1}N$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 2.2</div>
-                <h3>Quantitative Formulations, Operators & Numerical Mechanics of Convergence Criterion for Stationary Methods</h3>
-                <p>Translating mathematical theory into predictive computational solutions requires robust matrix algebra, backward-stable factorizations, and high-performance BLAS kernels. This module investigates how convergence criterion for stationary methods is modeled computationally across multi-scale dimensions, evaluating condition numbers, perturbation bounds, and sparse matrix structures under dynamic boundary constraints.</p>
+                <h3>Asymptotic Rate and Iteration Counts</h3>
+                <p>Since $\mathbf{e}_k=G^{k}\mathbf{e}_0$, reducing the error by a factor $\varepsilon$ takes roughly $\ln\varepsilon/\ln\rho(G)$ iterations. With $\varepsilon=10^{-6}$ this is about 85 iterations at $\rho=0.85$ but about 1,375 at $\rho=0.99$, which is why the spectral radius, not the cost per sweep, decides practicality.</p>
                 <p>Modern electronic design automation (EDA) and TCAD platforms translate continuous physical equations into discrete linear systems ($A\mathbf{x} = \mathbf{b}$), coupling sparse finite-volume matrices, Krylov iterative solvers, and GPU-accelerated tensor routines. Enforcing strict numerical stability criteria—such as monitoring condition numbers $\kappa(A)$ and controlling roundoff error propagation—guarantees mathematical fidelity during high-precision device simulations.</p>
                 <ul>
                     <li><strong>Analytical & Operational Mechanics:</strong> Matrix-vector products, subspace projections, and spectral transformations during convergence criterion for stationary methods.</li><li><strong>Computational & Numerical Stability:</strong> Perturbation sensitivity, condition number bounds, and algorithmic convergence in linear solvers.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\rho(M^{-1}N) < 1 \iff \text{Convergence}$$
+                $$k\ \ge\ \frac{\ln\varepsilon}{\ln\rho(G)}$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 2.3</div>
-                <h3>Semiconductor TCAD, AI & Cleanroom Fab Applications of Convergence Criterion for Stationary Methods</h3>
-                <p>In advanced 300mm wafer fabrication, sub-2nm gate-all-around (GAA) nanosheets, and extreme ultraviolet (EUV) photolithography, operationalizing convergence criterion for stationary methods delivers atomic precision. Cleanroom process engineers and device architects deploy these linear algebra principles to solve Poisson-drift-diffusion carrier transport, extract spatial wafer variation signatures, match process chambers, and optimize deep neural networks.</p>
+                <h3>Residual Stopping Tests and the Condition Number in TCAD</h3>
+                <p>Device simulators stop on the residual because the error is unknown. The two are linked by $\|\mathbf{e}_k\|/\|\mathbf{x}\|\le\kappa(A)\,\|\mathbf{r}_k\|/\|\mathbf{b}\|$, so a tolerance of $10^{-6}$ on a matrix with $\kappa=10^{4}$ guarantees only a relative error near $10^{-2}$.</p>
                 <p>From full-chip SPICE circuit simulation to run-to-run (R2R) process control in chemical-mechanical planarization (CMP), integrating stationary iterative methods, Krylov subspaces, Conjugate Gradient, GMRES, and Multigrid into ChipFoundryServices OS guarantees sub-nanometer profile fidelity, optimal power-performance-area (PPA) scaling, and robust manufacturing yield. Through this unified linear algebra architecture, foundry engineering teams transform multidimensional mathematics into deterministic silicon excellence.</p>
                 <ul>
                     <li><strong>Foundry & EDA Tool Integration:</strong> Direct deployment of Level 2 linear algebra operators to SPICE circuit engines, TCAD mesh solvers, and lithography OPC tools.</li><li><strong>Yield & Parametric Control:</strong> Elimination of line edge roughness (LER), threshold voltage mismatch, chamber fingerprint drift, and parasitic RC delay degradation.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\rho(M^{-1}N) < 1 \iff \text{Convergence}$$
+                $$\frac{\|\mathbf{r}_k\|_2}{\|\mathbf{b}\|_2}\le\mathrm{tol}\ \Longrightarrow\ \frac{\|\mathbf{e}_k\|_2}{\|\mathbf{x}\|_2}\le\kappa(A)\,\mathrm{tol}$$
             </div>
         </div>
     </div>
@@ -900,7 +900,7 @@ html,body{overflow-x:clip}
     <div class="lab-card" id="lab_lvl_2">
         <div class="lab-header">
             <div class="lab-tag">⚡ Interactive Laboratory L2</div>
-            <div class="lab-title">Level 2 Interactive Iterative Solver Convergence Lab</div>
+            <div class="lab-title">Level 2 Interactive Lab: Spectral Radius and Tolerance</div>
             <div class="lab-subtitle">Adjust mathematical parameters to explore real-time vector transformations, matrix conditioning, and dynamic state response under varying stationary iterative methods, Krylov subspaces, Conjugate Gradient, GMRES, and Multigrid conditions.</div>
         </div>
         <div class="lab-content">
@@ -936,26 +936,26 @@ html,body{overflow-x:clip}
     <div class="quiz-section">
         <div class="quiz-header">
             <div class="quiz-tag">🎓 Level 2 Examination</div>
-            <div class="quiz-title">Level 2 Conceptual & Mathematical Rigor Assessment</div>
+            <div class="quiz-title">Level 2 Assessment: Spectral Radius and Tolerance</div>
         </div>
         <div class="quiz-q-wrap" id="q-linearalgebraiterativesolvers_l2_q1">
-            <div class="quiz-q-text">In Iterative Solvers (Tier 2: Convergence Criterion for Stationary Methods), which foundational theorem, algebraic invariant, or structural property fundamentally governs spectral radius of iteration matrix must be strictly less than 1?</div>
+            <div class="quiz-q-text">A stationary iteration with matrix $G=M^{-1}N$ converges from every starting vector exactly when:</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q1', 0)">A) It requires Cholesky factorization $A = LL^{\mathsf{T}}$ to operate on indefinite matrices with negative diagonal pivots.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q1', 1)">B) It computes the explicit matrix inverse $A^{-1}$ directly using Cramer's rule to achieve optimal numerical stability in floating-point solvers.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q1', 2)">C) It treats the matrix condition number $\kappa(A)$ as having zero influence on forward error bounds during LU solving.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q1', 3)">D) It factorizes arbitrary rectangular matrices via Singular Value Decomposition ($A = U\Sigma V^{\mathsf{T}}$), where singular values $\sigma_i$ quantify geometric stretch along orthonormal singular vectors, determining rank and pseudoinverse conditioning.</button>
+                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q1', 0)">A) $\det(G)<1$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q1', 1)">B) every entry of $G$ has magnitude below one.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q1', 2)">C) $\rho(G)<1$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q1', 3)">D) $\|G\|_2\ge1$ at the first step.</button>
             </div>
             <div class="quiz-explanation" id="exp-linearalgebraiterativesolvers_l2_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-linearalgebraiterativesolvers_l2_q2">
-            <div class="quiz-q-text">Consider the operator formulation and numerical stability of Convergence Criterion for Stationary Methods at Level 2. Which mathematical statement is strictly true regarding its equations and algorithmic conditioning?</div>
+            <div class="quiz-q-text">The error must fall by a factor $10^{-6}$ and $\rho(G)=0.99$. About how many iterations are needed?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q2', 0)">A) Perturbation errors in the solution $\Delta \mathbf{x}$ are completely independent of matrix condition number $\kappa(A)$ regardless of machine epsilon.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q2', 1)">B) The mathematical relation $\rho(M^{-1}N) &lt; 1 \iff \text{Convergence}$ operates within rigorous numerical bounds, where perturbation sensitivity is bounded by $\frac{\|\Delta \mathbf{x}\|}{\|\mathbf{x}\|} \le \kappa(A) \frac{\|\Delta \mathbf{b}\|}{\|\mathbf{b}\|}$, ensuring stable convergence and robust algebraic invariants.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q2', 2)">C) The formulation $\rho(M^{-1}N) &lt; 1 \iff \text{Convergence}$ violates inner product symmetry whenever evaluated across orthogonal Euclidean coordinate frames.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q2', 3)">D) Solving the normal equations $A^{\mathsf{T}}A\mathbf{x} = A^{\mathsf{T}}\mathbf{b}$ maintains superior numerical conditioning over QR factorization on ill-conditioned systems.</button>
+                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q2', 0)">A) About $14$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q2', 1)">B) About $138$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q2', 2)">C) About $85$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q2', 3)">D) About $1{,}375$.</button>
             </div>
             <div class="quiz-explanation" id="exp-linearalgebraiterativesolvers_l2_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-linearalgebraiterativesolvers_l2_q3">
-            <div class="quiz-q-text">In high-volume semiconductor manufacturing, sub-2nm GAA nanosheet design, or AI wafer metrology, how is Convergence Criterion for Stationary Methods directly applied in ChipFoundryServices OS?</div>
+            <div class="quiz-q-text">A solver stops when $\|\mathbf r_k\|/\|\mathbf b\|\le10^{-8}$ and $\kappa(A)=10^{5}$. The guaranteed bound on the relative error is:</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q3', 0)">A) Foundry engineers and computational scientists deploy convergence criterion for stationary methods within ChipFoundryServices OS to solve multi-scale TCAD mesh equations, decompose multivariate wafer metrology signatures into principal orthogonal modes, and accelerate tensor neural-network training for sub-nanometer yield optimization.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q3', 1)">B) It is used strictly as a cosmetic visual report without any coupling to TCAD field solvers or fab equipment logs.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q3', 2)">C) It replaces empirical cleanroom defect inspection with uncalibrated random scalar noise generators.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q3', 3)">D) It restricts process run-to-run control models to 1D scalar lookups, completely discarding spatial wafer covariance structure.</button>
+                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q3', 0)">A) $10^{-3}$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q3', 1)">B) $10^{-8}$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q3', 2)">C) $10^{-13}$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l2_q3', 3)">D) $10^{-5}$.</button>
             </div>
             <div class="quiz-explanation" id="exp-linearalgebraiterativesolvers_l2_q3"></div>
         </div>
@@ -991,43 +991,43 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.1</div>
-                <h3>Axiomatic & Structural Foundations of Successive Over-Relaxation (SOR)</h3>
-                <p>At Academic Level 3, Iterative Solvers establishes the foundational vector space axioms, linear operators, and structural invariants governing successive over-relaxation (sor). In modern mathematical physics, data science, and semiconductor engineering, rigorous first principles ensure self-consistent algebraic closure, preserve geometric subspaces under affine transformations, and establish the formal deductive scaffolding necessary for multidimensional state modeling across high-performance computational architectures.</p>
+                <h3>SOR as a Weighted Gauss–Seidel Step</h3>
+                <p>SOR blends the old value with the Gauss–Seidel value through a relaxation factor $\omega$. Setting $\omega=1$ recovers Gauss–Seidel, $\omega<1$ under-relaxes (useful for stiff nonlinear couplings), and $\omega>1$ over-relaxes to extrapolate along the update direction.</p>
                 <p>Rigorous study of stationary iterative methods, Krylov subspaces, Conjugate Gradient, GMRES, and Multigrid demands examining the underlying linear mappings, basis representations, and subspace decompositions defining this regime. Without formal structural clarity at Level 3, subsequent continuum simulations, circuit solvers, and machine learning models risk severe instability due to unexamined rank deficiency, hidden ill-conditioning, or invalid linearity assumptions across physical systems.</p>
                 <ul>
                     <li><strong>Governing Algebraic Invariants:</strong> The vector space axioms, subspace closure relations, and transformation invariants defining successive over-relaxation (sor).</li><li><strong>Mathematical Rigor & Bounds:</strong> Exact coordinate formulations, Cauchy-Schwarz inner product limits, and dimensional conservation bounds.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\mathbf{x}_{k+1} = (D + \omega L)^{-1}((1 - \omega)D - \omega U)\mathbf{x}_k + \omega(D + \omega L)^{-1}\mathbf{b}$$
+                $$x_i^{(k+1)}=(1-\omega)x_i^{(k)}+\frac{\omega}{a_{ii}}\Big(b_i-\sum_{j<i}a_{ij}x_j^{(k+1)}-\sum_{j>i}a_{ij}x_j^{(k)}\Big)$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.2</div>
-                <h3>Quantitative Formulations, Operators & Numerical Mechanics of Successive Over-Relaxation (SOR)</h3>
-                <p>Translating mathematical theory into predictive computational solutions requires robust matrix algebra, backward-stable factorizations, and high-performance BLAS kernels. This module investigates how successive over-relaxation (sor) is modeled computationally across multi-scale dimensions, evaluating condition numbers, perturbation bounds, and sparse matrix structures under dynamic boundary constraints.</p>
+                <h3>The SOR Iteration Matrix and the Range 0 &lt; ω &lt; 2</h3>
+                <p>Collecting terms gives the iteration matrix $G_\omega$. Kahan's bound $\rho(G_\omega)\ge|\omega-1|$ forces divergence outside $0<\omega<2$, and the Ostrowski–Reich theorem shows convergence on the whole interval when $A$ is symmetric positive definite.</p>
                 <p>Modern electronic design automation (EDA) and TCAD platforms translate continuous physical equations into discrete linear systems ($A\mathbf{x} = \mathbf{b}$), coupling sparse finite-volume matrices, Krylov iterative solvers, and GPU-accelerated tensor routines. Enforcing strict numerical stability criteria—such as monitoring condition numbers $\kappa(A)$ and controlling roundoff error propagation—guarantees mathematical fidelity during high-precision device simulations.</p>
                 <ul>
                     <li><strong>Analytical & Operational Mechanics:</strong> Matrix-vector products, subspace projections, and spectral transformations during successive over-relaxation (sor).</li><li><strong>Computational & Numerical Stability:</strong> Perturbation sensitivity, condition number bounds, and algorithmic convergence in linear solvers.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\mathbf{x}_{k+1} = (D + \omega L)^{-1}((1 - \omega)D - \omega U)\mathbf{x}_k + \omega(D + \omega L)^{-1}\mathbf{b}$$
+                $$G_\omega=(D+\omega L)^{-1}\big((1-\omega)D-\omega U\big),\qquad \rho(G_\omega)\ge|\omega-1|$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 3.3</div>
-                <h3>Semiconductor TCAD, AI & Cleanroom Fab Applications of Successive Over-Relaxation (SOR)</h3>
-                <p>In advanced 300mm wafer fabrication, sub-2nm gate-all-around (GAA) nanosheets, and extreme ultraviolet (EUV) photolithography, operationalizing successive over-relaxation (sor) delivers atomic precision. Cleanroom process engineers and device architects deploy these linear algebra principles to solve Poisson-drift-diffusion carrier transport, extract spatial wafer variation signatures, match process chambers, and optimize deep neural networks.</p>
+                <h3>Optimal Relaxation Factor for Poisson Problems</h3>
+                <p>For consistently ordered matrices such as the Poisson stencil, the best factor follows from the Jacobi spectral radius. With $\rho(M_J)=\cos(\pi h)$ and $h=1/64$, $\omega_{\mathrm{opt}}\approx1.91$ and $\rho(G_\omega)=\omega_{\mathrm{opt}}-1\approx0.91$, against $0.9988$ for Jacobi and $0.9976$ for Gauss–Seidel.</p>
                 <p>From full-chip SPICE circuit simulation to run-to-run (R2R) process control in chemical-mechanical planarization (CMP), integrating stationary iterative methods, Krylov subspaces, Conjugate Gradient, GMRES, and Multigrid into ChipFoundryServices OS guarantees sub-nanometer profile fidelity, optimal power-performance-area (PPA) scaling, and robust manufacturing yield. Through this unified linear algebra architecture, foundry engineering teams transform multidimensional mathematics into deterministic silicon excellence.</p>
                 <ul>
                     <li><strong>Foundry & EDA Tool Integration:</strong> Direct deployment of Level 3 linear algebra operators to SPICE circuit engines, TCAD mesh solvers, and lithography OPC tools.</li><li><strong>Yield & Parametric Control:</strong> Elimination of line edge roughness (LER), threshold voltage mismatch, chamber fingerprint drift, and parasitic RC delay degradation.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\mathbf{x}_{k+1} = (D + \omega L)^{-1}((1 - \omega)D - \omega U)\mathbf{x}_k + \omega(D + \omega L)^{-1}\mathbf{b}$$
+                $$\omega_{\mathrm{opt}}=\frac{2}{1+\sqrt{1-\rho(M_J)^{2}}}$$
             </div>
         </div>
     </div>
@@ -1035,7 +1035,7 @@ html,body{overflow-x:clip}
     <div class="lab-card" id="lab_lvl_3">
         <div class="lab-header">
             <div class="lab-tag">⚡ Interactive Laboratory L3</div>
-            <div class="lab-title">Level 3 Interactive Iterative Solver Convergence Lab</div>
+            <div class="lab-title">Level 3 Interactive Lab: Relaxation Factor Tuning</div>
             <div class="lab-subtitle">Adjust mathematical parameters to explore real-time vector transformations, matrix conditioning, and dynamic state response under varying stationary iterative methods, Krylov subspaces, Conjugate Gradient, GMRES, and Multigrid conditions.</div>
         </div>
         <div class="lab-content">
@@ -1071,26 +1071,26 @@ html,body{overflow-x:clip}
     <div class="quiz-section">
         <div class="quiz-header">
             <div class="quiz-tag">🎓 Level 3 Examination</div>
-            <div class="quiz-title">Level 3 Conceptual & Mathematical Rigor Assessment</div>
+            <div class="quiz-title">Level 3 Assessment: Relaxation Factor Tuning</div>
         </div>
         <div class="quiz-q-wrap" id="q-linearalgebraiterativesolvers_l3_q1">
-            <div class="quiz-q-text">In Iterative Solvers (Tier 3: Successive Over-Relaxation (SOR)), which foundational theorem, algebraic invariant, or structural property fundamentally governs accelerating gauss-seidel convergence via relaxation parameter omega in (1, 2)?</div>
+            <div class="quiz-q-text">In SOR with $\omega=1.5$, the old component is $x_i^{(k)}=1.0$ and the Gauss–Seidel value is $2.0$. The new component is:</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q1', 0)">A) It requires Cholesky factorization $A = LL^{\mathsf{T}}$ to operate on indefinite matrices with negative diagonal pivots.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q1', 1)">B) It computes the explicit matrix inverse $A^{-1}$ directly using Cramer's rule to achieve optimal numerical stability in floating-point solvers.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q1', 2)">C) It treats the matrix condition number $\kappa(A)$ as having zero influence on forward error bounds during LU solving.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q1', 3)">D) It factorizes arbitrary rectangular matrices via Singular Value Decomposition ($A = U\Sigma V^{\mathsf{T}}$), where singular values $\sigma_i$ quantify geometric stretch along orthonormal singular vectors, determining rank and pseudoinverse conditioning.</button>
+                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q1', 0)">A) $2.0$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q1', 1)">B) $1.5$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q1', 2)">C) $2.5$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q1', 3)">D) $3.0$.</button>
             </div>
             <div class="quiz-explanation" id="exp-linearalgebraiterativesolvers_l3_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-linearalgebraiterativesolvers_l3_q2">
-            <div class="quiz-q-text">Consider the operator formulation and numerical stability of Successive Over-Relaxation (SOR) at Level 3. Which mathematical statement is strictly true regarding its equations and algorithmic conditioning?</div>
+            <div class="quiz-q-text">For which relaxation factors does SOR diverge for every matrix?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q2', 0)">A) Perturbation errors in the solution $\Delta \mathbf{x}$ are completely independent of matrix condition number $\kappa(A)$ regardless of machine epsilon.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q2', 1)">B) The formulation $\mathbf{x}_{k+1} = (D + \omega L)^{-1}((1 - \omega)D - \omega U)\mathbf{x}_k + \omega(D + \omega L)^{-1}\mathbf{b}$ violates inner product symmetry whenever evaluated across orthogonal Euclidean coordinate frames.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q2', 2)">C) The mathematical relation $\mathbf{x}_{k+1} = (D + \omega L)^{-1}((1 - \omega)D - \omega U)\mathbf{x}_k + \omega(D + \omega L)^{-1}\mathbf{b}$ operates within rigorous numerical bounds, where perturbation sensitivity is bounded by $\frac{\|\Delta \mathbf{x}\|}{\|\mathbf{x}\|} \le \kappa(A) \frac{\|\Delta \mathbf{b}\|}{\|\mathbf{b}\|}$, ensuring stable convergence and robust algebraic invariants.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q2', 3)">D) Solving the normal equations $A^{\mathsf{T}}A\mathbf{x} = A^{\mathsf{T}}\mathbf{b}$ maintains superior numerical conditioning over QR factorization on ill-conditioned systems.</button>
+                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q2', 0)">A) $\omega\le0$ or $\omega\ge2$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q2', 1)">B) $\omega<1$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q2', 2)">C) $\omega>1$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q2', 3)">D) only $\omega=1$.</button>
             </div>
             <div class="quiz-explanation" id="exp-linearalgebraiterativesolvers_l3_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-linearalgebraiterativesolvers_l3_q3">
-            <div class="quiz-q-text">In high-volume semiconductor manufacturing, sub-2nm GAA nanosheet design, or AI wafer metrology, how is Successive Over-Relaxation (SOR) directly applied in ChipFoundryServices OS?</div>
+            <div class="quiz-q-text">For the Poisson stencil with $h=1/64$ and $\rho(M_J)=\cos(\pi h)$, the optimal relaxation factor is about:</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q3', 0)">A) Foundry engineers and computational scientists deploy successive over-relaxation (sor) within ChipFoundryServices OS to solve multi-scale TCAD mesh equations, decompose multivariate wafer metrology signatures into principal orthogonal modes, and accelerate tensor neural-network training for sub-nanometer yield optimization.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q3', 1)">B) It is used strictly as a cosmetic visual report without any coupling to TCAD field solvers or fab equipment logs.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q3', 2)">C) It replaces empirical cleanroom defect inspection with uncalibrated random scalar noise generators.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q3', 3)">D) It restricts process run-to-run control models to 1D scalar lookups, completely discarding spatial wafer covariance structure.</button>
+                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q3', 0)">A) $1.00$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q3', 1)">B) $1.50$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q3', 2)">C) $1.99$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l3_q3', 3)">D) $1.91$.</button>
             </div>
             <div class="quiz-explanation" id="exp-linearalgebraiterativesolvers_l3_q3"></div>
         </div>
@@ -1126,43 +1126,43 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 4.1</div>
-                <h3>Axiomatic & Structural Foundations of Krylov Subspaces</h3>
-                <p>At Academic Level 4, Iterative Solvers establishes the foundational vector space axioms, linear operators, and structural invariants governing krylov subspaces. In modern mathematical physics, data science, and semiconductor engineering, rigorous first principles ensure self-consistent algebraic closure, preserve geometric subspaces under affine transformations, and establish the formal deductive scaffolding necessary for multidimensional state modeling across high-performance computational architectures.</p>
+                <h3>Krylov Subspaces and the Polynomial View</h3>
+                <p>The Krylov subspace collects everything reachable from the initial residual by repeated multiplication with $A$, so every iterate has the form $\mathbf{x}_0+p_{m-1}(A)\mathbf{r}_0$ for a polynomial $p_{m-1}$ of degree below $m$. Krylov methods differ only in how they choose that polynomial.</p>
                 <p>Rigorous study of stationary iterative methods, Krylov subspaces, Conjugate Gradient, GMRES, and Multigrid demands examining the underlying linear mappings, basis representations, and subspace decompositions defining this regime. Without formal structural clarity at Level 4, subsequent continuum simulations, circuit solvers, and machine learning models risk severe instability due to unexamined rank deficiency, hidden ill-conditioning, or invalid linearity assumptions across physical systems.</p>
                 <ul>
                     <li><strong>Governing Algebraic Invariants:</strong> The vector space axioms, subspace closure relations, and transformation invariants defining krylov subspaces.</li><li><strong>Mathematical Rigor & Bounds:</strong> Exact coordinate formulations, Cauchy-Schwarz inner product limits, and dimensional conservation bounds.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\mathcal{K}_m(A, \mathbf{r}_0) = \operatorname{span}\{\mathbf{r}_0, A\mathbf{r}_0, A^2\mathbf{r}_0, \dots, A^{m-1}\mathbf{r}_0\}$$
+                $$\mathcal{K}_m(A,\mathbf{r}_0)=\operatorname{span}\{\mathbf{r}_0,A\mathbf{r}_0,A^{2}\mathbf{r}_0,\ldots,A^{m-1}\mathbf{r}_0\}$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 4.2</div>
-                <h3>Quantitative Formulations, Operators & Numerical Mechanics of Krylov Subspaces</h3>
-                <p>Translating mathematical theory into predictive computational solutions requires robust matrix algebra, backward-stable factorizations, and high-performance BLAS kernels. This module investigates how krylov subspaces is modeled computationally across multi-scale dimensions, evaluating condition numbers, perturbation bounds, and sparse matrix structures under dynamic boundary constraints.</p>
+                <h3>Arnoldi and Lanczos: The Hessenberg Relation</h3>
+                <p>Arnoldi builds an orthonormal basis $V_m$ of the Krylov space by Gram–Schmidt, and its coefficients form an upper Hessenberg matrix $\bar H_m$ of size $(m+1)\times m$. For symmetric $A$ that matrix is tridiagonal, which is the Lanczos process and the reason CG needs only short recurrences.</p>
                 <p>Modern electronic design automation (EDA) and TCAD platforms translate continuous physical equations into discrete linear systems ($A\mathbf{x} = \mathbf{b}$), coupling sparse finite-volume matrices, Krylov iterative solvers, and GPU-accelerated tensor routines. Enforcing strict numerical stability criteria—such as monitoring condition numbers $\kappa(A)$ and controlling roundoff error propagation—guarantees mathematical fidelity during high-precision device simulations.</p>
                 <ul>
                     <li><strong>Analytical & Operational Mechanics:</strong> Matrix-vector products, subspace projections, and spectral transformations during krylov subspaces.</li><li><strong>Computational & Numerical Stability:</strong> Perturbation sensitivity, condition number bounds, and algorithmic convergence in linear solvers.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\mathcal{K}_m(A, \mathbf{r}_0) = \operatorname{span}\{\mathbf{r}_0, A\mathbf{r}_0, A^2\mathbf{r}_0, \dots, A^{m-1}\mathbf{r}_0\}$$
+                $$AV_m=V_{m+1}\bar{H}_m,\qquad V_m^{\mathsf{T}}V_m=I_m$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 4.3</div>
-                <h3>Semiconductor TCAD, AI & Cleanroom Fab Applications of Krylov Subspaces</h3>
-                <p>In advanced 300mm wafer fabrication, sub-2nm gate-all-around (GAA) nanosheets, and extreme ultraviolet (EUV) photolithography, operationalizing krylov subspaces delivers atomic precision. Cleanroom process engineers and device architects deploy these linear algebra principles to solve Poisson-drift-diffusion carrier transport, extract spatial wafer variation signatures, match process chambers, and optimize deep neural networks.</p>
+                <h3>ILU Preconditioning of Sparse Device Matrices</h3>
+                <p>Device matrices are poorly conditioned, so the Krylov method is applied to a preconditioned system. An incomplete factorization such as ILU(0) keeps the sparsity pattern of $A$ and gives $M\approx A$, so $M^{-1}A$ has eigenvalues clustered near one and a good polynomial is found in far fewer steps.</p>
                 <p>From full-chip SPICE circuit simulation to run-to-run (R2R) process control in chemical-mechanical planarization (CMP), integrating stationary iterative methods, Krylov subspaces, Conjugate Gradient, GMRES, and Multigrid into ChipFoundryServices OS guarantees sub-nanometer profile fidelity, optimal power-performance-area (PPA) scaling, and robust manufacturing yield. Through this unified linear algebra architecture, foundry engineering teams transform multidimensional mathematics into deterministic silicon excellence.</p>
                 <ul>
                     <li><strong>Foundry & EDA Tool Integration:</strong> Direct deployment of Level 4 linear algebra operators to SPICE circuit engines, TCAD mesh solvers, and lithography OPC tools.</li><li><strong>Yield & Parametric Control:</strong> Elimination of line edge roughness (LER), threshold voltage mismatch, chamber fingerprint drift, and parasitic RC delay degradation.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\mathcal{K}_m(A, \mathbf{r}_0) = \operatorname{span}\{\mathbf{r}_0, A\mathbf{r}_0, A^2\mathbf{r}_0, \dots, A^{m-1}\mathbf{r}_0\}$$
+                $$M^{-1}A\,\mathbf{x}=M^{-1}\mathbf{b},\qquad M=\tilde{L}\tilde{U}\approx A$$
             </div>
         </div>
     </div>
@@ -1170,7 +1170,7 @@ html,body{overflow-x:clip}
     <div class="lab-card" id="lab_lvl_4">
         <div class="lab-header">
             <div class="lab-tag">⚡ Interactive Laboratory L4</div>
-            <div class="lab-title">Level 4 Interactive Iterative Solver Convergence Lab</div>
+            <div class="lab-title">Level 4 Interactive Lab: Krylov Convergence</div>
             <div class="lab-subtitle">Adjust mathematical parameters to explore real-time vector transformations, matrix conditioning, and dynamic state response under varying stationary iterative methods, Krylov subspaces, Conjugate Gradient, GMRES, and Multigrid conditions.</div>
         </div>
         <div class="lab-content">
@@ -1206,26 +1206,26 @@ html,body{overflow-x:clip}
     <div class="quiz-section">
         <div class="quiz-header">
             <div class="quiz-tag">🎓 Level 4 Examination</div>
-            <div class="quiz-title">Level 4 Conceptual & Mathematical Rigor Assessment</div>
+            <div class="quiz-title">Level 4 Assessment: Krylov Convergence</div>
         </div>
         <div class="quiz-q-wrap" id="q-linearalgebraiterativesolvers_l4_q1">
-            <div class="quiz-q-text">In Iterative Solvers (Tier 4: Krylov Subspaces), which foundational theorem, algebraic invariant, or structural property fundamentally governs subspaces spanned by repeated matrix powers applied to initial residual?</div>
+            <div class="quiz-q-text">Which vectors span $\mathcal K_3(A,\mathbf r_0)$?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q1', 0)">A) It factorizes arbitrary rectangular matrices via Singular Value Decomposition ($A = U\Sigma V^{\mathsf{T}}$), where singular values $\sigma_i$ quantify geometric stretch along orthonormal singular vectors, determining rank and pseudoinverse conditioning.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q1', 1)">B) It requires Cholesky factorization $A = LL^{\mathsf{T}}$ to operate on indefinite matrices with negative diagonal pivots.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q1', 2)">C) It computes the explicit matrix inverse $A^{-1}$ directly using Cramer's rule to achieve optimal numerical stability in floating-point solvers.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q1', 3)">D) It treats the matrix condition number $\kappa(A)$ as having zero influence on forward error bounds during LU solving.</button>
+                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q1', 0)">A) $\mathbf r_0,\ A\mathbf r_0,\ A^{2}\mathbf r_0$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q1', 1)">B) $\mathbf r_0,\ A\mathbf r_0,\ A^{2}\mathbf r_0,\ A^{3}\mathbf r_0$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q1', 2)">C) $\mathbf r_0,\ A^{-1}\mathbf r_0,\ A^{-2}\mathbf r_0$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q1', 3)">D) $A\mathbf r_0,\ A^{2}\mathbf r_0,\ A^{3}\mathbf r_0$.</button>
             </div>
             <div class="quiz-explanation" id="exp-linearalgebraiterativesolvers_l4_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-linearalgebraiterativesolvers_l4_q2">
-            <div class="quiz-q-text">Consider the operator formulation and numerical stability of Krylov Subspaces at Level 4. Which mathematical statement is strictly true regarding its equations and algorithmic conditioning?</div>
+            <div class="quiz-q-text">After $m=10$ Arnoldi steps, what is the matrix $\bar H_m$ in $AV_m=V_{m+1}\bar H_m$?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q2', 0)">A) Perturbation errors in the solution $\Delta \mathbf{x}$ are completely independent of matrix condition number $\kappa(A)$ regardless of machine epsilon.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q2', 1)">B) The formulation $\mathcal{K}_m(A, \mathbf{r}_0) = \operatorname{span}\{\mathbf{r}_0, A\mathbf{r}_0, A^2\mathbf{r}_0, \dots, A^{m-1}\mathbf{r}_0\}$ violates inner product symmetry whenever evaluated across orthogonal Euclidean coordinate frames.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q2', 2)">C) The mathematical relation $\mathcal{K}_m(A, \mathbf{r}_0) = \operatorname{span}\{\mathbf{r}_0, A\mathbf{r}_0, A^2\mathbf{r}_0, \dots, A^{m-1}\mathbf{r}_0\}$ operates within rigorous numerical bounds, where perturbation sensitivity is bounded by $\frac{\|\Delta \mathbf{x}\|}{\|\mathbf{x}\|} \le \kappa(A) \frac{\|\Delta \mathbf{b}\|}{\|\mathbf{b}\|}$, ensuring stable convergence and robust algebraic invariants.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q2', 3)">D) Solving the normal equations $A^{\mathsf{T}}A\mathbf{x} = A^{\mathsf{T}}\mathbf{b}$ maintains superior numerical conditioning over QR factorization on ill-conditioned systems.</button>
+                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q2', 0)">A) A $10\times10$ diagonal matrix.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q2', 1)">B) A $10\times11$ lower triangular matrix.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q2', 2)">C) An $11\times11$ tridiagonal matrix.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q2', 3)">D) An $11\times10$ upper Hessenberg matrix.</button>
             </div>
             <div class="quiz-explanation" id="exp-linearalgebraiterativesolvers_l4_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-linearalgebraiterativesolvers_l4_q3">
-            <div class="quiz-q-text">In high-volume semiconductor manufacturing, sub-2nm GAA nanosheet design, or AI wafer metrology, how is Krylov Subspaces directly applied in ChipFoundryServices OS?</div>
+            <div class="quiz-q-text">Why is ILU(0) used as a preconditioner for sparse device matrices?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q3', 0)">A) It is used strictly as a cosmetic visual report without any coupling to TCAD field solvers or fab equipment logs.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q3', 1)">B) It replaces empirical cleanroom defect inspection with uncalibrated random scalar noise generators.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q3', 2)">C) It restricts process run-to-run control models to 1D scalar lookups, completely discarding spatial wafer covariance structure.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q3', 3)">D) Foundry engineers and computational scientists deploy krylov subspaces within ChipFoundryServices OS to solve multi-scale TCAD mesh equations, decompose multivariate wafer metrology signatures into principal orthogonal modes, and accelerate tensor neural-network training for sub-nanometer yield optimization.</button>
+                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q3', 0)">A) It makes $A$ exactly diagonal, so one iteration suffices.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q3', 1)">B) $M\approx A$ keeps the sparsity, so $M^{-1}A$ has eigenvalues clustered near one and Krylov methods need fewer steps.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q3', 2)">C) It raises $\kappa(A)$, which speeds up the polynomial fit.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l4_q3', 3)">D) It removes the need for matrix–vector products.</button>
             </div>
             <div class="quiz-explanation" id="exp-linearalgebraiterativesolvers_l4_q3"></div>
         </div>
@@ -1261,43 +1261,43 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.1</div>
-                <h3>Axiomatic & Structural Foundations of Conjugate Gradient (CG) for Symmetric Positive Definite</h3>
-                <p>At Academic Level 5, Iterative Solvers establishes the foundational vector space axioms, linear operators, and structural invariants governing conjugate gradient (cg) for symmetric positive definite. In modern mathematical physics, data science, and semiconductor engineering, rigorous first principles ensure self-consistent algebraic closure, preserve geometric subspaces under affine transformations, and establish the formal deductive scaffolding necessary for multidimensional state modeling across high-performance computational architectures.</p>
+                <h3>CG as Energy Minimization</h3>
+                <p>For symmetric positive definite $A$, solving $A\mathbf{x}=\mathbf{b}$ is the same as minimizing the quadratic energy $\phi$, whose level sets are ellipsoids. CG minimizes $\phi$ over the growing Krylov space, so at every step it holds the best iterate available in the $A$-norm.</p>
                 <p>Rigorous study of stationary iterative methods, Krylov subspaces, Conjugate Gradient, GMRES, and Multigrid demands examining the underlying linear mappings, basis representations, and subspace decompositions defining this regime. Without formal structural clarity at Level 5, subsequent continuum simulations, circuit solvers, and machine learning models risk severe instability due to unexamined rank deficiency, hidden ill-conditioning, or invalid linearity assumptions across physical systems.</p>
                 <ul>
                     <li><strong>Governing Algebraic Invariants:</strong> The vector space axioms, subspace closure relations, and transformation invariants defining conjugate gradient (cg) for symmetric positive definite.</li><li><strong>Mathematical Rigor & Bounds:</strong> Exact coordinate formulations, Cauchy-Schwarz inner product limits, and dimensional conservation bounds.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\|\mathbf{x}_k - \mathbf{x}^*\|_A \le 2 \left( \frac{\sqrt{\kappa} - 1}{\sqrt{\kappa} + 1} \right)^k \|\mathbf{x}_0 - \mathbf{x}^*\|_A$$
+                $$\phi(\mathbf{x})=\tfrac12\mathbf{x}^{\mathsf{T}}A\mathbf{x}-\mathbf{b}^{\mathsf{T}}\mathbf{x},\qquad\nabla\phi=A\mathbf{x}-\mathbf{b}$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.2</div>
-                <h3>Quantitative Formulations, Operators & Numerical Mechanics of Conjugate Gradient (CG) for Symmetric Positive Definite</h3>
-                <p>Translating mathematical theory into predictive computational solutions requires robust matrix algebra, backward-stable factorizations, and high-performance BLAS kernels. This module investigates how conjugate gradient (cg) for symmetric positive definite is modeled computationally across multi-scale dimensions, evaluating condition numbers, perturbation bounds, and sparse matrix structures under dynamic boundary constraints.</p>
+                <h3>Conjugate Directions and Short Recurrences</h3>
+                <p>Search directions are $A$-conjugate, $\mathbf{p}_i^{\mathsf{T}}A\mathbf{p}_j=0$ for $i\ne j$, so minimizing along a new direction never undoes earlier progress. Only the latest direction and residual are stored, so an iteration costs one matrix-vector product, two inner products and three vector updates.</p>
                 <p>Modern electronic design automation (EDA) and TCAD platforms translate continuous physical equations into discrete linear systems ($A\mathbf{x} = \mathbf{b}$), coupling sparse finite-volume matrices, Krylov iterative solvers, and GPU-accelerated tensor routines. Enforcing strict numerical stability criteria—such as monitoring condition numbers $\kappa(A)$ and controlling roundoff error propagation—guarantees mathematical fidelity during high-precision device simulations.</p>
                 <ul>
                     <li><strong>Analytical & Operational Mechanics:</strong> Matrix-vector products, subspace projections, and spectral transformations during conjugate gradient (cg) for symmetric positive definite.</li><li><strong>Computational & Numerical Stability:</strong> Perturbation sensitivity, condition number bounds, and algorithmic convergence in linear solvers.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\|\mathbf{x}_k - \mathbf{x}^*\|_A \le 2 \left( \frac{\sqrt{\kappa} - 1}{\sqrt{\kappa} + 1} \right)^k \|\mathbf{x}_0 - \mathbf{x}^*\|_A$$
+                $$\alpha_k=\frac{\mathbf{r}_k^{\mathsf{T}}\mathbf{r}_k}{\mathbf{p}_k^{\mathsf{T}}A\mathbf{p}_k},\qquad\beta_k=\frac{\mathbf{r}_{k+1}^{\mathsf{T}}\mathbf{r}_{k+1}}{\mathbf{r}_k^{\mathsf{T}}\mathbf{r}_k}$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 5.3</div>
-                <h3>Semiconductor TCAD, AI & Cleanroom Fab Applications of Conjugate Gradient (CG) for Symmetric Positive Definite</h3>
-                <p>In advanced 300mm wafer fabrication, sub-2nm gate-all-around (GAA) nanosheets, and extreme ultraviolet (EUV) photolithography, operationalizing conjugate gradient (cg) for symmetric positive definite delivers atomic precision. Cleanroom process engineers and device architects deploy these linear algebra principles to solve Poisson-drift-diffusion carrier transport, extract spatial wafer variation signatures, match process chambers, and optimize deep neural networks.</p>
+                <h3>The CG Convergence Bound and Mesh Refinement</h3>
+                <p>The $A$-norm error shrinks at least by $(\sqrt\kappa-1)/(\sqrt\kappa+1)$ per step. Halving the mesh spacing of a 2-D problem multiplies $\kappa$ by 4 and so doubles the iteration count; at $\kappa=10^{6}$ the factor is $0.998$, which is why TCAD codes always pair CG with a preconditioner.</p>
                 <p>From full-chip SPICE circuit simulation to run-to-run (R2R) process control in chemical-mechanical planarization (CMP), integrating stationary iterative methods, Krylov subspaces, Conjugate Gradient, GMRES, and Multigrid into ChipFoundryServices OS guarantees sub-nanometer profile fidelity, optimal power-performance-area (PPA) scaling, and robust manufacturing yield. Through this unified linear algebra architecture, foundry engineering teams transform multidimensional mathematics into deterministic silicon excellence.</p>
                 <ul>
                     <li><strong>Foundry & EDA Tool Integration:</strong> Direct deployment of Level 5 linear algebra operators to SPICE circuit engines, TCAD mesh solvers, and lithography OPC tools.</li><li><strong>Yield & Parametric Control:</strong> Elimination of line edge roughness (LER), threshold voltage mismatch, chamber fingerprint drift, and parasitic RC delay degradation.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\|\mathbf{x}_k - \mathbf{x}^*\|_A \le 2 \left( \frac{\sqrt{\kappa} - 1}{\sqrt{\kappa} + 1} \right)^k \|\mathbf{x}_0 - \mathbf{x}^*\|_A$$
+                $$\|\mathbf{x}_k-\mathbf{x}^{*}\|_A\le2\left(\frac{\sqrt{\kappa}-1}{\sqrt{\kappa}+1}\right)^{k}\|\mathbf{x}_0-\mathbf{x}^{*}\|_A$$
             </div>
         </div>
     </div>
@@ -1305,7 +1305,7 @@ html,body{overflow-x:clip}
     <div class="lab-card" id="lab_lvl_5">
         <div class="lab-header">
             <div class="lab-tag">⚡ Interactive Laboratory L5</div>
-            <div class="lab-title">Level 5 Interactive Iterative Solver Convergence Lab</div>
+            <div class="lab-title">Level 5 Interactive Lab: Conjugate Gradient</div>
             <div class="lab-subtitle">Adjust mathematical parameters to explore real-time vector transformations, matrix conditioning, and dynamic state response under varying stationary iterative methods, Krylov subspaces, Conjugate Gradient, GMRES, and Multigrid conditions.</div>
         </div>
         <div class="lab-content">
@@ -1341,26 +1341,26 @@ html,body{overflow-x:clip}
     <div class="quiz-section">
         <div class="quiz-header">
             <div class="quiz-tag">🎓 Level 5 Examination</div>
-            <div class="quiz-title">Level 5 Conceptual & Mathematical Rigor Assessment</div>
+            <div class="quiz-title">Level 5 Assessment: Conjugate Gradient</div>
         </div>
         <div class="quiz-q-wrap" id="q-linearalgebraiterativesolvers_l5_q1">
-            <div class="quiz-q-text">In Iterative Solvers (Tier 5: Conjugate Gradient (CG) for Symmetric Positive Definite), which foundational theorem, algebraic invariant, or structural property fundamentally governs optimal error minimization in a-norm over krylov subspace?</div>
+            <div class="quiz-q-text">For which matrices does CG apply, and what does it minimize at every step?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q1', 0)">A) It factorizes arbitrary rectangular matrices via Singular Value Decomposition ($A = U\Sigma V^{\mathsf{T}}$), where singular values $\sigma_i$ quantify geometric stretch along orthonormal singular vectors, determining rank and pseudoinverse conditioning.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q1', 1)">B) It requires Cholesky factorization $A = LL^{\mathsf{T}}$ to operate on indefinite matrices with negative diagonal pivots.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q1', 2)">C) It computes the explicit matrix inverse $A^{-1}$ directly using Cramer's rule to achieve optimal numerical stability in floating-point solvers.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q1', 3)">D) It treats the matrix condition number $\kappa(A)$ as having zero influence on forward error bounds during LU solving.</button>
+                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q1', 0)">A) Any square matrix; it minimizes the 2-norm of the residual.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q1', 1)">B) Symmetric indefinite matrices; it minimizes $\|\mathbf x\|_2$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q1', 2)">C) Symmetric positive definite matrices; it minimizes the energy $\tfrac12\mathbf x^{\mathsf T}A\mathbf x-\mathbf b^{\mathsf T}\mathbf x$, the $A$-norm of the error, over the Krylov space.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q1', 3)">D) Any matrix; it minimizes the number of nonzeros.</button>
             </div>
             <div class="quiz-explanation" id="exp-linearalgebraiterativesolvers_l5_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-linearalgebraiterativesolvers_l5_q2">
-            <div class="quiz-q-text">Consider the operator formulation and numerical stability of Conjugate Gradient (CG) for Symmetric Positive Definite at Level 5. Which mathematical statement is strictly true regarding its equations and algorithmic conditioning?</div>
+            <div class="quiz-q-text">What does one CG iteration cost?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q2', 0)">A) Perturbation errors in the solution $\Delta \mathbf{x}$ are completely independent of matrix condition number $\kappa(A)$ regardless of machine epsilon.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q2', 1)">B) The formulation $\|\mathbf{x}_k - \mathbf{x}^*\|_A \le 2 \left( \frac{\sqrt{\kappa} - 1}{\sqrt{\kappa} + 1} \right)^k \|\mathbf{x}_0 - \mathbf{x}^*\|_A$ violates inner product symmetry whenever evaluated across orthogonal Euclidean coordinate frames.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q2', 2)">C) Solving the normal equations $A^{\mathsf{T}}A\mathbf{x} = A^{\mathsf{T}}\mathbf{b}$ maintains superior numerical conditioning over QR factorization on ill-conditioned systems.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q2', 3)">D) The mathematical relation $\|\mathbf{x}_k - \mathbf{x}^*\|_A \le 2 \left( \frac{\sqrt{\kappa} - 1}{\sqrt{\kappa} + 1} \right)^k \|\mathbf{x}_0 - \mathbf{x}^*\|_A$ operates within rigorous numerical bounds, where perturbation sensitivity is bounded by $\frac{\|\Delta \mathbf{x}\|}{\|\mathbf{x}\|} \le \kappa(A) \frac{\|\Delta \mathbf{b}\|}{\|\mathbf{b}\|}$, ensuring stable convergence and robust algebraic invariants.</button>
+                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q2', 0)">A) One matrix–vector product, two inner products and three vector updates.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q2', 1)">B) One matrix–vector product plus re-orthogonalization against all earlier vectors.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q2', 2)">C) Two matrix–vector products and a Cholesky solve.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q2', 3)">D) One explicit matrix inverse.</button>
             </div>
             <div class="quiz-explanation" id="exp-linearalgebraiterativesolvers_l5_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-linearalgebraiterativesolvers_l5_q3">
-            <div class="quiz-q-text">In high-volume semiconductor manufacturing, sub-2nm GAA nanosheet design, or AI wafer metrology, how is Conjugate Gradient (CG) for Symmetric Positive Definite directly applied in ChipFoundryServices OS?</div>
+            <div class="quiz-q-text">With $\kappa=10^{6}$, the CG convergence factor $(\sqrt\kappa-1)/(\sqrt\kappa+1)$ per step is about:</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q3', 0)">A) It is used strictly as a cosmetic visual report without any coupling to TCAD field solvers or fab equipment logs.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q3', 1)">B) It replaces empirical cleanroom defect inspection with uncalibrated random scalar noise generators.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q3', 2)">C) It restricts process run-to-run control models to 1D scalar lookups, completely discarding spatial wafer covariance structure.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q3', 3)">D) Foundry engineers and computational scientists deploy conjugate gradient (cg) for symmetric positive definite within ChipFoundryServices OS to solve multi-scale TCAD mesh equations, decompose multivariate wafer metrology signatures into principal orthogonal modes, and accelerate tensor neural-network training for sub-nanometer yield optimization.</button>
+                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q3', 0)">A) $0.5$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q3', 1)">B) $0.9$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q3', 2)">C) $0.999999$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l5_q3', 3)">D) $0.998$.</button>
             </div>
             <div class="quiz-explanation" id="exp-linearalgebraiterativesolvers_l5_q3"></div>
         </div>
@@ -1396,43 +1396,43 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 6.1</div>
-                <h3>Axiomatic & Structural Foundations of GMRES for General Non-Symmetric Systems</h3>
-                <p>At Academic Level 6, Iterative Solvers establishes the foundational vector space axioms, linear operators, and structural invariants governing gmres for general non-symmetric systems. In modern mathematical physics, data science, and semiconductor engineering, rigorous first principles ensure self-consistent algebraic closure, preserve geometric subspaces under affine transformations, and establish the formal deductive scaffolding necessary for multidimensional state modeling across high-performance computational architectures.</p>
+                <h3>GMRES as Residual Minimization</h3>
+                <p>For non-symmetric systems, such as upwinded drift-diffusion transport, CG does not apply. GMRES chooses at every step the iterate in $\mathbf{x}_0+\mathcal{K}_m$ with the smallest residual 2-norm, so the residual norm never increases.</p>
                 <p>Rigorous study of stationary iterative methods, Krylov subspaces, Conjugate Gradient, GMRES, and Multigrid demands examining the underlying linear mappings, basis representations, and subspace decompositions defining this regime. Without formal structural clarity at Level 6, subsequent continuum simulations, circuit solvers, and machine learning models risk severe instability due to unexamined rank deficiency, hidden ill-conditioning, or invalid linearity assumptions across physical systems.</p>
                 <ul>
                     <li><strong>Governing Algebraic Invariants:</strong> The vector space axioms, subspace closure relations, and transformation invariants defining gmres for general non-symmetric systems.</li><li><strong>Mathematical Rigor & Bounds:</strong> Exact coordinate formulations, Cauchy-Schwarz inner product limits, and dimensional conservation bounds.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\mathbf{x}_m = \arg\min_{\mathbf{x} \in \mathbf{x}_0 + \mathcal{K}_m} \|A\mathbf{x} - \mathbf{b}\|_2$$
+                $$\mathbf{x}_m=\arg\min_{\mathbf{x}\in\mathbf{x}_0+\mathcal{K}_m}\|\mathbf{b}-A\mathbf{x}\|_2$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 6.2</div>
-                <h3>Quantitative Formulations, Operators & Numerical Mechanics of GMRES for General Non-Symmetric Systems</h3>
-                <p>Translating mathematical theory into predictive computational solutions requires robust matrix algebra, backward-stable factorizations, and high-performance BLAS kernels. This module investigates how gmres for general non-symmetric systems is modeled computationally across multi-scale dimensions, evaluating condition numbers, perturbation bounds, and sparse matrix structures under dynamic boundary constraints.</p>
+                <h3>The Hessenberg Least-Squares Problem and Givens Rotations</h3>
+                <p>Writing $\mathbf{x}=\mathbf{x}_0+V_m\mathbf{y}$ and using the Arnoldi relation turns the minimization into a small $(m+1)\times m$ least-squares problem. Givens rotations solve it incrementally and also deliver the current residual norm without forming $\mathbf{x}$.</p>
                 <p>Modern electronic design automation (EDA) and TCAD platforms translate continuous physical equations into discrete linear systems ($A\mathbf{x} = \mathbf{b}$), coupling sparse finite-volume matrices, Krylov iterative solvers, and GPU-accelerated tensor routines. Enforcing strict numerical stability criteria—such as monitoring condition numbers $\kappa(A)$ and controlling roundoff error propagation—guarantees mathematical fidelity during high-precision device simulations.</p>
                 <ul>
                     <li><strong>Analytical & Operational Mechanics:</strong> Matrix-vector products, subspace projections, and spectral transformations during gmres for general non-symmetric systems.</li><li><strong>Computational & Numerical Stability:</strong> Perturbation sensitivity, condition number bounds, and algorithmic convergence in linear solvers.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\mathbf{x}_m = \arg\min_{\mathbf{x} \in \mathbf{x}_0 + \mathcal{K}_m} \|A\mathbf{x} - \mathbf{b}\|_2$$
+                $$\min_{\mathbf{y}\in\mathbb{R}^{m}}\big\|\beta\,\mathbf{e}_1-\bar{H}_m\mathbf{y}\big\|_2,\qquad\beta=\|\mathbf{r}_0\|_2$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 6.3</div>
-                <h3>Semiconductor TCAD, AI & Cleanroom Fab Applications of GMRES for General Non-Symmetric Systems</h3>
-                <p>In advanced 300mm wafer fabrication, sub-2nm gate-all-around (GAA) nanosheets, and extreme ultraviolet (EUV) photolithography, operationalizing gmres for general non-symmetric systems delivers atomic precision. Cleanroom process engineers and device architects deploy these linear algebra principles to solve Poisson-drift-diffusion carrier transport, extract spatial wafer variation signatures, match process chambers, and optimize deep neural networks.</p>
+                <h3>Restarted GMRES(m): Cost and Memory on Transport Matrices</h3>
+                <p>Full GMRES stores every basis vector and its orthogonalization work grows as $m^{2}n$. Restarting every $m$ steps caps both, at the price of possible stagnation. For $n=10^{7}$ unknowns and $m=30$ the basis alone holds 31 vectors, about 2.5 GB in double precision.</p>
                 <p>From full-chip SPICE circuit simulation to run-to-run (R2R) process control in chemical-mechanical planarization (CMP), integrating stationary iterative methods, Krylov subspaces, Conjugate Gradient, GMRES, and Multigrid into ChipFoundryServices OS guarantees sub-nanometer profile fidelity, optimal power-performance-area (PPA) scaling, and robust manufacturing yield. Through this unified linear algebra architecture, foundry engineering teams transform multidimensional mathematics into deterministic silicon excellence.</p>
                 <ul>
                     <li><strong>Foundry & EDA Tool Integration:</strong> Direct deployment of Level 6 linear algebra operators to SPICE circuit engines, TCAD mesh solvers, and lithography OPC tools.</li><li><strong>Yield & Parametric Control:</strong> Elimination of line edge roughness (LER), threshold voltage mismatch, chamber fingerprint drift, and parasitic RC delay degradation.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\mathbf{x}_m = \arg\min_{\mathbf{x} \in \mathbf{x}_0 + \mathcal{K}_m} \|A\mathbf{x} - \mathbf{b}\|_2$$
+                $$\text{work per cycle}\approx2m\,\mathrm{nnz}(A)+2m^{2}n,\qquad\text{memory}\approx(m+1)\,n$$
             </div>
         </div>
     </div>
@@ -1440,7 +1440,7 @@ html,body{overflow-x:clip}
     <div class="lab-card" id="lab_lvl_6">
         <div class="lab-header">
             <div class="lab-tag">⚡ Interactive Laboratory L6</div>
-            <div class="lab-title">Level 6 Interactive Iterative Solver Convergence Lab</div>
+            <div class="lab-title">Level 6 Interactive Lab: GMRES Restart Length</div>
             <div class="lab-subtitle">Adjust mathematical parameters to explore real-time vector transformations, matrix conditioning, and dynamic state response under varying stationary iterative methods, Krylov subspaces, Conjugate Gradient, GMRES, and Multigrid conditions.</div>
         </div>
         <div class="lab-content">
@@ -1476,26 +1476,26 @@ html,body{overflow-x:clip}
     <div class="quiz-section">
         <div class="quiz-header">
             <div class="quiz-tag">🎓 Level 6 Examination</div>
-            <div class="quiz-title">Level 6 Conceptual & Mathematical Rigor Assessment</div>
+            <div class="quiz-title">Level 6 Assessment: GMRES Restart Length</div>
         </div>
         <div class="quiz-q-wrap" id="q-linearalgebraiterativesolvers_l6_q1">
-            <div class="quiz-q-text">In Iterative Solvers (Tier 6: GMRES for General Non-Symmetric Systems), which foundational theorem, algebraic invariant, or structural property fundamentally governs arnoldi orthogonalization minimizing residual l2 norm?</div>
+            <div class="quiz-q-text">Why is GMRES used instead of CG for an upwinded drift-diffusion matrix?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q1', 0)">A) It requires Cholesky factorization $A = LL^{\mathsf{T}}$ to operate on indefinite matrices with negative diagonal pivots.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q1', 1)">B) It computes the explicit matrix inverse $A^{-1}$ directly using Cramer's rule to achieve optimal numerical stability in floating-point solvers.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q1', 2)">C) It treats the matrix condition number $\kappa(A)$ as having zero influence on forward error bounds during LU solving.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q1', 3)">D) It factorizes arbitrary rectangular matrices via Singular Value Decomposition ($A = U\Sigma V^{\mathsf{T}}$), where singular values $\sigma_i$ quantify geometric stretch along orthonormal singular vectors, determining rank and pseudoinverse conditioning.</button>
+                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q1', 0)">A) The matrix is symmetric positive definite and GMRES is cheaper per step.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q1', 1)">B) The matrix is non-symmetric, so CG's short recurrences do not apply, while GMRES minimizes the residual 2-norm over the Krylov space.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q1', 2)">C) GMRES needs no matrix–vector products.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q1', 3)">D) GMRES stores only three vectors.</button>
             </div>
             <div class="quiz-explanation" id="exp-linearalgebraiterativesolvers_l6_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-linearalgebraiterativesolvers_l6_q2">
-            <div class="quiz-q-text">Consider the operator formulation and numerical stability of GMRES for General Non-Symmetric Systems at Level 6. Which mathematical statement is strictly true regarding its equations and algorithmic conditioning?</div>
+            <div class="quiz-q-text">At step $m=20$, which small problem does GMRES solve?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q2', 0)">A) Perturbation errors in the solution $\Delta \mathbf{x}$ are completely independent of matrix condition number $\kappa(A)$ regardless of machine epsilon.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q2', 1)">B) The formulation $\mathbf{x}_m = \arg\min_{\mathbf{x} \in \mathbf{x}_0 + \mathcal{K}_m} \|A\mathbf{x} - \mathbf{b}\|_2$ violates inner product symmetry whenever evaluated across orthogonal Euclidean coordinate frames.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q2', 2)">C) Solving the normal equations $A^{\mathsf{T}}A\mathbf{x} = A^{\mathsf{T}}\mathbf{b}$ maintains superior numerical conditioning over QR factorization on ill-conditioned systems.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q2', 3)">D) The mathematical relation $\mathbf{x}_m = \arg\min_{\mathbf{x} \in \mathbf{x}_0 + \mathcal{K}_m} \|A\mathbf{x} - \mathbf{b}\|_2$ operates within rigorous numerical bounds, where perturbation sensitivity is bounded by $\frac{\|\Delta \mathbf{x}\|}{\|\mathbf{x}\|} \le \kappa(A) \frac{\|\Delta \mathbf{b}\|}{\|\mathbf{b}\|}$, ensuring stable convergence and robust algebraic invariants.</button>
+                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q2', 0)">A) A $20\times20$ dense LU factorization of $A$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q2', 1)">B) The full $n\times n$ system.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q2', 2)">C) A $21\times21$ eigenvalue problem.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q2', 3)">D) A $21\times20$ least-squares problem with the Hessenberg matrix, handled by Givens rotations.</button>
             </div>
             <div class="quiz-explanation" id="exp-linearalgebraiterativesolvers_l6_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-linearalgebraiterativesolvers_l6_q3">
-            <div class="quiz-q-text">In high-volume semiconductor manufacturing, sub-2nm GAA nanosheet design, or AI wafer metrology, how is GMRES for General Non-Symmetric Systems directly applied in ChipFoundryServices OS?</div>
+            <div class="quiz-q-text">How much memory does the GMRES(30) basis need for $n=10^{7}$ unknowns in double precision?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q3', 0)">A) Foundry engineers and computational scientists deploy gmres for general non-symmetric systems within ChipFoundryServices OS to solve multi-scale TCAD mesh equations, decompose multivariate wafer metrology signatures into principal orthogonal modes, and accelerate tensor neural-network training for sub-nanometer yield optimization.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q3', 1)">B) It is used strictly as a cosmetic visual report without any coupling to TCAD field solvers or fab equipment logs.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q3', 2)">C) It replaces empirical cleanroom defect inspection with uncalibrated random scalar noise generators.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q3', 3)">D) It restricts process run-to-run control models to 1D scalar lookups, completely discarding spatial wafer covariance structure.</button>
+                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q3', 0)">A) About $80\,\mathrm{MB}$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q3', 1)">B) About $250\,\mathrm{MB}$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q3', 2)">C) About $2.5\,\mathrm{GB}$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l6_q3', 3)">D) About $25\,\mathrm{GB}$.</button>
             </div>
             <div class="quiz-explanation" id="exp-linearalgebraiterativesolvers_l6_q3"></div>
         </div>
@@ -1531,43 +1531,43 @@ html,body{overflow-x:clip}
         <div class="module-card">
             <div>
                 <div class="module-num">Module 7.1</div>
-                <h3>Axiomatic & Structural Foundations of Algebraic Multigrid (AMG) in Semiconductor TCAD</h3>
-                <p>At Academic Level 7, Iterative Solvers establishes the foundational vector space axioms, linear operators, and structural invariants governing algebraic multigrid (amg) in semiconductor tcad. In modern mathematical physics, data science, and semiconductor engineering, rigorous first principles ensure self-consistent algebraic closure, preserve geometric subspaces under affine transformations, and establish the formal deductive scaffolding necessary for multidimensional state modeling across high-performance computational architectures.</p>
+                <h3>Smoothing, Interpolation and the Two-Grid Operator</h3>
+                <p>Multigrid pairs a smoother $S$, which damps high-frequency error, with a coarse-grid correction, which removes the smooth error the smoother cannot see. The two-grid operator multiplies the two effects, and its norm stays independent of the mesh size when the interpolation $P$ is well chosen.</p>
                 <p>Rigorous study of stationary iterative methods, Krylov subspaces, Conjugate Gradient, GMRES, and Multigrid demands examining the underlying linear mappings, basis representations, and subspace decompositions defining this regime. Without formal structural clarity at Level 7, subsequent continuum simulations, circuit solvers, and machine learning models risk severe instability due to unexamined rank deficiency, hidden ill-conditioning, or invalid linearity assumptions across physical systems.</p>
                 <ul>
                     <li><strong>Governing Algebraic Invariants:</strong> The vector space axioms, subspace closure relations, and transformation invariants defining algebraic multigrid (amg) in semiconductor tcad.</li><li><strong>Mathematical Rigor & Bounds:</strong> Exact coordinate formulations, Cauchy-Schwarz inner product limits, and dimensional conservation bounds.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\mathbf{e}_{k+1} = (I - P A_{\text{coarse}}^{-1} R A) S^{\nu} \mathbf{e}_k$$
+                $$\mathbf{e}_{k+1}=\big(I-P A_c^{-1}RA\big)S^{\nu}\mathbf{e}_k,\qquad A_c=RAP$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 7.2</div>
-                <h3>Quantitative Formulations, Operators & Numerical Mechanics of Algebraic Multigrid (AMG) in Semiconductor TCAD</h3>
-                <p>Translating mathematical theory into predictive computational solutions requires robust matrix algebra, backward-stable factorizations, and high-performance BLAS kernels. This module investigates how algebraic multigrid (amg) in semiconductor tcad is modeled computationally across multi-scale dimensions, evaluating condition numbers, perturbation bounds, and sparse matrix structures under dynamic boundary constraints.</p>
+                <h3>Strength of Connection and Galerkin Coarse Operators</h3>
+                <p>Algebraic multigrid builds coarse grids from the matrix entries alone: point $j$ strongly influences $i$ when $|a_{ij}|$ is at least a fraction $\theta$ (typically $0.25$) of the largest off-diagonal in row $i$. Interpolation follows the strong connections, and the Galerkin product $P^{\mathsf{T}}AP$ defines the coarse operator.</p>
                 <p>Modern electronic design automation (EDA) and TCAD platforms translate continuous physical equations into discrete linear systems ($A\mathbf{x} = \mathbf{b}$), coupling sparse finite-volume matrices, Krylov iterative solvers, and GPU-accelerated tensor routines. Enforcing strict numerical stability criteria—such as monitoring condition numbers $\kappa(A)$ and controlling roundoff error propagation—guarantees mathematical fidelity during high-precision device simulations.</p>
                 <ul>
                     <li><strong>Analytical & Operational Mechanics:</strong> Matrix-vector products, subspace projections, and spectral transformations during algebraic multigrid (amg) in semiconductor tcad.</li><li><strong>Computational & Numerical Stability:</strong> Perturbation sensitivity, condition number bounds, and algorithmic convergence in linear solvers.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\mathbf{e}_{k+1} = (I - P A_{\text{coarse}}^{-1} R A) S^{\nu} \mathbf{e}_k$$
+                $$|a_{ij}|\ge\theta\max_{k\ne i}|a_{ik}|,\qquad A_c=P^{\mathsf{T}}AP$$
             </div>
         </div>
         <div class="module-card">
             <div>
                 <div class="module-num">Module 7.3</div>
-                <h3>Semiconductor TCAD, AI & Cleanroom Fab Applications of Algebraic Multigrid (AMG) in Semiconductor TCAD</h3>
-                <p>In advanced 300mm wafer fabrication, sub-2nm gate-all-around (GAA) nanosheets, and extreme ultraviolet (EUV) photolithography, operationalizing algebraic multigrid (amg) in semiconductor tcad delivers atomic precision. Cleanroom process engineers and device architects deploy these linear algebra principles to solve Poisson-drift-diffusion carrier transport, extract spatial wafer variation signatures, match process chambers, and optimize deep neural networks.</p>
+                <h3>Operator Complexity and V-Cycle Cost in TCAD</h3>
+                <p>Memory and setup cost are set by the operator complexity, the total nonzeros over all levels relative to the finest. Work per V-cycle is roughly proportional to $C_{\mathrm{op}}$ times one fine-grid matrix-vector product, while the number of cycles needed for a fixed residual reduction stays nearly independent of mesh size.</p>
                 <p>From full-chip SPICE circuit simulation to run-to-run (R2R) process control in chemical-mechanical planarization (CMP), integrating stationary iterative methods, Krylov subspaces, Conjugate Gradient, GMRES, and Multigrid into ChipFoundryServices OS guarantees sub-nanometer profile fidelity, optimal power-performance-area (PPA) scaling, and robust manufacturing yield. Through this unified linear algebra architecture, foundry engineering teams transform multidimensional mathematics into deterministic silicon excellence.</p>
                 <ul>
                     <li><strong>Foundry & EDA Tool Integration:</strong> Direct deployment of Level 7 linear algebra operators to SPICE circuit engines, TCAD mesh solvers, and lithography OPC tools.</li><li><strong>Yield & Parametric Control:</strong> Elimination of line edge roughness (LER), threshold voltage mismatch, chamber fingerprint drift, and parasitic RC delay degradation.</li>
                 </ul>
             </div>
             <div class="formula-box">
-                $$\mathbf{e}_{k+1} = (I - P A_{\text{coarse}}^{-1} R A) S^{\nu} \mathbf{e}_k$$
+                $$C_{\mathrm{op}}=\frac{\sum_{\ell}\mathrm{nnz}(A_\ell)}{\mathrm{nnz}(A_0)}$$
             </div>
         </div>
     </div>
@@ -1575,7 +1575,7 @@ html,body{overflow-x:clip}
     <div class="lab-card" id="lab_lvl_7">
         <div class="lab-header">
             <div class="lab-tag">⚡ Interactive Laboratory L7</div>
-            <div class="lab-title">Level 7 Interactive Iterative Solver Convergence Lab</div>
+            <div class="lab-title">Level 7 Interactive Lab: Multigrid Cycles</div>
             <div class="lab-subtitle">Adjust mathematical parameters to explore real-time vector transformations, matrix conditioning, and dynamic state response under varying stationary iterative methods, Krylov subspaces, Conjugate Gradient, GMRES, and Multigrid conditions.</div>
         </div>
         <div class="lab-content">
@@ -1611,26 +1611,26 @@ html,body{overflow-x:clip}
     <div class="quiz-section">
         <div class="quiz-header">
             <div class="quiz-tag">🎓 Level 7 Examination</div>
-            <div class="quiz-title">Level 7 Conceptual & Mathematical Rigor Assessment</div>
+            <div class="quiz-title">Level 7 Assessment: Multigrid Cycles</div>
         </div>
         <div class="quiz-q-wrap" id="q-linearalgebraiterativesolvers_l7_q1">
-            <div class="quiz-q-text">In Iterative Solvers (Tier 7: Algebraic Multigrid (AMG) in Semiconductor TCAD), which foundational theorem, algebraic invariant, or structural property fundamentally governs hierarchy of coarse grids resolving high and low frequency error modes?</div>
+            <div class="quiz-q-text">In the two-grid error operator $(I-PA_c^{-1}RA)S^{\nu}$, what do the two parts do?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q1', 0)">A) It requires Cholesky factorization $A = LL^{\mathsf{T}}$ to operate on indefinite matrices with negative diagonal pivots.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q1', 1)">B) It computes the explicit matrix inverse $A^{-1}$ directly using Cramer's rule to achieve optimal numerical stability in floating-point solvers.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q1', 2)">C) It factorizes arbitrary rectangular matrices via Singular Value Decomposition ($A = U\Sigma V^{\mathsf{T}}$), where singular values $\sigma_i$ quantify geometric stretch along orthonormal singular vectors, determining rank and pseudoinverse conditioning.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q1', 3)">D) It treats the matrix condition number $\kappa(A)$ as having zero influence on forward error bounds during LU solving.</button>
+                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q1', 0)">A) The smoother damps high-frequency error, and the coarse-grid correction removes the smooth error.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q1', 1)">B) The smoother removes smooth error, and the coarse-grid correction damps high-frequency error.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q1', 2)">C) Both remove the same error components.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q1', 3)">D) The smoother adds error, and the correction cancels it.</button>
             </div>
             <div class="quiz-explanation" id="exp-linearalgebraiterativesolvers_l7_q1"></div>
         </div>
         <div class="quiz-q-wrap" id="q-linearalgebraiterativesolvers_l7_q2">
-            <div class="quiz-q-text">Consider the operator formulation and numerical stability of Algebraic Multigrid (AMG) in Semiconductor TCAD at Level 7. Which mathematical statement is strictly true regarding its equations and algorithmic conditioning?</div>
+            <div class="quiz-q-text">Row $i$ has off-diagonal entries $-4,\ -1.2,\ -0.8,\ -0.1$. With $\theta=0.25$, which connections are strong?</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q2', 0)">A) Perturbation errors in the solution $\Delta \mathbf{x}$ are completely independent of matrix condition number $\kappa(A)$ regardless of machine epsilon.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q2', 1)">B) The formulation $\mathbf{e}_{k+1} = (I - P A_{\text{coarse}}^{-1} R A) S^{\nu} \mathbf{e}_k$ violates inner product symmetry whenever evaluated across orthogonal Euclidean coordinate frames.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q2', 2)">C) The mathematical relation $\mathbf{e}_{k+1} = (I - P A_{\text{coarse}}^{-1} R A) S^{\nu} \mathbf{e}_k$ operates within rigorous numerical bounds, where perturbation sensitivity is bounded by $\frac{\|\Delta \mathbf{x}\|}{\|\mathbf{x}\|} \le \kappa(A) \frac{\|\Delta \mathbf{b}\|}{\|\mathbf{b}\|}$, ensuring stable convergence and robust algebraic invariants.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q2', 3)">D) Solving the normal equations $A^{\mathsf{T}}A\mathbf{x} = A^{\mathsf{T}}\mathbf{b}$ maintains superior numerical conditioning over QR factorization on ill-conditioned systems.</button>
+                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q2', 0)">A) Only $-4$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q2', 1)">B) $-4$ and $-1.2$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q2', 2)">C) $-4,\ -1.2$ and $-0.8$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q2', 3)">D) All four.</button>
             </div>
             <div class="quiz-explanation" id="exp-linearalgebraiterativesolvers_l7_q2"></div>
         </div>
         <div class="quiz-q-wrap" id="q-linearalgebraiterativesolvers_l7_q3">
-            <div class="quiz-q-text">In high-volume semiconductor manufacturing, sub-2nm GAA nanosheet design, or AI wafer metrology, how is Algebraic Multigrid (AMG) in Semiconductor TCAD directly applied in ChipFoundryServices OS?</div>
+            <div class="quiz-q-text">The levels of an AMG hierarchy have $10^{6}$, $3\times10^{5}$, $9\times10^{4}$ and $2.5\times10^{4}$ nonzeros. The operator complexity is:</div>
             <div class="quiz-options">
-                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q3', 0)">A) It is used strictly as a cosmetic visual report without any coupling to TCAD field solvers or fab equipment logs.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q3', 1)">B) It replaces empirical cleanroom defect inspection with uncalibrated random scalar noise generators.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q3', 2)">C) Foundry engineers and computational scientists deploy algebraic multigrid (amg) in semiconductor tcad within ChipFoundryServices OS to solve multi-scale TCAD mesh equations, decompose multivariate wafer metrology signatures into principal orthogonal modes, and accelerate tensor neural-network training for sub-nanometer yield optimization.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q3', 3)">D) It restricts process run-to-run control models to 1D scalar lookups, completely discarding spatial wafer covariance structure.</button>
+                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q3', 0)">A) $0.42$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q3', 1)">B) $1.00$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q3', 2)">C) $3.3$.</button>                <button class="quiz-option" onclick="checkQuiz('linearalgebraiterativesolvers_l7_q3', 3)">D) $1.42$.</button>
             </div>
             <div class="quiz-explanation" id="exp-linearalgebraiterativesolvers_l7_q3"></div>
         </div>
@@ -1834,88 +1834,88 @@ function switchLevel(lvl) {
 // Assessment Quiz Answers
 var quizAnswers = {
     "linearalgebraiterativesolvers_l1_q1": {
-        "correct": 2,
-        "exp": "In Stationary Iterative Methods: Jacobi & Gauss-Seidel, matrix decompositions (SVD, QR, Cholesky, LU) reveal intrinsic rank geometry and numerical condition stability."
+        "correct": 1,
+        "exp": "For consistently ordered matrices such as the Poisson stencil, squaring the spectral radius halves $\\ln\\rho$-based iteration counts. The price is a sequential ordering of the updates."
     },
     "linearalgebraiterativesolvers_l1_q2": {
-        "correct": 1,
-        "exp": "In Stationary Iterative Methods: Jacobi & Gauss-Seidel, quantitative error analysis dictates that condition number kappa(A) bounds relative solution error under input data perturbations."
+        "correct": 3,
+        "exp": "$\\cos(\\pi/64)=0.99880$. A value that close to one means thousands of sweeps, and a value above one would mean divergence."
     },
     "linearalgebraiterativesolvers_l1_q3": {
         "correct": 0,
-        "exp": "In Stationary Iterative Methods: Jacobi & Gauss-Seidel, modern semiconductor fabrication and AI metrology rely on multidimensional linear algebra to extract spatial process variation and solve coupled physics meshes."
+        "exp": "High-frequency error components are reduced by a factor well below one per sweep even when the smooth components barely move; the coarse grid then handles the smooth part."
     },
     "linearalgebraiterativesolvers_l2_q1": {
-        "correct": 3,
-        "exp": "In Convergence Criterion for Stationary Methods, matrix decompositions (SVD, QR, Cholesky, LU) reveal intrinsic rank geometry and numerical condition stability."
+        "correct": 2,
+        "exp": "The condition is on the spectral radius. A norm below one is only a sufficient test, and the determinant or entry size says nothing about powers of $G$."
     },
     "linearalgebraiterativesolvers_l2_q2": {
-        "correct": 1,
-        "exp": "In Convergence Criterion for Stationary Methods, quantitative error analysis dictates that condition number kappa(A) bounds relative solution error under input data perturbations."
+        "correct": 3,
+        "exp": "$k\\ge\\ln(10^{-6})/\\ln(0.99)=13.8/0.01005\\approx1375$. The value $85$ belongs to $\\rho=0.85$."
     },
     "linearalgebraiterativesolvers_l2_q3": {
         "correct": 0,
-        "exp": "In Convergence Criterion for Stationary Methods, modern semiconductor fabrication and AI metrology rely on multidimensional linear algebra to extract spatial process variation and solve coupled physics meshes."
+        "exp": "$\\|\\mathbf e\\|/\\|\\mathbf x\\|\\le\\kappa(A)\\,\\mathrm{tol}=10^{5}\\times10^{-8}=10^{-3}$. A small residual does not mean a small error when $\\kappa$ is large."
     },
     "linearalgebraiterativesolvers_l3_q1": {
-        "correct": 3,
-        "exp": "In Successive Over-Relaxation (SOR), matrix decompositions (SVD, QR, Cholesky, LU) reveal intrinsic rank geometry and numerical condition stability."
+        "correct": 2,
+        "exp": "$x_i^{(k+1)}=(1-\\omega)x_i^{(k)}+\\omega\\,x_i^{GS}=-0.5\\times1.0+1.5\\times2.0=2.5$. With $\\omega=1$ the result would be $2.0$, the Gauss–Seidel value."
     },
     "linearalgebraiterativesolvers_l3_q2": {
-        "correct": 2,
-        "exp": "In Successive Over-Relaxation (SOR), quantitative error analysis dictates that condition number kappa(A) bounds relative solution error under input data perturbations."
+        "correct": 0,
+        "exp": "Kahan's bound $\\rho(G_\\omega)\\ge|\\omega-1|$ is at least one outside $0<\\omega<2$. Inside it, SOR converges for symmetric positive definite $A$."
     },
     "linearalgebraiterativesolvers_l3_q3": {
-        "correct": 0,
-        "exp": "In Successive Over-Relaxation (SOR), modern semiconductor fabrication and AI metrology rely on multidimensional linear algebra to extract spatial process variation and solve coupled physics meshes."
+        "correct": 3,
+        "exp": "$\\omega_{\\mathrm{opt}}=2/(1+\\sqrt{1-\\rho_J^{2}})=2/(1+0.0491)=1.906$, giving $\\rho(G_\\omega)=0.906$. The factor approaches $2$ as the mesh is refined."
     },
     "linearalgebraiterativesolvers_l4_q1": {
         "correct": 0,
-        "exp": "In Krylov Subspaces, matrix decompositions (SVD, QR, Cholesky, LU) reveal intrinsic rank geometry and numerical condition stability."
+        "exp": "$\\mathcal K_m$ is spanned by the first $m$ powers starting at $A^0$, so $m=3$ stops at $A^{2}\\mathbf r_0$."
     },
     "linearalgebraiterativesolvers_l4_q2": {
-        "correct": 2,
-        "exp": "In Krylov Subspaces, quantitative error analysis dictates that condition number kappa(A) bounds relative solution error under input data perturbations."
+        "correct": 3,
+        "exp": "The relation has one more row than columns, and every new vector is orthogonalized against all earlier ones, giving Hessenberg form. Only for symmetric $A$ does it become tridiagonal."
     },
     "linearalgebraiterativesolvers_l4_q3": {
-        "correct": 3,
-        "exp": "In Krylov Subspaces, modern semiconductor fabrication and AI metrology rely on multidimensional linear algebra to extract spatial process variation and solve coupled physics meshes."
+        "correct": 1,
+        "exp": "A preconditioner works by clustering the spectrum. ILU(0) is cheap because it creates no fill-in, but it is only approximate, so iterations are still needed."
     },
     "linearalgebraiterativesolvers_l5_q1": {
-        "correct": 0,
-        "exp": "In Conjugate Gradient (CG) for Symmetric Positive Definite, matrix decompositions (SVD, QR, Cholesky, LU) reveal intrinsic rank geometry and numerical condition stability."
+        "correct": 2,
+        "exp": "Minimizing the residual 2-norm is what GMRES and MINRES do. CG relies on positive definiteness so that the energy has a unique minimum."
     },
     "linearalgebraiterativesolvers_l5_q2": {
-        "correct": 3,
-        "exp": "In Conjugate Gradient (CG) for Symmetric Positive Definite, quantitative error analysis dictates that condition number kappa(A) bounds relative solution error under input data perturbations."
+        "correct": 0,
+        "exp": "Conjugacy gives short recurrences, so only the latest direction and residual are kept. Full re-orthogonalization is the expensive feature of GMRES, not of CG."
     },
     "linearalgebraiterativesolvers_l5_q3": {
         "correct": 3,
-        "exp": "In Conjugate Gradient (CG) for Symmetric Positive Definite, modern semiconductor fabrication and AI metrology rely on multidimensional linear algebra to extract spatial process variation and solve coupled physics meshes."
+        "exp": "$\\sqrt\\kappa=1000$, so the factor is $999/1001=0.998$. Reducing the error by $10^{-6}$ then takes about $\\ln(2\\times10^{6})/0.002\\approx7{,}000$ steps, hence the need for preconditioning."
     },
     "linearalgebraiterativesolvers_l6_q1": {
-        "correct": 3,
-        "exp": "In GMRES for General Non-Symmetric Systems, matrix decompositions (SVD, QR, Cholesky, LU) reveal intrinsic rank geometry and numerical condition stability."
+        "correct": 1,
+        "exp": "Upwinding makes the matrix non-symmetric. GMRES works for any nonsingular matrix, at the cost of storing the whole basis."
     },
     "linearalgebraiterativesolvers_l6_q2": {
         "correct": 3,
-        "exp": "In GMRES for General Non-Symmetric Systems, quantitative error analysis dictates that condition number kappa(A) bounds relative solution error under input data perturbations."
+        "exp": "$\\min_{\\mathbf y}\\|\\beta\\mathbf e_1-\\bar H_{20}\\mathbf y\\|_2$ has $m+1=21$ rows and $m=20$ unknowns. Its size does not depend on $n$."
     },
     "linearalgebraiterativesolvers_l6_q3": {
-        "correct": 0,
-        "exp": "In GMRES for General Non-Symmetric Systems, modern semiconductor fabrication and AI metrology rely on multidimensional linear algebra to extract spatial process variation and solve coupled physics meshes."
+        "correct": 2,
+        "exp": "$(m+1)\\,n\\times8\\,\\mathrm{B}=31\\times10^{7}\\times8\\,\\mathrm{B}=2.5\\,\\mathrm{GB}$. One vector alone is $80\\,\\mathrm{MB}$."
     },
     "linearalgebraiterativesolvers_l7_q1": {
-        "correct": 2,
-        "exp": "In Algebraic Multigrid (AMG) in Semiconductor TCAD, matrix decompositions (SVD, QR, Cholesky, LU) reveal intrinsic rank geometry and numerical condition stability."
+        "correct": 0,
+        "exp": "Relaxation is local, so it cannot reduce smooth error quickly, but that error is well represented on a coarse grid where it is cheap to solve."
     },
     "linearalgebraiterativesolvers_l7_q2": {
-        "correct": 2,
-        "exp": "In Algebraic Multigrid (AMG) in Semiconductor TCAD, quantitative error analysis dictates that condition number kappa(A) bounds relative solution error under input data perturbations."
+        "correct": 1,
+        "exp": "The threshold is $\\theta\\max_k|a_{ik}|=0.25\\times4=1.0$. Only $|{-4}|$ and $|{-1.2}|$ reach it; $0.8$ and $0.1$ do not."
     },
     "linearalgebraiterativesolvers_l7_q3": {
-        "correct": 2,
-        "exp": "In Algebraic Multigrid (AMG) in Semiconductor TCAD, modern semiconductor fabrication and AI metrology rely on multidimensional linear algebra to extract spatial process variation and solve coupled physics meshes."
+        "correct": 3,
+        "exp": "$C_{\\mathrm{op}}=(10^{6}+3\\times10^{5}+9\\times10^{4}+2.5\\times10^{4})/10^{6}=1.415$. The value $3.3$ would come from dividing the finest level by the second."
     }
 };
 
@@ -2097,7 +2097,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
-<div class="cfs2-ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9945226907839992" data-ad-slot="9559415841" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div><footer class="cfs2-ftr">
+<footer class="cfs2-ftr">
   <div class="cfs2-in">
     <div class="cfs2-top">
       <div class="cfs2-about"><a class="cfs2-brand" href="/" aria-label="Chip Foundry Services home"><img src="/assets/cfs-mark-dark.svg" alt="" width="34" height="34"><span>Chip Foundry <b>Services</b></span></a>
